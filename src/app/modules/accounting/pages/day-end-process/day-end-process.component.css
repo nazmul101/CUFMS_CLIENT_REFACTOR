@@ -1,89 +1,282 @@
-.card-body {
-  padding-top: 2px !important;
-  padding-bottom: 0px !important;
+/* Day End Process (design boards ProcessDayEnd, ProcessDayEndStates). Shared rules: ../_process.css */
+.prx-de__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.6fr);
+  gap: calc(14px * var(--cu-scale));
+  align-items: start;
 }
-.card {
-  border: none !important;
+@media (max-width: 1100px) {
+  .prx-de__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-#Data {
-  font-family: Arial, Helvetica, sans-serif;
-  border-collapse: collapse;
+/* ---------- "today" card: calendar tile + the real (disabled) Today's Date input ---------- */
+.prx-today {
+  display: flex;
+  align-items: center;
+  gap: calc(16px * var(--cu-scale));
+  padding: calc(18px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  border-radius: calc(14px * var(--cu-scale));
+  background: linear-gradient(135deg, #163f63, #1d5c8f);
+  color: #fff;
+}
+.prx-cal {
+  flex: none;
+  width: calc(58px * var(--cu-scale));
+  height: calc(62px * var(--cu-scale));
+  border-radius: calc(12px * var(--cu-scale));
+  background: #fff;
+  color: #163f63;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.prx-cal small {
+  font-size: calc(10px * var(--cu-scale));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cu-danger);
+  line-height: 1.3;
+}
+.prx-cal b {
+  font: 700 calc(24px * var(--cu-scale)) var(--cu-font-sans);
+  line-height: 1;
+}
+.prx-today__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.prx-today__lbl {
+  margin: 0;
+  font-size: var(--cu-fs-label);
+  color: #a9c4de;
+  font-weight: 500;
+}
+.prx-today__in,
+.prx-today__in:disabled {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  height: auto;
   width: 100%;
+  background: transparent;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  opacity: 1;
+  font: 600 calc(20px * var(--cu-scale)) var(--cu-font-mono);
+  box-shadow: none;
+  outline: none;
 }
 
-.set-height {
-  height: 310px;
-  overflow-x: auto;
-  padding: 0px !important;
+/* ---------- END OF DAY input ---------- */
+.prx-eod .prx-eod__in {
+  height: calc(46px * var(--cu-scale));
+  font: 600 calc(16px * var(--cu-scale)) var(--cu-font-mono);
+  letter-spacing: 0.12em;
+  padding: 0 calc(12px * var(--cu-scale));
+  border-radius: calc(6px * var(--cu-scale));
+}
+.prx-eod .prx-eod__in:focus {
+  border-color: var(--cu-primary);
+  outline: 3px solid var(--cu-focus-ring);
 }
 
-#Data td,
-#Data th {
-  border: 0px solid #ddd;
-  padding: 8px;
+/* ---------- "System Not In Single User" alert (keeps Bootstrap's dismiss classes) ---------- */
+.prx .prx-alert {
+  display: flex;
+  gap: calc(12px * var(--cu-scale));
+  align-items: flex-start;
+  margin: 0;
+  padding: calc(12px * var(--cu-scale)) calc(14px * var(--cu-scale));
+  border-radius: calc(10px * var(--cu-scale));
+  background: var(--cu-danger-soft);
+  border: 1px solid #f5c2bc;
+  color: #7a1f15;
+  font-size: var(--cu-fs-body);
+  line-height: 1.45;
+}
+.prx-alert strong {
+  color: var(--cu-danger);
+}
+.prx-alert__ico {
+  flex: none;
+  margin-top: 1px;
+  color: var(--cu-danger);
+  width: calc(16px * var(--cu-scale));
+  height: calc(16px * var(--cu-scale));
+}
+.prx-alert__text {
+  flex: 1;
+  min-width: 0;
+}
+.prx .prx-alert .prx-alert__close {
+  position: static;
+  flex: none;
+  padding: 0 2px;
+  margin: -2px 0 0;
+  border: 0;
+  background: none;
+  color: #7a1f15;
+  opacity: 0.6;
+  font-size: calc(18px * var(--cu-scale));
+  line-height: 1;
+  cursor: pointer;
+}
+.prx .prx-alert .prx-alert__close:hover {
+  opacity: 1;
 }
 
-#Data tr:nth-child(even) {
-  background-color: #f2f2f2;
+/* ---------- Users card ---------- */
+.prx-de__users {
+  overflow: hidden;
+}
+.prx-de__scroll {
+  max-height: calc(520px * var(--cu-scale));
+  overflow: auto;
 }
 
-#Data tr:hover {
-  background-color: #ddd;
+/* ---------- small round icon squares ---------- */
+.prx-ico {
+  flex: none;
+  width: calc(30px * var(--cu-scale));
+  height: calc(30px * var(--cu-scale));
+  border-radius: calc(8px * var(--cu-scale));
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: calc(13px * var(--cu-scale));
+}
+.prx-ico--bad {
+  background: var(--cu-danger-soft);
+  color: var(--cu-danger);
+}
+.prx-ico--ok {
+  background: #e3f4ea;
+  color: #17663a;
 }
 
-#Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  text-align: left;
-  background-color: #0069aa;
-  color: white;
-  text-align: center;
+/* ---------- voucher-error pop-up (same element, new card look) ---------- */
+.prx-pop {
+  position: fixed;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1040;
+  width: min(calc(400px * var(--cu-scale)), 92vw);
+  background: var(--cu-surface);
+  border-radius: calc(14px * var(--cu-scale));
+  box-shadow: 0 20px 50px #16253a33, 0 2px 6px #16253a1f;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.prx-pop__head {
+  display: flex;
+  gap: calc(12px * var(--cu-scale));
+  align-items: flex-start;
+  padding: calc(16px * var(--cu-scale)) calc(20px * var(--cu-scale));
+}
+.prx-pop__title {
+  margin: 0;
+  font-size: calc(15px * var(--cu-scale));
+  font-weight: 700;
+  line-height: 1.3;
+}
+.prx-pop__sub {
+  margin: 2px 0 0;
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+}
+.prx-pop__scroll {
+  max-height: calc(300px * var(--cu-scale));
+  overflow: auto;
+}
+.prx-pop__scroll .prx-table tr.prx-th td {
+  border-top: 1px solid #eef1f5;
+}
+.prx-pop__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: calc(12px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  border-top: 1px solid #eef1f5;
 }
 
-.modal_alert {
-  background-color: #e9e9e9;
-  height: 500px;
-  width: 500px;
-  position: absolute;
-  top: 20%;
-  left: 20%;
+/* ---------- day-end checklist (ng-bootstrap modal content) ---------- */
+::ng-deep .modal-content:has(> .prx-ck) {
+  border: 0;
+  border-radius: calc(14px * var(--cu-scale));
+  box-shadow: 0 20px 50px #16253a33, 0 2px 6px #16253a1f;
+  overflow: hidden;
 }
-.set__height {
-  height: 250px;
-  overflow-y: scroll;
+.prx-ck {
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
 }
-
-#Data {
-  font-family: Arial, Helvetica, sans-serif;
-  border-collapse: collapse;
-  width: 100%;
+.prx-ck .prx-ck__head {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(12px * var(--cu-scale));
+  padding: calc(18px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  border-bottom: 1px solid #eef1f5;
 }
-
-.set-height {
-  height: 310px;
-  overflow-x: auto;
+.prx-ck .prx-ck__title {
+  flex: 1;
+  margin: 0;
+  font-size: calc(15px * var(--cu-scale));
+  font-weight: 700;
+  line-height: 1.35;
+  color: #17663a;
 }
-
-#Data td,
-#Data th {
-  border: 1px solid #ddd;
-  padding: 8px;
+.prx-ck .prx-ck__close {
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  font-size: calc(20px * var(--cu-scale));
+  line-height: 1;
+  color: var(--cu-muted);
+  opacity: 0.7;
+  cursor: pointer;
 }
-
-#Data tr:nth-child(even) {
-  background-color: #f2f2f2;
+.prx-ck .prx-ck__close:hover {
+  opacity: 1;
 }
-
-#Data tr:hover {
-  background-color: #ddd;
+.prx-ck .prx-ck__body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12px * var(--cu-scale));
+  padding: calc(16px * var(--cu-scale)) calc(20px * var(--cu-scale));
 }
-
-#Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  text-align: left;
-  background-color: #0069aa;
-  color: white;
-  text-align: center;
+.prx-ck__row {
+  margin: 0;
+  padding: calc(12px * var(--cu-scale));
+  border: 1px solid #e6ebf2;
+  border-radius: calc(10px * var(--cu-scale));
+  line-height: 1.45;
+}
+.prx-ck__link {
+  color: var(--cu-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+.prx-ck__link:hover {
+  color: var(--cu-primary-dark);
+  text-decoration: underline;
+}
+.prx-ck .prx-ck__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: calc(12px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  border-top: 1px solid #eef1f5;
+  background: #fafbfd;
+}
+.prx-ck .prx-ck__foot > * {
+  margin: 0;
 }

@@ -6,7 +6,11 @@
         <div class="cu-crumb">{{ title }}</div>
         <h1 class="cu-page-title">{{ title }}</h1>
         @if (loaded && total) {
-          <div class="ov-sub">{{ total }} screens in {{ visibleCards.length }} groups</div>
+          @if (isProcess) {
+            <div class="ov-sub">{{ total }} screens · in the order they are done at the end of the day</div>
+          } @else {
+            <div class="ov-sub">{{ total }} screens in {{ visibleCards.length }} groups</div>
+          }
         }
       </div>
       <label class="sf-search">
@@ -26,6 +30,41 @@
       </label>
     </div>
 
+    @if (isProcess) {
+      <!-- Process: the screens as numbered steps (design board ProcessOverview) -->
+      <div class="ov-steps">
+        @for (step of visibleSteps; track step.route + step.no) {
+          <section class="ov-step" [class.ov-step--amber]="step.tone === 'amber'" [attr.data-step]="step.no">
+            <div class="ov-step__head">
+              <span [class]="'ov-step__no ov-step__no--' + step.tone">{{ step.no }}</span>
+              <h3 class="ov-step__title">{{ step.name }}</h3>
+            </div>
+            @if (step.desc) {
+              <p class="ov-step__desc">{{ step.desc }}</p>
+            }
+            <a class="sf-link ov-step__link" [routerLink]="[step.route]">{{ step.name }}<span aria-hidden="true">›</span></a>
+          </section>
+        }
+      </div>
+      @if (loaded && visibleSteps.length && !query.trim()) {
+        <section class="cu-card ov-before">
+          <div class="ov-before__head"><b>Before you end the day</b></div>
+          <div class="ov-before__list">
+            @for (r of reports; track r.route) {
+              <a class="ov-rep" [routerLink]="[r.route]">
+                <span class="ov-rep__ico" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+                <span class="ov-rep__text">
+                  <b>{{ r.name }}</b>
+                  <small>{{ r.desc }}</small>
+                </span>
+              </a>
+            }
+          </div>
+        </section>
+      }
+    } @else {
     <div class="sf-grid">
       @for (card of visibleCards; track card.key) {
         <section class="cu-card sf-card" [attr.data-card]="card.key">
@@ -49,6 +88,7 @@
         </section>
       }
     </div>
+    }
     @if (loaded && visibleCards.length === 0) {
       <div class="cu-card sf-empty">{{ query.trim() ? 'No screen found' : 'No screens in this menu' }}</div>
     }
