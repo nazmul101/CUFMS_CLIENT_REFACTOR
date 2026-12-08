@@ -221,10 +221,13 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
    */
   onTopGroupClick(menu: UserMenu): void {
     const opening = !this.openMenus.has(menu.MenuNo) || this.shell.collapsed();
-    this.toggleMenu(menu);
-    if (!opening) return; // closing a group stays on the current page
     const route = overviewRoute(this.module, menu.MenuName);
-    if (route && route !== this.currentPath()) {
+    const onOverview = !!route && route === this.currentPath();
+    // An open group whose overview is not on screen: show the overview and keep the group open.
+    // Only a click while its overview is already showing closes the group.
+    if (opening || onOverview || !route) this.toggleMenu(menu);
+    if (!opening && (onOverview || !route)) return; // closing a group stays on the current page
+    if (route && !onOverview) {
       this.shell.carriedOpenMenus = [...this.openMenus];
       this.router.navigateByUrl(route);
     }
