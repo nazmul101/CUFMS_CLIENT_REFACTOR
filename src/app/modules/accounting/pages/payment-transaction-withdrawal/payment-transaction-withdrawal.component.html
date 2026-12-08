@@ -1,23 +1,28 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]="paymentWithdrawalForm" class="form-horizontal">
-    <div class="row">
-      <div class="col-xl-8 col-md-8">
-        <p class="bg-primary text-center text-light bg-secondary title">
-          Withdrawal Transaction
-        </p>
-        <div class="card first__part">
-          <!-- <div class="card-header bg-primary">
-          <h4 class="card-title text-white mb-0">Withdrawal Transaction</h4>
-        </div> -->
-        <div class="card-body">
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label"
-              >A/C Type:<span class="text-danger">*</span></label
-              >
-              <div class="col-md-2">
+  <!--
+    Design board CSWithdrawal. Styling only: DOM order = the original order (labels, inputs, buttons,
+    Enter order); ids, formControlNames, handlers and @if conditions are unchanged.
+  -->
+  <form [formGroup]="paymentWithdrawalForm" class="ctx cu-ui cu-page">
+    <div class="ctx-top">
+      <div>
+        @if (module === '1') {
+          <div class="cu-crumb">CS Transaction › Payment Transactions › Withdrawal</div>
+        }
+        <p class="cu-page-title">Withdrawal Transaction</p>
+      </div>
+    </div>
+
+    <div class="ctx-cols">
+      <div class="ctx-stack">
+        <section class="ctx-card">
+          <div class="ctx-grid">
+            <div class="cu-field ctx-s5">
+              <label class="cu-label">A/C Type:<span class="cu-req">*</span></label>
+              <div class="cu-codelist">
                 <input
                   type="text"
-                  class="form-control"
+                  class="cu-input cu-mono"
                   formControlName="AccountTypeCode"
                   (change)="
                     onAccountTypeChange(
@@ -26,19 +31,161 @@
                   "
                   appOnlyNumber
                   />
-                </div>
-                <div class="col-md-4">
-                  <select
-                    class="form-control pt-0"
-                    formControlName="AccountTypeId"
+                <select
+                  class="cu-input cu-select"
+                  formControlName="AccountTypeId"
                   (change)="
                     onAccountTypeChange(
                       paymentWithdrawalForm.value.AccountTypeId
                     )
                   "
+                  >
+                  <option value="0">-Select-</option>
+                  @for (item of viewData.AccountTypeList; track item) {
+                    <option
+                      [value]="item.Id"
+                      >
+                      {{ item.Description }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+            @if (viewData.ShowOldAccount) {
+              <div class="cu-field ctx-s3">
+                <label class="cu-label">Old A/c No.:</label>
+                <input
+                  id="OldAccountNo"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="OldAccountNo"
+                  (change)="onOldAccNoChange()"
+                  (keydown)="onEnterOldAccHandler($event)"
+                  appOnlyNumber
+                  />
+              </div>
+              <div class="cu-field ctx-s3">
+                @if (ManualAccNoFlag) {
+                  <label class="cu-label">Manual A/c No.:</label>
+                }
+                @if (ManualAccNoFlag) {
+                  <input
+                    id="ManualAccountNo"
+                    type="text"
+                    class="cu-input cu-mono"
+                    formControlName="ManualAccountNo"
+                    (keydown)="onEnterManualAccHandler($event)"
+                    appOnlyNumber
+                    />
+                }
+              </div>
+            }
+            <div class="ctx-break"></div>
+
+            <div class="cu-field ctx-s3">
+              <label class="cu-label">Member No. :<span class="cu-req">*</span></label>
+              <input
+                id="MemberNo"
+                type="text"
+                class="cu-input cu-mono"
+                formControlName="MemberNo"
+                (change)="onMemberChange()"
+                (keydown)="onMemberEnterChange($event)"
+                appOnlyNumber
+                />
+            </div>
+            <div class="ctx-who ctx-s3">
+              @if (detailsData.MemberName) {
+                <span class="ctx-who__ico" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.8" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M2.5 14c0-3 2.4-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                </span>
+              }
+              <label>{{
+                detailsData.MemberName
+              }}</label>
+            </div>
+            <div class="cu-field ctx-s6">
+              <label class="cu-label">Account No :<span class="cu-req">*</span></label>
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                disabled
+                formControlName="AccountNo"
+                />
+            </div>
+
+            <div class="cu-field ctx-s5">
+              <label class="cu-label">Transaction Type:</label>
+              <div class="cu-codelist">
+                <input
+                  id="TransactionTypeCode"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="TransactionTypeCode"
+                  (change)="
+                    onTransactionTypeChange(
+                      paymentWithdrawalForm.value.TransactionTypeCode
+                    )
+                  "
+                  />
+                <select
+                  class="cu-input cu-select"
+                  formControlName="TransactionType"
+                  (change)="
+                    onTransactionTypeChange(
+                      paymentWithdrawalForm.value.TransactionType
+                    )
+                  "
+                  >
+                  <option value="0">-Select-</option>
+                  @for (item of viewData.TransactionTypeList; track item) {
+                    <option
+                      [value]="item.Id"
+                      >
+                      {{ item.Description }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            @if (
+              paymentWithdrawalForm.value.TransactionType == 48 ||
+              paymentWithdrawalForm.value.BankCode && paymentWithdrawalForm.value.BankCode != 10101001
+              ) {
+              <div class="cu-field ctx-s3">
+                <label class="cu-label">Bank Chq. No. :</label>
+                <input
+                  id="BankChequeNo"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="BankChequeNo"
+                  (change)="onCheckHandler()"
+                  />
+              </div>
+            }
+
+            @if (
+              paymentWithdrawalForm.value.TransactionType == 47 ||
+              paymentWithdrawalForm.value.TransactionType == 48
+              ) {
+              <div class="cu-field ctx-s7">
+                <label class="cu-label">GL Contra Code:</label>
+                <div class="cu-codelist ctx-wide">
+                  <input
+                    id="BankCode"
+                    type="text"
+                    class="cu-input cu-mono"
+                    formControlName="BankCode"
+                    (change)="onBankChange(paymentWithdrawalForm.value.BankCode)"
+                    />
+                  <select
+                    class="cu-input cu-select"
+                    formControlName="BankId"
+                    (change)="onBankChange(paymentWithdrawalForm.value.BankId)"
                     >
                     <option value="0">-Select-</option>
-                    @for (item of viewData.AccountTypeList; track item) {
+                    @for (item of viewData.BankList; track item) {
                       <option
                         [value]="item.Id"
                         >
@@ -48,577 +195,341 @@
                   </select>
                 </div>
               </div>
-              @if (viewData.ShowOldAccount) {
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Old A/c No.:</label>
-                  <div class="col-md-2">
-                    <input
-                      id="OldAccountNo"
-                      type="text"
-                      class="form-control"
-                      formControlName="OldAccountNo"
-                      (change)="onOldAccNoChange()"
-                      (keydown)="onEnterOldAccHandler($event)"
-                      appOnlyNumber
-                      />
+            }
+
+            @if (!UserData?.AutoVchflag || paymentWithdrawalForm.value.TransactionType == 47) {
+              <div class="cu-field ctx-s3">
+                <label class="cu-label">Vch./Chq. Number :</label>
+                <input
+                  id="VoucherOrChqNo"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="VoucherOrChqNo"
+                  (change)="onVoucherChange()"
+                  />
+              </div>
+            }
+
+            <div class="cu-field ctx-s4">
+              <label class="cu-label">Special Instruction :</label>
+              <input
+                type="text"
+                class="cu-input"
+                disabled
+                formControlName="SpInstruction"
+                />
+            </div>
+          </div>
+
+        </section>
+
+        <section class="ctx-card ctx-lcard">
+          <p class="ctx-card__head">Transaction lines</p>
+          @if (detailsData?.ShowGroupAccInfo) {
+            <div class="ctx-lines ctx-scroll">
+              <table class="ctx-table">
+                <tr class="ctx-thr">
+                  <td>A/c Type</td>
+                  <td>A/c Title</td>
+                  <td>A/c No.</td>
+                  <td>Old A/c</td>
+                  <td>Manual A/c</td>
+                  <td>GL Code</td>
+                  <td></td>
+                </tr>
+                @for (item of detailsData.GroupAccountList; track item; let i = $index) {
+                  <tr>
+                    <td class="m">{{ item.AccType }}</td>
+                    <td>{{ item.TrnCodeDesc }}</td>
+                    <td class="m">{{ item.AccNo }}</td>
+                    <td class="m">{{ item.AccOldNumber }}</td>
+                    <td class="m">{{ item.AccPrevNumber }}</td>
+                    <td class="m">{{ item.TrnCode }}</td>
+                    <td
+                      class="gl-help-list-link"
+                      (click)="onAccountNoSelect(item.AccNo)"
+                      >
+                      Select
+                    </td>
+                  </tr>
+                }
+              </table>
+            </div>
+          }
+
+          @if (!detailsData?.ShowGroupAccInfo) {
+            <div class="ctx-lines" style="--ctx-lcols: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1.1fr)">
+              <div class="ctx-lhead">
+                <div></div>
+                <div>GL Code</div>
+                <div>Name of Account Head</div>
+                <div>Description</div>
+                <div class="r">Amount</div>
+              </div>
+              @for (
+                item of paymentWithdrawalForm.get('Transactions')[
+                'controls'
+                ]; track
+                item; let i = $index) {
+                <div formArrayName="Transactions">
+                  <div class="ctx-lrow" [formGroupName]="i">
+                    <span class="ctx-lno">{{ i + 1 }}</span>
+                    <div>
+                      <input
+                        class="cu-input cu-mono"
+                        formControlName="GLAccNo"
+                        disabled
+                        />
                     </div>
-                    @if (ManualAccNoFlag) {
-                      <label class="col-md-2 col-form-label">Manual A/c No.:</label>
-                    }
-                    <div class="col-md-2">
-                      @if (ManualAccNoFlag) {
-                        <input
-                          id="ManualAccountNo"
-                          type="text"
-                          class="form-control"
-                          formControlName="ManualAccountNo"
-                          (keydown)="onEnterManualAccHandler($event)"
-                          appOnlyNumber
-                          />
-                      }
+                    <div>
+                      <input
+                        class="cu-input"
+                        readonly
+                        formControlName="GLAccDesc"
+                        />
+                    </div>
+                    <div>
+                      <input
+                        id="{{ 'PayTypeDes' + i }}"
+                        class="cu-input"
+                        formControlName="PayTypeDes"
+                        (change)="onItemChange(i, item)"
+                        (keydown)="onPayTypeDesEnterHandler($event, i, item)"
+                        />
+                    </div>
+                    <div>
+                      <input
+                        id="{{ 'TrnAmount' + i }}"
+                        class="cu-input ctx-amt"
+                        type="text"
+                        formControlName="TrnAmount"
+                        (change)="onItemChange(i, item)"
+                        (keydown)="onAmoutEnterHandler($event, i, item)"
+                        onfocus="this.select()"
+                        />
                     </div>
                   </div>
-                }
+                </div>
+              }
+            </div>
+          }
 
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label"
-                    >Member No. :<span class="text-danger">*</span></label
-                    >
-                    <div class="col-md-2">
-                      <input
-                        id="MemberNo"
-                        type="text"
-                        class="form-control"
-                        formControlName="MemberNo"
-                        (change)="onMemberChange()"
-                        (keydown)="onMemberEnterChange($event)"
-                        appOnlyNumber
-                        />
-                      </div>
-                      <label class="col-md-4 col-form-label">{{
-                        detailsData.MemberName
-                      }}</label>
-                    </div>
+        </section>
 
-                    <div class="form-group row">
-                      <label class="col-md-3 col-form-label"
-                        >Account No :<span class="text-danger">*</span></label
-                        >
-                        <div class="col-md-6">
-                          <input
-                            type="text"
-                            class="form-control"
-                            disabled
-                            formControlName="AccountNo"
-                            />
-                          </div>
-                        </div>
+        <section class="ctx-card">
+          <div class="ctx-cash" style="--ctx-boxes: 1">
+            <div class="ctx-box">
+              <label>Total Amount :</label>
+              <input
+                type="text"
+                class="cu-input"
+                disabled
+                formControlName="TotalAmount"
+                />
+            </div>
+            <div class="ctx-acts ctx-acts--row">
+            <button
+              id="update"
+              type="button"
+              class="cu-btn cu-btn--primary ctx-btn-wide"
+              (click)="onUpdate()"
+              >
+              Update
+            </button>
+            <button
+              type="button"
+              (click)="ViewImage()"
+              class="cu-btn"
+              >
+              View Image
+            </button>
+            <button
+              type="button"
+              (click)="refresh()"
+              class="cu-btn"
+              >
+              Refresh
+            </button>
+            </div>
+          </div>
+        </section>
+      </div>
 
-                        <div class="form-group row">
-                          <label class="col-md-3 col-form-label">Transaction Type:</label>
-                          <div class="col-md-2">
-                            <input
-                              id="TransactionTypeCode"
-                              type="text"
-                              class="form-control pt-1"
-                              formControlName="TransactionTypeCode"
-                  (change)="
-                    onTransactionTypeChange(
-                      paymentWithdrawalForm.value.TransactionTypeCode
-                    )
-                  "
-                              />
-                            </div>
-                            <div class="col-md-4">
-                              <select
-                                class="form-control pt-0"
-                                formControlName="TransactionType"
-                  (change)="
-                    onTransactionTypeChange(
-                      paymentWithdrawalForm.value.TransactionType
-                    )
-                  "
-                                >
-                                <option value="0">-Select-</option>
-                                @for (item of viewData.TransactionTypeList; track item) {
-                                  <option
-                                    [value]="item.Id"
-                                    >
-                                    {{ item.Description }}
-                                  </option>
-                                }
-                              </select>
-                            </div>
-                          </div>
+      <!-- A/C Information: headline balance in the dark block, rows below, Photo / Signature slots -->
+      <aside class="ctx-card ctx-info">
+        <div class="ctx-info__id">
+          <span class="ctx-info__ph" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.8" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M2.5 14c0-3 2.4-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+          </span>
+          <div class="ctx-info__idtext">
+            <span class="ctx-info__name">{{ detailsData.MemberName || 'A/C Information' }}</span>
+            <div class="ctx-info__acno">
+              <label>Account No. :</label>
+              <span class="ctx-v">{{ detailsData.AccountNo }}</span>
+            </div>
+          </div>
+        </div>
+        @if (accountViewModel?.AccTypeClass == 1) {
+          <div class="ctx-info__bal">
+            <label>Ledger Balance :</label>
+            <span class="ctx-v">{{ detailsData.LadgerBalance }}</span>
+          </div>
+        }
+        @if (accountViewModel?.AccTypeClass == 6) {
+          <div class="ctx-info__bal">
+            <label>Outstanding Bal :</label>
+            <span class="ctx-v">{{ detailsData.LadgerBalance }}</span>
+          </div>
+        }
+        @if (!detailsData.AccountNo) {
+          <div class="ctx-empty">
+            <span class="ctx-empty__ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <b>No account selected</b>
+            <span>Enter an A/C Type and Member No. to see the account's balance and details.</span>
+          </div>
+        }
+        <div class="ctx-ir"><label>Hold Balance Dr. :</label><span class="ctx-v">{{ detailsData.HoldBalanceDr }}</span></div>
+        <div class="ctx-ir"><label>Hold Balance Cr. :</label><span class="ctx-v">{{ detailsData.HoldBalanceCr }}</span></div>
+        <div class="ctx-ir"><label>Open Date :</label><span class="ctx-v">{{ detailsData.OpenDate }}</span></div>
+        @if (accountViewModel?.AccTypeClass == 6) {
+          <div class="ctx-ir"><label>Sanction Amount :</label><span class="ctx-v">{{ detailsData.SancAmount }}</span></div>
+        }
+        @if (accountViewModel?.AccTypeClass == 6) {
+          <div class="ctx-ir"><label>Available Limit Amount :</label><span class="ctx-v">{{ detailsData.AvailLimit }}</span></div>
+        }
+        @if (accountViewModel?.AccTypeClass == 6) {
+          <div class="ctx-ir"><label>Interest Rate :</label><span class="ctx-v">{{ detailsData.IntRate }}</span></div>
+        }
+        @if (accountViewModel?.AccTypeClass == 1) {
+          <div class="ctx-ir"><label>Lien Amount :</label><span class="ctx-v">{{ detailsData.LienAmt }}</span></div>
+        }
+        <div class="ctx-ir"><label>Last Transaction Date :</label><span class="ctx-v">{{ detailsData.LastTrnDate }}</span></div>
+        <div class="ctx-ir"><label>Corr. Account No. :</label><span class="ctx-v">{{ detailsData.CorrAccNo }}</span></div>
+        <div class="ctx-ir"><label>Corr. Account Balance :</label><span class="ctx-v">{{ detailsData.TrfBalance }}</span></div>
 
-                          @if (
-                            paymentWithdrawalForm.value.TransactionType == 48 ||
-                            paymentWithdrawalForm.value.BankCode && paymentWithdrawalForm.value.BankCode != 10101001
-                            ) {
-                            <div
-                              class="form-group row"
-                              >
-                              <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
-                              <div class="col-md-2">
-                                <input
-                                  id="BankChequeNo"
-                                  type="text"
-                                  class="form-control"
-                                  formControlName="BankChequeNo"
-                                  (change)="onCheckHandler()"
-                                  />
-                                </div>
-                              </div>
-                            }
+        <!-- Photo / Signature: shown here after View Image (same conditions and close handlers as the old pop-ups) -->
+        <div class="ctx-imgs">
+          <div>
+            @if (imageUrl != '') {
+              <div class="ctx-img image-popup">
+                <span class="popup-cross" (click)="hideImageModal()">X</span>
+                <img height="216" width="250" src="{{ imageUrl }}" />
+              </div>
+            } @else {
+              Photo
+            }
+          </div>
+          <div>
+            @if (sigUrl != '') {
+              <div class="ctx-img imageSig-popup">
+                <span class="popup-cross" (click)="hideSigModal()">X</span>
+                <img height="216" width="250" src="{{ sigUrl }}" />
+              </div>
+            } @else {
+              Signature
+            }
+          </div>
+        </div>
+      </aside>
+    </div>
 
-                            @if (
-                              paymentWithdrawalForm.value.TransactionType == 47 ||
-                              paymentWithdrawalForm.value.TransactionType == 48
-                              ) {
-                              <div
-                                class="form-group row"
-                                >
-                                <label class="col-md-3 col-form-label">GL Contra Code:</label>
-                                <div class="col-md-2">
-                                  <input
-                                    id="BankCode"
-                                    type="text"
-                                    class="form-control pt-0"
-                                    formControlName="BankCode"
-                                    (change)="onBankChange(paymentWithdrawalForm.value.BankCode)"
-                                    />
-                                  </div>
-                                  <div class="col-md-6">
-                                    <select
-                                      class="form-control pt-0"
-                                      formControlName="BankId"
-                                      (change)="onBankChange(paymentWithdrawalForm.value.BankId)"
-                                      >
-                                      <option value="0">-Select-</option>
-                                      @for (item of viewData.BankList; track item) {
-                                        <option
-                                          [value]="item.Id"
-                                          >
-                                          {{ item.Description }}
-                                        </option>
-                                      }
-                                    </select>
-                                  </div>
-                                </div>
-                              }
+    @if (showModal) {
+      <div class="ctx-cf popup">
+        <span class="ctx-cf__q" aria-hidden="true">?</span>
+        <div>
+          <p class="ctx-cf__title">Cheque No. Not Available</p>
+          <p class="ctx-cf__text">Do You Want To Issue New Chq. Book ?</p>
+          <div class="ctx-cf__acts">
+            <button
+              class="cu-btn cu-btn--primary popup__btn"
+              (click)="callChequebookModal()"
+              >
+              Yes
+            </button>
+            <button class="cu-btn popup__btn" (click)="hideModal()">
+              No
+            </button>
+          </div>
+        </div>
+      </div>
+    }
 
-                              @if (!UserData?.AutoVchflag || paymentWithdrawalForm.value.TransactionType == 47) {
-                                <div class="form-group row">
-                                  <label class="col-md-3 col-form-label">Vch./Chq. Number :</label>
-                                  <div class="col-md-2">
-                                    <input
-                                      id="VoucherOrChqNo"
-                                      type="text"
-                                      class="form-control"
-                                      formControlName="VoucherOrChqNo"
-                                      (change)="onVoucherChange()"
-                                      />
-                                    </div>
-                                  </div>
-                                }
+    @if (showModal2) {
+      <div class="ctx-cf popup">
+        <span class="ctx-cf__q" aria-hidden="true">?</span>
+        <div>
+          <p class="ctx-cf__title">You are withdrawing entire balance</p>
+          <p class="ctx-cf__text">Do You Want To close this account ?</p>
+          <div class="ctx-cf__acts">
+            <button
+              class="cu-btn cu-btn--primary popup__btn"
+              (click)="updateAndClose()"
+              >
+              Yes
+            </button>
+            <button class="cu-btn popup__btn" (click)="updateWithoutClose()">
+              No
+            </button>
+          </div>
+        </div>
+      </div>
+    }
 
-                                <div class="form-group row">
-                                  <label class="col-md-3 col-form-label"
-                                    >Special Instruction :</label
-                                    >
-                                    <div class="col-md-6">
-                                      <input
-                                        type="text"
-                                        class="form-control"
-                                        disabled
-                                        formControlName="SpInstruction"
-                                        />
-                                      </div>
-                                    </div>
-
-                                    <div class="row d-block topSection f-ss-14px">
-                                      @if (detailsData?.ShowGroupAccInfo) {
-                                        <table class="table">
-                                          <tr style="background-color: YellowGreen">
-                                            <td>A/c Type</td>
-                                            <td>A/c Title</td>
-                                            <td>A/c No.</td>
-                                            <td>Old A/c</td>
-                                            <td>Manual A/c</td>
-                                            <td>GL Code</td>
-                                            <td></td>
-                                          </tr>
-                                          @for (item of detailsData.GroupAccountList; track item; let i = $index) {
-                                            <tr>
-                                              <td>{{ item.AccType }}</td>
-                                              <td>{{ item.TrnCodeDesc }}</td>
-                                              <td>{{ item.AccNo }}</td>
-                                              <td>{{ item.AccOldNumber }}</td>
-                                              <td>{{ item.AccPrevNumber }}</td>
-                                              <td>{{ item.TrnCode }}</td>
-                                              <td
-                                                class="gl-help-list-link"
-                                                (click)="onAccountNoSelect(item.AccNo)"
-                                                >
-                                                Select
-                                              </td>
-                                            </tr>
-                                          }
-                                        </table>
-                                      }
-                                    </div>
-
-
-                                    @if (!detailsData?.ShowGroupAccInfo) {
-                                      <div class="row d-block topSection f-ss-14px">
-                                        <div class="d-flex deposit-account-list-header">
-                                          <div class="col-md-2">GL Code</div>
-                                          <div class="col-md-4">Name of Account Head</div>
-                                          <div class="col-md-4">Description</div>
-                                          <div class="col-md-2">Amount</div>
-                                        </div>
-                                        @for (
-                                          item of paymentWithdrawalForm.get('Transactions')[
-                                          'controls'
-                                          ]; track
-                                          item; let i = $index) {
-                                          <div
-                                            style="margin-bottom: 10px"
-                                            formArrayName="Transactions"
-                                            >
-                                            <div class="row" [formGroupName]="i">
-                                              <div class="col-md-2">
-                                                <input
-                                                  class="form-control"
-                                                  formControlName="GLAccNo"
-                                                  disabled
-                                                  />
-                                                </div>
-                                                <div class="col-md-4">
-                                                  <input
-                                                    class="form-control"
-                                                    readonly
-                                                    formControlName="GLAccDesc"
-                                                    />
-                                                  </div>
-                                                  <div class="col-md-4">
-                                                    <input
-                                                      id="{{ 'PayTypeDes' + i }}"
-                                                      class="form-control"
-                                                      formControlName="PayTypeDes"
-                                                      (change)="onItemChange(i, item)"
-                                                      (keydown)="onPayTypeDesEnterHandler($event, i, item)"
-                                                      />
-                                                    </div>
-                                                    <div class="col-md-2">
-                                                      <input
-                                                        id="{{ 'TrnAmount' + i }}"
-                                                        class="form-control"
-                                                        type="text"
-                                                        formControlName="TrnAmount"
-                                                        (change)="onItemChange(i, item)"
-                                                        (keydown)="onAmoutEnterHandler($event, i, item)"
-                                                        onfocus="this.select()"
-                                                        />
-                                                      </div>
-                                                    </div>
-                                                  </div>
-                                                }
-                                              </div>
-                                            }
-                                          </div>
-                                        </div>
-
-                                        <div class="card" style="margin-top: 30px">
-                                          <div class="card-body">
-                                            <div class="form-group row">
-                                              <label class="col-md-3 col-form-label">Total Amount :</label>
-                                              <div class="col-md-2">
-                                                <div class="col-form-label">
-                                                  <input
-                                                    type="text"
-                                                    class="form-control"
-                                                    disabled
-                                                    formControlName="TotalAmount"
-                                                    />
-                                                  </div>
-                                                </div>
-                                              </div>
-                                              <div class="form-group row">
-                                                <div class="col-md-6 mx-auto">
-                                                  <button
-                                                    id="update"
-                                                    type="button"
-                                                    class="btn btn-success btn_1"
-                                                    (click)="onUpdate()"
-                                                    >
-                                                    Update
-                                                  </button>
-                                                  <button
-                                                    type="button"
-                                                    (click)="ViewImage()"
-                                                    class="btn btn-primary ml-2"
-                                                    >
-                                                    View Image
-                                                  </button>
-                                                  <button
-                                                    type="button"
-                                                    (click)="refresh()"
-                                                    class="btn btn-info ml-2"
-                                                    >
-                                                    Refresh
-                                                  </button>
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>
-                                        </div>
-
-                                        <div class="col-xl-4 col-md-4">
-                                          <p class="bg-primary text-center text-light bg-secondary title">
-                                            A/C Information
-                                          </p>
-                                          <div class="card">
-                                            <!-- <div class="card-header bg-primary">
-                                            <h4 class="card-title text-white mb-0">A/C Information</h4>
-                                          </div> -->
-                                          <div class="card-body">
-                                            <div class="form-group row">
-                                              <label class="col-md-6 col-form-label">Account No. :</label>
-                                              <div class="col-md-6">
-                                                <div class="col-form-label">{{ detailsData.AccountNo }}</div>
-                                              </div>
-                                            </div>
-                                            @if (accountViewModel?.AccTypeClass == 1) {
-                                              <div
-                                                class="form-group row"
-                                                >
-                                                <label class="col-md-6 col-form-label">Ledger Balance :</label>
-                                                <div class="col-md-6">
-                                                  <div class="col-form-label">
-                                                    {{ detailsData.LadgerBalance }}
-                                                  </div>
-                                                </div>
-                                              </div>
-                                            }
-                                            @if (accountViewModel?.AccTypeClass == 6) {
-                                              <div
-                                                class="form-group row"
-                                                >
-                                                <label class="col-md-6 col-form-label">Outstanding Bal :</label>
-                                                <div class="col-md-6">
-                                                  <div class="col-form-label">
-                                                    {{ detailsData.LadgerBalance }}
-                                                  </div>
-                                                </div>
-                                              </div>
-                                            }
-                                            <div class="form-group row">
-                                              <label class="col-md-6 col-form-label">Hold Balance Dr. :</label>
-                                              <div class="col-md-6">
-                                                <div class="col-form-label">
-                                                  {{ detailsData.HoldBalanceDr }}
-                                                </div>
-                                              </div>
-                                            </div>
-                                            <div class="form-group row">
-                                              <label class="col-md-6 col-form-label">Hold Balance Cr. :</label>
-                                              <div class="col-md-6">
-                                                <div class="col-form-label">
-                                                  {{ detailsData.HoldBalanceCr }}
-                                                </div>
-                                              </div>
-                                            </div>
-                                            <div class="form-group row">
-                                              <label class="col-md-6 col-form-label">Open Date :</label>
-                                              <div class="col-md-6">
-                                                <div class="col-form-label">{{ detailsData.OpenDate }}</div>
-                                              </div>
-                                            </div>
-
-                                            @if (accountViewModel?.AccTypeClass == 6) {
-                                              <div
-                                                class="form-group row"
-                                                >
-                                                <label class="col-md-6 col-form-label">Sanction Amount :</label>
-                                                <div class="col-md-6">
-                                                  <div class="col-form-label">{{ detailsData.SancAmount }}</div>
-                                                </div>
-                                              </div>
-                                            }
-                                            @if (accountViewModel?.AccTypeClass == 6) {
-                                              <div
-                                                class="form-group row"
-                                                >
-                                                <label class="col-md-6 col-form-label"
-                                                  >Available Limit Amount :</label
-                                                  >
-                                                  <div class="col-md-6">
-                                                    <div class="col-form-label">{{ detailsData.AvailLimit }}</div>
-                                                  </div>
-                                                </div>
-                                              }
-                                              @if (accountViewModel?.AccTypeClass == 6) {
-                                                <div
-                                                  class="form-group row"
-                                                  >
-                                                  <label class="col-md-6 col-form-label">Interest Rate :</label>
-                                                  <div class="col-md-6">
-                                                    <div class="col-form-label">{{ detailsData.IntRate }}</div>
-                                                  </div>
-                                                </div>
-                                              }
-                                              @if (accountViewModel?.AccTypeClass == 1) {
-                                                <div
-                                                  class="form-group row"
-                                                  >
-                                                  <label class="col-md-6 col-form-label">Lien Amount :</label>
-                                                  <div class="col-md-6">
-                                                    <div class="col-form-label">{{ detailsData.LienAmt }}</div>
-                                                  </div>
-                                                </div>
-                                              }
-                                              <div class="form-group row">
-                                                <label class="col-md-6 col-form-label"
-                                                  >Last Transaction Date :</label
-                                                  >
-                                                  <div class="col-md-6">
-                                                    <div class="col-form-label">{{ detailsData.LastTrnDate }}</div>
-                                                  </div>
-                                                </div>
-                                                <div class="form-group row">
-                                                  <label class="col-md-6 col-form-label">Corr. Account No. :</label>
-                                                  <div class="col-md-6">
-                                                    <div class="col-form-label">{{ detailsData.CorrAccNo }}</div>
-                                                  </div>
-                                                </div>
-                                                <div class="form-group row">
-                                                  <label class="col-md-6 col-form-label"
-                                                    >Corr. Account Balance :</label
-                                                    >
-                                                    <div class="col-md-6">
-                                                      <div class="col-form-label">{{ detailsData.TrfBalance }}</div>
-                                                    </div>
-                                                  </div>
-                                                  <div class="form-group row">
-                                                    <label class="col-md-6 col-form-label">&nbsp;</label>
-                                                    <div class="col-md-6">
-                                                      <div class="col-form-label"></div>
-                                                    </div>
-                                                  </div>
-                                                  <div class="form-group row">
-                                                    <label class="col-md-6 col-form-label">&nbsp;</label>
-                                                    <div class="col-md-6">
-                                                      <div class="col-form-label"></div>
-                                                    </div>
-                                                  </div>
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>
-
-                                          @if (imageUrl != '') {
-                                            <div class="image-popup text-center col-md-3">
-                                              <span class="popup-cross" (click)="hideImageModal()">X</span>
-                                              <img height="216" width="250" src="{{ imageUrl }}" />
-                                            </div>
-                                          }
-
-                                          @if (sigUrl != '') {
-                                            <div class="imageSig-popup text-center col-md-3">
-                                              <span class="popup-cross" (click)="hideSigModal()">X</span>
-                                              <img height="216" width="250" src="{{ sigUrl }}" />
-                                            </div>
-                                          }
-
-                                          @if (showModal) {
-                                            <div class="popup col-md-5 text-center py-4">
-                                              <p>Cheque No. Not Available</p>
-                                              <p>Do You Want To Issue New Chq. Book ?</p>
-                                              <div class="col-md-5 mx-auto d-flex justify-content-between">
-                                                <button
-                                                  class="btn btn-primary popup__btn"
-                                                  (click)="callChequebookModal()"
-                                                  >
-                                                  Yes
-                                                </button>
-                                                <button class="btn btn-danger popup__btn" (click)="hideModal()">
-                                                  No
-                                                </button>
-                                              </div>
-                                            </div>
-                                          }
-
-                                          @if (showModal2) {
-                                            <div class="popup col-md-5 text-center py-4">
-                                              <p>You are withdrawing entire balance</p>
-                                              <p>Do You Want To close this account ?</p>
-                                              <div class="col-md-5 mx-auto d-flex justify-content-between">
-                                                <button
-                                                  class="btn btn-primary popup__btn"
-                                                  (click)="updateAndClose()"
-                                                  >
-                                                  Yes
-                                                </button>
-                                                <button class="btn btn-danger popup__btn" (click)="updateWithoutClose()">
-                                                  No
-                                                </button>
-                                              </div>
-                                            </div>
-                                          }
-
-                                          @if (trnHistoryData.length != 0) {
-                                            <div
-                                              class="mx-auto mt-1 mt-5 col-md-7 set-height"
-                                              >
-                                              <table id="Data">
-                                                <tr>
-                                                  <th>Vch.No.</th>
-                                                  <th>GL Code</th>
-                                                  <th>Name of Account Head</th>
-                                                  <th>Description</th>
-                                                  <th>Debit</th>
-                                                  <th>Trn.Type</th>
-                                                </tr>
-                                                @for (item of trnHistoryData; track item) {
-                                                  <tr>
-                                                    <td>{{ item.VchNo }}</td>
-                                                    <td>{{ item.GLAccNo }}</td>
-                                                    <td>{{ item.GLAccDesc }}</td>
-                                                    <td>{{ item.TrnType }}</td>
-                                                    <td>{{ item.GLDebitAmt }}</td>
-                                                    <td>{{ item.Discription }}</td>
-                                                  </tr>
-                                                }
-                                              </table>
-                                            </div>
-                                          }
-                                          @if (LoanDefaulterList.length != 0) {
-                                            <div class="mt-5 col-md-7 set-height">
-                                              <table id="Data">
-                                                <tr>
-                                                  <th>A/C Type</th>
-                                                  <th>Name of A/C Type</th>
-                                                  <th>TrnDate</th>
-                                                  <th>Princ. Amt</th>
-                                                  <th>Int. Amt</th>
-                                                  <th>Penal Amt</th>
-                                                  <th>Total Amt</th>
-                                                </tr>
-                                                @for (item of LoanDefaulterList; track item) {
-                                                  <tr>
-                                                    <td>{{ item.AccType }}</td>
-                                                    <td>{{ item.AccTypeDescription }}</td>
-                                                    <td>{{ item.AccLastTrnDateU }}</td>
-                                                    <td>{{ item.CurrDuePrincAmt }}</td>
-                                                    <td>{{ item.CurrDueIntAmt }}</td>
-                                                    <td>{{ item.CurrPenalAmt }}</td>
-                                                    <td>{{ item.TotalDueAmt }}</td>
-                                                  </tr>
-                                                }
-                                              </table>
-                                            </div>
-                                          }
-
-                                        </form>
-                                      </app-main-wrapper>
+    @if (trnHistoryData.length != 0) {
+      <section class="ctx-card ctx-hist">
+        <div class="ctx-scroll set-height">
+          <table id="Data" class="ctx-table">
+            <tr>
+              <th>Vch.No.</th>
+              <th>GL Code</th>
+              <th>Name of Account Head</th>
+              <th>Description</th>
+              <th>Debit</th>
+              <th>Trn.Type</th>
+            </tr>
+            @for (item of trnHistoryData; track item) {
+              <tr>
+                <td class="m">{{ item.VchNo }}</td>
+                <td class="m">{{ item.GLAccNo }}</td>
+                <td>{{ item.GLAccDesc }}</td>
+                <td>{{ item.TrnType }}</td>
+                <td class="r">{{ item.GLDebitAmt }}</td>
+                <td>{{ item.Discription }}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
+    }
+    @if (LoanDefaulterList.length != 0) {
+      <section class="ctx-card ctx-hist">
+        <div class="ctx-scroll set-height">
+          <table id="Data" class="ctx-table">
+            <tr>
+              <th>A/C Type</th>
+              <th>Name of A/C Type</th>
+              <th>TrnDate</th>
+              <th>Princ. Amt</th>
+              <th>Int. Amt</th>
+              <th>Penal Amt</th>
+              <th>Total Amt</th>
+            </tr>
+            @for (item of LoanDefaulterList; track item) {
+              <tr>
+                <td class="m">{{ item.AccType }}</td>
+                <td>{{ item.AccTypeDescription }}</td>
+                <td class="m">{{ item.AccLastTrnDateU }}</td>
+                <td class="r">{{ item.CurrDuePrincAmt }}</td>
+                <td class="r">{{ item.CurrDueIntAmt }}</td>
+                <td class="r">{{ item.CurrPenalAmt }}</td>
+                <td class="r">{{ item.TotalDueAmt }}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
+    }
+  </form>
+</app-main-wrapper>

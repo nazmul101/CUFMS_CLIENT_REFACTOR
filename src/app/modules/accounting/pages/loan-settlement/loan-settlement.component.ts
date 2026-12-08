@@ -34,7 +34,7 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
 @Component({
     selector: 'app-loan-settlement',
     templateUrl: './loan-settlement.component.html',
-    styleUrls: ['./loan-settlement.component.css'],
+    styleUrls: ['./loan-settlement.component.css', '../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

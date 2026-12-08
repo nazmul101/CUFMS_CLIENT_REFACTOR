@@ -36,7 +36,7 @@ import {
 @Component({
     selector: 'app-adjustment-transactions',
     templateUrl: './adjustment-transactions.component.html',
-    styleUrls: ['./adjustment-transactions.component.css'],
+    styleUrls: ['./adjustment-transactions.component.css', '../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

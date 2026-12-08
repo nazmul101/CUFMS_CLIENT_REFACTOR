@@ -4,7 +4,7 @@ import { IAdjustmentAccountDetails, AdjustmentAccountViewModel } from '../../../
 @Component({
     selector: 'app-adjustment-account-details',
     templateUrl: './adjustment-account-details.component.html',
-    styleUrls: ['./adjustment-account-details.component.css'],
+    styleUrls: ['./adjustment-account-details.component.css', '../../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

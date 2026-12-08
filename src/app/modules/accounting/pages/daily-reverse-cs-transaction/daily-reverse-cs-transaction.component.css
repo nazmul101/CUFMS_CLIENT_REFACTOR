@@ -1,93 +1,78 @@
+/* Layout and look come from ../_cs-transaction.css (ctx-*); page-only rules below. */
 .ng-invalid.ng-dirty:not(form),
 .ng-invalid:not(form).form-submitted {
   border: solid 2px red;
 }
 
-.title {
-  background: #6c757d !important;
-  color: #fff;
-  font-weight: 600;
-  padding: 2px;
+.ctx-rvbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--cu-space-4);
+  flex-wrap: wrap;
+}
+.ctx-rvfield .cu-label {
+  display: block;
+  margin-bottom: 4px;
+}
+.ctx-rvsearch {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.ctx-rvsearch .cu-input {
+  width: calc(260px * var(--cu-scale));
+}
+.ctx-rvsearch .cu-btn,
+.ctx-rvacts .cu-btn {
+  min-width: calc(94px * var(--cu-scale));
+  justify-content: center;
+}
+.ctx-rvacts {
+  display: flex;
+  gap: 12px;
+}
+.ctx-btn-danger {
+  color: var(--cu-danger, #b42318);
+  border-color: #f1c4bf;
+}
+.ctx-btn-danger:hover,
+.ctx-btn-danger:focus-visible {
+  background: #fdf1f0;
 }
 
-input {
-  box-shadow: none !important;
+.ctx-rvform {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cu-space-4);
 }
-
-.buttons {
-  margin-top: 15px;
-  margin-left: 145px;
-}
-
-.btn {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  /* background: #0069aa; */
-  color: #fff;
-}
-.btn_c{
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  /* background: #0069aa; */
-  color: #fff;
-}
-.btns .btn_1 {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  background: #6dad4f;
-  color: #fff;
-}
-.btn_1 {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  background: #6dad4f;
-  color: #fff;
-}
-.btn:focus {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-#Data {
-  font-family: Arial, Helvetica, sans-serif;
-  border-collapse: collapse;
-  width: 100%;
-}
-
 .set-height {
-  height: 310px;
-  overflow-x: auto;
-  padding: 0px !important;
+  max-height: calc(310px * var(--cu-scale));
+  overflow: auto;
+  padding: 0 !important;
 }
 
-#Data td,
-#Data th {
-  border: 0px solid #ddd;
-  padding: 8px;
-}
-
-#Data tr:nth-child(even) {
-  background-color: #f2f2f2;
-}
-
-#Data tr:hover {
-  background-color: #ddd;
-}
-
-#Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  text-align: left;
-  background-color: #0069aa;
-  color: white;
+.ctx-rvdone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(420px * var(--cu-scale));
+  padding: calc(26px * var(--cu-scale));
   text-align: center;
 }
-
-@media screen and (max-width: 762px) {
-  .desc-input {
-    margin-left: 0px !important;
-  }
-  .buttons {
-    margin-left: 0px;
-  }
+.ctx-rvdone p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--cu-text);
+}
+.ctx-rvdone__ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--cu-success-soft);
+  color: var(--cu-success);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
 }

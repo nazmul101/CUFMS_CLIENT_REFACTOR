@@ -1,88 +1,21 @@
-<div class="card-body">
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">Account No. :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{aData.AccountNo}}</div>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">Ledger Balance :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{aData.LadgerBalance}}</div>
-    </div>
-  </div>
-  <div class="form-group row" >
-    <label class="col-md-6 col-form-label">Renewal Date :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{aData.AccRenwlDate}}</div>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">Maturity Date :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{aData.MatruityDate}}</div>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">Period(Month) :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{aData.Period}}</div>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">Orginal Amount :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{aData.AccOrgAmt}}</div>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">Orginal Int. Rate :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{aData.IntRate}}</div>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">Certificate No. :</label>
-    <div class="col-md-6">
-      <div class="col-form-label">{{aData.CertNo}}</div>
-    </div>
-  </div>
-
-  @if (aData.Module!=3) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Corr. Account No. :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{aData.CorrAccountNo}}</div>
-      </div>
-    </div>
-  }
-  @if (aData.Module!=3) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Corr. Account Balance :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{aData.CorrAccountBalance}}</div>
-      </div>
-    </div>
-  }
-  @if (aData.Module!=3) {
-    <div class="form-group row">
-      <label class="col-md-6 col-form-label">Corr. A/C Lien Amount :</label>
-      <div class="col-md-6">
-        <div class="col-form-label">{{aData.CorrAccountLienAmount}}</div>
-      </div>
-    </div>
-  }
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">&nbsp;</label>
-    <div class="col-md-6">
-      <div class="col-form-label"></div>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label class="col-md-6 col-form-label">&nbsp;</label>
-    <div class="col-md-6">
-      <div class="col-form-label"></div>
-    </div>
-  </div>
-
+<!-- A/C Information rows for long-term (renewal) deposits; look from ../../_cs-transaction.css, labels and order unchanged -->
+<div class="ctx-info__bal ctx-info__bal--col">
+  <div class="ctx-sub"><label>Account No. :</label><span>{{aData.AccountNo}}</span></div>
+  <label>Ledger Balance :</label>
+  <span class="ctx-v">{{aData.LadgerBalance}}</span>
 </div>
+<div class="ctx-ir"><label>Renewal Date :</label><span class="ctx-v">{{aData.AccRenwlDate}}</span></div>
+<div class="ctx-ir"><label>Maturity Date :</label><span class="ctx-v">{{aData.MatruityDate}}</span></div>
+<div class="ctx-ir"><label>Period(Month) :</label><span class="ctx-v">{{aData.Period}}</span></div>
+<div class="ctx-ir"><label>Orginal Amount :</label><span class="ctx-v">{{aData.AccOrgAmt}}</span></div>
+<div class="ctx-ir"><label>Orginal Int. Rate :</label><span class="ctx-v">{{aData.IntRate}}</span></div>
+<div class="ctx-ir"><label>Certificate No. :</label><span class="ctx-v">{{aData.CertNo}}</span></div>
+@if (aData.Module!=3) {
+  <div class="ctx-ir"><label>Corr. Account No. :</label><span class="ctx-v">{{aData.CorrAccountNo}}</span></div>
+}
+@if (aData.Module!=3) {
+  <div class="ctx-ir"><label>Corr. Account Balance :</label><span class="ctx-v">{{aData.CorrAccountBalance}}</span></div>
+}
+@if (aData.Module!=3) {
+  <div class="ctx-ir"><label>Corr. A/C Lien Amount :</label><span class="ctx-v">{{aData.CorrAccountLienAmount}}</span></div>
+}

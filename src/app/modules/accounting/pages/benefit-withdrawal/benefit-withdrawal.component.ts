@@ -38,7 +38,7 @@ import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 @Component({
     selector: 'app-benefit-withdrawal',
     templateUrl: './benefit-withdrawal.component.html',
-    styleUrls: ['./benefit-withdrawal.component.css'],
+    styleUrls: ['./benefit-withdrawal.component.css', '../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

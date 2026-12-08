@@ -11,7 +11,7 @@ import { CsVerifyDailyTransactionService } from '../../services/cs-verify-daily-
 @Component({
     selector: 'app-cs-verify-daily-transaction',
     templateUrl: './cs-verify-daily-transaction.component.html',
-    styleUrls: ['./cs-verify-daily-transaction.component.css'],
+    styleUrls: ['./cs-verify-daily-transaction.component.css', '../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

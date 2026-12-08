@@ -1,503 +1,378 @@
 <app-accounting-wrapper>
-  <form [formGroup]="fixedDepositForm" class="form-horizontal">
-    <div class="row">
-      <div class="col-xl-8 col-md-8">
-        <p class="bg-primary text-center text-light bg-secondary title">
-          New Deposit Transaction
-        </p>
-        <div class="card first__part">
-          <!-- <div class="card-header bg-primary">
-          <h4 class="card-title text-white mb-0">New Deposit Transaction</h4>
-        </div> -->
-        <div class="card-body">
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label"
-              >Member No. :<span class="text-danger">*</span></label
-              >
-              <div class="col-md-4">
-                <input
-                  type="text"
-                  class="form-control"
-                  formControlName="MemberNo"
-                  (change)="onMemberChange()"
-                  appOnlyNumber
-                  />
-                </div>
-                <label class="col-md-4 col-form-label">{{
-                  detailsData.MemberName
-                }}</label>
-              </div>
+  <!--
+    Design board CSNewFixedDeposit (Cash Deposit v2 look). Styling only: DOM order = the original order
+    (labels, inputs, buttons, Enter order); ids, formControlNames, handlers and @if conditions are unchanged.
+  -->
+  <form [formGroup]="fixedDepositForm" class="ctx cu-ui cu-page">
+    <div class="ctx-top">
+      <div>
+        <div class="cu-crumb">CS Transaction › Collection Transactions › New Fixed Deposit</div>
+        <p class="cu-page-title">New Deposit Transaction</p>
+      </div>
+    </div>
 
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label"
-                  >A/C Type:<span class="text-danger">*</span></label
-                  >
-                  <div class="col-md-1">
-                    <input
-                      id="AccountTypeCode"
-                      type="text"
-                      class="form-control"
-                      formControlName="AccountTypeCode"
+    <div class="ctx-cols">
+      <div class="ctx-stack">
+        <section class="ctx-card">
+          <div class="ctx-grid">
+            <div class="cu-field ctx-s3">
+              <label class="cu-label">Member No. :<span class="cu-req">*</span></label>
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                formControlName="MemberNo"
+                (change)="onMemberChange()"
+                appOnlyNumber
+                />
+            </div>
+            <div class="ctx-who ctx-s6">
+              @if (detailsData.MemberName) {
+                <span class="ctx-who__ico" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.8" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M2.5 14c0-3 2.4-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                </span>
+              }
+              <label>{{ detailsData.MemberName }}</label>
+            </div>
+            <div class="ctx-break"></div>
+
+            <div class="cu-field ctx-s5">
+              <label class="cu-label">A/C Type:<span class="cu-req">*</span></label>
+              <div class="cu-codelist">
+                <input
+                  id="AccountTypeCode"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="AccountTypeCode"
                   (change)="
                     onAccountTypeChange(fixedDepositForm.value.AccountTypeCode)
                   "
-                      appOnlyNumber
-                      />
-                    </div>
-                    <div class="col-md-3">
-                      <select
-                        class="form-control pt-0"
-                        formControlName="AccountTypeId"
+                  appOnlyNumber
+                  />
+                <select
+                  class="cu-input cu-select"
+                  formControlName="AccountTypeId"
                   (change)="
                     onAccountTypeChange(fixedDepositForm.value.AccountTypeId)
                   "
-                        >
-                        <option value="0">-Select-</option>
-                        @for (item of inputHelpData.AccountTypeList; track item) {
-                          <option
-                            [value]="item.Id"
-                            >
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group row">
-                    <label class="col-md-3 col-form-label">Account No.:</label>
-                    <div class="col-md-4">
-                      <input
-                        type="text"
-                        class="form-control"
-                        formControlName="AccountNo"
-                        disabled
-                        />
-                      </div>
-                    </div>
+                  >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.AccountTypeList; track item) {
+                    <option [value]="item.Id" >
+                      {{ item.Description }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+            <div class="cu-field ctx-s4">
+              <label class="cu-label">Account No.:</label>
+              <input type="text" class="cu-input cu-mono" formControlName="AccountNo" disabled />
+            </div>
+            @if (!UserData?.AutoVchflag) {
+              <div class="cu-field ctx-s3">
+                <label class="cu-label">Voucher No. :<span class="cu-req">*</span></label>
+                <input
+                  id="VoucherNo"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="VoucherNo"
+                  (change)="OnVoucherNoChange()"
+                  />
+              </div>
+            }
 
-                    @if (!UserData?.AutoVchflag) {
-                      <div class="form-group row">
-                        <label class="col-md-3 col-form-label"
-                          >Voucher No. :<span class="text-danger">*</span></label
-                          >
-                          <div class="col-md-4">
-                            <input
-                              id="VoucherNo"
-                              type="text"
-                              class="form-control"
-                              formControlName="VoucherNo"
-                              (change)="OnVoucherNoChange()"
-                              />
-                            </div>
-                          </div>
-                        }
-
-                        <div class="form-group row">
-                          <label class="col-md-3 col-form-label">Transaction Type:</label>
-                          <div class="col-md-1">
-                            <input
-                              id="TransactionTypeCode"
-                              type="text"
-                              class="form-control"
-                              formControlName="TransactionTypeCode"
+            <div class="cu-field ctx-s5 ctx-row">
+              <label class="cu-label">Transaction Type:</label>
+              <div class="cu-codelist">
+                <input
+                  id="TransactionTypeCode"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="TransactionTypeCode"
                   (change)="
                     onTransTypeChange(
                       fixedDepositForm.value.TransactionTypeCode
                     )
                   "
-                              appOnlyNumber
-                              />
-                            </div>
-                            <div class="col-md-3">
-                              <select
-                                class="form-control pt-0"
-                                formControlName="TransactionTypeId"
+                  appOnlyNumber
+                  />
+                <select
+                  class="cu-input cu-select"
+                  formControlName="TransactionTypeId"
                   (change)="
                     onTransTypeChange(fixedDepositForm.value.TransactionTypeId)
                   "
-                                >
-                                <option value="0">-Select-</option>
-                                @for (item of inputHelpData.TransactionTypeList; track item) {
-                                  <option
-                                    [value]="item.Id"
-                                    >
-                                    {{ item.Description }}
-                                  </option>
-                                }
-                              </select>
-                            </div>
-                          </div>
+                  >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.TransactionTypeList; track item) {
+                    <option [value]="item.Id" >
+                      {{ item.Description }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+            @if (fixedDepositForm.value.TransactionTypeId == 48) {
+              <div class="cu-field ctx-s3">
+                <label class="cu-label">Bank Chq. No. :</label>
+                <input
+                  id="BankChequeNo"
+                  type="text"
+                  class="cu-input cu-mono"
+                  formControlName="BankChequeNo"
+                  (change)="onCheckHandler()"
+                  />
+              </div>
+            }
+            @if (fixedDepositForm.value.TransactionTypeId == 48) {
+              <div class="cu-field ctx-s7 ctx-row">
+                <label class="cu-label">GL Bank Code:</label>
+                <div class="cu-codelist ctx-wide">
+                  <input
+                    id="BankCode"
+                    type="text"
+                    class="cu-input cu-mono"
+                    formControlName="BankCode"
+                    (change)="onBankChange(fixedDepositForm.value.BankCode)"
+                    />
+                  <select
+                    class="cu-input cu-select"
+                    formControlName="BankId"
+                    (change)="onBankChange(fixedDepositForm.value.BankId)"
+                    >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.BankList; track item) {
+                      <option [value]="item.Id" >
+                        {{ item.Description }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
 
-                          @if (fixedDepositForm.value.TransactionTypeId == 48) {
-                            <div
-                              class="form-group row"
-                              >
-                              <label class="col-md-3 col-form-label">Bank Chq. No. :</label>
-                              <div class="col-md-2">
-                                <input
-                                  id="BankChequeNo"
-                                  type="text"
-                                  class="form-control"
-                                  formControlName="BankChequeNo"
-                                  (change)="onCheckHandler()"
-                                  />
-                                </div>
-                              </div>
-                            }
+        <section class="ctx-card ctx-lcard">
+          <p class="ctx-card__head">Transaction lines</p>
+          @if (!accountViewModel?.HasMultipleAccount) {
+            <div class="ctx-lines" style="--ctx-lcols: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1.1fr)">
+              <div class="ctx-lhead">
+                <div></div>
+                <div>GL Code</div>
+                <div>Name of Account Head</div>
+                <div>Description</div>
+                <div class="r">Amount</div>
+              </div>
+              @for (
+                item of fixedDepositForm.get('DepositedAccountList')[
+                'controls'
+                ]; track
+                item; let i = $index) {
+                <div formArrayName="DepositedAccountList">
+                  @if (i==0) {
+                    <div class="ctx-lrow" [formGroupName]="i">
+                      <span class="ctx-lno">{{ i + 1 }}</span>
+                      <div>
+                        <input class="cu-input cu-mono" formControlName="GLAccNo" disabled />
+                      </div>
+                      <div>
+                        <input class="cu-input" readonly formControlName="GLAccDesc" />
+                      </div>
+                      <div>
+                        <input class="cu-input" readonly formControlName="PayTypeDes" />
+                      </div>
+                      @if (
+                        fixedDepositForm.value.AccountTypeId == 315 ||
+                        fixedDepositForm.value.AccountTypeId == 424 ||
+                        fixedDepositForm.value.AccountTypeId == 425
+                        ) {
+                        <div>
+                          <!-- (keydown)="onEnterTrnAmountHandler($event,i,item)" -->
+                          <input
+                            id="{{ 'TrnAmount' + i }}"
+                            class="cu-input ctx-amt"
+                            type="text"
+                            formControlName="TrnAmount"
+                            (change)="onAmountChange(i, item)"
+                            onfocus="this.select()"
+                            />
+                        </div>
+                      }
+                      @if (
+                        fixedDepositForm.value.AccountTypeId == 522 ||
+                        fixedDepositForm.value.AccountTypeId == 545
+                        ) {
+                        <div>
+                          <input
+                            id="{{ 'TrnAmount' + i }}"
+                            class="cu-input ctx-amt"
+                            disabled
+                            type="text"
+                            formControlName="TrnAmount"
+                            onfocus="this.select()"
+                            />
+                        </div>
+                      }
+                    </div>
+                  }
+                  @if (i!=0) {
+                    <div class="ctx-lrow" [formGroupName]="i">
+                      <span class="ctx-lno">{{ i + 1 }}</span>
+                      <div>
+                        <input
+                          class="cu-input cu-mono"
+                          formControlName="GLAccNo"
+                          id="{{ 'GLAccNoSet' + i }}"
+                          (change)="GlAccNoChangeHandler($event,i,item)"
+                          (keydown)="onEnterGlAccNoHandler($event,i,item)"
+                          />
+                      </div>
+                      <div>
+                        <input class="cu-input" formControlName="GLAccDesc" />
+                      </div>
+                      <div>
+                        <input class="cu-input" formControlName="PayTypeDes" />
+                      </div>
+                      @if (
+                        fixedDepositForm.value.AccountTypeId == 315 ||
+                        fixedDepositForm.value.AccountTypeId == 424 ||
+                        fixedDepositForm.value.AccountTypeId == 425
+                        ) {
+                        <div>
+                          <!-- (keydown)="onEnterTrnAmountHandler($event,i,item)" -->
+                          <input
+                            id="{{ 'TrnAmount' + i }}"
+                            class="cu-input ctx-amt"
+                            type="text"
+                            formControlName="TrnAmount"
+                            (change)="onAmountChange(i, item)"
+                            onfocus="this.select()"
+                            />
+                        </div>
+                      }
+                      @if (
+                        fixedDepositForm.value.AccountTypeId == 522 ||
+                        fixedDepositForm.value.AccountTypeId == 545
+                        ) {
+                        <div>
+                          <input
+                            id="{{ 'TrnAmount' + i }}"
+                            class="cu-input ctx-amt"
+                            type="text"
+                            formControlName="TrnAmount"
+                            onfocus="this.select()"
+                            />
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
 
-                            @if (fixedDepositForm.value.TransactionTypeId == 48) {
-                              <div
-                                class="form-group row"
-                                >
-                                <label class="col-md-3 col-form-label">GL Bank Code:</label>
-                                <div class="col-md-2">
-                                  <input
-                                    id="BankCode"
-                                    type="text"
-                                    class="form-control"
-                                    formControlName="BankCode"
-                                    (change)="onBankChange(fixedDepositForm.value.BankCode)"
-                                    />
-                                  </div>
-                                  <div class="col-md-4">
-                                    <select
-                                      class="form-control pt-0"
-                                      formControlName="BankId"
-                                      (change)="onBankChange(fixedDepositForm.value.BankId)"
-                                      >
-                                      <option value="0">-Select-</option>
-                                      @for (item of inputHelpData.BankList; track item) {
-                                        <option
-                                          [value]="item.Id"
-                                          >
-                                          {{ item.Description }}
-                                        </option>
-                                      }
-                                    </select>
-                                  </div>
-                                </div>
-                              }
+          @if (accountViewModel?.HasMultipleAccount) {
+            <div class="ctx-lines ctx-scroll">
+              <table class="ctx-table">
+                <tr class="ctx-thr">
+                  <td>A/c Type</td>
+                  <td>A/c Title</td>
+                  <td>A/c No.</td>
+                  <td>Old A/c</td>
+                  <td>Manual A/c</td>
+                  <td>GL Code</td>
+                  <td></td>
+                </tr>
+                @for (
+                  item of accountViewModel.GroupAccounts; track
+                  item; let i = $index) {
+                  <tr>
+                    <td class="m">{{ item.AccType }}</td>
+                    <td>{{ item.GLAccDesc }}</td>
+                    <td class="m">{{ item.AccNo }}</td>
+                    <td class="m">{{ item.AccOldNumber }}</td>
+                    <td class="m">{{ item.AccPrevNumber }}</td>
+                    <td class="m">{{ item.GLAccNo }}</td>
+                    <td
+                      class="gl-help-list-link"
+                      (click)="onAccountNoSelect(item.AccNo)"
+                      >
+                      Select
+                    </td>
+                  </tr>
+                }
+              </table>
+            </div>
+          }
+        </section>
 
-                              @if (!accountViewModel?.HasMultipleAccount) {
-                                <div
-                                  class="row d-block topSection f-ss-14px"
-                                  >
-                                  <div class="d-flex deposit-account-list-header">
-                                    <div class="col-md-2">GL Code</div>
-                                    <div class="col-md-4">Name of Account Head</div>
-                                    <div class="col-md-4">Description</div>
-                                    <div class="col-md-2">Amount</div>
-                                  </div>
-                                  @for (
-                                    item of fixedDepositForm.get('DepositedAccountList')[
-                                    'controls'
-                                    ]; track
-                                    item; let i = $index) {
-                                    <div
-                                      style="margin-bottom: 10px"
-                                      formArrayName="DepositedAccountList"
-                                      >
-                                      @if (i==0) {
-                                        <div class="row" [formGroupName]="i">
-                                          <div class="col-md-2">
-                                            <input
-                                              class="form-control"
-                                              formControlName="GLAccNo"
-                                              disabled
-                                              />
-                                            </div>
-                                            <div class="col-md-4">
-                                              <input
-                                                class="form-control"
-                                                readonly
-                                                formControlName="GLAccDesc"
-                                                />
-                                              </div>
-                                              <div class="col-md-4">
-                                                <input
-                                                  class="form-control"
-                                                  readonly
-                                                  formControlName="PayTypeDes"
-                                                  />
-                                                </div>
-                                                @if (
-                                                  fixedDepositForm.value.AccountTypeId == 315 ||
-                                                  fixedDepositForm.value.AccountTypeId == 424 ||
-                                                  fixedDepositForm.value.AccountTypeId == 425
-                                                  ) {
-                                                  <div
-                                                    class="col-md-2"
-                                                    >
-                                                    <!-- (keydown)="onEnterTrnAmountHandler($event,i,item)"  -->
-                                                    <input
-                                                      id="{{ 'TrnAmount' + i }}"
-                                                      class="form-control"
-                                                      type="text"
-                                                      formControlName="TrnAmount"
-                                                      (change)="onAmountChange(i, item)"
-                                                      onfocus="this.select()"
-                                                      />
-                                                    </div>
-                                                  }
-                                                  @if (
-                                                    fixedDepositForm.value.AccountTypeId == 522 ||
-                                                    fixedDepositForm.value.AccountTypeId == 545
-                                                    ) {
-                                                    <div
-                                                      class="col-md-2"
-                                                      >
-                                                      <input
-                                                        id="{{ 'TrnAmount' + i }}"
-                                                        class="form-control"
-                                                        disabled
-                                                        type="text"
-                                                        formControlName="TrnAmount"
-                                                        onfocus="this.select()"
-                                                        />
-                                                      </div>
-                                                    }
-                                                  </div>
-                                                }
-                                                @if (i!=0) {
-                                                  <div class="row" [formGroupName]="i">
-                                                    <div class="col-md-2">
-                                                      <input
-                                                        class="form-control"
-                                                        formControlName="GLAccNo"
-                                                        id="{{ 'GLAccNoSet' + i }}"
-                                                        (change)="GlAccNoChangeHandler($event,i,item)"
-                                                        (keydown)="onEnterGlAccNoHandler($event,i,item)"
-                                                        />
-                                                      </div>
-                                                      <div class="col-md-4">
-                                                        <input
-                                                          class="form-control"
-                                                          formControlName="GLAccDesc"
-                                                          />
-                                                        </div>
-                                                        <div class="col-md-4">
-                                                          <input
-                                                            class="form-control"
-                                                            formControlName="PayTypeDes"
-                                                            />
-                                                          </div>
-                                                          @if (
-                                                            fixedDepositForm.value.AccountTypeId == 315 ||
-                                                            fixedDepositForm.value.AccountTypeId == 424 ||
-                                                            fixedDepositForm.value.AccountTypeId == 425
-                                                            ) {
-                                                            <div
-                                                              class="col-md-2"
-                                                              >
-                                                              <!-- (keydown)="onEnterTrnAmountHandler($event,i,item)"  -->
-                                                              <input
-                                                                id="{{ 'TrnAmount' + i }}"
-                                                                class="form-control"
-                                                                type="text"
-                                                                formControlName="TrnAmount"
-                                                                (change)="onAmountChange(i, item)"
-                                                                onfocus="this.select()"
-                                                                />
-                                                              </div>
-                                                            }
-                                                            @if (
-                                                              fixedDepositForm.value.AccountTypeId == 522 ||
-                                                              fixedDepositForm.value.AccountTypeId == 545
-                                                              ) {
-                                                              <div
-                                                                class="col-md-2"
-                                                                >
-                                                                <input
-                                                                  id="{{ 'TrnAmount' + i }}"
-                                                                  class="form-control"
-                                                                  type="text"
-                                                                  formControlName="TrnAmount"
-                                                                  onfocus="this.select()"
-                                                                  />
-                                                                </div>
-                                                              }
-                                                            </div>
-                                                          }
-                                                        </div>
-                                                      }
-                                                    </div>
-                                                  }
+        <section class="ctx-card">
+          <div class="ctx-cash" style="--ctx-boxes: 1">
+            <div class="ctx-box">
+              <label>Total Amount :</label>
+              <input
+                type="text"
+                class="cu-input"
+                disabled
+                formControlName="TotalAmount"
+                />
+            </div>
+            <div class="ctx-acts ctx-acts--row">
+              <button
+                id="update"
+                type="button"
+                class="cu-btn cu-btn--primary ctx-btn-wide"
+                (click)="onUpdate()"
+                >
+                Update
+              </button>
+              <button
+                type="button"
+                class="cu-btn"
+                (click)="refresh()"
+                >
+                Refresh
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
 
-                                                  @if (accountViewModel?.HasMultipleAccount) {
-                                                    <table class="table">
-                                                      <tr style="background-color: YellowGreen">
-                                                        <td>A/c Type</td>
-                                                        <td>A/c Title</td>
-                                                        <td>A/c No.</td>
-                                                        <td>Old A/c</td>
-                                                        <td>Manual A/c</td>
-                                                        <td>GL Code</td>
-                                                        <td></td>
-                                                      </tr>
-                                                      @for (
-                                                        item of accountViewModel.GroupAccounts; track
-                                                        item; let i = $index) {
-                                                        <tr
-                                                          >
-                                                          <td>{{ item.AccType }}</td>
-                                                          <td>{{ item.GLAccDesc }}</td>
-                                                          <td>{{ item.AccNo }}</td>
-                                                          <td>{{ item.AccOldNumber }}</td>
-                                                          <td>{{ item.AccPrevNumber }}</td>
-                                                          <td>{{ item.GLAccNo }}</td>
-                                                          <td
-                                                            class="gl-help-list-link"
-                                                            (click)="onAccountNoSelect(item.AccNo)"
-                                                            >
-                                                            Select
-                                                          </td>
-                                                        </tr>
-                                                      }
-                                                    </table>
-                                                  }
-                                                </div>
-                                              </div>
-                                              <div class="card" style="margin-top: 30px">
-                                                <div class="card-body">
-                                                  <div class="form-group row">
-                                                    <label class="col-md-3 col-form-label">Total Amount :</label>
-                                                    <div class="col-md-2">
-                                                      <div class="col-form-label">
-                                                        <input
-                                                          type="text"
-                                                          class="form-control"
-                                                          disabled
-                                                          formControlName="TotalAmount"
-                                                          />
-                                                        </div>
-                                                      </div>
-                                                    </div>
-                                                    <div class="form-group row">
-                                                      <div class="col-md-6 mx-auto">
-                                                        <button
-                                                          id="update"
-                                                          type="button"
-                                                          class="btn btn-success"
-                                                          (click)="onUpdate()"
-                                                          >
-                                                          Update
-                                                        </button>
-                                                        <button
-                                                          type="button"
-                                                          class="btn btn-info ml-2"
-                                                          (click)="refresh()"
-                                                          >
-                                                          Refresh
-                                                        </button>
-                                                      </div>
-                                                    </div>
-                                                  </div>
-                                                </div>
-                                              </div>
-                                              <div class="col-xl-4 col-md-4">
-                                                <p class="bg-primary text-center text-light bg-secondary title">
-                                                  A/C Information
-                                                </p>
-                                                <div class="card">
-                                                  <!-- <div class="card-header bg-primary">
-                                                  <h4 class="card-title text-white mb-0">A/C Information</h4>
-                                                </div> -->
-                                                <div class="card-body">
-                                                  <div class="form-group row">
-                                                    <label class="col-md-6 col-form-label">Account No. :</label>
-                                                    <div class="col-md-6">
-                                                      <div class="col-form-label">
-                                                        {{ accountDetailsData.AccountNo }}
-                                                      </div>
-                                                    </div>
-                                                  </div>
-                                                  <div class="form-group row">
-                                                    <label class="col-md-6 col-form-label">Ledger Balance :</label>
-                                                    <div class="col-md-6">
-                                                      <div class="col-form-label">
-                                                        {{ accountDetailsData.LadgerBalance }}
-                                                      </div>
-                                                    </div>
-                                                  </div>
-
-                                                  <div class="form-group row">
-                                                    <label class="col-md-6 col-form-label">Open Date :</label>
-                                                    <div class="col-md-6">
-                                                      <div class="col-form-label">
-                                                        {{ accountDetailsData.OpenDate }}
-                                                      </div>
-                                                    </div>
-                                                  </div>
-                                                  <div class="form-group row">
-                                                    <label class="col-md-6 col-form-label">Period(Month) :</label>
-                                                    <div class="col-md-6">
-                                                      <div class="col-form-label">
-                                                        {{ accountDetailsData.Period }}
-                                                      </div>
-                                                    </div>
-                                                  </div>
-                                                  <div class="form-group row">
-                                                    <label class="col-md-6 col-form-label">Maturity Date :</label>
-                                                    <div class="col-md-6">
-                                                      <div class="col-form-label">
-                                                        {{ accountDetailsData.MatruityDate }}
-                                                      </div>
-                                                    </div>
-                                                  </div>
-                                                  <div class="form-group row">
-                                                    <label class="col-md-6 col-form-label">Certificate No. :</label>
-                                                    <div class="col-md-6">
-                                                      <div class="col-form-label">
-                                                        {{ accountDetailsData.CertNo }}
-                                                      </div>
-                                                    </div>
-                                                  </div>
-
-                                                  <div class="form-group row">
-                                                    <label class="col-md-6 col-form-label">Corr. Account No. :</label>
-                                                    <div class="col-md-6">
-                                                      <div class="col-form-label">
-                                                        {{ accountDetailsData.CorrAccountNo }}
-                                                      </div>
-                                                    </div>
-                                                  </div>
-                                                  <div class="form-group row">
-                                                    <label class="col-md-6 col-form-label"
-                                                      >Corr. Account Balance :</label
-                                                      >
-                                                      <div class="col-md-6">
-                                                        <div class="col-form-label">
-                                                          {{ accountDetailsData.CorrAccountBalance }}
-                                                        </div>
-                                                      </div>
-                                                    </div>
-
-                                                    <div class="form-group row">
-                                                      <label class="col-md-6 col-form-label"
-                                                        >Corr. A/C Lien Amount :</label
-                                                        >
-                                                        <div class="col-md-6">
-                                                          <div class="col-form-label">
-                                                            {{ accountDetailsData.CorrAccountLienAmount }}
-                                                          </div>
-                                                        </div>
-                                                      </div>
-
-                                                      <div class="form-group row">
-                                                        <label class="col-md-6 col-form-label">&nbsp;</label>
-                                                        <div class="col-md-6">
-                                                          <div class="col-form-label"></div>
-                                                        </div>
-                                                      </div>
-                                                      <div class="form-group row">
-                                                        <label class="col-md-6 col-form-label">&nbsp;</label>
-                                                        <div class="col-md-6">
-                                                          <div class="col-form-label"></div>
-                                                        </div>
-                                                      </div>
-                                                    </div>
-                                                  </div>
-                                                </div>
-                                              </div>
-                                            </form>
-                                          </app-accounting-wrapper>
+      <aside class="ctx-card ctx-info">
+        <div class="ctx-info__id">
+          <span class="ctx-info__ph" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.8" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M2.5 14c0-3 2.4-4.5 5.5-4.5s5.5 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+          </span>
+          <div class="ctx-info__idtext">
+            <span class="ctx-info__name">{{ detailsData.MemberName || 'A/C Information' }}</span>
+            <div class="ctx-info__acno">
+              <label>Account No. :</label>
+              <span class="ctx-v">{{ accountDetailsData.AccountNo }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="ctx-info__bal">
+          <label>Ledger Balance :</label>
+          <span class="ctx-v">{{ accountDetailsData.LadgerBalance }}</span>
+        </div>
+        @if (!accountDetailsData.AccountNo) {
+          <div class="ctx-empty">
+            <span class="ctx-empty__ic" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <b>No account selected</b>
+            <span>Enter a Member No. and an A/C Type to see the account's details.</span>
+          </div>
+        }
+        <div class="ctx-ir"><label>Open Date :</label><span class="ctx-v">{{ accountDetailsData.OpenDate }}</span></div>
+        <div class="ctx-ir"><label>Period(Month) :</label><span class="ctx-v">{{ accountDetailsData.Period }}</span></div>
+        <div class="ctx-ir"><label>Maturity Date :</label><span class="ctx-v">{{ accountDetailsData.MatruityDate }}</span></div>
+        <div class="ctx-ir"><label>Certificate No. :</label><span class="ctx-v">{{ accountDetailsData.CertNo }}</span></div>
+        <div class="ctx-ir"><label>Corr. Account No. :</label><span class="ctx-v">{{ accountDetailsData.CorrAccountNo }}</span></div>
+        <div class="ctx-ir"><label>Corr. Account Balance :</label><span class="ctx-v">{{ accountDetailsData.CorrAccountBalance }}</span></div>
+        <div class="ctx-ir"><label>Corr. A/C Lien Amount :</label><span class="ctx-v">{{ accountDetailsData.CorrAccountLienAmount }}</span></div>
+      </aside>
+    </div>
+  </form>
+</app-accounting-wrapper>

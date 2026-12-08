@@ -1,95 +1,38 @@
-.deposit-account-list-header {
-  color: White;
-  background-color: #000084;
-  font-weight: bold;
-  margin-bottom: 10px;
+/* Withdrawal (design board CSWithdrawal). Shared rules: ../_cs-transaction.css */
+
+/* GL Contra Code: wider code box (bank GL codes are 8 digits) */
+.ctx .cu-codelist.ctx-wide {
+  grid-template-columns: calc(110px * var(--cu-scale)) minmax(0, 1fr);
 }
-.gl-help-list-link {
-  color: blue;
-  text-decoration: underline;
-  cursor: pointer;
-}
-.popup {
-  background-color: #e9e9e9;
-  position: absolute;
-  top: 20%;
-  left: 20%;
-}
-.popup__btn {
-  padding: 5px 22px;
-}
-#Data {
-  font-family: Arial, Helvetica, sans-serif;
-  border-collapse: collapse;
+
+/* Photo / Signature loaded by View Image, shown in their slots with the old close "X" */
+.ctx-img {
+  position: relative;
   width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  box-sizing: border-box;
+  background: var(--cu-surface);
 }
-
-.set-height {
-  height: 310px;
-  overflow-x: auto;
+.ctx-img img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(120px * var(--cu-scale));
 }
-
-#Data td,
-#Data th {
-  border: 1px solid #ddd;
-  padding: 8px;
-  text-align: center;
-}
-
-#Data tr:nth-child(even) {
-  background-color: #f2f2f2;
-}
-
-#Data tr:hover {
-  background-color: #ddd;
-}
-
-#Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  text-align: left;
-  background-color: #0069aa;
-  color: white;
-  text-align: center;
-}
-.mdi {
-  font-size: 22px;
-  /* color: red; */
-}
-
-.image-popup {
-  background-color: #e9e9e9;
-  position: absolute;
-  top: 50%;
-  left: 70%;
-}
-
-.imageSig-popup {
-  background-color: #e9e9e9;
-  position: absolute;
-  top: 70%;
-  left: 70%;
-}
-
 .popup-cross {
   cursor: pointer;
   position: absolute;
-  right: 9px;
+  right: 6px;
   top: 2px;
-  font-weight: bold;
-  color: red;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--cu-danger);
 }
 
-.card-body {
-  padding-top: 2px !important;
-  padding-bottom: 0px !important;
-}
-.first__part {
-  border: none !important;
-}
-.btn .btn_1 {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  /* background: #6dad4f; */
-  color: #fff;
+/* voucher history / loan defaulter lists below the entry */
+.set-height {
+  max-height: calc(310px * var(--cu-scale));
 }

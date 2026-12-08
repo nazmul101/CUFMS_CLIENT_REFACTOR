@@ -34,7 +34,7 @@ import {
 @Component({
     selector: 'app-member-deposit-query',
     templateUrl: './member-deposit-query.component.html',
-    styleUrls: ['./member-deposit-query.component.css'],
+    styleUrls: ['./member-deposit-query.component.css', '../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

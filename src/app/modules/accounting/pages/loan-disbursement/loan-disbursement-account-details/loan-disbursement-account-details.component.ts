@@ -4,7 +4,7 @@ import { IDisbursementAccountDetails } from '../../../models/loan-disbursement.m
 @Component({
     selector: 'app-loan-disbursement-account-details',
     templateUrl: './loan-disbursement-account-details.component.html',
-    styleUrls: ['./loan-disbursement-account-details.component.css'],
+    styleUrls: ['./loan-disbursement-account-details.component.css', '../../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
