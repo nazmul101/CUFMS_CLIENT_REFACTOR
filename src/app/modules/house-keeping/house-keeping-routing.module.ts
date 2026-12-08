@@ -1,3 +1,4 @@
+import { MenuOverviewComponent } from '../shared-components/menu-overview/menu-overview.component';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HouseKeepingComponent } from './Home/house-keeping.component';
@@ -66,6 +67,7 @@ import { CashReportControlByACTypeComponent } from './pages/cash-report-control-
 
 const routes: Routes = [
   { path: '', component: HouseKeepingComponent },
+  { path: 'menu/:group', component: MenuOverviewComponent, data: { module: '2' } },
 
   { path: 'user-migration', component: MigrateOldUserComponent },
   { path: 'restore-database', component: RestoreDatabaseComponent },

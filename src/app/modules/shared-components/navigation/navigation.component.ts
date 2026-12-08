@@ -14,7 +14,7 @@ import { Subject } from 'rxjs';
 import { AuthenticationService } from 'src/app/services/authentication.service';
 import { ShellStateService } from 'src/app/services/shell-state.service';
 import { RecentScreensService } from 'src/app/services/recent-screens.service';
-import { hasOverviewPage, MENU_MODULES, menuRouteName } from './menu-route';
+import { MENU_MODULES, menuRouteName, overviewRoute } from './menu-route';
 
 /** One entry of the header search (Ctrl K): a menu item that opens a screen. */
 interface MenuSearchHit {
@@ -216,13 +216,17 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
   }
 
   /**
-   * Level-1 group with an overview page (Special Function): the click opens / closes the
-   * group as before and also opens the overview page (same route as createRouteName).
+   * Level-1 group: the click opens / closes the group as before and also opens the group's
+   * overview page with all its screens (Special Function: its own page; others: menu overview).
    */
   onTopGroupClick(menu: UserMenu): void {
+    const opening = !this.openMenus.has(menu.MenuNo) || this.shell.collapsed();
     this.toggleMenu(menu);
-    if (hasOverviewPage(this.module, menu.MenuName)) {
-      this.router.navigate([this.createRouteName(menu.MenuName)]);
+    if (!opening) return; // closing a group stays on the current page
+    const route = overviewRoute(this.module, menu.MenuName);
+    if (route && route !== this.currentPath()) {
+      this.shell.carriedOpenMenus = [...this.openMenus];
+      this.router.navigateByUrl(route);
     }
   }
 
@@ -281,7 +285,9 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
     for (const m of this.menuList) byNo.set(m.MenuNo, m);
     const active = new Set<any>();
     for (const m of this.menuList) {
-      if (this.createRouteName(m.MenuName) === current) {
+      // a level-1 group is also active on its overview page
+      const isOverview = !m.MenuParentNo && overviewRoute(this.module, m.MenuName) === current;
+      if (this.createRouteName(m.MenuName) === current || isOverview) {
         if (this.getMenuListParentByIdGetLength(m.MenuNo) === 0) this.recentScreens.record(String(m.MenuName), current);
         let item: UserMenu | undefined = m;
         let depth = 0;
@@ -292,6 +298,10 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
       }
     }
     this.activeMenus = active;
+    if (this.shell.carriedOpenMenus) {
+      for (const no of this.shell.carriedOpenMenus) this.openMenus.add(no);
+      this.shell.carriedOpenMenus = null;
+    }
     for (const no of active) {
       if (this.getMenuListParentByIdGetLength(no) > 0) this.openMenus.add(no);
     }

@@ -8,6 +8,7 @@ import { NavigationComponent } from '../shared-components/navigation/navigation.
 import { FooterComponent } from '../shared-components/footer/footer.component';
 import { HouseKeepingWrapperComponent } from './house-keeping-wrapper/house-keeping-wrapper.component';
 import { AccountingWrapperComponent } from './accounting-wrapper/accounting-wrapper.component';
+import { MenuOverviewComponent } from './menu-overview/menu-overview.component';
 
 
 
@@ -18,7 +19,7 @@ import { AccountingWrapperComponent } from './accounting-wrapper/accounting-wrap
     FooterComponent,
     HouseKeepingWrapperComponent,
     AccountingWrapperComponent,
-    
+    MenuOverviewComponent,
   ],
   imports: [
     CommonModule,
@@ -29,7 +30,8 @@ import { AccountingWrapperComponent } from './accounting-wrapper/accounting-wrap
     NavigationComponent,
     FooterComponent,
     HouseKeepingWrapperComponent,
-    AccountingWrapperComponent
+    AccountingWrapperComponent,
+    MenuOverviewComponent
   ]
 })
 export class SharedComponentsModule { }

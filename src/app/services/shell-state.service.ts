@@ -15,6 +15,8 @@ const COLLAPSED_KEY = 'cufms.sidebarCollapsed';
 export class ShellStateService {
   readonly collapsed = signal<boolean>(this.readCollapsed());
   sidebarScrollTop = 0;
+  /** Groups open in the left menu when a group click opens its overview page (kept for the next page). */
+  carriedOpenMenus: any[] | null = null;
   private menuCache = new Map<string, any[]>();
 
   toggleCollapsed(): void {
