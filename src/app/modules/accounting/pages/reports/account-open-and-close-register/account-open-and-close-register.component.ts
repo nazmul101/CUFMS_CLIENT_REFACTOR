@@ -34,7 +34,7 @@ import { AccountOpenCloseReportPageLoadModel } from '../../../models/account-ope
 @Component({
     selector: 'app-account-open-and-close-register',
     templateUrl: './account-open-and-close-register.component.html',
-    styleUrls: ['./account-open-and-close-register.component.css'],
+    styleUrls: ['./account-open-and-close-register.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

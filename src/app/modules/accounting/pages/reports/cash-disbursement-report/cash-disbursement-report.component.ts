@@ -22,7 +22,7 @@ import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 @Component({
     selector: 'app-cash-disbursement-report',
     templateUrl: './cash-disbursement-report.component.html',
-    styleUrls: ['./cash-disbursement-report.component.css'],
+    styleUrls: ['./cash-disbursement-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

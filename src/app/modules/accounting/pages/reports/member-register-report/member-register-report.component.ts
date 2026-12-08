@@ -20,7 +20,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 @Component({
     selector: 'app-member-register-report',
     templateUrl: './member-register-report.component.html',
-    styleUrls: ['./member-register-report.component.css'],
+    styleUrls: ['./member-register-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -31,7 +31,7 @@ import { LoanApproveAndRejectReportPageLoadModel } from '../../../models/loan-ap
 @Component({
     selector: 'app-loan-approved-and-rejected-report',
     templateUrl: './loan-approved-and-rejected-report.component.html',
-    styleUrls: ['./loan-approved-and-rejected-report.component.css'],
+    styleUrls: ['./loan-approved-and-rejected-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

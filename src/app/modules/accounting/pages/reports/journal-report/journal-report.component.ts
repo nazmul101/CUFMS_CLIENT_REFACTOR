@@ -28,7 +28,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 @Component({
     selector: 'app-journal-report',
     templateUrl: './journal-report.component.html',
-    styleUrls: ['./journal-report.component.css'],
+    styleUrls: ['./journal-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

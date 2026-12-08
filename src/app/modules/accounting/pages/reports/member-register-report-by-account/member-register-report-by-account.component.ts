@@ -23,7 +23,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 @Component({
     selector: 'app-member-register-report-by-account',
     templateUrl: './member-register-report-by-account.component.html',
-    styleUrls: ['./member-register-report-by-account.component.css'],
+    styleUrls: ['./member-register-report-by-account.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

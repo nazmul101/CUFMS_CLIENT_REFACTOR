@@ -20,7 +20,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 @Component({
     selector: 'app-risky-nonrisky-loan-report',
     templateUrl: './risky-nonrisky-loan-report.component.html',
-    styleUrls: ['./risky-nonrisky-loan-report.component.css'],
+    styleUrls: ['./risky-nonrisky-loan-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

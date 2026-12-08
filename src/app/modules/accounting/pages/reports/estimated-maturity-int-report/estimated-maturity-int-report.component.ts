@@ -24,7 +24,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 @Component({
     selector: 'app-estimated-maturity-int-report',
     templateUrl: './estimated-maturity-int-report.component.html',
-    styleUrls: ['./estimated-maturity-int-report.component.css'],
+    styleUrls: ['./estimated-maturity-int-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

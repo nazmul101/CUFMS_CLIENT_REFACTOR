@@ -26,7 +26,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 @Component({
     selector: 'app-received-payment-register-byid-report',
     templateUrl: './received-payment-register-byid-report.component.html',
-    styleUrls: ['./received-payment-register-byid-report.component.css'],
+    styleUrls: ['./received-payment-register-byid-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

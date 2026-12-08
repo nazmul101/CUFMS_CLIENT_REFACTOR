@@ -43,7 +43,7 @@ import { MemberImageInfoReportPageLoadModel } from '../../../models/member-image
 @Component({
     selector: 'app-member-image-information-report',
     templateUrl: './member-image-information-report.component.html',
-    styleUrls: ['./member-image-information-report.component.css'],
+    styleUrls: ['./member-image-information-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

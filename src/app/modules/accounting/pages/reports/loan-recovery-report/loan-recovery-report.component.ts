@@ -38,7 +38,7 @@ import {
 @Component({
     selector: 'app-loan-recovery-report',
     templateUrl: './loan-recovery-report.component.html',
-    styleUrls: ['./loan-recovery-report.component.css'],
+    styleUrls: ['./loan-recovery-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,182 +1,169 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]="LoanReceivedForm" class="mx-auto border col-md-7">
-    <p class="bg-dark title">Loan Receivable Amount Reports</p>
-
-    <div class="form-group row">
-      <div class="col-md-1"></div>
-      <label class="col-md-3 col-form-label">Account Type</label>
-      <div class="col-md-3">
-        <input
-          appOnlyNumber
-          (focusout)="onChangeAccTypeCode($event)"
-          type="text"
-          class="form-control"
-          id="CodeNumber"
-          formControlName="AccTypeCode"
-          name="CodeNumber"
-          />
-        </div>
-
-        <div class="col-md-5">
-          <select
-            class="form-control pt-0"
-            formControlName="AccType"
-            (change)="onChangeAccType($event)"
-            >
-            <option value="0">-Select-</option>
-            @for (item of inputHelpData.AccountTypeList; track item) {
-              <option
-                [value]="item.Id"
-                >
-                {{ item.Description }}
-              </option>
-            }
-          </select>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--filter"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Loan A/cs Reports › Loan Receivable Amount Report</div>
+          <h1 class="rpt-title">Loan Receivable Amount Reports</h1>
         </div>
       </div>
+    </div>
 
-      <div class="form-group row">
-        <div class="col-md-1">
-          <input
-            [(ngModel)]="chbIsAllCollectorStatus"
-            (ngModelChange)="checkIsAllCollectorValue($event)"
-            class="form-check-input ml-1 checkbox"
-            style="margin: 0.8rem"
-            type="checkbox"
-            id="IsAllCollectorCheckbox"
-            formControlName="IsAllCollector"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="LoanReceivedForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Tick "All …" or untick to pick one · Enter moves on</small>
           </div>
-
-          <label class="col-md-3 col-form-label" for="IsAllCollectorCheckbox"
-            >All -- Collector</label
-            >
-            <!-- <label class="col-md-3 col-form-label">Collector :</label> -->
-            <!-- (focusout)="onChangeAccTypeCode($event)" -->
-            <div class="col-md-3">
-              <input
-                (focusout)="onChangeCollectorCode($event)"
-                type="text"
-                class="form-control"
-                id="CollectorCode"
-                formControlName="CollectorCode"
-                name="CollectorCode"
-                [attr.disabled]="LoanReceivedForm.value.IsAllCollector ? '' : null"
-                />
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s8">
+                <label>Account Type</label>
+                <div class="rpt-cl">
+                  <input
+                    #svAccTypeCode
+                    appOnlyNumber
+                    (focusout)="onChangeAccTypeCode($event)"
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="CodeNumber"
+                    formControlName="AccTypeCode"
+                    name="CodeNumber"
+                  />
+                  <select #svAccType class="rpt-in" formControlName="AccType" (change)="onChangeAccType($event)">
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.AccountTypeList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
               </div>
+            </div>
 
-              <div class="col-md-5">
-                <select
+            <div class="rpt-sh">Filters</div>
+            <div class="rpt-fl">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllCollectorStatus"
+                    (ngModelChange)="checkIsAllCollectorValue($event)"
+                    type="checkbox"
+                    id="IsAllCollectorCheckbox"
+                    formControlName="IsAllCollector"
+                  />
+                  <label for="IsAllCollectorCheckbox">All -- Collector</label>
+                </div>
+                <!-- <label class="col-md-3 col-form-label">Collector :</label> -->
+                <!-- (focusout)="onChangeAccTypeCode($event)" -->
+                <input
+                  #svCollectorCode
+                  (focusout)="onChangeCollectorCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="CollectorCode"
+                  formControlName="CollectorCode"
+                  name="CollectorCode"
                   [attr.disabled]="LoanReceivedForm.value.IsAllCollector ? '' : null"
-                  class="form-control pt-0"
+                />
+                <select
+                  #svCollector
+                  [attr.disabled]="LoanReceivedForm.value.IsAllCollector ? '' : null"
+                  class="rpt-in"
                   formControlName="Collector"
                   (change)="onChangeCollector($event)"
-                  >
+                >
                   <option value="0">-Select-</option>
                   @for (item of inputHelpData.CollectorList; track item) {
-                    <option
-                      [value]="item.Id"
-                      >
-                      {{ item.Description }}
-                    </option>
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    [(ngModel)]="chbIsAllGroupStatus"
+                    (ngModelChange)="checkIsAllGroupValue($event)"
+                    type="checkbox"
+                    id="IsAllGroup"
+                    formControlName="IsAllGroup"
+                  />
+                  <label for="IsAllGroup">All -- Group</label>
+                </div>
+                <input
+                  #svGroupCode
+                  appOnlyNumber
+                  (focusout)="onChangeGroupCode($event)"
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="GroupCode"
+                  formControlName="GroupCode"
+                  name="GroupCode"
+                  [attr.disabled]="LoanReceivedForm.value.IsAllGroup ? '' : null"
+                />
+                <select
+                  #svGroup
+                  [attr.disabled]="LoanReceivedForm.value.IsAllGroup ? '' : null"
+                  class="rpt-in"
+                  formControlName="Group"
+                  (change)="onChangeGroup($event)"
+                >
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.GroupList; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
                   }
                 </select>
               </div>
             </div>
 
-            <div class="form-group row">
-              <div class="col-md-1">
-                <input
-                  [(ngModel)]="chbIsAllGroupStatus"
-                  (ngModelChange)="checkIsAllGroupValue($event)"
-                  class="form-check-input ml-1 checkbox"
-                  style="margin: 0.8rem"
-                  type="checkbox"
-                  id="IsAllGroup"
-                  formControlName="IsAllGroup"
-                  />
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Amount</span>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input type="radio" value="0" name="rbDue" id="rbDue1" formControlName="rbDue" />
+                  <label for="rbDue1">Due Receivable Amount</label>
                 </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" id="rbDue0" name="rbDue" formControlName="rbDue" />
+                  <label for="rbDue0">Current Receivable Amount</label>
+                </div>
+              </div>
+            </div>
+          </div>
 
-                <label class="col-md-3 col-form-label" for="IsAllGroup"
-                  >All -- Group</label
-                  >
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                  <div class="col-md-3">
-                    <input
-                      appOnlyNumber
-                      (focusout)="onChangeGroupCode($event)"
-                      type="text"
-                      class="form-control"
-                      id="GroupCode"
-                      formControlName="GroupCode"
-                      name="GroupCode"
-                      [attr.disabled]="LoanReceivedForm.value.IsAllGroup ? '' : null"
-                      />
-                    </div>
-                    <div class="col-md-5">
-                      <select
-                        [attr.disabled]="LoanReceivedForm.value.IsAllGroup ? '' : null"
-                        class="form-control pt-0"
-                        formControlName="Group"
-                        (change)="onChangeGroup($event)"
-                        >
-                        <option value="0">-Select-</option>
-                        @for (item of inputHelpData.GroupList; track item) {
-                          <option
-                            [value]="item.Id"
-                            >
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <div class="col-md-4"></div>
-                    <div class="col-md-4">
-                      <input
-                        type="radio"
-                        class="form-check-input position-static ml-1 checkbox"
-                        value="0"
-                        name="rbDue"
-                        id="rbDue1"
-                        formControlName="rbDue"
-                        />
-                        <label class="col-md-10 col-form-label" for="rbDue1"
-                          >Due Receivable Amount</label
-                          >
-                        </div>
-
-                        <div class="col-md-4">
-                          <input
-                            type="radio"
-                            value="1"
-                            id="rbDue0"
-                            name="rbDue"
-                            formControlName="rbDue"
-                            />
-                            <label class="col-md-10 col-form-label" for="rbDue0"
-                              >Current Receivable Amount</label
-                              >
-                            </div>
-                          </div>
-
-                          <div class="buttons">
-                            <button
-                              type="button"
-                              class="btn btn-info ml-2"
-                              (click)="getReportToken('CRV')"
-                              >
-                              Preview
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-success ml-2"
-                              (click)="getReportToken('PDF')"
-                              >
-                              Print
-                            </button>
-                          </div>
-                        </form>
-                      </app-main-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Loan Receivable Amount Reports</b>
+          <div class="rpt-sum__per">{{ LoanReceivedForm.value.rbDue == 0 ? 'Due Receivable Amount' : 'Current Receivable Amount' }}</div>
+          <div class="rpt-sum__per2">Account Type {{ svAccTypeCode.value }} · {{ svAccType.selectedOptions[0]?.text }}</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ svAccTypeCode.value }} · {{ svAccType.selectedOptions[0]?.text }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Collector</span>
+          <b>@if (LoanReceivedForm.value.IsAllCollector) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svCollectorCode.value }} · {{ svCollector.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Group</span>
+          <b>@if (LoanReceivedForm.value.IsAllGroup) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svGroupCode.value }} · {{ svGroup.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__f">Rows that are not "All" are shown in blue, so a forgotten filter is easy to see before printing.</div>
+      </aside>
+    </div>
+  </div>
+</app-main-wrapper>

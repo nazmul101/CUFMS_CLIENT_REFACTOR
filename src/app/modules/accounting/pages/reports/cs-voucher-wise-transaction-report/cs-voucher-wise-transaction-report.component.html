@@ -1,290 +1,227 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="CsVchWiseTransactionReportForm"
-    class="mx-auto border col-md-7 pb-2"
-    >
-    <p class="bg-dark title">Voucher Wise Transaction List</p>
-
-    <div class="form-group row">
-      <label class="col-md-4 col-form-label"
-        >Transaction Mode ...........</label
-        >
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--filter"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Daily Reports › CS Voucher Wise Transaction List</div>
+          <h1 class="rpt-title">Voucher Wise Transaction List</h1>
+        </div>
       </div>
-      <div class="form-group row">
-        <div class="col-md-1">
-          <input
-            type="radio"
-            value="2"
-            name="rbTrnMode"
-            id="rbTrnMode2_tm"
-            formControlName="rbTrnMode"
-            />
+    </div>
+
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="CsVchWiseTransactionReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Tick "All" or untick to pick one · Enter moves on</small>
           </div>
-
-          <label class="col-md-3 col-form-label" for="rbTrnMode2_tm">Credit</label>
-
-          <div class="col-md-1">
-            <input
-              type="radio"
-              value="1"
-              name="rbTrnMode"
-              id="rbTrnMode1_tm"
-              formControlName="rbTrnMode"
-              />
+          <div class="rpt-card__body">
+            <div class="rpt-rg">
+              <label class="rpt-rg__t">Transaction Mode ...........</label>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input type="radio" value="2" name="rbTrnMode" id="rbTrnMode2_tm" formControlName="rbTrnMode" />
+                  <label for="rbTrnMode2_tm">Credit</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" name="rbTrnMode" id="rbTrnMode1_tm" formControlName="rbTrnMode" />
+                  <label for="rbTrnMode1_tm">Debit</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="0" name="rbTrnMode" id="rbTrnMode0_tm" formControlName="rbTrnMode" />
+                  <label for="rbTrnMode0_tm">All</label>
+                </div>
+              </div>
             </div>
 
-            <label class="col-md-3 col-form-label" for="rbTrnMode1_tm">Debit</label>
+            <div class="rpt-rg">
+              <label class="rpt-rg__t">Report Mode ...........</label>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" name="rbReportMode" id="rbReportMode1_rm" formControlName="rbReportMode" />
+                  <label for="rbReportMode1_rm">Cash</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="3" name="rbReportMode" id="rbReportMode3_rm" formControlName="rbReportMode" />
+                  <label for="rbReportMode3_rm">Transfer</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="0" name="rbReportMode" id="rbReportMode0_rm" formControlName="rbReportMode" />
+                  <label for="rbReportMode0_rm">Both</label>
+                </div>
+              </div>
+            </div>
 
-            <div class="col-md-1">
-              <input
-                type="radio"
-                value="0"
-                name="rbTrnMode"
-                id="rbTrnMode0_tm"
-                formControlName="rbTrnMode"
-                />
+            <div class="rpt-fl">
+              <div class="rpt-rg">
+                <label class="rpt-rg__t">Teller Mode ...........</label>
+                <div class="rpt-fr">
+                  <div class="rpt-ck">
+                    <input
+                      [(ngModel)]="chbIsAllTellerStatus"
+                      (ngModelChange)="checkIsAllTellerValue($event)"
+                      type="checkbox"
+                      id="IsAllTeller"
+                      formControlName="IsAllTeller"
+                    />
+                    <label for="IsAllTeller">All</label>
+                  </div>
+                  <input
+                    #svTellerCode
+                    appOnlyNumber
+                    (focusout)="onChangeTellerCode($event)"
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="TellerCode"
+                    formControlName="TellerCode"
+                    name="TellerCode"
+                    [attr.disabled]="CsVchWiseTransactionReportForm.value.IsAllTeller ? '' : null"
+                  />
+                  <select
+                    #svTeller
+                    class="rpt-in"
+                    formControlName="Teller"
+                    [attr.disabled]="CsVchWiseTransactionReportForm.value.IsAllTeller ? '' : null"
+                    (change)="onChangeTeller($event)"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.cashDisbTellerList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
               </div>
 
-              <label class="col-md-3 col-form-label" for="rbTrnMode0_tm">All</label>
-            </div>
-
-            <div class="form-group row">
-              <label class="col-md-4 col-form-label">Report Mode ...........</label>
-            </div>
-            <div class="form-group row">
-              <div class="col-md-1">
-                <input
-                  type="radio"
-                  value="1"
-                  name="rbReportMode"
-                  id="rbReportMode1_rm"
-                  formControlName="rbReportMode"
-                  />
-                </div>
-
-                <label class="col-md-3 col-form-label" for="rbReportMode1_rm">Cash</label>
-
-                <div class="col-md-1">
-                  <input
-                    type="radio"
-                    value="3"
-                    name="rbReportMode"
-                    id="rbReportMode3_rm"
-                    formControlName="rbReportMode"
+              <div class="rpt-rg">
+                <label class="rpt-rg__t">Collector Mode ...........</label>
+                <div class="rpt-fr">
+                  <div class="rpt-ck">
+                    <input
+                      [(ngModel)]="chbIsAllCollectorStatus"
+                      (ngModelChange)="checkIsAllCollectorValue($event)"
+                      type="checkbox"
+                      id="IsAllCollector"
+                      formControlName="IsAllCollector"
                     />
+                    <label for="IsAllCollector">All</label>
                   </div>
+                  <input
+                    #svCollectorCode
+                    appOnlyNumber
+                    (focusout)="onChangeCollectorCode($event)"
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="CollectorCode"
+                    formControlName="CollectorCode"
+                    name="CollectorCode"
+                    [attr.disabled]="CsVchWiseTransactionReportForm.value.IsAllCollector ? '' : null"
+                  />
+                  <select
+                    #svCollector
+                    [attr.disabled]="CsVchWiseTransactionReportForm.value.IsAllCollector ? '' : null"
+                    class="rpt-in"
+                    formControlName="Collector"
+                    (change)="onChangeCollector($event)"
+                  >
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.CollectorList; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+            </div>
 
-                  <label class="col-md-3 col-form-label" for="rbReportMode3_rm"
-                    >Transfer</label
-                    >
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Collection</span>
+              <div class="rpt-seg rpt-seg--inline">
+                <div class="rpt-seg__o">
+                  <input type="radio" value="0" name="rbCollection" id="allcollection" formControlName="rbCollection" />
+                  <label for="allcollection">All - Collection</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="1" name="rbCollection" id="withoutboothcollection" formControlName="rbCollection" />
+                  <label for="withoutboothcollection">WithOut Booth Collection</label>
+                </div>
+                <div class="rpt-seg__o">
+                  <input type="radio" value="3" name="rbCollection" formControlName="rbCollection" id="onlyboothcollection" />
+                  <label for="onlyboothcollection">Only Booth Collection</label>
+                </div>
+              </div>
+            </div>
 
-                    <div class="col-md-1">
-                      <input
-                        type="radio"
-                        value="0"
-                        name="rbReportMode"
-                        id="rbReportMode0_rm"
-                        formControlName="rbReportMode"
-                        />
-                      </div>
+            <div class="rpt-grid">
+              <div class="rpt-sh">Period</div>
+              <div class="rpt-f rpt-s3">
+                <label>From date:</label>
+                <input
+                  #svFromDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueFromDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange()"
+                />
+              </div>
+              <div class="rpt-f rpt-s3">
+                <label>To date:</label>
+                <input
+                  #svToDate
+                  id="dateFormat"
+                  type="text"
+                  class="rpt-in"
+                  bsDatepicker
+                  formControlName="IssueToDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  autocomplete="off"
+                  (ngModelChange)="applicationDateChange2()"
+                />
+              </div>
+            </div>
+          </div>
 
-                      <label class="col-md-3 col-form-label" for="rbReportMode0_rm">Both</label>
-                    </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
 
-                    <div class="form-group row">
-                      <label class="col-md-4 col-form-label">Teller Mode ...........</label>
-                    </div>
-                    <div class="form-group row">
-                      <div class="col-md-1">
-                        <input
-                          [(ngModel)]="chbIsAllTellerStatus"
-                          (ngModelChange)="checkIsAllTellerValue($event)"
-                          class="form-check-input ml-1 checkbox"
-                          style="margin: 0.8rem"
-                          type="checkbox"
-                          id="IsAllTeller"
-                          formControlName="IsAllTeller"
-                          />
-                        </div>
-                        <!-- style="margin-left: 0.6rem" -->
-                        <label class="col-md-3 col-form-label" for="IsAllTeller">All</label>
-                        <div class="col-md-3">
-                          <input
-                            appOnlyNumber
-                            (focusout)="onChangeTellerCode($event)"
-                            type="text"
-                            class="form-control"
-                            id="TellerCode"
-                            formControlName="TellerCode"
-                            name="TellerCode"
-          [attr.disabled]="
-            CsVchWiseTransactionReportForm.value.IsAllTeller ? '' : null
-          "
-                            />
-                          </div>
-
-                          <div class="col-md-5">
-                            <select
-                              class="form-control pt-0"
-                              formControlName="Teller"
-          [attr.disabled]="
-            CsVchWiseTransactionReportForm.value.IsAllTeller ? '' : null
-          "
-                              (change)="onChangeTeller($event)"
-                              >
-                              <option value="0">-Select-</option>
-                              @for (item of inputHelpData.cashDisbTellerList; track item) {
-                                <option
-                                  [value]="item.Id"
-                                  >
-                                  {{ item.Description }}
-                                </option>
-                              }
-                            </select>
-                          </div>
-                        </div>
-
-                        <div class="form-group row">
-                          <label class="col-md-4 col-form-label">Collector Mode ...........</label>
-                        </div>
-                        <div class="form-group row">
-                          <div class="col-md-1">
-                            <input
-                              [(ngModel)]="chbIsAllCollectorStatus"
-                              (ngModelChange)="checkIsAllCollectorValue($event)"
-                              class="form-check-input ml-1 checkbox"
-                              style="margin: 0.8rem"
-                              type="checkbox"
-                              id="IsAllCollector"
-                              formControlName="IsAllCollector"
-                              />
-                            </div>
-                            <!-- style="margin-left: 0.6rem" -->
-                            <label class="col-md-3 col-form-label" for="IsAllCollector">All</label>
-                            <div class="col-md-3">
-                              <input
-                                appOnlyNumber
-                                (focusout)="onChangeCollectorCode($event)"
-                                type="text"
-                                class="form-control"
-                                id="CollectorCode"
-                                formControlName="CollectorCode"
-                                name="CollectorCode"
-          [attr.disabled]="
-            CsVchWiseTransactionReportForm.value.IsAllCollector ? '' : null
-          "
-                                />
-                              </div>
-
-                              <div class="col-md-5">
-                                <select
-          [attr.disabled]="
-            CsVchWiseTransactionReportForm.value.IsAllCollector ? '' : null
-          "
-                                  class="form-control pt-0"
-                                  formControlName="Collector"
-                                  (change)="onChangeCollector($event)"
-                                  >
-                                  <option value="0">-Select-</option>
-                                  @for (item of inputHelpData.CollectorList; track item) {
-                                    <option
-                                      [value]="item.Id"
-                                      >
-                                      {{ item.Description }}
-                                    </option>
-                                  }
-                                </select>
-                              </div>
-                            </div>
-
-                            <div class="form-group row">
-                              <div class="col-md-1">
-                                <input
-                                  type="radio"
-                                  value="0"
-                                  name="rbCollection"
-                                  id="allcollection"
-                                  formControlName="rbCollection"
-                                  />
-                                </div>
-
-                                <label class="col-md-3 col-form-label" for="allcollection"
-                                  >All - Collection</label
-                                  >
-
-                                  <div class="col-md-1">
-                                    <input
-                                      type="radio"
-                                      value="1"
-                                      name="rbCollection"
-                                      id="withoutboothcollection"
-                                      formControlName="rbCollection"
-                                      />
-                                    </div>
-
-                                    <label class="col-md-3 col-form-label" for="withoutboothcollection"
-                                      >WithOut Booth Collection</label
-                                      >
-
-                                      <div class="col-md-1">
-                                        <input
-                                          type="radio"
-                                          value="3"
-                                          name="rbCollection"
-                                          formControlName="rbCollection"
-                                          id="onlyboothcollection"
-                                          />
-                                        </div>
-
-                                        <label class="col-md-3 col-form-label" for="onlyboothcollection"
-                                          >Only Booth Collection</label
-                                          >
-                                        </div>
-
-                                        <div class="form-group row">
-                                          <label class="col-md-4 col-form-label">From date:</label>
-                                          <div class="col-md-3">
-                                            <input
-                                              id="dateFormat"
-                                              type="text"
-                                              class="form-control"
-                                              bsDatepicker
-                                              formControlName="IssueFromDate"
-                                              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                              autocomplete="off"
-                                              (ngModelChange)="applicationDateChange()"
-                                              />
-                                            </div>
-                                            <label class="col-md-2 col-form-label">To date:</label>
-                                            <div class="col-md-3">
-                                              <input
-                                                id="dateFormat"
-                                                type="text"
-                                                class="form-control"
-                                                bsDatepicker
-                                                formControlName="IssueToDate"
-                                                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                                                autocomplete="off"
-                                                (ngModelChange)="applicationDateChange2()"
-                                                />
-                                              </div>
-                                            </div>
-
-                                            <div class="buttons">
-                                              <button
-                                                type="button"
-                                                class="btn btn-info ml-2"
-                                                (click)="getReportToken('CRV')"
-                                                >
-                                                Preview
-                                              </button>
-                                              <button
-                                                type="button"
-                                                class="btn btn-success ml-2"
-                                                (click)="getReportToken('PDF')"
-                                                >
-                                                Print
-                                              </button>
-                                            </div>
-                                          </form>
-                                        </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Voucher Wise Transaction List</b>
+          <div class="rpt-sum__per">{{ svFromDate.value }} <i>→</i> {{ svToDate.value }}</div>
+          <div class="rpt-sum__per2">
+            {{ CsVchWiseTransactionReportForm.value.rbCollection == 1 ? 'WithOut Booth Collection' : CsVchWiseTransactionReportForm.value.rbCollection == 3 ? 'Only Booth Collection' : 'All - Collection' }}
+          </div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Transaction Mode</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ CsVchWiseTransactionReportForm.value.rbTrnMode == 2 ? 'Credit' : CsVchWiseTransactionReportForm.value.rbTrnMode == 1 ? 'Debit' : 'All' }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Report Mode</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ CsVchWiseTransactionReportForm.value.rbReportMode == 1 ? 'Cash' : CsVchWiseTransactionReportForm.value.rbReportMode == 3 ? 'Transfer' : 'Both' }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Teller</span>
+          <b>@if (CsVchWiseTransactionReportForm.value.IsAllTeller) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svTellerCode.value }} · {{ svTeller.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Collector</span>
+          <b>@if (CsVchWiseTransactionReportForm.value.IsAllCollector) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svCollectorCode.value }} · {{ svCollector.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__f">Rows that are not "All" are shown in blue, so a forgotten filter is easy to see before printing.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

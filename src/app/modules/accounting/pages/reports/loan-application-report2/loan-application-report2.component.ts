@@ -36,7 +36,7 @@ import { csLoanApplicationReportPageLoadModel } from '../../../models/cs-loan-ap
 @Component({
     selector: 'app-loan-application-report2',
     templateUrl: './loan-application-report2.component.html',
-    styleUrls: ['./loan-application-report2.component.css'],
+    styleUrls: ['./loan-application-report2.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

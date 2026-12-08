@@ -26,7 +26,7 @@ import { UserModule, UserInfo } from 'src/app/Models/Common.model';
 @Component({
     selector: 'app-ledger-balance-report',
     templateUrl: './ledger-balance-report.component.html',
-    styleUrls: ['./ledger-balance-report.component.css'],
+    styleUrls: ['./ledger-balance-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

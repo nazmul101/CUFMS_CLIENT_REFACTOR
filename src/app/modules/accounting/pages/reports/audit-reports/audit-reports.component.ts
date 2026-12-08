@@ -36,7 +36,7 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-audit-reports',
     templateUrl: './audit-reports.component.html',
-    styleUrls: ['./audit-reports.component.css'],
+    styleUrls: ['./audit-reports.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
