@@ -1,0 +1,39 @@
+{
+  "fields": [
+    "label: Sunday",
+    "label: Monday",
+    "label: Tuesday",
+    "label: Wednesday",
+    "label: Thursday",
+    "label: Friday",
+    "label: Saturday",
+    "--",
+    "input[radio]: radioButton readonly=false disabled=false",
+    "input[radio]: radioButton readonly=false disabled=false",
+    "input[radio]: radioButton readonly=false disabled=false",
+    "input[radio]: radioButton readonly=false disabled=false",
+    "input[radio]: radioButton readonly=false disabled=false",
+    "input[radio]: radioButton readonly=false disabled=false",
+    "input[radio]: radioButton readonly=false disabled=false",
+    "input[text]: ToAddress readonly=false disabled=false",
+    "--",
+    "button: Backup",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: radioButton#1",
+    "radioButton#1",
+    "radioButton#1",
+    "radioButton#1",
+    "radioButton#1",
+    "radioButton#1",
+    "radioButton#1",
+    "radioButton#1",
+    "radioButton#1",
+    "radioButton#1",
+    "radioButton#1",
+    "radioButton#1",
+    "radioButton#1"
+  ]
+}

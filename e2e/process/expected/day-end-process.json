@@ -1,0 +1,28 @@
+{
+  "fields": [
+    "label: Today's Date:",
+    "label: Please Input 'END OF DAY':",
+    "--",
+    "input[text]: ProcessDate readonly=false disabled=true",
+    "input[text]: EndOfDay readonly=false disabled=false",
+    "--",
+    "button: End Of Day",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: EndOfDay",
+    "EndOfDay",
+    "EndOfDay",
+    "EndOfDay",
+    "EndOfDay",
+    "EndOfDay",
+    "EndOfDay",
+    "EndOfDay",
+    "EndOfDay",
+    "EndOfDay",
+    "EndOfDay",
+    "EndOfDay",
+    "EndOfDay"
+  ]
+}

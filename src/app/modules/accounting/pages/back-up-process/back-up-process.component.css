@@ -1,72 +1,114 @@
-.ng-invalid.ng-dirty:not(form),
-.ng-invalid:not(form).form-submitted {
-  border: solid 2px red;
-}
-
-label {
-  cursor: pointer;
-}
-
-.title {
-  background: #6c757d !important;
-  color: #fff;
-  font-weight: 600;
-  padding: 2px;
-}
-input {
-  box-shadow: none !important;
-}
-
-.desc-input {
-  margin-left: 30px !important;
-}
-
-.buttons {
-  margin-top: 15px;
-  margin-left: 145px;
-}
-
-.btn {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  color: #fff;
-}
-
-.btn:focus {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-#Data {
-  font-family: Arial, Helvetica, sans-serif;
-  border-collapse: collapse;
+/* Backup Database (design board ProcessBackup). Shared rules: ../_process.css */
+.prx-bk__card {
+  max-width: calc(860px * var(--cu-scale));
   width: 100%;
 }
-
-.set-height {
-  height: 310px;
-  overflow-x: auto;
+.prx-bk .prx-card__body {
+  padding: calc(22px * var(--cu-scale)) calc(24px * var(--cu-scale));
 }
 
-#Data td,
-#Data th {
-  border: 0px solid #ddd;
-  padding: 8px;
+/* the 7 day radios as one row of large tiles; the chosen one is blue */
+.prx-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: calc(8px * var(--cu-scale));
 }
-
-#Data th {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  text-align: left;
-  color: white;
+.prx-day {
+  position: relative;
+  border: 1px solid #dfe5ee;
+  border-radius: calc(10px * var(--cu-scale));
+  padding: calc(10px * var(--cu-scale)) 6px calc(9px * var(--cu-scale));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6px * var(--cu-scale));
+  background: var(--cu-surface);
+  color: #3b4757;
+  font-size: var(--cu-fs-body);
+  font-weight: 500;
   text-align: center;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.prx-day:hover {
+  border-color: #b9c8da;
+}
+.prx-day input[type='radio'] {
+  width: calc(15px * var(--cu-scale));
+  height: calc(15px * var(--cu-scale));
+  margin: 0;
+  accent-color: var(--cu-primary);
+  cursor: pointer;
+}
+.prx-day label {
+  margin: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+/* the whole tile is the label's click area */
+.prx-day label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.prx-day:has(input:checked) {
+  border-color: var(--cu-primary);
+  background: #eef5fc;
+  color: var(--cu-primary-dark);
+  font-weight: 600;
+  box-shadow: 0 0 0 3px #1d5c8f1f;
+}
+.prx-day:has(input:focus-visible) {
+  outline: 3px solid var(--cu-focus-ring);
 }
 
-@media screen and (max-width: 762px) {
-  .desc-input {
-    margin-left: 0px !important;
-  }
-  .buttons {
-    margin-left: 0px;
+/* "To" with a grey Folder prefix */
+.prx-path {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dfe5ee;
+  border-radius: calc(8px * var(--cu-scale));
+  overflow: hidden;
+  background: var(--cu-surface);
+}
+.prx-path:focus-within {
+  border-color: var(--cu-primary);
+  outline: 3px solid var(--cu-focus-ring);
+}
+.prx-path__pre {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 calc(12px * var(--cu-scale));
+  height: calc(38px * var(--cu-scale));
+  background: #f3f6fa;
+  color: var(--cu-muted);
+  font-size: calc(12.5px * var(--cu-scale));
+  border-right: 1px solid #dfe5ee;
+}
+.prx-path__pre svg {
+  width: calc(14px * var(--cu-scale));
+  height: calc(14px * var(--cu-scale));
+}
+.prx-path__in {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  height: calc(38px * var(--cu-scale));
+  padding: 0 calc(12px * var(--cu-scale));
+  font: 500 calc(13.5px * var(--cu-scale)) var(--cu-font-mono);
+  color: var(--cu-text);
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .prx-days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -21,7 +21,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 @Component({
     selector: 'app-day-end-process',
     templateUrl: './day-end-process.component.html',
-    styleUrls: ['./day-end-process.component.css'],
+    styleUrls: ['./day-end-process.component.css', '../_process.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -151,6 +151,22 @@ export class DayEndProcessComponent implements OnInit, OnDestroy {
     this.showModal = false;
     this.wrongAccountNo = [];
   }
+  /** Calendar tile of the "today" card (presentation only): month / day of ProcessDate (dd/MM/yyyy). */
+  get calDate(): { mon: string; day: string } {
+    const v = String(this.dayEndProcessForm?.controls['ProcessDate']?.value ?? '');
+    const m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-]\d{2,4}/.exec(v.trim());
+    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    if (!m || +m[2] < 1 || +m[2] > 12) return { mon: '', day: '' };
+    return { mon: months[+m[2] - 1], day: m[1].padStart(2, '0') };
+  }
+
+  /** Users card caption (presentation only), e.g. "4 users · 1 logged in". */
+  get userCountText(): string {
+    const list = this.dayEndProcessInputHelp?.UserList ?? [];
+    const on = list.filter((u: any) => u?.IdsLogInFlag == 1).length;
+    return `${list.length} ${list.length === 1 ? 'user' : 'users'} · ${on} logged in`;
+  }
+
   openInNewTab(route: string, event: MouseEvent): void {
     event.preventDefault(); // Prevent the default behavior of the click event
     window.open(this.router.serializeUrl(this.router.createUrlTree([route])), '_blank');

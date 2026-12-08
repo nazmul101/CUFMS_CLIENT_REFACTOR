@@ -1,145 +1,136 @@
 <app-accounting-wrapper>
-  <form [formGroup]="dayEndProcessForm">
-    <div class="row">
-      <div class="col-xl-8 col-md-8">
-        <p class="bg-primary text-center text-light bg-secondary title">
-          Day End Process
-        </p>
-        <div class="card">
-          <!-- <div class="card-header bg-primary">
-          <h4 class="card-title text-white mb-0">
-            Day End Process
-          </h4>
-        </div> -->
-        <div class="card-body">
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">Today's Date:</label>
-            <div class="col-md-4">
-              <input
-                type="text"
-                disabled
-                class="form-control"
-                formControlName="ProcessDate"
-                />
-              </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label"
-                >Please Input 'END OF DAY':</label
-                >
-                <div class="col-md-4">
-                  <input
-                    type="text"
-                    class="form-control"
-                    formControlName="EndOfDay"
-                    />
-                  </div>
-                </div>
-                <div class="form-group row">
-                  <div class="buttons col-md-6 mx-auto">
-                    @if (!dayEndProcessInputHelp.HasLoggedinUsers) {
-                      <button
-                        type="button"
-                        class="btn btn-success"
-                        (click)="onSubmit()"
-                        >
-                        End Of Day
-                      </button>
-                    }
-                  </div>
-                </div>
+  <form class="cu-page prx prx-de cu-ui" [formGroup]="dayEndProcessForm">
+    <div class="prx-top">
+      <div>
+        <div class="cu-crumb">Process &rsaquo; Day End Process</div>
+        <h1 class="cu-page-title">Day End Process</h1>
+      </div>
+    </div>
 
-                @if (dayEndProcessInputHelp.HasLoggedinUsers) {
-                  <div
-                    class="alert alert-danger text-danger alert-dismissible fade show"
-                    role="alert"
-                    >
-                    <button
-                      type="button"
-                      class="close"
-                      data-dismiss="alert"
-                      aria-label="Close"
-                      >
-                      <span aria-hidden="true">&times;</span>
-                    </button>
-                    <strong>Oh!</strong> Can not Process Period End - System Not In
-                    Single User.
-                  </div>
-                }
-              </div>
+    <div class="prx-de__cols">
+      <section class="prx-card prx-de__main">
+        <div class="prx-card__body">
+          <div class="prx-today">
+            <div class="prx-cal" aria-hidden="true">
+              <small>{{ calDate.mon }}</small>
+              <b>{{ calDate.day }}</b>
+            </div>
+            <div class="prx-today__text">
+              <label class="prx-today__lbl">Today's Date:</label>
+              <input type="text" disabled class="prx-today__in" formControlName="ProcessDate" />
             </div>
           </div>
-        </div>
-        <div class="row">
-          <div class="col-md-8">
-            <table class="table">
-              <tr style="background-color: gray">
-                <td>IdsNo</td>
-                <td>IdsName</td>
-                <td>IdsLogInFlag</td>
-                <td>IdsLogInTable</td>
-              </tr>
-              @for (item of dayEndProcessInputHelp.UserList; track item; let i = $index) {
-                <tr
-                  >
-                  <td>{{ item.IdsNo }}</td>
-                  <td>{{ item.IdsName }}</td>
-                  <td>{{ item.IdsLogInFlag }}</td>
-                  <td>{{ item.IdsLogInTable }}</td>
-                </tr>
-              }
-            </table>
+
+          <div class="prx-field prx-eod">
+            <label>Please Input 'END OF DAY':</label>
+            <input type="text" class="cu-input prx-eod__in" formControlName="EndOfDay" autocomplete="off" />
           </div>
+
+          @if (dayEndProcessInputHelp.HasLoggedinUsers) {
+            <div class="alert alert-dismissible fade show prx-alert" role="alert">
+              <svg class="prx-alert__ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.5" fill="none" />
+                <path d="M8 4.6v4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="8" cy="11.1" r="0.95" fill="currentColor" />
+              </svg>
+              <div class="prx-alert__text">
+                <strong>Oh!</strong> Can not Process Period End - System Not In
+                Single User.
+              </div>
+              <button type="button" class="close prx-alert__close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+          }
         </div>
 
-        @if (showModal) {
-          <div class="modal_alert p-5 border">
-            <p class="text-center">There are some errors in these voucher.</p>
-            <p class="text-center">Please fix them.</p>
-            <div class="set-height">
-              <table id="Data">
-                <tr style="background-color: #0069aa">
-                  <td style="color: white">Voucher No</td>
-                  <td style="color: white">User Id</td>
-                </tr>
-                @for (item of wrongAccountNo; track item; let i = $index) {
-                  <tr>
-                    <td>{{ item.VoucherNo }}</td>
-                    <td>{{ item.UserId }}</td>
-                  </tr>
-                }
-              </table>
-              <span class="col-md-12">
-                <span class="col-md-4 ml-4"></span>
-                <span class="col-md-4 ml-4"></span>
-                <button
-                  class="btn btn-primary mt-2 pl-3 ml-3 col-md-3"
-                  (click)="clickOk()"
-                  >
-                  Okay
-                </button>
-              </span>
-            </div>
-          </div>
-        }
-
-        <!-- Modal for Day End -->
-
-        <ng-template #myModalContent let-modal>
-          <div class="modal-header">
-            <h3 class="modal-title text-success fw-bold">Checkout the following list for a successful day end.</h3>
-            <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
-              <span aria-hidden="true">&times;</span>
+        @if (!dayEndProcessInputHelp.HasLoggedinUsers) {
+          <div class="prx-bar">
+            <button type="button" class="cu-btn prx-btn-ok prx-btn-wide" (click)="onSubmit()">
+              End Of Day
             </button>
           </div>
-          <div class="modal-body">
-            <p><a (click)="openInNewTab('/accounting/cash-book-report', $event)" class="text-primary" style="cursor: pointer;">Daily Cash Book Report : </a>Make sure your cash in hand is correct</p>
-            <p><a (click)="openInNewTab('/accounting/final-accounts-reports', $event)" class="text-primary" style="cursor: pointer;">Final Account Report : </a>Make sure the total amount is correct of Asset,Liablity,Income and Expense</p>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" (click)="setModal()">Done</button>
-          </div>
-        </ng-template>
+        }
+      </section>
 
-      </form>
-    </app-accounting-wrapper>
+      <section class="prx-card prx-de__users">
+        <div class="prx-card__head">
+          <b>Users</b>
+          <span class="prx-card__sub">{{ userCountText }}</span>
+        </div>
+        <div class="prx-de__scroll">
+          <table class="prx-table">
+            <tr class="prx-th">
+              <td>IdsNo</td>
+              <td>IdsName</td>
+              <td>IdsLogInFlag</td>
+              <td>IdsLogInTable</td>
+            </tr>
+            @for (item of dayEndProcessInputHelp.UserList; track item; let i = $index) {
+              <tr>
+                <td class="m">{{ item.IdsNo }}</td>
+                <td>{{ item.IdsName }}</td>
+                <td><span class="prx-pill" [class.prx-pill--bad]="item.IdsLogInFlag == 1">{{ item.IdsLogInFlag }}</span></td>
+                <td>{{ item.IdsLogInTable }}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
+    </div>
+
+    @if (showModal) {
+      <div class="modal_alert prx-pop" role="alertdialog">
+        <div class="prx-pop__head">
+          <span class="prx-ico prx-ico--bad" aria-hidden="true">!</span>
+          <div>
+            <p class="prx-pop__title">There are some errors in these voucher.</p>
+            <p class="prx-pop__sub">Please fix them.</p>
+          </div>
+        </div>
+        <div class="set-height prx-pop__scroll">
+          <table id="Data" class="prx-table">
+            <tr class="prx-th">
+              <td>Voucher No</td>
+              <td>User Id</td>
+            </tr>
+            @for (item of wrongAccountNo; track item; let i = $index) {
+              <tr>
+                <td class="m">{{ item.VoucherNo }}</td>
+                <td class="m">{{ item.UserId }}</td>
+              </tr>
+            }
+          </table>
+        </div>
+        <div class="prx-pop__foot">
+          <button class="cu-btn cu-btn--primary prx-pop__ok" (click)="clickOk()">
+            Okay
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- Modal for Day End -->
+
+    <ng-template #myModalContent let-modal>
+      <div class="prx-ck">
+        <div class="modal-header prx-ck__head">
+          <span class="prx-ico prx-ico--ok" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span>
+          <h3 class="modal-title prx-ck__title">Checkout the following list for a successful day end.</h3>
+          <button type="button" class="close prx-ck__close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body prx-ck__body">
+          <p class="prx-ck__row"><a (click)="openInNewTab('/accounting/cash-book-report', $event)" class="prx-ck__link">Daily Cash Book Report : </a>Make sure your cash in hand is correct</p>
+          <p class="prx-ck__row"><a (click)="openInNewTab('/accounting/final-accounts-reports', $event)" class="prx-ck__link">Final Account Report : </a>Make sure the total amount is correct of Asset,Liablity,Income and Expense</p>
+        </div>
+        <div class="modal-footer prx-ck__foot">
+          <button type="button" class="cu-btn prx-ck__done" (click)="setModal()">Done</button>
+        </div>
+      </div>
+    </ng-template>
+  </form>
+</app-accounting-wrapper>

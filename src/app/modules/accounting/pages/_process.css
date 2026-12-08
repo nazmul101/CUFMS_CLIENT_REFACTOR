@@ -1,0 +1,170 @@
+/*
+ * Process pages, new UI (design boards ProcessBackup, ProcessDayEnd, ProcessDayEndStates).
+ * Imported through each component's styleUrls, so every rule is scoped to that component.
+ * Styling only: the templates keep their ids, formControlNames, handlers, labels and DOM order.
+ */
+.prx {
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
+}
+.prx.cu-page {
+  position: relative;
+  gap: var(--cu-space-4);
+}
+.prx-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--cu-space-4);
+  min-height: calc(46px * var(--cu-scale));
+}
+.prx-top .cu-page-title {
+  font-size: calc(24px * var(--cu-scale));
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Cards ---------- */
+.prx-card {
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: calc(12px * var(--cu-scale));
+  box-shadow: 0 1px 2px #16253a0f;
+  min-width: 0;
+}
+.prx-card__head {
+  padding: calc(14px * var(--cu-scale)) calc(18px * var(--cu-scale));
+  border-bottom: 1px solid #eef1f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--cu-space-3);
+}
+.prx-card__head > b {
+  font-size: var(--cu-fs-card-title);
+  font-weight: 600;
+}
+.prx-card__sub {
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+}
+.prx-card__body {
+  padding: calc(20px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  display: flex;
+  flex-direction: column;
+  gap: calc(18px * var(--cu-scale));
+}
+/* small caps caption above a block: "BACKUP DAY", "TO" */
+.prx-tag {
+  font-size: calc(11px * var(--cu-scale));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7a8698;
+  margin-bottom: calc(8px * var(--cu-scale));
+}
+.prx-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cu-space-1);
+  min-width: 0;
+}
+.prx-field > label {
+  font-size: var(--cu-fs-label);
+  font-weight: 500;
+  color: var(--cu-muted);
+  margin: 0;
+}
+.prx .cu-input {
+  height: var(--cu-field-h);
+  font-size: var(--cu-fs-body);
+  box-shadow: none;
+  width: 100%;
+}
+
+/* ---------- Buttons / action bar ---------- */
+.prx .cu-btn {
+  height: var(--cu-button-h);
+  font-size: var(--cu-fs-body);
+}
+.prx .prx-btn-wide {
+  padding: 0 calc(28px * var(--cu-scale));
+}
+.prx .prx-btn-ok {
+  background: #17663a;
+  border-color: #17663a;
+  color: #fff;
+}
+.prx .prx-btn-ok:hover {
+  background: #11512d;
+  border-color: #11512d;
+  color: #fff;
+}
+.prx-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: calc(14px * var(--cu-scale)) calc(18px * var(--cu-scale));
+  border-top: 1px solid #eef1f5;
+  background: #fafbfd;
+  border-radius: 0 0 calc(12px * var(--cu-scale)) calc(12px * var(--cu-scale));
+}
+
+/* ---------- Tables ---------- */
+.prx-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
+}
+/* the header row keeps its <td> cells (as before); it only looks like a table head */
+.prx-table tr.prx-th td {
+  background: #f7f9fc;
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  font-weight: 600;
+  padding: calc(8px * var(--cu-scale)) calc(12px * var(--cu-scale));
+  border: 0;
+  border-bottom: 1px solid #eef1f5;
+}
+.prx-table td {
+  padding: calc(8px * var(--cu-scale)) calc(12px * var(--cu-scale));
+  border: 0;
+  border-top: 1px solid #eef1f5;
+  vertical-align: middle;
+}
+.prx-table tr:not(.prx-th):hover td {
+  background: #f7fafd;
+}
+.prx-table td.m {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+}
+.prx-table td:first-child {
+  padding-left: calc(14px * var(--cu-scale));
+}
+
+/* ---------- Pills ---------- */
+.prx-pill {
+  font-size: var(--cu-fs-small);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 2px 9px;
+  display: inline-block;
+  line-height: 1.4;
+  background: #eef1f5;
+  color: var(--cu-muted);
+}
+.prx-pill--bad {
+  background: var(--cu-danger-soft);
+  color: var(--cu-danger);
+}
+.prx .cu-btn svg {
+  width: calc(14px * var(--cu-scale));
+  height: calc(14px * var(--cu-scale));
+}
