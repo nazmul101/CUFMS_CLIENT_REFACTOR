@@ -34,7 +34,7 @@ import { environment } from 'src/environments/environment';
 @Component({
     selector: 'app-loan-disbursement',
     templateUrl: './loan-disbursement.component.html',
-    styleUrls: ['./loan-disbursement.component.css'],
+    styleUrls: ['./loan-disbursement.component.css', '../_cs-transaction.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

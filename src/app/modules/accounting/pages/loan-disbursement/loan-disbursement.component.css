@@ -1,27 +1,4 @@
-.deposit-account-list-header {
-  color: White;
-  background-color: #000084;
-  font-weight: bold;
-  margin-bottom: 10px;
-}
-.gl-help-list-link {
-  color: blue;
-  text-decoration: underline;
-  cursor: pointer;
-}
-.card-body {
-  padding-top: 2px !important;
-  padding-bottom: 0px !important;
-}
-.first__part {
-  border: none !important;
-}
-.btns .btn_1 {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  /* background: #6dad4f; */
-  color: #fff;
-}
-.btn {
-  padding: 4px 35px !important;
+/* Loan Disbursement (design board CSLoanDisbursement). Shared rules: ../_cs-transaction.css */
+.ctx .cu-codelist.ctx-wide {
+  grid-template-columns: calc(110px * var(--cu-scale)) minmax(0, 1fr);
 }
