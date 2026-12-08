@@ -1,9 +1,85 @@
-.title{
-    margin: 0px !important;
+/*
+ * Account Edit Maintenance, new look. Shared rules: ../_loan-maintenance.css (cards, field grid, section
+ * titles, checkbox, action bar) and ../_cs-transaction.css (columns + A/C Information rail).
+ * Only what those files do not cover is here. Styling only: DOM order and controls are unchanged.
+ */
+.aex.cu-page {
+  max-width: calc(1440px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+.aex-main {
+  overflow: hidden;
+}
+.aex .lnx-card__body.lnx-grid {
+  padding: calc(20px * var(--cu-scale)) calc(22px * var(--cu-scale)) calc(22px * var(--cu-scale));
+  row-gap: calc(14px * var(--cu-scale));
+}
+.aex .lnx-sh {
+  margin-top: calc(8px * var(--cu-scale));
 }
 
-.btn{
-    /* background: #6DAD4F; */
-    color: white;
-    padding: 4px 35px !important;
+/* money and counts: tabular figures, right aligned */
+.aex .cu-input.aex-money {
+  font-family: var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  text-align: right;
+}
+.aex .cu-input.aex-name {
+  font-weight: 600;
+  color: var(--cu-primary-dark);
+}
+.aex .cu-input.aex-status {
+  font-weight: 600;
+  font-size: var(--cu-fs-label);
+  letter-spacing: 0.04em;
+}
+.aex .cu-codelist {
+  grid-template-columns: calc(80px * var(--cu-scale)) minmax(0, 1fr);
+}
+
+/* action bar: Update is first in the DOM, drawn on the right */
+.aex-bar {
+  justify-content: flex-end;
+  padding: calc(14px * var(--cu-scale)) calc(22px * var(--cu-scale));
+}
+.aex-bar .aex-update {
+  order: 2;
+  min-width: calc(112px * var(--cu-scale));
+}
+.aex-bar .cu-btn:not(.aex-update) {
+  min-width: calc(96px * var(--cu-scale));
+}
+
+/* ---------- A/C Information rail (display only) ---------- */
+.aex-rail .ctx-info__acno > span:first-child {
+  white-space: nowrap;
+}
+.aex-rail .ctx-info__bal > .aex-k {
+  display: block;
+  font-size: var(--cu-fs-label);
+  color: #a9c4de;
+}
+.aex-rail .ctx-info__bal > .ctx-sub:empty {
+  display: none;
+}
+.aex-rail .ctx-ir:last-child {
+  border-bottom: 0;
+}
+.aex-rail .ctx-ir > .aex-k {
+  color: var(--cu-muted);
+  font-size: inherit;
+}
+.aex-rail .ctx-ir > .ctx-v.aex-code {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+}
+.aex-rail .ctx-ir > .ctx-v.aex-st:not(:empty) {
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #17663a;
+  background: #e3f4ea;
+  border-radius: 999px;
+  padding: 2px 10px;
 }
