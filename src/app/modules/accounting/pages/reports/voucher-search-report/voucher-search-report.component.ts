@@ -22,7 +22,7 @@ import {
 @Component({
     selector: 'app-voucher-search-report',
     templateUrl: './voucher-search-report.component.html',
-    styleUrls: ['./voucher-search-report.component.css'],
+    styleUrls: ['./voucher-search-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

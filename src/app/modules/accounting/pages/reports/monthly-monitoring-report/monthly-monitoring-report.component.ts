@@ -15,7 +15,7 @@ import { MobileSmsService } from '../../../services/mobile-sms.service';
 @Component({
     selector: 'app-monthly-monitoring-report',
     templateUrl: './monthly-monitoring-report.component.html',
-    styleUrls: ['./monthly-monitoring-report.component.css'],
+    styleUrls: ['./monthly-monitoring-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

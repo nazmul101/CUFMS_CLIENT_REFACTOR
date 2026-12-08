@@ -36,7 +36,7 @@ import {
 @Component({
     selector: 'app-loan-defaulter-report',
     templateUrl: './loan-defaulter-report.component.html',
-    styleUrls: ['./loan-defaulter-report.component.css'],
+    styleUrls: ['./loan-defaulter-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

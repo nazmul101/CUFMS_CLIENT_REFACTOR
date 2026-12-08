@@ -1,118 +1,172 @@
 <app-accounting-wrapper>
-  <form [formGroup]='monthlyMonitoringReportForm'>
-    <div class="mx-auto border col-md-6">
-      <p class="bg-dark title">
-      Monthly Monitoring Report</p>
-      <div class="form-row ml-0 mt-2 col-md-12">
-        <span class="ml-3 pl-3" ></span>
-        <label class="col-md-3 pr-0">For Month:</label>
-        <div class="form-group col-md-8 d-flex mt-0 pt-0 pl-0 mr-2 pr-4">
-          <select class="form-control pt-0 col-md-5" formControlName="Month">
-            @for (item of calanderList; track item) {
-              <option [value]="item.Id">{{item.Description}}
-              </option>
-            }
-          </select>
-          <label class="col-md-2 pr-0 pr-2 mr-3">Year:</label>
-          <select class="form-control pt-0 col-md-5" formControlName="Year">
-            @for (item of yearList; track item) {
-              <option [value]="item.Id">{{item.Description}}
-              </option>
-            }
-          </select>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--screen"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Management Analysis Reports › Monthly Monitoring Report</div>
+          <h1 class="rpt-title">Monthly Monitoring Report</h1>
         </div>
       </div>
-      <div class="form-row ml-0 mt-2 col-md-12">
-        <input type="checkbox" id="CollectorCode" class="ml-3 pl-5 mt-1" checked (change)="changeCheckCollector()">
-        <label class="col-md-3 pr-0" for="CollectorCode" >Collector Code:</label>
-        <div class="form-group col-md-8 d-flex mt-0 pt-0">
-          <input appOnlyNumber type="text" formControlName="CollectorCode" (change)="collectorCodeChange()"  appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
-          <select class="form-control pt-0 ml-2 col-md-7" (change)="collectorCodeChange()"  formControlName="CollectorCode">
-            <option value="0">-Select-</option>
-            @for (item of collectorCodeList; track item) {
-              <option [value]="item.Id">{{item.Description}}
-              </option>
-            }
-          </select>
+    </div>
+
+    <!-- the lists stay inside the form, as before -->
+    <form [formGroup]='monthlyMonitoringReportForm' class="rpt-stack">
+      <div class="rpt-cols">
+        <div class="rpt-stack">
+          <div class="rpt-card">
+            <div class="rpt-card__head">
+              <b>Report parameters</b><small class="rpt-enter">Process shows the list below · Select opens the next level</small>
+            </div>
+            <div class="rpt-card__body">
+              <div class="rpt-grid">
+                <div class="rpt-f rpt-s4">
+                  <label>For Month:</label>
+                  <select #svMonth class="rpt-in" formControlName="Month">
+                    @for (item of calanderList; track item) {
+                      <option [value]="item.Id">{{item.Description}}
+                      </option>
+                    }
+                  </select>
+                </div>
+                <div class="rpt-f rpt-s3">
+                  <label>Year:</label>
+                  <select #svYear class="rpt-in" formControlName="Year">
+                    @for (item of yearList; track item) {
+                      <option [value]="item.Id">{{item.Description}}
+                      </option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="rpt-fl rpt-fl--1">
+                <div class="rpt-fr">
+                  <div class="rpt-ck">
+                    <input type="checkbox" id="CollectorCode" checked (change)="changeCheckCollector()">
+                    <label for="CollectorCode" >Collector Code:</label>
+                  </div>
+                  <input #svCollectorCode appOnlyNumber type="text" formControlName="CollectorCode" (change)="collectorCodeChange()"  appOnlyNumberWithoutDecimal class="rpt-in rpt-mono">
+                  <select #svCollector class="rpt-in" (change)="collectorCodeChange()"  formControlName="CollectorCode">
+                    <option value="0">-Select-</option>
+                    @for (item of collectorCodeList; track item) {
+                      <option [value]="item.Id">{{item.Description}}
+                      </option>
+                    }
+                  </select>
+                </div>
+                <div class="rpt-fr">
+                  <div class="rpt-ck">
+                    <input type="checkbox" id="GroupName" checked (change)="changeCheckGroup()">
+                    <label for="GroupName" >Group Name:</label>
+                  </div>
+                  <input #svGroupCode appOnlyNumber type="text" formControlName="GroupName" (change)="groupCodeChange()" appOnlyNumberWithoutDecimal class="rpt-in rpt-mono">
+                  <select #svGroup class="rpt-in" (change)="groupCodeChange()" formControlName="GroupName">
+                    <option value="0">-Select-</option>
+                    @for (item of groupNameList; track item) {
+                      <option [value]="item.Id">{{item.Description}}
+                      </option>
+                    }
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="rpt-actions">
+              <span class="rpt-hint">Print opens the report in a new tab, as today</span>
+              <span class="rpt-sp"></span>
+              <div class="rpt-btns">
+                @if (previewDataList.length==0) {
+                  <button type="button" class="rpt-btn rpt-btn--view" (click)="btnProcessClick()"> Process </button>
+                }
+                @if (previewDataList.length>0 && previewSubHeadList.length==0) {
+                  <button type="button" class="rpt-btn rpt-btn--primary" (click)="btnPrint1()"> Print </button>
+                }
+                <!-- <button *ngIf="previewSubHeadList.length==0" class="ml-2 btn btn-success mb-2" > Exit </button> -->
+                @if (viewSortBtn==false && previewSubHeadList.length>0) {
+                  <button type="button" class="rpt-btn rpt-btn--primary" (click)="btnPrint2()"> Print </button>
+                }
+                @if (viewSortBtn==false && previewSubHeadList.length>0) {
+                  <button type="button" class="rpt-btn" (click)="backBtn1()"> Back </button>
+                }
+                @if (viewSortBtn) {
+                  <button type="button" class="rpt-btn rpt-btn--primary" (click)="btnPrint3()"> Print </button>
+                }
+                @if (viewSortBtn) {
+                  <button type="button" class="rpt-btn" (click)="backBtn2()"> Back </button>
+                }
+                @if (viewSortBtn) {
+                  <button type="button" class="rpt-btn" (click)="sortBtnClick()"> Sort </button>
+                }
+              </div>
+            </div>
+          </div>
         </div>
+
+        <aside class="rpt-sum" aria-hidden="true">
+          <div class="rpt-sum__h">
+            <small>Selected parameters</small>
+            <b>Monthly Monitoring Report</b>
+            <div class="rpt-sum__per">{{ svMonth.selectedOptions[0]?.text }} {{ svYear.selectedOptions[0]?.text }}</div>
+            <div class="rpt-sum__per2">For Month · Year</div>
+          </div>
+          <div class="rpt-sum__r">
+            <span>Collector Code</span>
+            <b>@if (isDisableCollector) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svCollectorCode.value }} · {{ svCollector.selectedOptions[0]?.text }}</span> }</b>
+          </div>
+          <div class="rpt-sum__r">
+            <span>Group Name</span>
+            <b>@if (isDisableGroup) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svGroupCode.value }} · {{ svGroup.selectedOptions[0]?.text }}</span> }</b>
+          </div>
+          @if (previewDataList.length>0) {
+            <div class="rpt-sum__r">
+              <span>On screen</span>
+              <b><span class="rpt-pl rpt-pl--b">{{ previewSubHeadList.length>0 ? previewSubHeadList.length : previewDataList.length }} rows</span></b>
+            </div>
+          }
+          <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+        </aside>
       </div>
-      <div class="form-row ml-0 mt-2 col-md-12">
-        <input type="checkbox" id="GroupName" class="ml-3 pl-5 mt-1" checked (change)="changeCheckGroup()">
-        <label class="col-md-3 pr-0" for="GroupName" >Group Name:</label>
-        <div class="form-group  col-md-8 d-flex mt-0 pt-0">
-          <input appOnlyNumber type="text" formControlName="GroupName" (change)="groupCodeChange()" appOnlyNumberWithoutDecimal class="form-control mt-0 pt-0">
-          <select class="form-control pt-0 ml-2 col-md-7" (change)="groupCodeChange()" formControlName="GroupName">
-            <option value="0">-Select-</option>
-            @for (item of groupNameList; track item) {
-              <option [value]="item.Id">{{item.Description}}
-              </option>
-            }
-          </select>
-        </div>
-      </div>
-      <div class="button d-flex ml-2 col-md-8">
-        @if (previewDataList.length==0) {
-          <button type="button" class="btn btn-success mb-2" (click)="btnProcessClick()" style="margin-left: 222px;"> Process </button>
-        }
-        @if (previewDataList.length>0 && previewSubHeadList.length==0) {
-          <button type="button" class="btn btn-success mb-2" (click)="btnPrint1()" style="margin-left: 222px;"> Print </button>
-        }
-        <!-- <button *ngIf="previewSubHeadList.length==0" class="ml-2 btn btn-success mb-2" > Exit </button> -->
-        @if (viewSortBtn==false && previewSubHeadList.length>0) {
-          <button type="button" class="btn btn-success mb-2" (click)="btnPrint2()" style="margin-left: 222px;"> Print </button>
-        }
-        @if (viewSortBtn==false && previewSubHeadList.length>0) {
-          <button type="button" class="btn btn-success mb-2" (click)="backBtn1()" style="margin-left: 222px;"> Back </button>
-        }
-        @if (viewSortBtn) {
-          <button type="button" class="btn btn-success mb-2" (click)="btnPrint3()" style="margin-left: 222px;"> Print </button>
-        }
-        @if (viewSortBtn) {
-          <button type="button" class="btn btn-success mb-2" (click)="backBtn2()" style="margin-left: 222px;"> Back </button>
-        }
-        @if (viewSortBtn) {
-          <button type="button" class="btn btn-success mb-2" (click)="sortBtnClick()" style="margin-left: 110px;"> Sort </button>
-        }
-      </div>
+
       @if (previewDataList.length>0 ) {
-        <div class="set-height col-md-12">
-          <table id="Data" class="col-md-12">
+        <section class="rpt-tc"><div class="rpt-scroll">
+          <table id="Data" class="rpt-table">
             <tr>
               <th>SL.</th>
               <th>Perticulars</th>
-              <th>No.(s)</th>
-              <th>Amount</th>
+              <th class="rpt-r">No.(s)</th>
+              <th class="rpt-r">Amount</th>
               @if (previewSubHeadList.length==0) {
                 <th >Action</th>
               }
             </tr>
             @for (item of previewDataList; track item) {
               <tr>
-                <td class="text-center">{{item.Id}}</td>
-                <td class="text-center">{{item.Perticulars}}</td>
-                <td class="text-center">{{item.Numbers}}</td>
-                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td>{{item.Id}}</td>
+                <td>{{item.Perticulars}}</td>
+                <td class="rpt-num">{{item.Numbers}}</td>
+                <td class="rpt-num">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
                 @if (previewSubHeadList.length==0) {
-                  <td class="text-center">
-                    <button class="mt-2 btn btn-success mb-2" (click)="getSubHeadData(item.SLNO)"> Select </button>
+                  <td>
+                    <button class="rpt-btn rpt-btn--sm" (click)="getSubHeadData(item.SLNO)"> Select </button>
                   </td>
                 }
               </tr>
             }
           </table>
-        </div>
+        </div></section>
       }
 
 
       @if (previewSubHeadList.length>0) {
-        <div class="mt-0 pt-0 set-height col-md-12 mt-3">
-          <table id="Data" class="col-md-12">
+        <section class="rpt-tc"><div class="rpt-scroll">
+          <table id="Data" class="rpt-table">
             <tr>
               <th>SL.</th>
               <th>AccType</th>
               <th>Perticulars</th>
-              <th>No.(s)</th>
-              <th>Amount</th>
+              <th class="rpt-r">No.(s)</th>
+              <th class="rpt-r">Amount</th>
               @if (finalSubModelData.GvDtlHeader.length==0 && finalSubModelData.GvDtlHeader1.length==0 && finalSubModelData.GvDtlHeader2.length==0 && finalSubModelData.GvDtlHeader3.length==0 && finalSubModelData.GvDtlHeader4.length==0) {
                 <th>
                 Action</th>
@@ -120,146 +174,145 @@
             </tr>
             @for (item of previewSubHeadList; track item) {
               <tr>
-                <td class="text-center">{{item.Id}}</td>
-                <td class="text-center">{{item.AccType}}</td>
-                <td class="text-center">{{item.Perticulars}}</td>
-                <td class="text-center">{{item.Numbers}}</td>
-                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td>{{item.Id}}</td>
+                <td class="rpt-mono">{{item.AccType}}</td>
+                <td>{{item.Perticulars}}</td>
+                <td class="rpt-num">{{item.Numbers}}</td>
+                <td class="rpt-num">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
                 @if (finalSubModelData.GvDtlHeader.length==0 && finalSubModelData.GvDtlHeader1.length==0 && finalSubModelData.GvDtlHeader2.length==0 && finalSubModelData.GvDtlHeader3.length==0 && finalSubModelData.GvDtlHeader4.length==0) {
-                  <td class="text-center">
-                    <button class="mt-2 btn btn-success mb-2" (click)="setFullHeadData(item)"> Select </button>
+                  <td>
+                    <button class="rpt-btn rpt-btn--sm" (click)="setFullHeadData(item)"> Select </button>
                   </td>
                 }
               </tr>
             }
           </table>
-        </div>
+        </div></section>
       }
 
       @if (finalSubModelData.GvDtlHeader.length>0) {
-        <div class="mt-0 pt-0 set-height col-md-12 mt-3">
-          <table id="Data" class="col-md-12">
+        <section class="rpt-tc"><div class="rpt-scroll">
+          <table id="Data" class="rpt-table">
             <tr>
               <th>SL.</th>
               <th>Member No</th>
               <th>Member Name</th>
               <th>AccNo</th>
-              <th>Amount</th>
+              <th class="rpt-r">Amount</th>
             </tr>
             @for (item of finalSubModelData.GvDtlHeader; track item) {
               <tr>
-                <td class="text-center">{{item.Id}}</td>
-                <td class="text-center">{{item.MemNo}}</td>
-                <td class="text-center">{{item.MemName}}</td>
-                <td class="text-center">{{item.AccNo}}</td>
-                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td>{{item.Id}}</td>
+                <td class="rpt-mono">{{item.MemNo}}</td>
+                <td>{{item.MemName}}</td>
+                <td class="rpt-mono">{{item.AccNo}}</td>
+                <td class="rpt-num">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
               </tr>
             }
           </table>
-        </div>
+        </div></section>
       }
 
       @if (finalSubModelData.GvDtlHeader1.length>0) {
-        <div class="mt-0 pt-0 set-height col-md-12 mt-3">
-          <table id="Data" class="col-md-12">
+        <section class="rpt-tc"><div class="rpt-scroll">
+          <table id="Data" class="rpt-table">
             <tr>
               <th>SL.</th>
               <th>GLAccNo</th>
               <th>GLAccName</th>
               <th>VchNo</th>
               <th>TrnDate</th>
-              <th>Amount</th>
+              <th class="rpt-r">Amount</th>
             </tr>
             @for (item of finalSubModelData.GvDtlHeader1; track item) {
               <tr>
-                <td class="text-center">{{item.Id}}</td>
-                <td class="text-center">{{item.GLAccNo}}</td>
+                <td>{{item.Id}}</td>
+                <td class="rpt-mono">{{item.GLAccNo}}</td>
                 <td>{{item.GLAccName}}</td>
-                <td class="text-center">{{item.VchNo}}</td>
-                <td class="text-center">{{item.TrnDate}}</td>
-                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td class="rpt-mono">{{item.VchNo}}</td>
+                <td class="rpt-mono">{{item.TrnDate}}</td>
+                <td class="rpt-num">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
               </tr>
             }
           </table>
-        </div>
+        </div></section>
       }
 
       @if (finalSubModelData.GvDtlHeader2.length>0) {
-        <div class="mt-0 pt-0 set-height col-md-12 mt-3">
-          <table id="Data" class="col-md-12">
+        <section class="rpt-tc"><div class="rpt-scroll">
+          <table id="Data" class="rpt-table">
             <tr>
               <th>SL.</th>
               <th>Member No</th>
               <th>Member Name</th>
               <th>AccNo</th>
-              <th>Dr.Amount</th>
-              <th>Cr.Amount</th>
+              <th class="rpt-r">Dr.Amount</th>
+              <th class="rpt-r">Cr.Amount</th>
             </tr>
             @for (item of finalSubModelData.GvDtlHeader2; track item) {
               <tr>
-                <td class="text-center">{{item.Id}}</td>
-                <td class="text-center">{{item.MemNo}}</td>
-                <td class="text-center">{{item.MemName}}</td>
-                <td class="text-center">{{item.AccNo}}</td>
-                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
-                <td class="text-center">{{item.Amount1.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td>{{item.Id}}</td>
+                <td class="rpt-mono">{{item.MemNo}}</td>
+                <td>{{item.MemName}}</td>
+                <td class="rpt-mono">{{item.AccNo}}</td>
+                <td class="rpt-num">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td class="rpt-num">{{item.Amount1.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
               </tr>
             }
           </table>
-        </div>
+        </div></section>
       }
 
       @if (finalSubModelData.GvDtlHeader3.length>0) {
-        <div class="mt-0 pt-0 set-height col-md-12 mt-3">
-          <table id="Data" class="col-md-12">
+        <section class="rpt-tc"><div class="rpt-scroll">
+          <table id="Data" class="rpt-table">
             <tr>
               <th>SL.</th>
               <th>Member No</th>
               <th>Member Name</th>
               <th>AccNo</th>
-              <th>Amount</th>
+              <th class="rpt-r">Amount</th>
             </tr>
             @for (item of finalSubModelData.GvDtlHeader3; track item) {
               <tr>
-                <td class="text-center">{{item.Id}}</td>
-                <td class="text-center">{{item.MemNo}}</td>
-                <td class="text-center">{{item.MemName}}</td>
-                <td class="text-center">{{item.AccNo}}</td>
-                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td>{{item.Id}}</td>
+                <td class="rpt-mono">{{item.MemNo}}</td>
+                <td>{{item.MemName}}</td>
+                <td class="rpt-mono">{{item.AccNo}}</td>
+                <td class="rpt-num">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
               </tr>
             }
           </table>
-        </div>
+        </div></section>
       }
 
       @if (finalSubModelData.GvDtlHeader4.length>0) {
-        <div class="mt-0 pt-0 set-height col-md-12 mt-3">
-          <table id="Data" class="col-md-12">
+        <section class="rpt-tc"><div class="rpt-scroll">
+          <table id="Data" class="rpt-table">
             <tr>
               <th>SL.</th>
               <th>Member No</th>
               <th>Member Name</th>
               <th>AccNo</th>
               <th>Last Trn. Date</th>
-              <th>No. of Due</th>
-              <th>Amount</th>
+              <th class="rpt-r">No. of Due</th>
+              <th class="rpt-r">Amount</th>
             </tr>
             @for (item of finalSubModelData.GvDtlHeader4; track item) {
               <tr>
-                <td class="text-center">{{item.Id}}</td>
-                <td class="text-center">{{item.MemNo}}</td>
-                <td class="text-center">{{item.MemName}}</td>
-                <td class="text-center">{{item.AccNo}}</td>
-                <td class="text-center">{{item.TrnDate}}</td>
-                <td class="text-center">{{item.DueNos}}</td>
-                <td class="text-center">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
+                <td>{{item.Id}}</td>
+                <td class="rpt-mono">{{item.MemNo}}</td>
+                <td>{{item.MemName}}</td>
+                <td class="rpt-mono">{{item.AccNo}}</td>
+                <td class="rpt-mono">{{item.TrnDate}}</td>
+                <td class="rpt-num">{{item.DueNos}}</td>
+                <td class="rpt-num">{{item.Amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}}</td>
               </tr>
             }
           </table>
-        </div>
+        </div></section>
       }
 
-    </div>
-
-  </form>
+    </form>
+  </div>
 </app-accounting-wrapper>

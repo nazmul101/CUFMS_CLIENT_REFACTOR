@@ -37,7 +37,7 @@ import { LoanRecoveryReportService } from 'src/app/services/loan-recovery-report
 @Component({
     selector: 'app-deposit-defaulter-report',
     templateUrl: './deposit-defaulter-report.component.html',
-    styleUrls: ['./deposit-defaulter-report.component.css'],
+    styleUrls: ['./deposit-defaulter-report.component.css', '../_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

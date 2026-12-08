@@ -1,168 +1,162 @@
 <app-main-wrapper [module]="module">
-  <form
-    [formGroup]="StandardAccountIntReportForm"
-    class="mx-auto border col-md-10 pb-2"
-    >
-    <p class="bg-dark title">Standard Account - Interest Calculation</p>
-
-    <div class="form-group row">
-      <div class="col-md-1 col-form-label"></div>
-      <label class="col-md-3 col-form-label">Branch</label>
-      <div class="col-md-2">
-        <input
-          type="text"
-          class="form-control"
-          id="BranchNameInput"
-          formControlName="BranchNameInput"
-          name="BranchNameInput"
-          (focusout)="BranchInput()"
-          />
-        </div>
-        <div class="col-md-4">
-          <select
-            class="form-control pt-0"
-            formControlName="BranchDdl"
-            (change)="onChangeBranch($event)"
-            >
-            <option value="0">-Select-</option>
-            @for (item of pageLoadModel.AllBranchDropdown; track item) {
-              <option
-                [value]="item.Id"
-                >
-                {{ item.Description }}
-              </option>
-            }
-          </select>
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--screen"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Closing Reports › Standerd Account Int Report</div>
+          <h1 class="rpt-title">Standard Account - Interest Calculation</h1>
         </div>
       </div>
+    </div>
 
-      <div class="form-group row">
-        <div class="col-md-1 col-form-label"></div>
-        <label class="col-md-3 col-form-label">Account Type</label>
-        <div class="col-md-2">
-          <input
-            type="text"
-            class="form-control"
-            id="AccNameInput"
-            formControlName="AccNameInput"
-            name="AccNameInput"
-            (change)="AccInput()"
-            />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="StandardAccountIntReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">View / Print open the report · the lists below show the calculation</small>
           </div>
-          <div class="col-md-4">
-            <select
-              class="form-control pt-0"
-              formControlName="AccountDdl"
-              (change)="onChangeAccType($event)"
-              >
-              <option value="0">-Select-</option>
-              @for (item of pageLoadModel.AllAccountDropdown; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group row">
-          <div class="col-md-1 col-form-label"></div>
-          <label class="col-md-3 col-form-label">Period</label>
-          <div class="col-md-6">
-            <input
-              type="text"
-              class="form-control"
-              id="PeriodInput"
-              formControlName="PeriodInput"
-              name="PeriodInput"
-              />
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s8">
+                <label>Branch</label>
+                <div class="rpt-cl">
+                  <input
+                    #svBranchCode
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="BranchNameInput"
+                    formControlName="BranchNameInput"
+                    name="BranchNameInput"
+                    (focusout)="BranchInput()"
+                  />
+                  <select #svBranch class="rpt-in" formControlName="BranchDdl" (change)="onChangeBranch($event)">
+                    <option value="0">-Select-</option>
+                    @for (item of pageLoadModel.AllBranchDropdown; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <div class="rpt-f rpt-s8 rpt-row">
+                <label>Account Type</label>
+                <div class="rpt-cl">
+                  <input
+                    #svAccCode
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="AccNameInput"
+                    formControlName="AccNameInput"
+                    name="AccNameInput"
+                    (change)="AccInput()"
+                  />
+                  <select #svAcc class="rpt-in" formControlName="AccountDdl" (change)="onChangeAccType($event)">
+                    <option value="0">-Select-</option>
+                    @for (item of pageLoadModel.AllAccountDropdown; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <div class="rpt-f rpt-s4 rpt-row">
+                <label>Period</label>
+                <input #svPeriod type="text" class="rpt-in rpt-mono" id="PeriodInput" formControlName="PeriodInput" name="PeriodInput" />
+              </div>
             </div>
           </div>
 
-          <div class="buttons">
-            <button
-              type="button"
-              class="btn btn-info"
-              id="btn1"
-              (click)="getReportToken2('CRV')"
-              >
-              View - Summary
-            </button>
-            <button
-              type="button"
-              class="btn btn-success"
-              id="btn1"
-              (click)="getReportToken2('PDF')"
-              >
-              Print - Summary
-            </button>
-            <button
-              type="button"
-              class="btn btn-info ml-2"
-              id="btn2"
-              (click)="getReportToken('CRV')"
-              >
-              View - Detail
-            </button>
-            <button
-              type="button"
-              class="btn btn-success ml-2"
-              id="btn2"
-              (click)="getReportToken('PDF')"
-              >
-              Print - Detail
-            </button>
+          <div class="rpt-actions">
+            <span class="rpt-hint">View / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-btns">
+              <div class="rpt-bgp">
+                <button type="button" class="rpt-btn" id="btn1" (click)="getReportToken2('CRV')">View - Summary</button>
+                <button type="button" class="rpt-btn rpt-btn--primary" id="btn1" (click)="getReportToken2('PDF')">Print - Summary</button>
+              </div>
+              <div class="rpt-bgp">
+                <button type="button" class="rpt-btn" id="btn2" (click)="getReportToken('CRV')">View - Detail</button>
+                <button type="button" class="rpt-btn rpt-btn--primary" id="btn2" (click)="getReportToken('PDF')">Print - Detail</button>
+              </div>
+            </div>
           </div>
         </form>
+      </div>
 
-        <!-- Grid Table 1 region start    -->
-
-        <div class="mx-auto mt-1 mt-5 col-md-10">
-          <p class="bg-dark title">Calculation Status</p>
-          @if (Grid1DataList.length != 0 && showGrid1) {
-            <table id="Data">
-              <tr>
-                <th>BranchNo</th>
-                <th>CalStatus</th>
-                <th>Date</th>
-                <th>IntPostFlag</th>
-              </tr>
-              @for (item of Grid1DataList; track item) {
-                <tr>
-                  <td class="text-center">{{ item.BranchNo }}</td>
-                  <td class="text-center">{{ item.CalStatus }}</td>
-                  <td class="text-center">{{ item.Date }}</td>
-                  <td class="text-center">{{ item.IntPostFlag }}</td>
-                </tr>
-              }
-            </table>
-          }
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Standard Account - Interest Calculation</b>
+          <div class="rpt-sum__per">{{ svPeriod.value || '—' }}</div>
+          <div class="rpt-sum__per2">Period</div>
         </div>
-        <!-- Grid Table 1 region end-->
-
-        <!-- Grid Table 2 region start    -->
-        <div class="mx-auto mt-1 mt-5 col-md-10">
-          <p class="bg-dark title">List of Account Without Target Account</p>
-          @if (Grid2DataList.length != 0 && showGrid2) {
-            <table id="Data">
-              <tr>
-                <th>BranchNo</th>
-                <th>MemType</th>
-                <th>MemNo</th>
-                <th>AccNo</th>
-              </tr>
-              @for (item of Grid2DataList; track item) {
-                <tr>
-                  <td class="text-center">{{ item.BranchNo }}</td>
-                  <td class="text-center">{{ item.MemType }}</td>
-                  <td class="text-center">{{ item.MemNo }}</td>
-                  <td class="text-center">{{ item.AccNo }}</td>
-                </tr>
-              }
-            </table>
-          }
+        <div class="rpt-sum__r">
+          <span>Branch</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ svBranchCode.value }} · {{ svBranch.selectedOptions[0]?.text }}</span></b>
         </div>
-        <!-- Grid Table 2 region end-->
-      </app-main-wrapper>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ svAccCode.value }} · {{ svAcc.selectedOptions[0]?.text }}</span></b>
+        </div>
+        @if (showGrid2) {
+          <div class="rpt-sum__r">
+            <span>Without Target Account</span>
+            <b><span class="rpt-pl" [class.rpt-pl--r]="Grid2DataList.length">{{ Grid2DataList.length }} accounts</span></b>
+          </div>
+        }
+        <div class="rpt-sum__f">Change a box on the left and this list follows it.</div>
+      </aside>
+    </div>
+
+    <!-- Grid Table 1 region start    -->
+    <section class="rpt-tc">
+      <div class="rpt-tc__head"><b>Calculation Status</b></div>
+      @if (Grid1DataList.length != 0 && showGrid1) {
+        <div class="rpt-scroll">
+          <table id="Data" class="rpt-table">
+            <tr>
+              <th>BranchNo</th>
+              <th>CalStatus</th>
+              <th>Date</th>
+              <th>IntPostFlag</th>
+            </tr>
+            @for (item of Grid1DataList; track item) {
+              <tr>
+                <td class="rpt-mono">{{ item.BranchNo }}</td>
+                <td>{{ item.CalStatus }}</td>
+                <td class="rpt-mono">{{ item.Date }}</td>
+                <td>{{ item.IntPostFlag }}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      }
+    </section>
+    <!-- Grid Table 1 region end-->
+
+    <!-- Grid Table 2 region start    -->
+    <section class="rpt-tc">
+      <div class="rpt-tc__head"><b>List of Account Without Target Account</b></div>
+      @if (Grid2DataList.length != 0 && showGrid2) {
+        <div class="rpt-scroll">
+          <table id="Data" class="rpt-table">
+            <tr>
+              <th>BranchNo</th>
+              <th>MemType</th>
+              <th>MemNo</th>
+              <th>AccNo</th>
+            </tr>
+            @for (item of Grid2DataList; track item) {
+              <tr>
+                <td class="rpt-mono">{{ item.BranchNo }}</td>
+                <td>{{ item.MemType }}</td>
+                <td class="rpt-mono">{{ item.MemNo }}</td>
+                <td class="rpt-mono">{{ item.AccNo }}</td>
+              </tr>
+            }
+          </table>
+        </div>
+      }
+    </section>
+    <!-- Grid Table 2 region end-->
+  </div>
+</app-main-wrapper>

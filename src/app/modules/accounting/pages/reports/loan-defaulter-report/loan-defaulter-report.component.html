@@ -1,340 +1,323 @@
 <app-accounting-wrapper>
-  <form [formGroup]="LoanDefaultForm" class="mx-auto border col-md-9">
-    <p class="bg-dark title">Loan Defaulter Report</p>
-
-    <div class="form-group row">
-      <div class="col-md-1 col-form-label"></div>
-      <label class="col-md-3 col-form-label">Account Type<span class="text-danger"> *</span></label>
-      <div class="col-md-2">
-        <input
-          type="text"
-          class="form-control"
-          id="AccNameInput"
-          formControlName="AccNameInput"
-          name="AccNameInput"
-          (focusout)="AccInput()"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--screen"></span>
+        <div>
+          <div class="rpt-crumb">CS Reports › Loan A/cs Reports › Loan Defaulter Report</div>
+          <h1 class="rpt-title">Loan Defaulter Report</h1>
         </div>
-        <div class="col-md-4">
-          <select
-            class="form-control pt-0"
-            formControlName="AccountDdl"
-            (change)="AccDDLChange()"
-            >
-            <option value="0">-Select-</option>
-            @for (item of pageLoadModel.AllAccountDropdown; track item) {
-              <option
-                [value]="item.Id"
-                >
-                {{ item.Description }}
-              </option>
-            }
-          </select>
-        </div>
-        <label class="col-md-2 col-form-label">{{
-          AccDsc.AccTypeModeDesc
-        }}</label>
       </div>
+    </div>
 
-      <div class="form-group row">
-        <div class="col-md-1 col-form-label">
-          <input
-            class="form-check-input ml-1 checkbox"
-            style="margin: 0.8rem"
-            type="checkbox"
-            id="CollectorChb"
-            value="0"
-            formControlName="CollectorChb"
-            (change)="CollectorChbChange()"
-            [(ngModel)]="chbIsCollectorTypeStatus"
-            />
+    <div class="rpt-cols">
+      <!-- the list stays inside the form, as before (its Details buttons are form buttons) -->
+      <form [formGroup]="LoanDefaultForm" class="rpt-stack">
+        <div class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Generate, then View shows the list below · Preview / Print open the report</small>
           </div>
-          <label class="col-md-3 col-form-label" for="CollectorChb" >All Collector Code </label>
-          <div class="col-md-2">
-            <input
-              type="text"
-              class="form-control"
-              id="CollectorCodeInput"
-              formControlName="CollectorCodeInput"
-              name="CollectorCodeInput"
-              (focusout)="CollectorCodeChange()"
-              [attr.disabled]="LoanDefaultForm.value.CollectorChb ? '' : null"
-              />
-            </div>
-            <div class="col-md-4">
-              <select
-                class="form-control pt-0"
-                formControlName="CollectorCodeDdl"
-                (change)="CollectorCodeDDLChange()"
-                >
-                <option value="0">-Select-</option>
-                @for (item of pageLoadModel.AllCollectorDropdown; track item) {
-                  <option
-                    [value]="item.Id"
-                    >
-                    {{ item.Description }}
-                  </option>
-                }
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group row">
-            <div class="col-md-1 col-form-label">
-              <input
-                class="form-check-input ml-1 checkbox"
-                style="margin: 0.8rem"
-                type="checkbox"
-                id="GroupChb"
-                value="0"
-                formControlName="GroupChb"
-                (change)="GroupDDlChb()"
-                [(ngModel)]="chbIsGroupTypeStatus"
-                />
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s8">
+                <label>Account Type<span class="text-danger"> *</span></label>
+                <div class="rpt-cl">
+                  <input
+                    #svAccCode
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="AccNameInput"
+                    formControlName="AccNameInput"
+                    name="AccNameInput"
+                    (focusout)="AccInput()"
+                  />
+                  <select #svAcc class="rpt-in" formControlName="AccountDdl" (change)="AccDDLChange()">
+                    <option value="0">-Select-</option>
+                    @for (item of pageLoadModel.AllAccountDropdown; track item) {
+                      <option [value]="item.Id">{{ item.Description }}</option>
+                    }
+                  </select>
+                </div>
               </div>
-              <label class="col-md-3 col-form-label" for="GroupChb" >All Group No.</label>
-              <div class="col-md-2">
+              <div class="rpt-s4 rpt-ck">
+                <label class="rpt-label">{{ AccDsc.AccTypeModeDesc }}</label>
+              </div>
+            </div>
+
+            <div class="rpt-fl rpt-fl--1">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    type="checkbox"
+                    id="CollectorChb"
+                    value="0"
+                    formControlName="CollectorChb"
+                    (change)="CollectorChbChange()"
+                    [(ngModel)]="chbIsCollectorTypeStatus"
+                  />
+                  <label for="CollectorChb">All Collector Code </label>
+                </div>
                 <input
+                  #svCollectorCode
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="CollectorCodeInput"
+                  formControlName="CollectorCodeInput"
+                  name="CollectorCodeInput"
+                  (focusout)="CollectorCodeChange()"
+                  [attr.disabled]="LoanDefaultForm.value.CollectorChb ? '' : null"
+                />
+                <select #svCollector class="rpt-in" formControlName="CollectorCodeDdl" (change)="CollectorCodeDDLChange()">
+                  <option value="0">-Select-</option>
+                  @for (item of pageLoadModel.AllCollectorDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+              <div class="rpt-fr">
+                <div class="rpt-ck">
+                  <input
+                    type="checkbox"
+                    id="GroupChb"
+                    value="0"
+                    formControlName="GroupChb"
+                    (change)="GroupDDlChb()"
+                    [(ngModel)]="chbIsGroupTypeStatus"
+                  />
+                  <label for="GroupChb">All Group No.</label>
+                </div>
+                <input
+                  #svGroupCode
                   appOnlyNumber
                   type="text"
-                  class="form-control"
+                  class="rpt-in rpt-mono"
                   id="GroupTypeInput"
                   formControlName="GroupNameInput"
                   name="GroupNameInput"
                   (focusout)="GroupInputChange()"
                   [attr.disabled]="LoanDefaultForm.value.GroupChb ? '' : null"
-                  />
-                </div>
-                <div class="col-md-4">
-                  <select
-                    class="form-control pt-0"
-                    formControlName="AllGroupDdl"
-                    (change)="GroupDDLOptChange()"
-                    >
-                    <option value="0">-Select-</option>
-                    @for (item of pageLoadModel.AllGroupDropdown; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
-                </div>
+                />
+                <select #svGroup class="rpt-in" formControlName="AllGroupDdl" (change)="GroupDDLOptChange()">
+                  <option value="0">-Select-</option>
+                  @for (item of pageLoadModel.AllGroupDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
               </div>
-
-              <div class="form-group row">
-                <div class="col-md-1 col-form-label">
+              <div class="rpt-fr">
+                <div class="rpt-ck">
                   <input
-                    class="form-check-input ml-1 checkbox"
-                    style="margin: 0.8rem"
                     type="checkbox"
                     id="AllMemberNoChb"
                     value="0"
                     [(ngModel)]="chbIsMemberTypeStatus"
                     formControlName="AllMemberNoChb"
-                    />
-                  </div>
-                  <label class="col-md-3 col-form-label" for="AllMemberNoChb" >All Member No.</label>
-                  <div class="col-md-2">
+                  />
+                  <label for="AllMemberNoChb">All Member No.</label>
+                </div>
+                <input
+                  #svMemNo
+                  appOnlyNumber
+                  type="text"
+                  class="rpt-in rpt-mono"
+                  id="MemberNoInput"
+                  formControlName="MemberNoInput"
+                  name="MemberNoInput"
+                  (focusout)="MemNumberInput()"
+                  [attr.disabled]="LoanDefaultForm.value.AllMemberNoChb ? '' : null"
+                />
+                <label class="rpt-label">{{ MemName.MemName }}</label>
+              </div>
+            </div>
+
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>Month Of </label>
+                <select #svMonth class="rpt-in" formControlName="AllMonthDdl">
+                  <option value="0">-Select-</option>
+                  @for (item of pageLoadModel.AllMonthDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+              <div class="rpt-f rpt-s3">
+                <select #svYear class="rpt-in" formControlName="AllYearDdl">
+                  <option value="0">-Select-</option>
+                  @for (item of pageLoadModel.AllYearDropdown; track item) {
+                    <option [value]="item.Id">{{ item.Description }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="rpt-ck">
+              <input
+                type="checkbox"
+                id="SurityMemberChb"
+                value="0"
+                [(ngModel)]="chbIsSurityMemberTypeStatus"
+                formControlName="SurityMemberChb"
+              />
+              <label for="SurityMemberChb">With Surety Member's</label>
+            </div>
+
+            <div class="rpt-rg">
+              <span class="rpt-rg__t">Period</span>
+              <div class="rpt-inline">
+                <div class="rpt-seg rpt-seg--inline">
+                  <div class="rpt-seg__o">
                     <input
-                      appOnlyNumber
-                      type="text"
-                      class="form-control"
-                      id="MemberNoInput"
-                      formControlName="MemberNoInput"
-                      name="MemberNoInput"
-                      (focusout)="MemNumberInput()"
-                      [attr.disabled]="LoanDefaultForm.value.AllMemberNoChb ? '' : null"
-                      />
-                    </div>
-                    <label class="col-md-3 col-form-label">{{ MemName.MemName }}</label>
+                      checked
+                      type="radio"
+                      value="0"
+                      name="LoanInfoRb"
+                      id="LoanInfoRb0"
+                      formControlName="LoanInfoRb"
+                      (ngModelChange)="RadioButtonChange($event)"
+                      [attr.disabled]="LoanDefaultForm.value.SurityMemberChb ? '' : null"
+                    />
+                    <label for="LoanInfoRb0">Input Defaulter No. of Period </label>
                   </div>
-
-                  <div class="form-group row">
-                    <div class="col-md-1"></div>
-                    <label class="col-md-3 col-form-label">Month Of </label>
-
-                    <div class="col-md-3">
-                      <select class="form-control pt-0" formControlName="AllMonthDdl">
-                        <option value="0">-Select-</option>
-                        @for (item of pageLoadModel.AllMonthDropdown; track item) {
-                          <option
-                            [value]="item.Id"
-                            >
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-
-                    <div class="col-md-3">
-                      <select class="form-control pt-0" formControlName="AllYearDdl">
-                        <option value="0">-Select-</option>
-                        @for (item of pageLoadModel.AllYearDropdown; track item) {
-                          <option
-                            [value]="item.Id"
-                            >
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
+                </div>
+                @if (fromFieldHide) {
+                  <input
+                    type="text"
+                    class="rpt-in rpt-num rpt-in--xs"
+                    id="DefaulterInputFrom"
+                    formControlName="DefaulterInputFrom"
+                    name="DefaulterInputFrom"
+                  />
+                }
+                @if (fromFieldHide) {
+                  <label>To </label>
+                }
+                @if (fromFieldHide) {
+                  <input
+                    type="text"
+                    class="rpt-in rpt-num rpt-in--xs"
+                    id="DefaulterInputTo"
+                    formControlName="DefaulterInputTo"
+                    name="DefaulterInputTo"
+                  />
+                }
+                <div class="rpt-seg rpt-seg--inline">
+                  <div class="rpt-seg__o">
+                    <input
+                      checked
+                      type="radio"
+                      value="1"
+                      name="LoanInfoRb"
+                      id="LoanInfoRb1"
+                      formControlName="LoanInfoRb"
+                      (ngModelChange)="RadioButtonChange($event)"
+                    />
+                    <label for="LoanInfoRb1">All Period </label>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-                  <div class="form-group row">
-                    <div class="col-md-1 col-form-label">
-                      <input
-                        class="form-check-input ml-1 checkbox"
-                        style="margin: 0.8rem"
-                        type="checkbox"
-                        id="SurityMemberChb"
-                        value="0"
-                        [(ngModel)]="chbIsSurityMemberTypeStatus"
-                        formControlName="SurityMemberChb"
-                        />
-                      </div>
-                      <label class="col-md-3 col-form-label" for="SurityMemberChb" >With Surety Member's</label>
-                    </div>
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-btns">
+              <button type="button" class="rpt-btn rpt-btn--view" id="btn4" (click)="GenerateReport()">Generate</button>
+              <button type="button" class="rpt-btn rpt-btn--view" id="btn1" (click)="ViewTableData()">View</button>
+              <!-- <button type="button" class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
+              Print
+              </button> -->
+              <div class="rpt-bgp">
+                <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+                <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-                    <div class="form-group row">
-                      <div class="col-md-1">
-                        <input
-                          checked
-                          type="radio"
-                          value="0"
-                          name="LoanInfoRb"
-                          id="LoanInfoRb0"
-                          formControlName="LoanInfoRb"
-                          (ngModelChange)="RadioButtonChange($event)"
-                          [attr.disabled]="LoanDefaultForm.value.SurityMemberChb ? '' : null"
-                          />
-                        </div>
+        <!-- *ngIf="checked"
+        *ngIf="ViewDataList.length != 0" -->
+        @if (checked) {
+          <section class="rpt-tc">
+            <div class="rpt-tc__head">
+              <b>Defaulters</b><small>after View · same columns as today</small>
+            </div>
+            <div class="rpt-scroll">
+              <table id="Data" class="rpt-table">
+                <tr>
+                  <th>Action</th>
+                  <th>Member</th>
+                  <th>AccNo</th>
+                  <th>Name</th>
+                  <th class="rpt-r">Due No.</th>
+                  <th class="rpt-r">Due Princ.Amt.</th>
+                  <th class="rpt-r">Due Int.Amt.</th>
+                  <th class="rpt-r">Sanc.Amt.</th>
+                  <th class="rpt-r">Int.Rate</th>
+                  <th class="rpt-r">No.Instl.</th>
+                  <th class="rpt-r">Outs.Bal.</th>
+                </tr>
+                @for (item of ViewDataList; track item; let i = $index) {
+                  <tr>
+                    <td>
+                      <button class="rpt-btn rpt-btn--sm">Details</button>
+                    </td>
+                    <td class="rpt-mono">{{ item.MemNo }}</td>
+                    <td class="rpt-mono">{{ item.AccNo }}</td>
+                    <td>{{ item.MemName }}</td>
+                    <td class="rpt-num rpt-bad">{{ item.DueNoInstl }}</td>
+                    <td class="rpt-num">{{ item.DuePrincAmt }}</td>
+                    <td class="rpt-num">{{ item.DueIntAmt }}</td>
+                    <td class="rpt-num">{{ item.AccLoanSancAmt }}</td>
+                    <td class="rpt-num">{{ item.AccIntRate }}</td>
+                    <td class="rpt-num">{{ item.AccNoInstl }}</td>
+                    <td class="rpt-num">{{ item.AccBalance }}</td>
+                  </tr>
+                }
+              </table>
+            </div>
+          </section>
+        }
+      </form>
 
-                        <label class="col-md-3 col-form-label" for="LoanInfoRb0"
-                          >Input Defaulter No. of Period
-                        </label>
-                        @if (fromFieldHide) {
-                          <div class="col-md-2">
-                            <input
-                              type="text"
-                              class="form-control"
-                              id="DefaulterInputFrom"
-                              formControlName="DefaulterInputFrom"
-                              name="DefaulterInputFrom"
-                              />
-                            </div>
-                          }
-                          @if (fromFieldHide) {
-                            <label class="col-md-2 col-form-label">To </label>
-                          }
-                          @if (fromFieldHide) {
-                            <div class="col-md-2">
-                              <input
-                                type="text"
-                                class="form-control"
-                                id="DefaulterInputTo"
-                                formControlName="DefaulterInputTo"
-                                name="DefaulterInputTo"
-                                />
-                              </div>
-                            }
-                          </div>
-                          <div class="form-group row">
-                            <div class="col-md-1">
-                              <input
-                                checked
-                                type="radio"
-                                value="1"
-                                name="LoanInfoRb"
-                                id="LoanInfoRb1"
-                                formControlName="LoanInfoRb"
-                                (ngModelChange)="RadioButtonChange($event)"
-                                />
-                              </div>
-
-                              <label class="col-md-3 col-form-label" for="LoanInfoRb1" >All Period </label>
-                            </div>
-
-                            <div class="buttons mb-2">
-                              <button type="button" class="btn btn-info ml-2" id="btn4" (click)="GenerateReport()">
-                                Generate
-                              </button>
-                              <button type="button" class="btn btn-primary" id="btn1" (click)="ViewTableData()">
-                                View
-                              </button>
-                              <!-- <button type="button" class="btn btn-success ml-2" id="btn2" (click)="getReportToken()">
-                              Print
-                            </button> -->
-                            <button type="button" class="btn btn-info ml-2" (click)="getReportToken('CRV')">
-                              Preview
-                            </button>
-                            <button type="button" class="btn btn-success ml-2" (click)="getReportToken('PDF')">
-                              Print
-                            </button>
-
-                          </div>
-
-                          <!-- *ngIf="checked"
-                          *ngIf="ViewDataList.length != 0" -->
-
-                          @if (checked) {
-                            <span>
-                              <div class="mx-auto mt-1 col-md-12 set-height">
-                                <table id="Data">
-                                  <tr>
-                                    <th>Action</th>
-                                    <th>Member</th>
-                                    <th>AccNo</th>
-                                    <th>Name</th>
-                                    <th>Due No.</th>
-                                    <th>Due Princ.Amt.</th>
-                                    <th>Due Int.Amt.</th>
-                                    <th>Sanc.Amt.</th>
-                                    <th>Int.Rate</th>
-                                    <th>No.Instl.</th>
-                                    <th>Outs.Bal.</th>
-                                  </tr>
-                                  @for (item of ViewDataList; track item; let i = $index) {
-                                    <tr>
-                                      <td class="text-center">
-                                        <button class="btn btn-success ml-2">Details</button>
-                                      </td>
-                                      <td>
-                                        {{ item.MemNo }}
-                                      </td>
-                                      <td>
-                                        {{ item.AccNo }}
-                                      </td>
-                                      <td>
-                                        {{ item.MemName }}
-                                      </td>
-                                      <td>
-                                        {{ item.DueNoInstl }}
-                                      </td>
-                                      <td>
-                                        {{ item.DuePrincAmt }}
-                                      </td>
-                                      <td>
-                                        {{ item.DueIntAmt }}
-                                      </td>
-                                      <td>
-                                        {{ item.AccLoanSancAmt }}
-                                      </td>
-                                      <td>
-                                        {{ item.AccIntRate }}
-                                      </td>
-                                      <td>
-                                        {{ item.AccNoInstl }}
-                                      </td>
-                                      <td>
-                                        {{ item.AccBalance }}
-                                      </td>
-                                    </tr>
-                                  }
-                                </table>
-                              </div>
-                            </span>
-                          }
-                        </form>
-                      </app-accounting-wrapper>
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Loan Defaulter Report</b>
+          <div class="rpt-sum__per">{{ svMonth.selectedOptions[0]?.text }} {{ svYear.selectedOptions[0]?.text }}</div>
+          <div class="rpt-sum__per2">
+            Month Of ·
+            {{ LoanDefaultForm.value.LoanInfoRb == '1' ? 'All Period' : 'Input Defaulter No. of Period' }}
+          </div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Account Type</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ svAccCode.value }} · {{ svAcc.selectedOptions[0]?.text }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Collector Code</span>
+          <b>@if (LoanDefaultForm.value.CollectorChb) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svCollectorCode.value }} · {{ svCollector.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Group No.</span>
+          <b>@if (LoanDefaultForm.value.GroupChb) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svGroupCode.value }} · {{ svGroup.selectedOptions[0]?.text }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Member No.</span>
+          <b>@if (LoanDefaultForm.value.AllMemberNoChb) { <span class="rpt-pl">All</span> } @else { <span class="rpt-pl rpt-pl--b">{{ svMemNo.value || '—' }}</span> }</b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>With Surety Member's</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="LoanDefaultForm.value.SurityMemberChb">{{ LoanDefaultForm.value.SurityMemberChb ? 'Yes' : 'No' }}</span></b>
+        </div>
+        @if (checked) {
+          <div class="rpt-sum__r">
+            <span>After View</span>
+            <b><span class="rpt-pl rpt-pl--r">{{ ViewDataList.length }} accounts</span></b>
+          </div>
+        }
+        <div class="rpt-sum__f">The count comes from the list View already loads; nothing extra is asked of the server.</div>
+      </aside>
+    </div>
+  </div>
+</app-accounting-wrapper>

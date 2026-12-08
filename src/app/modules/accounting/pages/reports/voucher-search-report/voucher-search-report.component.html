@@ -1,106 +1,108 @@
 <app-main-wrapper [module]="module">
-  <form [formGroup]="VoucherReportForm" class="mx-auto border col-md-7 pb-2">
-    <p class="bg-dark title">Voucher Search Report</p>
-    <div class="form-group row">
-      <div class="col-md-1">
-        <input
-          checked
-          type="radio"
-          value="0"
-          id="CustomerServiceRb0"
-          name="CustomerServiceRb"
-          formControlName="CustomerServiceRb"
-          />
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--screen"></span>
+        <div>
+          <div class="rpt-crumb">{{ module == '3' ? 'Booth' : 'CS Reports › Daily Reports' }} › Voucher Search Report</div>
+          <h1 class="rpt-title">Voucher Search Report</h1>
         </div>
+      </div>
+    </div>
 
-        <label class="col-md-3 col-form-label" for="CustomerServiceRb0"
-          >Customer Service</label
-          >
-
-          <div class="col-md-1">
-            <input
-              type="radio"
-              value="1"
-              name="CustomerServiceRb"
-              id="CustomerServiceRb1"
-              formControlName="CustomerServiceRb"
-              />
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="VoucherReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Search fills the Voucher No. list · Preview / Print open the report</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-seg rpt-seg--inline">
+              <div class="rpt-seg__o">
+                <input checked type="radio" value="0" id="CustomerServiceRb0" name="CustomerServiceRb" formControlName="CustomerServiceRb" />
+                <label for="CustomerServiceRb0">Customer Service</label>
+              </div>
+              <div class="rpt-seg__o">
+                <input type="radio" value="1" name="CustomerServiceRb" id="CustomerServiceRb1" formControlName="CustomerServiceRb" />
+                <label for="CustomerServiceRb1">General Ledger</label>
+              </div>
             </div>
 
-            <label class="col-md-3 col-form-label" for="CustomerServiceRb1"
-              >General Ledger</label
-              >
-            </div>
-
-            <div class="form-row">
-              <label class="col-md-3">Voucher date:</label>
-              <div class="form-group col-md-8 d-flex">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s4">
+                <label>Voucher date:</label>
                 <input
+                  #svVchDate
                   id="dateFormat"
                   type="text"
-                  class="form-control col-md-6"
+                  class="rpt-in"
                   bsDatepicker
                   formControlName="VoucherDate"
                   [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
                   autocomplete="off"
                   (ngModelChange)="applicationDateChange()"
-                  />
-
-                  <button
-                    type="button"
-                    class="btn btn-success ml-2"
-                    (click)="searchButtonClick()"
-                    >
-                    Search
-                  </button>
-                </div>
+                />
               </div>
+              <div class="rpt-s3">
+                <button type="button" class="rpt-btn rpt-btn--view" (click)="searchButtonClick()">Search</button>
+              </div>
+              <div class="rpt-f rpt-s4 rpt-row">
+                <label for="MemNo">Voucher No:</label>
+                <!-- <input
+                type="text"
+                formControlName="MemNo"
+                class="form-control"
+                id="MemNo"
 
-              <div class="form-row">
-                <label for="MemNo" class="col-md-3">Voucher No:</label>
-                <div class="form-group col-md-4">
-                  <!-- <input
-                  type="text"
-                  formControlName="MemNo"
-                  class="form-control"
-                  id="MemNo"
-
-                  /> -->
-                  <select class="form-control" formControlName="VoucherNo">
-                    <option value="0">-Select-</option>
-                    @for (item of voucherList; track item) {
-                      <option [value]="item.VoucherNo">
-                        {{ item.VoucherNo }}
-                      </option>
-                    }
-                  </select>
-                </div>
+                /> -->
+                <select #svVchNo class="rpt-in rpt-mono" formControlName="VoucherNo">
+                  <option value="0">-Select-</option>
+                  @for (item of voucherList; track item) {
+                    <option [value]="item.VoucherNo">
+                      {{ item.VoucherNo }}
+                    </option>
+                  }
+                </select>
+              </div>
+              <div class="rpt-s8">
                 @for (item of memInfo; track item) {
-                  <label>{{ item.MemName }}</label>
+                  <div class="rpt-who"><label>{{ item.MemName }}</label></div>
                 }
               </div>
-
-              <div class="col-md-8 mx-auto mt-2">
-                <div class="buttons">
-                  <!-- <button type="button" class="btn btn-success" (click)="printButtonClick()">
-                  Print
-                </button> -->
-
-                <button
-                  type="button"
-                  class="btn btn-info ml-2"
-                  (click)="getReportToken('CRV')"
-                  >
-                  Preview
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-success ml-2"
-                  (click)="getReportToken('PDF')"
-                  >
-                  Print
-                </button>
-              </div>
             </div>
-          </form>
-        </app-main-wrapper>
+          </div>
+
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview / Print — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <!-- <button type="button" class="btn btn-success" (click)="printButtonClick()">
+            Print
+            </button> -->
+            <div class="rpt-bgp">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken('CRV')">Preview</button>
+              <button type="button" class="rpt-btn rpt-btn--print" (click)="getReportToken('PDF')">Print</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Voucher Search Report</b>
+          <div class="rpt-sum__per">{{ svVchDate.value }}</div>
+          <div class="rpt-sum__per2">Voucher date · {{ VoucherReportForm.value.CustomerServiceRb == 1 ? 'General Ledger' : 'Customer Service' }}</div>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Voucher No</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="svVchNo.value != '0'">{{ svVchNo.selectedOptions[0]?.text }}</span></b>
+        </div>
+        <div class="rpt-sum__r">
+          <span>Vouchers found</span>
+          <b><span class="rpt-pl rpt-pl--b">{{ voucherList?.length || 0 }}</span></b>
+        </div>
+        <div class="rpt-sum__f">The count comes from the list Search already loads; nothing extra is asked of the server.</div>
+      </aside>
+    </div>
+  </div>
+</app-main-wrapper>
