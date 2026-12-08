@@ -1,0 +1,233 @@
+/*
+ * Accounting (GL) pages, new UI: General Journal Transactions, Verify Daily GL Transaction, Input Budget,
+ * Profit & Loss Appropriation Transaction, Daily Reverse GL Transactions. Loaded after ../_cs-transaction.css
+ * (ctx-*) through each component's styleUrls, so every rule is scoped to that component. Only small GL
+ * additions live here (glx-*). Styling only: the templates keep their ids, formControlNames, handlers,
+ * labels and DOM order; where a block is shown elsewhere, CSS grid placement / `order` moves it on screen.
+ */
+
+/* ---------- Title row: Accounting chip on the right ---------- */
+.glx-top-chip b {
+  font-family: var(--cu-font-num, var(--cu-font-sans));
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Search / action bar (Daily Reverse GL, P&L Appropriation) ---------- */
+.glx-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--cu-space-4);
+  flex-wrap: wrap;
+}
+.glx-bar__fields {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(16px * var(--cu-scale));
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.glx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.glx-field > label,
+.glx-field > .cu-label {
+  font-size: var(--cu-fs-label);
+  font-weight: 500;
+  color: var(--cu-muted);
+  margin: 0;
+}
+.glx-search {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.glx-search .cu-input,
+.glx-field .cu-input {
+  width: calc(240px * var(--cu-scale));
+}
+.glx-bar .cu-btn,
+.glx-acts .cu-btn {
+  min-width: calc(96px * var(--cu-scale));
+  justify-content: center;
+}
+.glx-acts {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.glx-btn-danger {
+  color: var(--cu-danger);
+  border-color: #f1c4bf;
+}
+.glx-btn-danger:hover,
+.glx-btn-danger:focus-visible {
+  background: #fdf1f0;
+}
+
+/* ---------- Result cards with a scrolling table ---------- */
+.glx-count {
+  font-size: var(--cu-fs-small);
+  color: var(--cu-muted);
+  font-weight: 400;
+}
+.glx-scroll {
+  max-height: calc(420px * var(--cu-scale));
+  overflow: auto;
+}
+.glx-scroll .ctx-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.ctx-table td.glx-desc {
+  color: var(--cu-muted);
+}
+.ctx-table td.r.glx-dr {
+  color: #0f2a44;
+}
+.ctx-table td.r.glx-cr {
+  color: #17663a;
+}
+.ctx-table .cu-btn {
+  height: calc(30px * var(--cu-scale));
+  padding: 0 14px;
+}
+
+/* ---------- Done / confirmation cards ---------- */
+.glx-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: calc(28px * var(--cu-scale));
+  text-align: center;
+}
+.glx-done__ic {
+  width: calc(44px * var(--cu-scale));
+  height: calc(44px * var(--cu-scale));
+  border-radius: 14px;
+  background: var(--cu-success-soft);
+  color: var(--cu-success);
+  display: grid;
+  place-items: center;
+  font-size: calc(20px * var(--cu-scale));
+}
+.glx-done p,
+.glx-done h2 {
+  margin: 0;
+  font-size: var(--cu-fs-body);
+  font-weight: 700;
+  color: var(--cu-text);
+}
+.glx-done h3 {
+  margin: 0;
+  font-size: var(--cu-fs-label);
+  font-weight: 400;
+  color: var(--cu-muted);
+}
+
+/* ---------- Totals strip (General Journal): DOM = buttons, caption, totals; shown caption, totals, buttons ---------- */
+.glx-cash {
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+.glx-cash > .ctx-acts {
+  order: 4;
+}
+.glx-cash__cap {
+  order: 1;
+  align-self: center;
+  font-size: var(--cu-fs-label);
+  font-weight: 600;
+  color: var(--cu-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-right: 4px;
+}
+.glx-cash > .ctx-box {
+  order: 2;
+  min-height: calc(64px * var(--cu-scale));
+}
+.glx-cash > .ctx-box .cu-input {
+  text-align: right;
+}
+.glx-cash > .ctx-box .cu-input + .cu-input {
+  margin-top: 4px;
+}
+@media (max-width: 1100px) {
+  .glx-cash {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Key / value rows (Verify modal) ---------- */
+.glx-kv {
+  display: grid;
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  gap: 6px 12px;
+  padding: 14px 18px;
+  margin: 0;
+  align-items: baseline;
+}
+.glx-kv > label {
+  margin: 0;
+}
+.glx-kv > label:nth-child(odd) {
+  color: #7a8698;
+  font-size: var(--cu-fs-label);
+  font-weight: 500;
+}
+.glx-kv > label:nth-child(even) {
+  font: 500 var(--cu-fs-body) var(--cu-font-mono);
+  color: var(--cu-text);
+}
+
+/* Bootstrap modal (opened by data-toggle as before) shown as a card */
+.glx-mdl .modal-content {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px #16253a33, 0 2px 6px #16253a1f;
+  overflow: hidden;
+  font-family: var(--cu-font-sans);
+  color: var(--cu-text);
+}
+.glx-mdl .modal-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid #eef1f5;
+  align-items: center;
+}
+.glx-mdl .modal-title {
+  font-size: calc(15px * var(--cu-scale));
+  font-weight: 700;
+  margin: 0;
+}
+.glx-mdl .modal-body {
+  padding: 0;
+}
+.glx-mdl .modal-footer {
+  padding: 12px 18px;
+  border-top: 1px solid #eef1f5;
+  background: #fafbfd;
+}
+.glx-mtot {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: flex-end;
+  padding: 12px 18px;
+  border-top: 1px solid #eef1f5;
+}
+.glx-mtot > label {
+  margin: 0;
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+}
+.glx-mtot > label + label {
+  font: 700 calc(18px * var(--cu-scale)) var(--cu-font-num, var(--cu-font-sans));
+  font-variant-numeric: tabular-nums;
+  color: var(--cu-text);
+}
