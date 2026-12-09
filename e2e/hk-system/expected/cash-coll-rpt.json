@@ -1,0 +1,77 @@
+{
+  "fields": [
+    "url: /housekeeping/others-a-c-cash-collection-report-control",
+    "label: Report Columns:",
+    "label: Columns Name :",
+    "--",
+    "select: columns disabled=false opts=-Select-|Column 1|Column 2|Column 3",
+    "input[text]: columnsName id=columnsName readonly=false disabled=false",
+    "grid checkboxes: 9 ticked 0",
+    "--",
+    "button: Save type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "th: Select",
+    "th: PayType",
+    "th: PayTypeDes",
+    "rows: 9",
+    "--",
+    "p: Cash Collection Report Control",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [
+    "GET /HouseKeeping/CashCollection/GetAll"
+  ],
+  "enter": [
+    "start: columns#select",
+    "columns#select",
+    "columns#select",
+    "columns#select",
+    "columns#select",
+    "columns#select",
+    "columns#select",
+    "columns#select",
+    "columns#select",
+    "columns#select",
+    "columns#select",
+    "-- map",
+    "columns#select -> columns#select",
+    "columnsName -> columnsName"
+  ],
+  "loaded": [
+    "label: Report Columns:",
+    "label: Columns Name :",
+    "--",
+    "select: columns disabled=false opts=-Select-|Column 1|Column 2|Column 3",
+    "input[text]: columnsName id=columnsName readonly=false disabled=false",
+    "grid checkboxes: 9 ticked 0",
+    "--",
+    "button: Save type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "th: Select",
+    "th: PayType",
+    "th: PayTypeDes",
+    "rows: 9",
+    "--",
+    "p: Cash Collection Report Control",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "columns = 1 (Column 1) disabled=false",
+    "columnsName = ",
+    "input = false",
+    "input = false",
+    "input = false",
+    "input = false",
+    "input = false",
+    "input = false",
+    "input = false",
+    "input = false",
+    "input = false"
+  ],
+  "dialogs": [],
+  "requests": [
+    "GET /HouseKeeping/CashCollection/GetExisting"
+  ]
+}

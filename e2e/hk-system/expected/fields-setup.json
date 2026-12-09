@@ -1,0 +1,78 @@
+{
+  "fields": [
+    "url: /housekeeping/fields-setup-maintenance",
+    "label: Fields Flag*:",
+    "label: Code:",
+    "label: Description*:",
+    "--",
+    "select: Flag disabled=false opts=-Select-|Account Opening Fields|Parameter Info Fields",
+    "input[text]: Code id=Code readonly=false disabled=false",
+    "select: selectedOptionCode disabled=false opts=-Select-",
+    "input[text]: Description id=Description readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Submit type=button disabled=false",
+    "button: View type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Fields Setup Maintenance",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [
+    "GET /HouseKeeping/FieldsSetupMaintenance/GetAll",
+    "GET /SystemControl/FieldSetup/GetAll"
+  ],
+  "enter": [
+    "start: Flag",
+    "Flag",
+    "Flag",
+    "Flag",
+    "Flag",
+    "Flag",
+    "Flag",
+    "Flag",
+    "Flag",
+    "Flag",
+    "Flag",
+    "-- map",
+    "Flag -> Flag",
+    "Code -> Code",
+    "selectedOptionCode -> selectedOptionCode",
+    "Description -> Description"
+  ],
+  "loaded": [
+    "label: Fields Flag*:",
+    "label: Code:",
+    "label: Description*:",
+    "--",
+    "select: Flag disabled=false opts=-Select-|Account Opening Fields|Parameter Info Fields",
+    "input[text]: Code id=Code readonly=false disabled=false",
+    "select: selectedOptionCode disabled=false opts=-Select-|Deposit Amount|Fixed Deposit Amount|Period|Withdrawal AC|Interest Calculation|Maturity Date|Maturity Amount|Interest Withdraw|Fixed Monthly Interest|Auto Renewal|Loan Amount|No Of Installment|Monthly Installment|Last Installment|Interest Rate|Contract Int|Grace Period(Month)|Loanee Ac Type|Loanee Member No|Certificate No.|Special  Instruction|Corr Account No.|Auto Trf. From Corr.A/C|Old Account No|SMS Service|Nominee",
+    "input[text]: Description id=Description readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Submit type=button disabled=false",
+    "button: View type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "th: Flag",
+    "th: Code",
+    "th: Description",
+    "rows: 64",
+    "--",
+    "p: Fields Setup Maintenance",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "Flag = 1 (Account Opening Fields) disabled=false",
+    "Code = ",
+    "selectedOptionCode = 0 (-Select-) disabled=false",
+    "Description = "
+  ],
+  "dialogs": [],
+  "requests": [
+    "GET /SystemControl/FieldSetup/GetFieldList"
+  ]
+}

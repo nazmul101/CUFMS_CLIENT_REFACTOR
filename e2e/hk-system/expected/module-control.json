@@ -1,0 +1,70 @@
+{
+  "fields": [
+    "url: /housekeeping/user-module-control",
+    "label: ID No.",
+    "--",
+    "input[text]: IDNumber id=ID Nummber readonly=false disabled=false",
+    "select: selectedOptionCode disabled=false opts=-Select-|Operator|Admin",
+    "grid checkboxes: 3 ticked 0",
+    "--",
+    "button: Save type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "th: Select",
+    "th: ModuleNo",
+    "th: ModuleName",
+    "rows: 3",
+    "--",
+    "p: System Module Control",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [
+    "GET /SystemControl/Module/GetAllModule",
+    "GET /SystemControl/UserMaintenance/GetUserList"
+  ],
+  "enter": [
+    "start: IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "-- map",
+    "IDNumber#ID Nummber -> IDNumber#ID Nummber",
+    "selectedOptionCode -> selectedOptionCode"
+  ],
+  "loaded": [
+    "label: ID No.",
+    "--",
+    "input[text]: IDNumber id=ID Nummber readonly=false disabled=false",
+    "select: selectedOptionCode disabled=false opts=-Select-|Operator|Admin",
+    "grid checkboxes: 3 ticked 2",
+    "--",
+    "button: Save type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "th: Select",
+    "th: ModuleNo",
+    "th: ModuleName",
+    "rows: 3",
+    "--",
+    "p: System Module Control",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "IDNumber = 2",
+    "selectedOptionCode = 2 (Operator) disabled=false",
+    "input = true",
+    "input = true",
+    "input = false"
+  ],
+  "dialogs": [],
+  "requests": [
+    "GET /SystemControl/Module/GetModulesByUserId"
+  ]
+}

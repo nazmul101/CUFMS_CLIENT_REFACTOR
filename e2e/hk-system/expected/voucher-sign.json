@@ -1,0 +1,80 @@
+{
+  "fields": [
+    "url: /housekeeping/voucher-signature-maintenance-control",
+    "label: Report Function :",
+    "label: Signature-1 :",
+    "label: Signature-2 :",
+    "label: Signature-3 :",
+    "label: Signature-4 :",
+    "--",
+    "select: SelectedOptionCode disabled=false opts=-Select-|Cash Book Report|Journal Transaction Vch.|Identity Card List|CS Transaction Voucher",
+    "input[text]: Signature1 id=textMessage1 readonly=false disabled=false",
+    "input[text]: Signature2 id=textMessage2 readonly=false disabled=false",
+    "input[text]: Signature3 id=textMessage3 readonly=false disabled=false",
+    "input[text]: Signature4 id=textMessage3 readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Update type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Voucher Signature Maintenance Control",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [
+    "GET /HouseKeeping/VoucherSignatureMaintenance/GetVoucherSignatureddlData"
+  ],
+  "enter": [
+    "start: SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "-- map",
+    "SelectedOptionCode -> SelectedOptionCode",
+    "Signature1#textMessage1 -> Signature1#textMessage1",
+    "Signature2#textMessage2 -> Signature2#textMessage2",
+    "Signature3#textMessage3 -> Signature3#textMessage3",
+    "Signature4#textMessage3 -> Signature4#textMessage3"
+  ],
+  "loaded": [
+    "label: Report Function :",
+    "label: Signature-1 :",
+    "label: Signature-2 :",
+    "label: Signature-3 :",
+    "label: Signature-4 :",
+    "--",
+    "select: SelectedOptionCode disabled=false opts=-Select-|Cash Book Report|Journal Transaction Vch.|Identity Card List|CS Transaction Voucher",
+    "input[text]: Signature1 id=textMessage1 readonly=false disabled=false",
+    "input[text]: Signature2 id=textMessage2 readonly=false disabled=false",
+    "input[text]: Signature3 id=textMessage3 readonly=false disabled=false",
+    "input[text]: Signature4 id=textMessage3 readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Update type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Voucher Signature Maintenance Control",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "SelectedOptionCode = 1 (Cash Book Report) disabled=false",
+    "Signature1 = ",
+    "Signature2 = ",
+    "Signature3 = ",
+    "Signature4 = "
+  ],
+  "dialogs": [],
+  "requests": [
+    "GET /HouseKeeping/VoucherSignatureMaintenance/GetVoucherSignatureData"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "fields": [
+    "url: /housekeeping/sms-massage-maintenance-control",
+    "label: Function Option *:",
+    "label: Text Message-1 :",
+    "label: Text Message-2 :",
+    "label: Text Message-3 :",
+    "--",
+    "select: SelectedOptionCode disabled=false opts=-Select-|Open New Account|Deposit Transection|Withdrawal Transaction|New Fixed Deposit|Defaulter|Benefit Transaction|Benefit Transaction",
+    "input[text]: TextMessage1 id=textMessage1 readonly=false disabled=false",
+    "input[text]: TextMessage2 id=TextMessage2 readonly=true disabled=false",
+    "input[text]: TextMessage3 id=TextMessage3 readonly=true disabled=false",
+    "input[text]: TextMessage4 id=TextMessage4 readonly=false disabled=false",
+    "input[text]: TextMessage5 id=TextMessage5 readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Update type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: SMS Massage Maintenance Control",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [
+    "GET /HouseKeeping/SmsMessageMaintenance/GetSmsddlData"
+  ],
+  "enter": [
+    "start: SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "SelectedOptionCode",
+    "-- map",
+    "SelectedOptionCode -> SelectedOptionCode",
+    "TextMessage1#textMessage1 -> TextMessage4",
+    "TextMessage4 -> TextMessage5",
+    "TextMessage5 -> TextMessage5"
+  ],
+  "loaded": [
+    "label: Function Option *:",
+    "label: Text Message-1 :",
+    "label: Text Message-2 :",
+    "label: Text Message-3 :",
+    "--",
+    "select: SelectedOptionCode disabled=false opts=-Select-|Open New Account|Deposit Transection|Withdrawal Transaction|New Fixed Deposit|Defaulter|Benefit Transaction|Benefit Transaction",
+    "input[text]: TextMessage1 id=textMessage1 readonly=false disabled=false",
+    "input[text]: TextMessage2 id=TextMessage2 readonly=true disabled=false",
+    "input[text]: TextMessage3 id=TextMessage3 readonly=true disabled=false",
+    "input[text]: TextMessage4 id=TextMessage4 readonly=false disabled=false",
+    "input[text]: TextMessage5 id=TextMessage5 readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Update type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: SMS Massage Maintenance Control",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "SelectedOptionCode = 98 (Open New Account) disabled=false",
+    "TextMessage1 = ",
+    "TextMessage2 = on 01/01/2020",
+    "TextMessage3 = 111-Tk.500",
+    "TextMessage4 = ",
+    "TextMessage5 = "
+  ],
+  "dialogs": [],
+  "requests": [
+    "GET /HouseKeeping/SmsMessageMaintenance/GetSmstextData"
+  ]
+}
