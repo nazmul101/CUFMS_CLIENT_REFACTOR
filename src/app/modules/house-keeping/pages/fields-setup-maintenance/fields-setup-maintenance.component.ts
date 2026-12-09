@@ -20,7 +20,7 @@ import { FieldsSetupMainService } from 'src/app/services/fields-setup-maintenanc
 @Component({
     selector: 'app-fields-setup-maintenance',
     templateUrl: './fields-setup-maintenance.component.html',
-    styleUrls: ['./fields-setup-maintenance.component.css'],
+    styleUrls: ['../_hk-system.css', './fields-setup-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

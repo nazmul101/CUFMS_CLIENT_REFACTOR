@@ -13,7 +13,7 @@ import { cashCollection } from '../../models/holiday-setup-model';
 @Component({
     selector: 'app-others-a-c-cash-collection-report-control',
     templateUrl: './others-a-c-cash-collection-report-control.component.html',
-    styleUrls: ['./others-a-c-cash-collection-report-control.component.css'],
+    styleUrls: ['../_hk-system.css', './others-a-c-cash-collection-report-control.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

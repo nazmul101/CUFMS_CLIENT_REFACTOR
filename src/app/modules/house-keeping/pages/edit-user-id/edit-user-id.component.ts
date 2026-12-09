@@ -8,7 +8,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-edit-user-id',
     templateUrl: './edit-user-id.component.html',
-    styleUrls: ['./edit-user-id.component.css'],
+    styleUrls: ['../_hk-system.css', './edit-user-id.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

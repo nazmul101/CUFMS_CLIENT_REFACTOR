@@ -12,7 +12,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-initialize-user-id',
     templateUrl: './initialize-user-id.component.html',
-    styleUrls: ['./initialize-user-id.component.css'],
+    styleUrls: ['../_hk-system.css', './initialize-user-id.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

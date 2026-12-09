@@ -1,42 +1,52 @@
 <app-house-keeping-wrapper>
-  <div class="col-xl-8 col-md-8 mx-auto">
-    <form [formGroup]='accountTypeForm' class="form-horizontal">
-      <p class="bg-primary text-center text-light bg-secondary title">Account Type Maintenance</p>
-      <div class="card">
-        <div class="card-body">
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, ids, labels,
+    handlers and element order as before (account type card, GL code card with its buttons, then the list).
+  -->
+  <div class="cu-page cu-ui hks">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; System Setup Maintenance &rsaquo; Account Type Maintenance</div>
+        <h1 class="cu-page-title">Account Type Maintenance</h1>
+      </div>
+    </div>
 
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">Account Type Code:</label>
-            <div class="col-md-4">
-              <input type="text" class="form-control" (change)="onGetDetails()"  formControlName="AccTypeCode" appOnlyNumber >
-              <input type="text" class="form-control" style="display:none;" formControlName="AccTypeClassDesc">
+    <div class="hks-cols hks-cols--main">
+      <form [formGroup]='accountTypeForm' class="hks-stack">
+        <div class="hks-card">
+          <div class="hks-card__head">
+            <div class="hks-ttl">
+              <span class="hks-ico" aria-hidden="true">AT</span>
+              <p class="hks-card__title">Account Type Maintenance</p>
             </div>
-            <div class="col-md-5">
-              <select class="form-control pt-0" formControlName="AccTypeCode" (change)="onGetDetails()">
-                <option value="0">-Select-</option>
-                @for (item of inputHelpData.AccountTypeList; track item) {
-                  <option [value]="item.Id">{{item.Description}}
-                  </option>
-                }
-              </select>
-            </div>
+            <span class="hks-card__sub">Type a code or pick a type to load it</span>
           </div>
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">Description:</label>
-            <div class="col-md-9">
-              <input type="text" (keydown)="onEnterAccTypeDescriptionHandler($event)"  formControlName="AccTypeDescription" id="AccTypeDescription" class="form-control">
+          <div class="hks-card__body hks-grid">
+            <div class="cu-field hks-s6">
+              <label>Account Type Code:</label>
+              <div class="cu-codelist">
+                <input type="text" class="cu-input cu-mono" (change)="onGetDetails()" formControlName="AccTypeCode" appOnlyNumber >
+                <input type="text" class="cu-input" style="display:none;" formControlName="AccTypeClassDesc">
+                <select class="cu-input cu-select" formControlName="AccTypeCode" (change)="onGetDetails()">
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.AccountTypeList; track item) {
+                    <option [value]="item.Id">{{item.Description}}
+                    </option>
+                  }
+                </select>
+              </div>
             </div>
-          </div>
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">Short Description:</label>
-            <div class="col-md-3">
-              <input type="text" (keydown)="onEnterAccTypeShortDescriptionHandler($event)" class="form-control" id="AccTypeShortDescription" formControlName="AccTypeShortDescription">
+            <div class="cu-field hks-s6">
+              <label>Description:</label>
+              <input type="text" (keydown)="onEnterAccTypeDescriptionHandler($event)" formControlName="AccTypeDescription" id="AccTypeDescription" class="cu-input">
             </div>
-          </div>
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">Account Type Class:</label>
-            <div class="col-md-3">
-              <select class="form-control pt-0" disabled formControlName="AccTypeClass">
+            <div class="cu-field hks-s3">
+              <label>Short Description:</label>
+              <input type="text" (keydown)="onEnterAccTypeShortDescriptionHandler($event)" class="cu-input" id="AccTypeShortDescription" formControlName="AccTypeShortDescription">
+            </div>
+            <div class="cu-field hks-s3">
+              <label>Account Type Class:</label>
+              <select class="cu-input cu-select" disabled formControlName="AccTypeClass">
                 <option value="0">-Select-</option>
                 @for (item of inputHelpData.AccountClassList; track item) {
                   <option [value]="item.Id">{{item.Description}}
@@ -44,9 +54,9 @@
                 }
               </select>
             </div>
-            <label class="col-md-2 col-form-label">Account Flag:</label>
-            <div class="col-md-4">
-              <select class="form-control pt-0" formControlName="AccFlag">
+            <div class="cu-field hks-s3">
+              <label>Account Flag:</label>
+              <select class="cu-input cu-select" formControlName="AccFlag">
                 <option value="0">-Select-</option>
                 @for (item of inputHelpData.AccountFlagList; track item) {
                   <option [value]="item.Id">{{item.Description}}
@@ -54,12 +64,9 @@
                 }
               </select>
             </div>
-          </div>
-
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">Account Mode:</label>
-            <div class="col-md-3">
-              <select class="form-control pt-0" formControlName="AccTypeMode">
+            <div class="cu-field hks-s3">
+              <label>Account Mode:</label>
+              <select class="cu-input cu-select" formControlName="AccTypeMode">
                 <option value="0">-Select-</option>
                 @for (item of inputHelpData.AccountModeList; track item) {
                   <option [value]="item.Id">{{item.Description}}
@@ -67,9 +74,9 @@
                 }
               </select>
             </div>
-            <label class="col-md-2 col-form-label">Corr. A/c Type:</label>
-            <div class="col-md-4">
-              <select class="form-control pt-0" formControlName="AccCorrType">
+            <div class="cu-field hks-s3">
+              <label>Corr. A/c Type:</label>
+              <select class="cu-input cu-select" formControlName="AccCorrType">
                 <option value="0">-Select-</option>
                 @for (item of inputHelpData.CorrAccountTypeList; track item) {
                   <option [value]="item.Id">{{item.Description}}
@@ -77,291 +84,240 @@
                 }
               </select>
             </div>
-          </div>
-          <div class="form-group row">
-            <label for="blankCheckbox" class="col-sm-3 col-form-label">Certificate No. :</label>
-            <div class="col-md-3">
-              <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox"
-                formControlName="AccCertNo">
-              </div>
-
-              <label for="blankCheckbox" class="col-sm-3 col-form-label">Dividend A/c :</label>
-              <div class="col-md-3">
-                <input class="form-check-input position-static  checkbox" type="checkbox" id="blankCheckbox"
-                  formControlName="AccDivident">
-                </div>
-              </div>
-
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Deposit Rounding By:</label>
-                <div class="col-md-3">
-                  <input type="text" class="form-control" id="AccDepRoundingBy" formControlName="AccDepRoundingBy">
-                </div>
-                <label class="col-md-2 col-form-label">Provision:</label>
-                <div class="col-md-4">
-                  <select class="form-control pt-0" formControlName="AccProvisionMode">
-                    @for (item of inputHelpData.ProvisionList; track item) {
-                      <option [value]="item.Id">{{item.Description}}
-                      </option>
-                    }
-                  </select>
-                </div>
-
-              </div>
-              <div class="form-group row">
-                <!-- <label class="col-md-3 col-form-label" *ngIf="detailsData.ShowWeeklyDay">Payment Mode:</label>
-                <div class="col-md-3" *ngIf="detailsData.ShowWeeklyDay">
-                  <select class="form-control pt-0" formControlName="AccWeeklyDay">
-                    <option value="0">-Select-</option>
-                    <option *ngFor="let item of inputHelpData.PaymentModeList" [value]="item.Id">{{item.Description}}
+            <div class="hks-flag hks-s3">
+              <label for="blankCheckbox">Certificate No. :</label>
+              <input type="checkbox" id="blankCheckbox" formControlName="AccCertNo">
+            </div>
+            <div class="hks-flag hks-s3">
+              <label for="blankCheckbox">Dividend A/c :</label>
+              <input type="checkbox" id="blankCheckbox" formControlName="AccDivident">
+            </div>
+            <div class="cu-field hks-s3">
+              <label>Deposit Rounding By:</label>
+              <input type="text" class="cu-input hks-money" id="AccDepRoundingBy" formControlName="AccDepRoundingBy">
+            </div>
+            <div class="cu-field hks-s3">
+              <label>Provision:</label>
+              <select class="cu-input cu-select" formControlName="AccProvisionMode">
+                @for (item of inputHelpData.ProvisionList; track item) {
+                  <option [value]="item.Id">{{item.Description}}
+                  </option>
+                }
+              </select>
+            </div>
+            <!-- <label class="col-md-3 col-form-label" *ngIf="detailsData.ShowWeeklyDay">Payment Mode:</label>
+            <div class="col-md-3" *ngIf="detailsData.ShowWeeklyDay">
+              <select class="form-control pt-0" formControlName="AccWeeklyDay">
+                <option value="0">-Select-</option>
+                <option *ngFor="let item of inputHelpData.PaymentModeList" [value]="item.Id">{{item.Description}}
+                </option>
+              </select>
+            </div> -->
+            @if (detailsData.ShowDepositMode) {
+              <div class="cu-field hks-s3">
+                <label>Payment Mode:</label>
+                <select class="cu-input cu-select" formControlName="AccDepositMode">
+                  <option value="0">-Select-</option>
+                  @for (item of inputHelpData.PaymentModeList; track item) {
+                    <option [value]="item.Id">{{item.Description}}
                     </option>
-                  </select>
-                </div> -->
-
-                @if (detailsData.ShowDepositMode) {
-                  <label class="col-md-3 col-form-label">Payment Mode:</label>
-                }
-                @if (detailsData.ShowDepositMode) {
-                  <div class="col-md-3">
-                    <select class="form-control pt-0" formControlName="AccDepositMode">
-                      <option value="0">-Select-</option>
-                      @for (item of inputHelpData.PaymentModeList; track item) {
-                        <option [value]="item.Id">{{item.Description}}
-                        </option>
-                      }
-                    </select>
-                  </div>
-                }
-
-                <label class="col-md-3 col-form-label">Expense Transaction:</label>
-                <div class="col-md-3">
-                  <select class="form-control pt-0" formControlName="AccExpenseMode">
-                    @for (item of inputHelpData.TransactionTypeList; track item) {
-                      <option [value]="item.Id">{{item.Description}}
-                      </option>
-                    }
-                  </select>
-                </div>
-              </div>
-
-
-              @if (detailsData.ShowWeeklyDay) {
-                <div  class="form-group row">
-                  <label class="col-md-3 col-form-label"></label>
-                  <div class="col-md-3" >
-                    <select class="form-control pt-0" formControlName="AccWeeklyDay">
-                      <option value="0">-Select-</option>
-                      @for (item of detailsData.WeeklyModeList; track item) {
-                        <option [value]="item.Id">{{item.Description}}
-                        </option>
-                      }
-                    </select>
-                  </div>
-                </div>
-              }
-
-              @if (detailsData.ShowFineMode) {
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Fine Mode:</label>
-                  <div class="col-md-3">
-                    <select class="form-control pt-0" formControlName="AccFineMode">
-                      @for (item of inputHelpData.FineModeList; track item) {
-                        <option [value]="item.Id">{{item.Description}}
-                        </option>
-                      }
-                    </select>
-                  </div>
-                </div>
-              }
-              <div class="form-group row">
-                <label for="blankCheckbox" class="col-sm-3 col-form-label">Member :</label>
-                <div class="col-md-3">
-                  <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox"
-                    formControlName="AccessT1">
-                  </div>
-                </div>
-                <div class="form-group row">
-                  <label for="blankCheckbox" class="col-sm-3 col-form-label">Non Member :</label>
-                  <div class="col-md-3">
-                    <input class="form-check-input position-static ml-1 checkbox" type="checkbox" id="blankCheckbox"
-                      formControlName="AccessT2">
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-              <div class="card">
-                <p class="bg-primary text-center text-light bg-secondary title">GL Code Setup Maintenance</p>
-                <div class="card-body">
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Product GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccProductGLCode,1)" formControlName="AccProductGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.ProductGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Provision GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccProvisionGLCode,2)" formControlName="AccProvisionGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.ProvisionGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Interest GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccInterestGLCode,3)" formControlName="AccInterestGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.InterestGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Excess Int. GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccExcessIntGLCode,4)" formControlName="AccExcessIntGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.ExcessIntGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Expense GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccExpenseGLCode,5)" formControlName="AccExpenseGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.ExpenseGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Loan Surety GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccSuretyGLCode,6)" formControlName="AccSuretyGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.AccSuretyGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Loan Surety Int. GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccSuretyIntGLCode,7)" formControlName="AccSuretyIntGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.AccSuretyIntGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Bonus GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccBonusGLCode,8)" formControlName="AccBonusGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.AccBonusGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Fine GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccFineGLCode,9)" formControlName="AccFineGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.AccFineGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Closing Fee GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccClosingFeeGLCode,10)" formControlName="AccClosingFeeGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.AccClosingFeeGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Service Charge GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccServiceChargeGLCode,13)" formControlName="AccServiceChargeGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.AccServiceChargeGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Process Fee GL Code :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccProcessFeeGLCode,11)" formControlName="AccProcessFeeGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.AccProcessFeeGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <label class="col-md-4 col-form-label">Auto Deposit Fee :</label>
-                    <div class="col-md-3">
-                      <input type="text" class="form-control" (change)="onGetGlDetails(accountTypeForm.value.AccDepositFeeGLCode,12)" formControlName="AccDepositFeeGLCode">
-                    </div>
-                    <div class="col-md-5">
-                      <div>{{detailsData.AccDepositFeeGLDesc}}</div>
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <div class="col-md-6"></div>
-                    <div class="col-md-7">
-                      @if (detailsData.Details.AccTypeCode>0 && hasData) {
-                        <button type="button" class="btn " (click)="onUpdate()">Update</button>
-                      }
-                      @if (detailsData.Details.AccTypeCode>0 && !hasData && inputHelpData.ShowSubmitButton==true) {
-                        <button type="button" class="btn " (click)="onSubmit()">Submit</button>
-                      }
-                      <button type="button" (click)="updateMiscellaneousAcc()" class="ml-2 btn ">MisellaneousA/c</button>
-                      <button type="button" (click)="loadAllData()" class="ml-2 btn ">View</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </form>
-            @if (dataList.length>=0) {
-              <div class="table-responsive ">
-                <table class="table table-bordered m-0">
-                  <thead>
-                    <tr>
-                      <th>A/c Type</th>
-                      <th>A/C Class</th>
-                      <th>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    @for (item of dataList; track item) {
-                      <tr>
-                        <td class="text-center">{{item.AccountTypeId}}</td>
-                        <td>{{item.ClassDescription}}</td>
-                        <td>{{item.TypeDescription}}</td>
-                      </tr>
-                    }
-                  </tbody>
-                </table>
+                  }
+                </select>
               </div>
             }
-
+            <div class="cu-field hks-s3">
+              <label>Expense Transaction:</label>
+              <select class="cu-input cu-select" formControlName="AccExpenseMode">
+                @for (item of inputHelpData.TransactionTypeList; track item) {
+                  <option [value]="item.Id">{{item.Description}}
+                  </option>
+                }
+              </select>
+            </div>
+            @if (detailsData.ShowWeeklyDay) {
+              <div class="cu-field hks-s3">
+                <label></label>
+                <select class="cu-input cu-select" formControlName="AccWeeklyDay">
+                  <option value="0">-Select-</option>
+                  @for (item of detailsData.WeeklyModeList; track item) {
+                    <option [value]="item.Id">{{item.Description}}
+                    </option>
+                  }
+                </select>
+              </div>
+            }
+            @if (detailsData.ShowFineMode) {
+              <div class="cu-field hks-s3">
+                <label>Fine Mode:</label>
+                <select class="cu-input cu-select" formControlName="AccFineMode">
+                  @for (item of inputHelpData.FineModeList; track item) {
+                    <option [value]="item.Id">{{item.Description}}
+                    </option>
+                  }
+                </select>
+              </div>
+            }
+            <div class="hks-sh">Access</div>
+            <div class="hks-flag hks-s3">
+              <label for="blankCheckbox">Member :</label>
+              <input type="checkbox" id="blankCheckbox" formControlName="AccessT1">
+            </div>
+            <div class="hks-flag hks-s3">
+              <label for="blankCheckbox">Non Member :</label>
+              <input type="checkbox" id="blankCheckbox" formControlName="AccessT2">
+            </div>
           </div>
-        </app-house-keeping-wrapper>
+        </div>
+
+        <div class="hks-card">
+          <div class="hks-card__head">
+            <div class="hks-ttl">
+              <span class="hks-ico" aria-hidden="true">GL</span>
+              <p class="hks-card__title">GL Code Setup Maintenance</p>
+            </div>
+            <span class="hks-card__sub">The GL name shows after a code is typed</span>
+          </div>
+          <div class="hks-card__body hks-grid">
+            <div class="cu-field hks-s6">
+              <label>Product GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccProductGLCode,1)" formControlName="AccProductGLCode">
+                <div class="hks-desc">{{detailsData.ProductGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Provision GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccProvisionGLCode,2)" formControlName="AccProvisionGLCode">
+                <div class="hks-desc">{{detailsData.ProvisionGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Interest GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccInterestGLCode,3)" formControlName="AccInterestGLCode">
+                <div class="hks-desc">{{detailsData.InterestGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Excess Int. GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccExcessIntGLCode,4)" formControlName="AccExcessIntGLCode">
+                <div class="hks-desc">{{detailsData.ExcessIntGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Expense GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccExpenseGLCode,5)" formControlName="AccExpenseGLCode">
+                <div class="hks-desc">{{detailsData.ExpenseGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Loan Surety GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccSuretyGLCode,6)" formControlName="AccSuretyGLCode">
+                <div class="hks-desc">{{detailsData.AccSuretyGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Loan Surety Int. GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccSuretyIntGLCode,7)" formControlName="AccSuretyIntGLCode">
+                <div class="hks-desc">{{detailsData.AccSuretyIntGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Bonus GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccBonusGLCode,8)" formControlName="AccBonusGLCode">
+                <div class="hks-desc">{{detailsData.AccBonusGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Fine GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccFineGLCode,9)" formControlName="AccFineGLCode">
+                <div class="hks-desc">{{detailsData.AccFineGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Closing Fee GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccClosingFeeGLCode,10)" formControlName="AccClosingFeeGLCode">
+                <div class="hks-desc">{{detailsData.AccClosingFeeGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Service Charge GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccServiceChargeGLCode,13)" formControlName="AccServiceChargeGLCode">
+                <div class="hks-desc">{{detailsData.AccServiceChargeGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Process Fee GL Code :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccProcessFeeGLCode,11)" formControlName="AccProcessFeeGLCode">
+                <div class="hks-desc">{{detailsData.AccProcessFeeGLDesc}}</div>
+              </div>
+            </div>
+            <div class="cu-field hks-s6">
+              <label>Auto Deposit Fee :</label>
+              <div class="hks-glpair">
+                <input type="text" class="cu-input cu-mono" (change)="onGetGlDetails(accountTypeForm.value.AccDepositFeeGLCode,12)" formControlName="AccDepositFeeGLCode">
+                <div class="hks-desc">{{detailsData.AccDepositFeeGLDesc}}</div>
+              </div>
+            </div>
+          </div>
+          <div class="hks-bar">
+            @if (detailsData.Details.AccTypeCode>0 && hasData) {
+              <button type="button" class="cu-btn cu-btn--primary" (click)="onUpdate()">Update</button>
+            }
+            @if (detailsData.Details.AccTypeCode>0 && !hasData && inputHelpData.ShowSubmitButton==true) {
+              <button type="button" class="cu-btn cu-btn--primary" (click)="onSubmit()">Submit</button>
+            }
+            <button type="button" (click)="updateMiscellaneousAcc()" class="cu-btn">MisellaneousA/c</button>
+            <button type="button" (click)="loadAllData()" class="cu-btn">View</button>
+          </div>
+        </div>
+      </form>
+      @if (dataList.length>=0) {
+        <section class="hks-card hks-sticky">
+          <div class="hks-card__head">
+            <b>Account types</b>
+            <span class="hks-count">{{ dataList.length }}</span>
+          </div>
+          <div class="hks-scroll hks-scroll--tall">
+            <table class="hks-table">
+              <thead>
+                <tr>
+                  <th class="c">A/c Type</th>
+                  <th>A/C Class</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of dataList; track item) {
+                  <tr>
+                    <td class="m c">{{item.AccountTypeId}}</td>
+                    <td class="mut">{{item.ClassDescription}}</td>
+                    <td>{{item.TypeDescription}}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          @if (dataList.length == 0) {
+            <div class="hks-empty hks-empty--inline" aria-hidden="true">
+              <div>
+                <b>Account type list</b>
+                Press View to list the account types here.
+              </div>
+            </div>
+          }
+        </section>
+      }
+    </div>
+  </div>
+</app-house-keeping-wrapper>

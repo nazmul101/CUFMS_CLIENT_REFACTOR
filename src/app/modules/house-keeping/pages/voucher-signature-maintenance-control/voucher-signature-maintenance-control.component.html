@@ -1,70 +1,74 @@
 <app-house-keeping-wrapper>
-  <form [formGroup]='SmsDdlForm' novalidate class="mx-auto border col-md-6 main-container">
-    <p class="bg-dark title">Voucher Signature Maintenance Control </p>
-    <div class="form-group row">
-      <label for="select" class="col-sm-3 col-form-label">Report Function :</label>
-      <div class="col-sm-7">
-        <!-- <select formControlName="selectedOptionCode" id="select" class="form-control pt-1" [(ngModel)]="selectedUser"
-        (change)="onChangeAccType()">
-        <option value="0">-Select-</option>
-        <option *ngFor="let item of dataList" [value]="item.Id">{{item.Description}}
-        </option>
-      </select> -->
-      <select
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, ids, labels,
+    handlers and element order as before.
+  -->
+  <div class="cu-page cu-ui hks hks--mid">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; Maintenance Control &rsaquo; Voucher Signature Maintenance Control</div>
+        <h1 class="cu-page-title">Voucher Signature Maintenance Control</h1>
+      </div>
+    </div>
 
-        class="form-control pt-0"
-        formControlName="SelectedOptionCode"
-        (change)="onChangeFunctionName()"
-        >
-        <option value="0">-Select-</option>
-        @for (item of GetInputHelpData.FunctionOptionDropDown; track item) {
-          <option
-            [value]="item.Id"
-            >
-            {{ item.Description }}
+    <form [formGroup]='SmsDdlForm' novalidate class="hks-card">
+      <div class="hks-card__head">
+        <div class="hks-ttl">
+          <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17M5 15.5c2-4 3.5-9 5.5-9 1.6 0 .4 6 2 6 1.2 0 1.8-2.5 3-2.5s1 2.5 2.5 2.5"/></svg></span>
+          <p class="hks-card__title">Voucher Signature Maintenance Control </p>
+        </div>
+        <span class="hks-card__sub">Signature captions printed on the report</span>
+      </div>
+      <div class="hks-card__body hks-grid">
+        <div class="cu-field hks-s12">
+          <label for="select">Report Function :</label>
+          <!-- <select formControlName="selectedOptionCode" id="select" class="form-control pt-1" [(ngModel)]="selectedUser"
+          (change)="onChangeAccType()">
+          <option value="0">-Select-</option>
+          <option *ngFor="let item of dataList" [value]="item.Id">{{item.Description}}
           </option>
+        </select> -->
+          <select
+            class="cu-input cu-select"
+            formControlName="SelectedOptionCode"
+            (change)="onChangeFunctionName()"
+            >
+            <option value="0">-Select-</option>
+            @for (item of GetInputHelpData.FunctionOptionDropDown; track item) {
+              <option
+                [value]="item.Id"
+                >
+                {{ item.Description }}
+              </option>
+            }
+          </select>
+        </div>
+        <div class="hks-sh">Signatures</div>
+        <div class="cu-field hks-s6">
+          <label for="lblMsg1">Signature-1 :</label>
+          <input type="text" class="cu-input" id="textMessage1" formControlName="Signature1" >
+        </div>
+        <div class="cu-field hks-s6">
+          <label for="lblMsg4">Signature-2 :</label>
+          <input type="text" class="cu-input" id="textMessage2" formControlName="Signature2">
+        </div>
+        @if (text3Status) {
+          <div class="cu-field hks-s6">
+            <label for="lblMsg5">Signature-3 :</label>
+            <input type="text" class="cu-input" id="textMessage3" formControlName="Signature3">
+          </div>
         }
-      </select>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label for="lblMsg1" class="col-sm-3 col-form-label">Signature-1 :</label>
-    <div class="col-sm-7">
-      <input type="text" class="form-control" id="textMessage1" formControlName="Signature1" >
-
-    </div>
-
-  </div>
-
-  <div class="form-group row">
-    <label for="lblMsg4" class="col-sm-3 col-form-label">Signature-2 :</label>
-    <div class="col-sm-7">
-      <input type="text" class="form-control" id="textMessage2" formControlName="Signature2">
-    </div>
-
-  </div>
-  @if (text3Status) {
-    <div class="form-group row">
-      <label for="lblMsg5" class="col-sm-3 col-form-label">Signature-3 :</label>
-      <div class="col-sm-7">
-        <input type="text" class="form-control" id="textMessage3" formControlName="Signature3">
+        @if (text4Status) {
+          <div class="cu-field hks-s6">
+            <label for="lblMsg5">Signature-4 :</label>
+            <input type="text" class="cu-input" id="textMessage3" formControlName="Signature4">
+          </div>
+        }
       </div>
-    </div>
-  }
-  @if (text4Status) {
-    <div class="form-group row" >
-      <label for="lblMsg5" class="col-sm-3 col-form-label">Signature-4 :</label>
-      <div class="col-sm-7">
-        <input type="text" class="form-control" id="textMessage3" formControlName="Signature4">
+      <div class="hks-bar">
+        <button type="button" class="cu-btn cu-btn--primary" (click)="updateData()">Update</button>
+        <!-- <button type="button"  class="btn ml-3" (click)="exitPage()">Exit</button> -->
       </div>
-    </div>
-  }
-
-  <div class="buttons col-md-6 mx-auto">
-    <button type="button" class="btn btn-success" (click)="updateData()">Update</button>
-    <!-- <button type="button"  class="btn ml-3" (click)="exitPage()">Exit</button> -->
+    </form>
   </div>
-
-</form>
 </app-house-keeping-wrapper>
-

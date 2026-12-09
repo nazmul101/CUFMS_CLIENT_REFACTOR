@@ -1,0 +1,899 @@
+/*
+ * House Keeping > System Control (User's Maintenance, System Setup Maintenance, Report Setup Maintenance,
+ * Holiday Maintenance, Maintenance Control, Create LOGO Image, Reset Unit Day End Confirmation), new look.
+ * Imported through each component's styleUrls (before the component's own file), so every rule is scoped to
+ * that component. Builds on the global cu- classes (cu-page, cu-field, cu-input, cu-btn, cu-codelist) and the
+ * --cu-* tokens. Styling only: the templates keep their ids, formControlNames, handlers, labels, buttons, the
+ * old title paragraphs and the DOM order (so the Tab / Enter order and the parity snapshot stay the same).
+ */
+.hks {
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
+}
+.hks.cu-page {
+  gap: var(--cu-space-4);
+  max-width: calc(1240px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+.hks.cu-page.hks--narrow {
+  max-width: calc(820px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+.hks.cu-page.hks--mid {
+  max-width: calc(1000px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+.hks-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--cu-space-4);
+  min-height: calc(46px * var(--cu-scale));
+}
+.hks-top .cu-page-title {
+  font-size: calc(24px * var(--cu-scale));
+  letter-spacing: -0.01em;
+}
+.hks-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--cu-fs-small);
+  font-weight: 600;
+  color: var(--cu-primary-dark);
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: 999px;
+  padding: 3px 11px 3px 9px;
+  white-space: nowrap;
+}
+.hks-chip::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cu-primary);
+  box-shadow: 0 0 0 3px var(--cu-primary-soft);
+}
+.hks-chip--warn {
+  color: var(--cu-warning);
+}
+.hks-chip--warn::before {
+  background: #d99a1e;
+  box-shadow: 0 0 0 3px var(--cu-warning-soft);
+}
+
+/* ---------- Layout ---------- */
+.hks-stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(18px * var(--cu-scale));
+  min-width: 0;
+}
+/* form card on the left, list card on the right */
+.hks-cols {
+  display: grid;
+  grid-template-columns: minmax(0, calc(560px * var(--cu-scale))) minmax(0, 1fr);
+  gap: calc(18px * var(--cu-scale));
+  align-items: start;
+}
+.hks-cols--wide {
+  grid-template-columns: minmax(0, calc(680px * var(--cu-scale))) minmax(0, 1fr);
+}
+.hks-cols--even {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+@media (max-width: 1100px) {
+  .hks-cols,
+  .hks-cols--wide,
+  .hks-cols--even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Cards ---------- */
+.hks-card {
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: calc(12px * var(--cu-scale));
+  box-shadow: 0 1px 2px #16253a0f;
+  min-width: 0;
+  overflow: hidden;
+}
+.hks-card__head {
+  min-height: calc(52px * var(--cu-scale));
+  box-sizing: border-box;
+  padding: calc(10px * var(--cu-scale)) calc(18px * var(--cu-scale));
+  border-bottom: 1px solid #eef1f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--cu-space-3);
+}
+.hks-card__head > b,
+.hks-card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--cu-fs-card-title);
+  font-weight: 600;
+  color: var(--cu-text);
+  line-height: 1.3;
+}
+.hks-card__sub {
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+  text-align: right;
+}
+.hks-card__body {
+  padding: calc(20px * var(--cu-scale)) calc(22px * var(--cu-scale)) calc(22px * var(--cu-scale));
+}
+/* small square glyph in front of a card title */
+.hks-ico {
+  width: calc(26px * var(--cu-scale));
+  height: calc(26px * var(--cu-scale));
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: var(--cu-primary-soft);
+  color: var(--cu-primary);
+  font: 700 var(--cu-fs-xs) var(--cu-font-mono);
+  letter-spacing: 0.02em;
+}
+.hks-ico svg {
+  width: 60%;
+  height: 60%;
+}
+.hks-ico--warn {
+  background: var(--cu-warning-soft);
+  color: var(--cu-warning);
+}
+.hks-ico--bad {
+  background: var(--cu-danger-soft);
+  color: var(--cu-danger);
+}
+.hks-ico--ok {
+  background: var(--cu-success-soft);
+  color: var(--cu-success);
+}
+
+/* ---------- Field grid ---------- */
+.hks-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: calc(14px * var(--cu-scale)) var(--cu-space-4);
+  align-items: end;
+}
+.hks-grid > * {
+  min-width: 0;
+}
+.hks-s3 { grid-column: span 3; }
+.hks-s4 { grid-column: span 4; }
+.hks-s5 { grid-column: span 5; }
+.hks-s6 { grid-column: span 6; }
+.hks-s7 { grid-column: span 7; }
+.hks-s8 { grid-column: span 8; }
+.hks-s9 { grid-column: span 9; }
+.hks-s12 { grid-column: span 12; }
+.hks-grid > .hks-row.hks-s3 { grid-column: 1 / span 3; }
+.hks-grid > .hks-row.hks-s4 { grid-column: 1 / span 4; }
+.hks-grid > .hks-row.hks-s6 { grid-column: 1 / span 6; }
+@media (max-width: 1100px) {
+  .hks-grid > [class*='hks-s'] { grid-column: span 6; }
+  .hks-grid > .hks-row[class*='hks-s'] { grid-column: 1 / span 6; }
+  .hks-grid > :is(.hks-s8, .hks-s9, .hks-s12, .hks-sh) { grid-column: 1 / -1; }
+}
+
+/* section title with a hairline: "TRANSACTION LIMIT ———" */
+.hks-sh {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: calc(6px * var(--cu-scale)) 0 0;
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  color: #7a8698;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.hks-sh::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #eef1f5;
+}
+.hks-sh:first-child {
+  margin-top: 0;
+}
+/* the old red "Transaction Limit Accessibility ..........." line, now a section title */
+.hks-sh.hks-sh--old {
+  color: var(--cu-primary-dark);
+}
+
+.hks .cu-field > label,
+.hks .hks-lab > label {
+  font-size: var(--cu-fs-label);
+  font-weight: 500;
+  color: var(--cu-muted);
+  margin: 0;
+}
+/* label with its star kept as a separate element (as in the old markup) */
+.hks-lab {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+.hks-req,
+.hks .cu-req {
+  color: var(--cu-danger);
+  margin-left: 2px;
+  font-weight: 600;
+}
+.hks .cu-input {
+  height: var(--cu-field-h);
+  font-size: var(--cu-fs-body);
+  box-shadow: none;
+}
+.hks .cu-input:focus {
+  outline: none;
+  border-color: var(--cu-primary);
+  box-shadow: 0 0 0 3px var(--cu-focus-ring);
+}
+.hks .cu-input.ng-invalid.ng-dirty:not(form) {
+  border-color: var(--cu-danger);
+}
+.hks .cu-input.cu-mono,
+.hks .hks-num {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.hks .hks-money {
+  font-family: var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-weight: 500;
+}
+.hks .cu-codelist {
+  grid-template-columns: calc(96px * var(--cu-scale)) minmax(0, 1fr);
+  gap: 8px;
+}
+.hks .cu-codelist.hks-codelist--wide {
+  grid-template-columns: calc(150px * var(--cu-scale)) minmax(0, 1fr);
+}
+.hks-err {
+  font-size: var(--cu-fs-small);
+  color: var(--cu-danger);
+  font-weight: 500;
+  margin-top: 2px;
+}
+/* read-only description shown next to a code (GL code name) */
+.hks-desc {
+  display: flex;
+  align-items: center;
+  min-height: var(--cu-field-h);
+  box-sizing: border-box;
+  padding: 0 calc(10px * var(--cu-scale));
+  border-radius: var(--cu-radius-field);
+  background: var(--cu-readonly);
+  border: 1px solid var(--cu-divider);
+  color: var(--cu-text);
+  font-size: var(--cu-fs-body);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hks-desc:empty::before {
+  content: '\2014';
+  color: #a7b1bf;
+}
+
+/* ---------- Flag tiles (permission check boxes): check box left of its label ---------- */
+.hks-flags {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(200px * var(--cu-scale)), 1fr));
+  gap: 8px;
+}
+.hks-flag {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--cu-field-h);
+  box-sizing: border-box;
+  padding: 0 calc(12px * var(--cu-scale));
+  border: 1px solid var(--cu-border);
+  border-radius: 8px;
+  background: #fbfcfe;
+  transition: border-color 0.15s, background 0.15s;
+}
+.hks-flag:has(input:checked) {
+  border-color: #b7cfe7;
+  background: var(--cu-primary-soft);
+}
+.hks-flag:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px var(--cu-focus-ring);
+}
+.hks-flag > label {
+  margin: 0;
+  font-size: var(--cu-fs-body);
+  font-weight: 500;
+  color: var(--cu-text);
+  cursor: pointer;
+  flex: 1;
+}
+.hks-flag:has(input:checked) > label {
+  color: var(--cu-primary-dark);
+}
+.hks input[type='checkbox'],
+.hks input[type='radio'] {
+  width: calc(16px * var(--cu-scale));
+  height: calc(16px * var(--cu-scale));
+  margin: 0;
+  flex: none;
+  vertical-align: middle;
+  accent-color: var(--cu-primary);
+  cursor: pointer;
+}
+
+/* ---------- Action bar: buttons keep their DOM order ---------- */
+.hks-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: calc(14px * var(--cu-scale)) calc(22px * var(--cu-scale));
+  border-top: 1px solid #eef1f5;
+  background: #fafbfd;
+}
+.hks-bar--start {
+  justify-content: flex-start;
+}
+.hks-bar .hks-sp {
+  flex: 1;
+}
+.hks .cu-btn {
+  height: var(--cu-button-h);
+  font-size: var(--cu-fs-body);
+  min-width: calc(104px * var(--cu-scale));
+}
+.hks .cu-btn--danger.hks-btn--solid {
+  background: var(--cu-danger);
+  border-color: var(--cu-danger);
+  color: #fff;
+}
+.hks .cu-btn--danger.hks-btn--solid:hover {
+  background: #8f1c13;
+  border-color: #8f1c13;
+}
+.hks .cu-btn .fa {
+  margin-left: 4px;
+}
+
+/* ---------- Tables ---------- */
+.hks-scroll {
+  overflow: auto;
+  max-height: calc(560px * var(--cu-scale));
+}
+.hks-scroll--tall {
+  max-height: calc(640px * var(--cu-scale));
+}
+.hks-count {
+  font: 600 var(--cu-fs-small) var(--cu-font-mono);
+  color: var(--cu-primary-dark);
+  background: var(--cu-primary-soft);
+  border-radius: 999px;
+  padding: 1px 9px;
+  white-space: nowrap;
+}
+.hks-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
+}
+.hks-table th,
+.hks-table tr.hks-thead > td {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f7f9fc;
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  white-space: nowrap;
+  padding: calc(8px * var(--cu-scale)) 12px;
+  border: 0;
+  border-bottom: 1px solid #e6eaf0;
+}
+.hks-table td {
+  padding: calc(8px * var(--cu-scale)) 12px;
+  border: 0;
+  border-bottom: 1px solid #eef1f5;
+  vertical-align: middle;
+}
+.hks-table tr:last-child > td {
+  border-bottom: 0;
+}
+.hks-table tr:nth-child(odd) > td {
+  background: #fcfdfe;
+}
+.hks-table tr:hover > td {
+  background: #f2f7fc;
+}
+.hks-table tr.hks-thead:hover > td {
+  background: #f7f9fc;
+}
+.hks-table td.m {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+  color: var(--cu-primary-dark);
+  white-space: nowrap;
+  width: 1%;
+}
+.hks-table th.c,
+.hks-table td.c {
+  text-align: center;
+  width: 1%;
+  white-space: nowrap;
+}
+.hks-table td.mut {
+  color: var(--cu-muted);
+}
+/* permission grids: a ticked row stands out so the list can be scanned */
+.hks-table--perm tr:has(> td input[type='checkbox']:checked) > td {
+  background: #eef5fc;
+}
+.hks-table--perm tr:has(> td input[type='checkbox']:checked) > td:first-child {
+  box-shadow: inset 3px 0 0 var(--cu-primary);
+}
+.hks-table--perm tr:has(> td input[type='checkbox']:checked):hover > td {
+  background: #e4eef8;
+}
+.hks-table .cu-input,
+.hks-table select {
+  height: calc(30px * var(--cu-scale));
+}
+.hks-table select:not(.cu-input) {
+  height: calc(30px * var(--cu-scale));
+  min-width: calc(160px * var(--cu-scale));
+  font: var(--cu-fs-body) var(--cu-font-sans);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-field);
+  padding: 0 8px;
+  background: var(--cu-surface);
+  color: var(--cu-text);
+}
+
+/* list legend under a permission grid: "n of m ticked" style captions, display-only */
+.hks-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: calc(10px * var(--cu-scale)) calc(18px * var(--cu-scale));
+  border-top: 1px solid #eef1f5;
+  font-size: var(--cu-fs-small);
+  color: var(--cu-muted);
+}
+.hks-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  min-width: 10px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  background: #eef5fc;
+  box-shadow: inset 3px 0 0 var(--cu-primary);
+}
+
+/* list not shown yet */
+.hks-empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 10px;
+  min-height: calc(200px * var(--cu-scale));
+  padding: calc(28px * var(--cu-scale));
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-body);
+  border-style: dashed;
+  border-color: var(--cu-dashed);
+  background: #fbfcfe;
+  box-shadow: none;
+}
+.hks-empty--inline {
+  min-height: calc(140px * var(--cu-scale));
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.hks-empty__ico {
+  width: calc(44px * var(--cu-scale));
+  height: calc(44px * var(--cu-scale));
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 4px;
+  background: var(--cu-primary-soft);
+  color: var(--cu-primary);
+}
+.hks-empty__ico svg {
+  width: 55%;
+  height: 55%;
+}
+.hks-empty b {
+  display: block;
+  color: var(--cu-text);
+  font-size: var(--cu-fs-card-title);
+  font-weight: 600;
+}
+
+/* ---------- Div grids (Master Transaction Control, Auto Voucher Print): header row + form-array rows ---------- */
+.hks-dgrid {
+  --hks-cols: 1fr;
+  min-width: 0;
+}
+.hks-dgrid__head,
+.hks-dgrid__row {
+  display: grid;
+  grid-template-columns: var(--hks-cols);
+  gap: 8px;
+  align-items: center;
+  padding: 0 calc(16px * var(--cu-scale));
+}
+.hks-dgrid__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f7f9fc;
+  border-bottom: 1px solid #e6eaf0;
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-top: calc(9px * var(--cu-scale));
+  padding-bottom: calc(9px * var(--cu-scale));
+}
+.hks-dgrid__row {
+  padding-top: calc(6px * var(--cu-scale));
+  padding-bottom: calc(6px * var(--cu-scale));
+  border-bottom: 1px solid #eef1f5;
+}
+.hks-dgrid [formarrayname]:nth-of-type(odd) > .hks-dgrid__row {
+  background: #fcfdfe;
+}
+.hks-dgrid [formarrayname]:hover > .hks-dgrid__row {
+  background: #f2f7fc;
+}
+.hks-dgrid [formarrayname]:has(input[type='checkbox']:checked) > .hks-dgrid__row {
+  background: #eef5fc;
+  box-shadow: inset 3px 0 0 var(--cu-primary);
+}
+.hks-dgrid .cu-input {
+  height: calc(30px * var(--cu-scale));
+}
+/* read-only cells of the grid look like text, not boxes */
+.hks-dgrid .cu-input:disabled {
+  background: transparent;
+  border-color: transparent;
+  padding-left: 0;
+}
+.hks-dgrid .cu-input.hks-num:disabled {
+  color: var(--cu-primary-dark);
+}
+.hks-dgrid .hks-c {
+  text-align: center;
+  justify-self: center;
+}
+/* the old grid made the check box a full-width form-control; keep it a check box */
+.hks-dgrid input[type='checkbox'] {
+  justify-self: center;
+}
+
+/* ---------- Logo upload (file box + image slot) ---------- */
+.hks-file {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: calc(14px * var(--cu-scale)) calc(16px * var(--cu-scale));
+  border: 1.5px dashed var(--cu-dashed);
+  border-radius: 10px;
+  background: #f9fbfd;
+  transition: border-color 0.15s, background 0.15s;
+}
+.hks-file:hover,
+.hks-file:focus-within {
+  border-color: var(--cu-primary);
+  background: #f4f8fc;
+}
+.hks-file input[type='file'] {
+  flex: 1 1 calc(220px * var(--cu-scale));
+  min-width: 0;
+  font-size: var(--cu-fs-small);
+  color: var(--cu-muted);
+  cursor: pointer;
+}
+.hks-file input[type='file']::file-selector-button {
+  height: calc(32px * var(--cu-scale));
+  margin-right: 12px;
+  padding: 0 calc(14px * var(--cu-scale));
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-button);
+  background: var(--cu-surface);
+  color: var(--cu-primary-dark);
+  font: 600 var(--cu-fs-body) var(--cu-font-sans);
+  cursor: pointer;
+  box-shadow: 0 1px 2px #16253a0f;
+}
+.hks-file input[type='file']::file-selector-button:hover {
+  background: var(--cu-primary-soft);
+  border-color: #bcd2e8;
+}
+.hks-file .cu-btn {
+  height: calc(32px * var(--cu-scale));
+  min-width: 0;
+  flex: none;
+}
+.hks-slot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-height: calc(300px * var(--cu-scale));
+  margin-top: calc(18px * var(--cu-scale));
+  border-radius: 12px;
+  border: 1.5px dashed var(--cu-dashed);
+  background:
+    radial-gradient(circle at 1px 1px, #dfe6ef 1px, transparent 1.2px) 0 0 / 14px 14px,
+    #f7f9fc;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.hks-slot:has(img) {
+  border: 1px solid var(--cu-border);
+  background: #ffffff;
+  box-shadow: 0 1px 2px #16253a0f, 0 8px 24px #16253a14;
+  padding: calc(14px * var(--cu-scale));
+}
+.hks-slot img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.hks-slot__hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-small);
+  text-align: center;
+}
+.hks-slot:has(img) .hks-slot__hint {
+  display: none;
+}
+.hks-slot__hint b {
+  color: var(--cu-text);
+  font-size: var(--cu-fs-body);
+  font-weight: 600;
+}
+
+/* ---------- Warning note (Reset Unit Day End) ---------- */
+.hks-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border-radius: 8px;
+  padding: calc(10px * var(--cu-scale)) calc(12px * var(--cu-scale));
+  background: var(--cu-warning-soft);
+  color: var(--cu-warning);
+  font-size: var(--cu-fs-label);
+  line-height: 1.45;
+}
+.hks-note svg {
+  width: calc(16px * var(--cu-scale));
+  height: calc(16px * var(--cu-scale));
+  flex: none;
+  margin-top: 1px;
+}
+
+/* key hint on the label line ("Ctrl + Alt + V") */
+.hks-kbd > label {
+  display: inline-block;
+  font: 500 var(--cu-fs-xs) var(--cu-font-mono);
+  color: var(--cu-muted);
+  background: #f4f6fa;
+  border: 1px solid var(--cu-border);
+  border-radius: 4px;
+  padding: 1px 7px;
+  margin: 0;
+}
+
+/* ---------- Page-specific helpers ---------- */
+/* glyph + old title paragraph in a card head */
+.hks-ttl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+/* "Required*" under a code + list pair: stays between them in the DOM, shown on its own row */
+.cu-codelist > .hks-err--under {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+/* a button placed in a field cell, lined up with the inputs */
+.hks-cellbtn {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.hks-cellbtn--end {
+  justify-content: flex-end;
+}
+/* a list inside a form card: title row between the fields and the table */
+.hks-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cu-space-3);
+  padding: calc(10px * var(--cu-scale)) calc(18px * var(--cu-scale));
+  border-top: 1px solid #eef1f5;
+  border-bottom: 1px solid #eef1f5;
+  background: #fbfcfe;
+}
+.hks-subhead > b {
+  font-size: var(--cu-fs-card-title);
+  font-weight: 600;
+}
+.hks-pill {
+  display: inline-block;
+  min-width: calc(22px * var(--cu-scale));
+  text-align: center;
+  font: 600 var(--cu-fs-small) var(--cu-font-mono);
+  border-radius: 999px;
+  padding: 1px 8px;
+  background: #eef1f5;
+  color: var(--cu-muted);
+}
+.hks-pill--on {
+  background: var(--cu-warning-soft);
+  color: var(--cu-warning);
+}
+/* long form on the left, list column on the right (Account Type) */
+.hks-cols--main {
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 30%, calc(400px * var(--cu-scale)));
+}
+@media (max-width: 1100px) {
+  .hks-cols--main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.hks-sticky {
+  position: sticky;
+  top: var(--cu-space-4);
+}
+/* GL code + its name on one line */
+.hks-glpair {
+  display: grid;
+  grid-template-columns: calc(120px * var(--cu-scale)) minmax(0, 1fr);
+  gap: 8px;
+}
+/* menu tree: level from MenuParentNo (display only) */
+.hks-table--tree tr[data-lvl='0'] > td {
+  background: #f4f7fb;
+}
+.hks-table--tree tr[data-lvl='0'] > td.hks-tree {
+  font-weight: 700;
+  color: var(--cu-primary-dark);
+}
+.hks-table--tree tr[data-lvl='1'] > td.hks-tree {
+  padding-left: calc(30px * var(--cu-scale));
+  font-weight: 600;
+}
+.hks-table--tree tr[data-lvl='2'] > td.hks-tree {
+  padding-left: calc(52px * var(--cu-scale));
+  position: relative;
+}
+.hks-table--tree tr[data-lvl='2'] > td.hks-tree::before {
+  content: '';
+  position: absolute;
+  left: calc(36px * var(--cu-scale));
+  top: 50%;
+  width: 8px;
+  height: 1px;
+  background: #b9c5d3;
+}
+.hks-table--tree tr[data-lvl='1'] > td.hks-tree::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: #9fb6cd;
+  vertical-align: 1px;
+}
+.hks-legend__lvl b {
+  color: var(--cu-primary-dark);
+}
+/* action bar on its own under a long list: stays in view while scrolling */
+.hks-bar--float {
+  position: sticky;
+  bottom: var(--cu-space-3);
+  z-index: 2;
+  border-top: 1px solid var(--cu-border);
+  box-shadow: 0 6px 22px #16253a1f;
+  background: #ffffffee;
+  backdrop-filter: blur(4px);
+}
+.hks .hks-order-end {
+  order: 9;
+}
+/* div grids: column widths */
+.hks-dgrid--trn {
+  --hks-cols: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1.1fr) minmax(0, 1.6fr);
+}
+.hks-dgrid--avp {
+  --hks-cols: calc(64px * var(--cu-scale)) calc(110px * var(--cu-scale)) minmax(0, 1fr);
+}
+/* radios with their labels (Cash Report Control) */
+.hks-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hks-radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--cu-field-h);
+  padding: 0 calc(16px * var(--cu-scale)) 0 calc(12px * var(--cu-scale));
+  border: 1px solid var(--cu-border);
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+.hks-radio:has(input:checked) {
+  border-color: #b7cfe7;
+  background: var(--cu-primary-soft);
+}
+.hks-radio > label {
+  margin: 0;
+  font-weight: 500;
+  color: var(--cu-text);
+}
+.hks-table td.r,
+.hks-table th.r {
+  text-align: right;
+}
+/* SMS: the read-only lines continue Text Message-1 */
+.hks-msg > .cu-input {
+  font-variant-ligatures: none;
+}
+.hks-msg--cont {
+  margin-top: calc(-8px * var(--cu-scale));
+}
+.hks-msg--cont > label:empty {
+  display: none;
+}
+.hks .hks-msg--cont > .cu-input[readonly] {
+  border-style: dashed;
+  color: var(--cu-muted);
+}
+/* "Read Only" column check boxes in a warm tint */
+.hks-table td.hks-ro input[type='checkbox'] {
+  accent-color: #b7791f;
+}

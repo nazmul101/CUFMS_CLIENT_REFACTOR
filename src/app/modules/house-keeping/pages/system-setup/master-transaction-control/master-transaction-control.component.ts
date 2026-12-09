@@ -17,7 +17,7 @@ import { TransactionControlSetupService } from '../../../services/transaction-co
 @Component({
     selector: 'app-master-transaction-control',
     templateUrl: './master-transaction-control.component.html',
-    styleUrls: ['./master-transaction-control.component.css'],
+    styleUrls: ['../../_hk-system.css', './master-transaction-control.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

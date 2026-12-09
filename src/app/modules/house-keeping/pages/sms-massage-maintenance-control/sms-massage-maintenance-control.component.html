@@ -1,114 +1,113 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="SmsDdlForm"
-    novalidate
-    class="mx-auto border col-md-6 main-container"
-    >
-    <p class="bg-dark title">SMS Massage Maintenance Control</p>
-    @if (IsBangla) {
-      <div class="form-group row">
-        <label for="lblMsg2" class="col-sm-5 col-form-label"
-          >Ctrl + Alt + V</label
-          >
-        </div>
-      }
-      <div class="form-group row">
-        <label for="select" class="col-sm-3 col-form-label"
-          >Function Option <span class="text-danger">*</span>:</label
-          >
-          <div class="col-sm-7">
-            <select
-              class="form-control pt-0"
-              formControlName="SelectedOptionCode"
-              (change)="onChangeFunctionName()"
-              >
-              <option value="0">-Select-</option>
-              @for (item of GetInputHelpData.FunctionOptionDropDown; track item) {
-                <option
-                  [value]="item.Id"
-                  >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
-          </div>
-        </div>
-        <div class="form-group row">
-          <label for="lblMsg1" class="col-sm-3 col-form-label"
-            >Text Message-1 :</label
-            >
-            <div class="col-sm-7">
-              <input
-                type="text"
-                class="form-control"
-                (keydown)="onEntertextMessage1Handler($event)"
-                id="textMessage1"
-                formControlName="TextMessage1"
-                maxlength="51"
-                />
-              </div>
-            </div>
-            <div class="form-group row">
-              <label for="lblMsg2" class="col-sm-3 col-form-label"></label>
-              <div class="col-sm-7">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="TextMessage2"
-                  formControlName="TextMessage2"
-                  readonly
-                  />
-                </div>
-              </div>
-              <div class="form-group row">
-                <label for="lblMsg3" class="col-sm-3 col-form-label"></label>
-                <div class="col-sm-7">
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="TextMessage3"
-                    formControlName="TextMessage3"
-                    readonly
-                    />
-                  </div>
-                </div>
-                <div class="form-group row">
-                  <label for="lblMsg4" class="col-sm-3 col-form-label"
-                    >Text Message-2 :</label
-                    >
-                    <div class="col-sm-7">
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="TextMessage4"
-                        formControlName="TextMessage4"
-                        (keydown)="onEnterTextMessage2Handler($event)"
-                        maxlength="51"
-                        />
-                      </div>
-                    </div>
-                    @if (text3Status) {
-                      <div class="form-group row">
-                        <label for="lblMsg5" class="col-sm-3 col-form-label"
-                          >Text Message-3 :</label
-                          >
-                          <div class="col-sm-7">
-                            <input
-                              type="text"
-                              class="form-control"
-                              id="TextMessage5"
-                              formControlName="TextMessage5"
-                              maxlength="51"
-                              />
-                            </div>
-                          </div>
-                        }
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, ids, labels,
+    handlers and element order as before; the two read-only lines show as the message's continuation.
+  -->
+  <div class="cu-page cu-ui hks hks--mid">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; Maintenance Control &rsaquo; SMS Massage Maintenance Control</div>
+        <h1 class="cu-page-title">SMS Massage Maintenance Control</h1>
+      </div>
+    </div>
 
-                        <div class="buttons col-md-4">
-                          <button type="button" class="btn btn-success ml-4" (click)="updateData()">
-                            Update
-                          </button>
-                          <!-- <button type="button" class="btn" (click)="exitPage()">Exit</button> -->
-                        </div>
-                      </form>
-                    </app-house-keeping-wrapper>
+    <form
+      [formGroup]="SmsDdlForm"
+      novalidate
+      class="hks-card"
+      >
+      <div class="hks-card__head">
+        <div class="hks-ttl">
+          <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg></span>
+          <p class="hks-card__title">SMS Massage Maintenance Control</p>
+        </div>
+        <span class="hks-card__sub">Message text per function (51 characters a line)</span>
+      </div>
+      <div class="hks-card__body hks-grid">
+        @if (IsBangla) {
+          <div class="hks-s12 hks-kbd">
+            <label for="lblMsg2">Ctrl + Alt + V</label>
+          </div>
+        }
+        <div class="cu-field hks-s12">
+          <label for="select">Function Option <span class="cu-req">*</span>:</label>
+          <select
+            class="cu-input cu-select"
+            formControlName="SelectedOptionCode"
+            (change)="onChangeFunctionName()"
+            >
+            <option value="0">-Select-</option>
+            @for (item of GetInputHelpData.FunctionOptionDropDown; track item) {
+              <option
+                [value]="item.Id"
+                >
+                {{ item.Description }}
+              </option>
+            }
+          </select>
+        </div>
+        <div class="hks-sh">Message</div>
+        <div class="cu-field hks-s12 hks-msg">
+          <label for="lblMsg1">Text Message-1 :</label>
+          <input
+            type="text"
+            class="cu-input"
+            (keydown)="onEntertextMessage1Handler($event)"
+            id="textMessage1"
+            formControlName="TextMessage1"
+            maxlength="51"
+            />
+        </div>
+        <div class="cu-field hks-s12 hks-msg hks-msg--cont">
+          <label for="lblMsg2"></label>
+          <input
+            type="text"
+            class="cu-input"
+            id="TextMessage2"
+            formControlName="TextMessage2"
+            readonly
+            />
+        </div>
+        <div class="cu-field hks-s12 hks-msg hks-msg--cont">
+          <label for="lblMsg3"></label>
+          <input
+            type="text"
+            class="cu-input"
+            id="TextMessage3"
+            formControlName="TextMessage3"
+            readonly
+            />
+        </div>
+        <div class="cu-field hks-s12 hks-msg">
+          <label for="lblMsg4">Text Message-2 :</label>
+          <input
+            type="text"
+            class="cu-input"
+            id="TextMessage4"
+            formControlName="TextMessage4"
+            (keydown)="onEnterTextMessage2Handler($event)"
+            maxlength="51"
+            />
+        </div>
+        @if (text3Status) {
+          <div class="cu-field hks-s12 hks-msg">
+            <label for="lblMsg5">Text Message-3 :</label>
+            <input
+              type="text"
+              class="cu-input"
+              id="TextMessage5"
+              formControlName="TextMessage5"
+              maxlength="51"
+              />
+          </div>
+        }
+      </div>
+      <div class="hks-bar">
+        <button type="button" class="cu-btn cu-btn--primary" (click)="updateData()">
+          Update
+        </button>
+        <!-- <button type="button" class="btn" (click)="exitPage()">Exit</button> -->
+      </div>
+    </form>
+  </div>
+</app-house-keeping-wrapper>

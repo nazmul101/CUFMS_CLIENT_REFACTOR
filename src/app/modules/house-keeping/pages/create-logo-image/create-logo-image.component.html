@@ -1,30 +1,50 @@
 <app-house-keeping-wrapper>
-  <div
-    class="mx-auto border col-md-7 main-container"
-    >
-    <p class="bg-dark title">Signature/Picture Card Authorization</p>
-    <div class="form-row d-flex">
-      <label class="col-md-3">Upload Logo Image:</label>
-      <div class="pl-2 form-group col-md-7">
-        <input type="file" (change)="selectFile($event)" />
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same file input, handler, button
+    and element order as before; the old title paragraph stays as the card title.
+  -->
+  <div class="cu-page cu-ui hks hks--mid">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; Create LOGO Image</div>
+        <h1 class="cu-page-title">Create LOGO Image</h1>
+      </div>
+    </div>
 
-        @if (fileHere) {
-          <button type="button" class="btn btn-success" (click)="submitBtnClick()">
-            Upload Image
-          </button>
-        }
-        <!-- <button type="button" class="btn my-3 ml-2" (click)="exitPage()">
-        Exit
-      </button> -->
+    <div class="hks-card">
+      <div class="hks-card__head">
+        <div class="hks-ttl">
+          <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4.5 18 5-5 3.5 3.5 2-2 4.5 4.5"/></svg></span>
+          <p class="hks-card__title">Signature/Picture Card Authorization</p>
+        </div>
+        <span class="hks-card__sub">The logo printed on reports</span>
+      </div>
+      <div class="hks-card__body">
+        <div class="cu-field">
+          <label>Upload Logo Image:</label>
+          <div class="hks-file">
+            <input type="file" (change)="selectFile($event)" />
+
+            @if (fileHere) {
+              <button type="button" class="cu-btn cu-btn--primary" (click)="submitBtnClick()">
+                Upload Image
+              </button>
+            }
+            <!-- <button type="button" class="btn my-3 ml-2" (click)="exitPage()">
+            Exit
+          </button> -->
+          </div>
+        </div>
+        <div class="hks-slot">@if (url) {
+          <img [src]="url" />
+          } @else {
+          <div class="hks-slot__hint" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4.5 18 5-5 3.5 3.5 2-2 4.5 4.5"/></svg>
+            <b>No image chosen</b>
+            Choose an image file to preview the logo here.
+          </div>
+        }</div>
+      </div>
     </div>
   </div>
-  <div class="img__show">@if (url) {
-    <img [src]="url" />
-  }</div>
-
-  <div class="mx-auto text-center">
-
-  </div>
-</div>
-
 </app-house-keeping-wrapper>

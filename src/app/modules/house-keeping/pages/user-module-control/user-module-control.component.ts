@@ -10,7 +10,7 @@ import { ModuleListByUser, Module } from '../../../Models/HoseKeepingModel';
 @Component({
     selector: 'app-user-module-control',
     templateUrl: './user-module-control.component.html',
-    styleUrls: ['./user-module-control.component.css'],
+    styleUrls: ['../_hk-system.css', './user-module-control.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

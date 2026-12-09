@@ -1,92 +1,118 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="RecordsControlForm"
-    class="mx-auto border col-md-6 main-container"
-    >
-    <p class="bg-dark title">Record Control Maintenance</p>
-    <div class="form-row">
-      <label>GL Cash Code:<span class="text-danger">*</span></label>
-      <div class="form-group col-md-4 marginLeft__9">
-        <input
-          type="text"
-          (change)="changeSelectValue($event)"
-          class="form-control"
-          id="GlCashCode"
-          formControlName="GLCashCode"
-          name="GlCashCode"
-          />
-        </div>
-        <div class="form-group col-md-4">
-          <select
-            formControlName="selectedOptionCode"
-            (change)="selectChangeHandler($event)"
-            id="select"
-            class="form-control pt-0"
-            >
-            <option value="0">-Select-</option>
-            @for (item of glcashcodelist; track item) {
-              <option [value]="item.Id">
-                {{ item.Description }}
-              </option>
-            }
-          </select>
-        </div>
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, ids, labels,
+    handlers and element order as before.
+  -->
+  <div class="cu-page cu-ui hks">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; System Setup Maintenance &rsaquo; Records Control Maintenance</div>
+        <h1 class="cu-page-title">Records Control Maintenance</h1>
       </div>
-      <div class="form-row">
-        <label>Record Type:<span class="text-danger">*</span></label>
-        <div class="form-group col-md-8 marginLeft__20">
-          <input
-            type="text"
-            (change)="changeRecordValue($event)"
-            class="form-control"
-            id="RecType"
-            formControlName="RecType"
-            name="RecType"
-            />
+    </div>
+
+    <div class="hks-cols">
+      <form [formGroup]="RecordsControlForm" class="hks-card">
+        <div class="hks-card__head">
+          <div class="hks-ttl">
+            <span class="hks-ico" aria-hidden="true">#</span>
+            <p class="hks-card__title">Record Control Maintenance</p>
           </div>
+          <span class="hks-card__sub">Last number used per cash code</span>
         </div>
-        <div class="form-row">
-          <label>Last Record No:</label>
-          <div class="form-group col-md-8">
+        <div class="hks-card__body hks-grid">
+          <div class="cu-field hks-s12">
+            <label>GL Cash Code:<span class="cu-req">*</span></label>
+            <div class="cu-codelist hks-codelist--wide">
+              <input
+                type="text"
+                (change)="changeSelectValue($event)"
+                class="cu-input cu-mono"
+                id="GlCashCode"
+                formControlName="GLCashCode"
+                name="GlCashCode"
+                />
+              <select
+                formControlName="selectedOptionCode"
+                (change)="selectChangeHandler($event)"
+                id="select"
+                class="cu-input cu-select"
+                >
+                <option value="0">-Select-</option>
+                @for (item of glcashcodelist; track item) {
+                  <option [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cu-field hks-s6">
+            <label>Record Type:<span class="cu-req">*</span></label>
             <input
               type="text"
-              class="form-control"
+              (change)="changeRecordValue($event)"
+              class="cu-input cu-mono"
+              id="RecType"
+              formControlName="RecType"
+              name="RecType"
+              />
+          </div>
+          <div class="cu-field hks-s6">
+            <label>Last Record No:</label>
+            <input
+              type="text"
+              class="cu-input cu-mono"
               id="RecLastNo"
               formControlName="RecLastNo"
               name="RecLastNo"
               />
-            </div>
           </div>
-          <div class="buttons col-md-11">
-            <button type="button" (click)="InsertData()" class="btn btn-success ml-3">
-              Submit
-            </button>
-            <button type="button" (click)="UpdateData()" class="btn btn-info">
-              Update
-            </button>
-            <button type="button" (click)="getAllData()" class="btn btn_1">
-              View
-            </button>
+        </div>
+        <div class="hks-bar">
+          <button type="button" (click)="InsertData()" class="cu-btn cu-btn--primary">
+            Submit
+          </button>
+          <button type="button" (click)="UpdateData()" class="cu-btn cu-btn--primary">
+            Update
+          </button>
+          <button type="button" (click)="getAllData()" class="cu-btn">
+            View
+          </button>
+        </div>
+      </form>
+      @if (dataList.length != 0 && displayTabularData) {
+        <section class="hks-card">
+          <div class="hks-card__head">
+            <b>Record controls</b>
+            <span class="hks-count">{{ dataList.length }}</span>
           </div>
-        </form>
-        @if (dataList.length != 0 && displayTabularData) {
-          <div
-            class="mx-auto set-height col-md-6"
-            >
-            <table id="Data">
+          <div class="hks-scroll hks-scroll--tall">
+            <table id="Data" class="hks-table">
               <tr>
                 <th>Cash Code</th>
                 <th>Rec Type</th>
-                <th>Last Records No.</th>
+                <th class="r">Last Records No.</th>
               </tr>
               @for (item of dataList; track item) {
                 <tr>
-                  <td>{{ item.GLCashCode }}</td>
-                  <td>{{ item.RecType }}</td>
-                  <td>{{ item.RecLastNo }}</td>
+                  <td class="m">{{ item.GLCashCode }}</td>
+                  <td class="m mut">{{ item.RecType }}</td>
+                  <td class="m r">{{ item.RecLastNo }}</td>
                 </tr>
               }
             </table>
           </div>
-        }
-      </app-house-keeping-wrapper>
+        </section>
+      } @else {
+        <section class="hks-card hks-empty" aria-hidden="true">
+          <div>
+            <div class="hks-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+            <b>Record control list</b>
+            Press View to show the saved records here.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-house-keeping-wrapper>

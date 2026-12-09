@@ -8,7 +8,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-parameter-control-maintenance',
     templateUrl: './parameter-control-maintenance.component.html',
-    styleUrls: ['./parameter-control-maintenance.component.css'],
+    styleUrls: ['../_hk-system.css', './parameter-control-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

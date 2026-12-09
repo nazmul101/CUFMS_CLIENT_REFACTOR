@@ -19,7 +19,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-sms-massage-maintenance-control',
     templateUrl: './sms-massage-maintenance-control.component.html',
-    styleUrls: ['./sms-massage-maintenance-control.component.css'],
+    styleUrls: ['../_hk-system.css', './sms-massage-maintenance-control.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

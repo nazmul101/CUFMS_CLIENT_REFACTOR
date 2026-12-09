@@ -8,7 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-generate-user-menu-accessibility',
     templateUrl: './generate-user-menu-accessibility.component.html',
-    styleUrls: ['./generate-user-menu-accessibility.component.css'],
+    styleUrls: ['../_hk-system.css', './generate-user-menu-accessibility.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

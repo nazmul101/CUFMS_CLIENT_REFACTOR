@@ -8,7 +8,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-create-logo-image',
     templateUrl: './create-logo-image.component.html',
-    styleUrls: ['./create-logo-image.component.css'],
+    styleUrls: ['../_hk-system.css', './create-logo-image.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

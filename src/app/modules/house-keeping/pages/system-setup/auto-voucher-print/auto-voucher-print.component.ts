@@ -11,7 +11,7 @@ import { SystemSetupService } from '../../../services/system-setup.service';
 @Component({
     selector: 'app-auto-voucher-print',
     templateUrl: './auto-voucher-print.component.html',
-    styleUrls: ['./auto-voucher-print.component.css'],
+    styleUrls: ['../../_hk-system.css', './auto-voucher-print.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

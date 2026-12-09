@@ -15,7 +15,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-voucher-signature-maintenance-control',
     templateUrl: './voucher-signature-maintenance-control.component.html',
-    styleUrls: ['./voucher-signature-maintenance-control.component.css'],
+    styleUrls: ['../_hk-system.css', './voucher-signature-maintenance-control.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

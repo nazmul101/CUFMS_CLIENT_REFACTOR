@@ -16,7 +16,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-account-type-maintenance',
     templateUrl: './account-type-maintenance.component.html',
-    styleUrls: ['./account-type-maintenance.component.css'],
+    styleUrls: ['../_hk-system.css', './account-type-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

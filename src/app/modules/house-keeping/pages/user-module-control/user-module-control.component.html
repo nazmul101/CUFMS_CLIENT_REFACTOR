@@ -1,43 +1,77 @@
 <app-house-keeping-wrapper>
-  <form [formGroup]='ModuleControlForm' class="mx-auto  border col-md-6 main-container pb-2">
-    <p class="bg-dark title">System Module Control</p>
-    <div class="form-row">
-      <label>ID No.</label><span class="text-danger">*</span>
-      <div class="form-group col-md-4">
-        <input (change)='onOptionsSelectedId($event)' type="text"  class="form-control" id="ID Nummber"
-          formControlName="IDNumber" name="IDNumber">
-        </div>
-        <div class="form-group col-md-6">
-          <select formControlName="selectedOptionCode"  class="form-control pt-1" [(ngModel)]="selectedUser"
-            (change)='onOptionsSelected($event)' >
-            <option value="0">-Select-</option>
-            @for (item of userlist; track item) {
-              <option [value]="item.IdsNo">{{item.IdsName}}
-              </option>
-            }
-          </select>
-        </div>
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, ids, labels,
+    handlers and element order as before; ticked modules are highlighted in the list.
+  -->
+  <div class="cu-page cu-ui hks hks--mid">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; User's Maintenance &rsaquo; User's Module Control</div>
+        <h1 class="cu-page-title">User's Module Control</h1>
       </div>
-
-      <div class="buttons ml-1">
-        <button type="button" class="ml-5 btn btn-success" (click)="updatePermission()">Save</button>
-      </div>
-    </form>
-
-    <div  class="mx-auto set-height col-md-6 ">
-      <table id="Data">
-        <tr>
-          <th>Select</th>
-          <th>ModuleNo</th>
-          <th>ModuleName</th>
-        </tr>
-        @for (item of selectedUserModulePermissionList; track item) {
-          <tr>
-            <td><Input type="checkbox" [checked]="item.permission" (change)="permissionChange(item)"/></td>
-            <td>{{item.Id}}</td>
-            <td>{{item.Description}}</td>
-          </tr>
-        }
-      </table>
     </div>
-  </app-house-keeping-wrapper>
+
+    <div class="hks-stack">
+      <form [formGroup]='ModuleControlForm' class="hks-card">
+        <div class="hks-card__head">
+          <div class="hks-ttl">
+            <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="m14 17 2 2 4-4.5"/></svg></span>
+            <p class="hks-card__title">System Module Control</p>
+          </div>
+          <span class="hks-card__sub">Pick a user, tick the modules, then Save</span>
+        </div>
+        <div class="hks-card__body hks-grid">
+          <div class="cu-field hks-s9">
+            <div class="hks-lab"><label>ID No.</label><span class="hks-req">*</span></div>
+            <div class="cu-codelist">
+              <input (change)='onOptionsSelectedId($event)' type="text" class="cu-input cu-mono" id="ID Nummber"
+                formControlName="IDNumber" name="IDNumber">
+              <select formControlName="selectedOptionCode" class="cu-input cu-select" [(ngModel)]="selectedUser"
+                (change)='onOptionsSelected($event)' >
+                <option value="0">-Select-</option>
+                @for (item of userlist; track item) {
+                  <option [value]="item.IdsNo">{{item.IdsName}}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="hks-s3 hks-cellbtn">
+            <button type="button" class="cu-btn cu-btn--primary" (click)="updatePermission()">Save</button>
+          </div>
+        </div>
+      </form>
+
+      <section class="hks-card">
+        <div class="hks-card__head">
+          <b>Modules</b>
+          <span class="hks-count">{{ selectedUserModulePermissionList.length }}</span>
+        </div>
+        <div class="hks-scroll hks-scroll--tall">
+          <table id="Data" class="hks-table hks-table--perm">
+            <tr>
+              <th class="c">Select</th>
+              <th class="c">ModuleNo</th>
+              <th>ModuleName</th>
+            </tr>
+            @for (item of selectedUserModulePermissionList; track item) {
+              <tr>
+                <td class="c"><Input type="checkbox" [checked]="item.permission" (change)="permissionChange(item)"/></td>
+                <td class="m c">{{item.Id}}</td>
+                <td>{{item.Description}}</td>
+              </tr>
+            }
+          </table>
+        </div>
+        @if (selectedUserModulePermissionList.length == 0) {
+          <div class="hks-empty hks-empty--inline" aria-hidden="true">
+            <div>
+              <b>No user picked yet</b>
+              Type an ID or pick a user to see the modules.
+            </div>
+          </div>
+        }
+      </section>
+    </div>
+  </div>
+</app-house-keeping-wrapper>

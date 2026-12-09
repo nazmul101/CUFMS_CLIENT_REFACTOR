@@ -1,66 +1,96 @@
 <app-house-keeping-wrapper>
-  <form [formGroup]='setupForm' novalidate class="mx-auto border col-md-6 main-container pb-3">
-    <p class="bg-dark title">National Holiday Maintenance</p>
-    <div class="form-row">
-      <label for="inputDesc">Holiday Date:</label><span class="text-danger">*</span>
-      <div class="form-group col-md-8 ml-1">
-        <input type="text"
-          id="dateFormat"
-          formControlName="HolidayDate"
-          placeholder="DD/MM/YYYY"
-          bsDatepicker
-          [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-          autocomplete="off"
-          (ngModelChange)="dateChecker()"
-          class="form-control desc-input">
+  <!--
+    New look (House Keeping System Control family, shared ../../_hk-system.css). Same controls, ids, labels,
+    handlers and element order as before; View stays the form's first submit button (Enter in a field still
+    runs it).
+  -->
+  <div class="cu-page cu-ui hks">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; Holiday Maintenance &rsaquo; National Holiday Maintenance</div>
+        <h1 class="cu-page-title">National Holiday Maintenance</h1>
+      </div>
+    </div>
 
+    <div class="hks-cols">
+      <form [formGroup]='setupForm' novalidate class="hks-card">
+        <div class="hks-card__head">
+          <div class="hks-ttl">
+            <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <p class="hks-card__title">National Holiday Maintenance</p>
+          </div>
+          <span class="hks-card__sub">One row per holiday date</span>
         </div>
-      </div>
-      <div class="form-row">
-        <label>Holiday Type :</label><span class="text-danger">*</span>
-        <div class="form-group col-md-8 ml-1">
-          <select formControlName="HolType" class="form-control pt-0" required>
-            <option value="">-Select-</option>
-            @for (item of typeList; track item) {
-              <option [value]="item.Id">{{item.Description}}
-              </option>
-            }
-          </select>
+        <div class="hks-card__body hks-grid">
+          <div class="cu-field hks-s6">
+            <div class="hks-lab"><label for="inputDesc">Holiday Date:</label><span class="hks-req">*</span></div>
+            <input type="text"
+              id="dateFormat"
+              formControlName="HolidayDate"
+              placeholder="DD/MM/YYYY"
+              bsDatepicker
+              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+              autocomplete="off"
+              (ngModelChange)="dateChecker()"
+              class="cu-input cu-mono desc-input">
+          </div>
+          <div class="cu-field hks-s6">
+            <div class="hks-lab"><label>Holiday Type :</label><span class="hks-req">*</span></div>
+            <select formControlName="HolType" class="cu-input cu-select" required>
+              <option value="">-Select-</option>
+              @for (item of typeList; track item) {
+                <option [value]="item.Id">{{item.Description}}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="cu-field hks-s12">
+            <div class="hks-lab"><label for="inputDesc">Holiday Note:</label><span class="hks-req">*</span></div>
+            <input  formControlName="HolNote" class="cu-input desc-input" required>
+          </div>
         </div>
-      </div>
-      <div class="form-row">
-        <label for="inputDesc">Holiday Note:</label><span class="text-danger">*</span>
-        <div class="form-group col-md-8">
-          <input  formControlName="HolNote" class="form-control desc-input" required>
+        <div class="hks-bar">
+          <button type="button" (click)="SaveOrUpdate()" class="cu-btn cu-btn--primary">Submit</button>
+          <button (click)="ViewList()" class="cu-btn">View</button>
         </div>
-      </div>
-      <div class="buttons">
-        <button type="button" (click)="SaveOrUpdate()" class="btn btn-success">Submit</button>
-        <button (click)="ViewList()" class="ml-5 btn btn_1">View</button>
-      </div>
-    </form>
+      </form>
 
-    @if (holidayList.length != 0 && ShowList) {
-      <div class="mx-auto set-height col-md-6">
-        <table id="Data">
-          <tr>
-            <th>Date</th>
-            <th>Type</th>
-            <th>Description</th>
-            <th>Note</th>
-            <th>Day</th>
-          </tr>
-          @for (item of holidayList; track item) {
-            <tr>
-              <td class="text-center">{{item.HolDateVw}}</td>
-              <td class="text-center">{{item.HolType}}</td>
-              <td>{{item.HolTypeDesc}}</td>
-              <td>{{item.HolNote}}</td>
-              <td>{{item.HolDayName}}</td>
-            </tr>
-          }
-        </table>
-      </div>
-    }
-
-  </app-house-keeping-wrapper>
+      @if (holidayList.length != 0 && ShowList) {
+        <section class="hks-card">
+          <div class="hks-card__head">
+            <b>National holidays</b>
+            <span class="hks-count">{{ holidayList.length }}</span>
+          </div>
+          <div class="hks-scroll hks-scroll--tall">
+            <table id="Data" class="hks-table">
+              <tr>
+                <th class="c">Date</th>
+                <th class="c">Type</th>
+                <th>Description</th>
+                <th>Note</th>
+                <th>Day</th>
+              </tr>
+              @for (item of holidayList; track item) {
+                <tr>
+                  <td class="m c">{{item.HolDateVw}}</td>
+                  <td class="m c mut">{{item.HolType}}</td>
+                  <td>{{item.HolTypeDesc}}</td>
+                  <td>{{item.HolNote}}</td>
+                  <td class="mut">{{item.HolDayName}}</td>
+                </tr>
+              }
+            </table>
+          </div>
+        </section>
+      } @else {
+        <section class="hks-card hks-empty" aria-hidden="true">
+          <div>
+            <div class="hks-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+            <b>Holiday list</b>
+            Press View to show the saved holidays here.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-house-keeping-wrapper>

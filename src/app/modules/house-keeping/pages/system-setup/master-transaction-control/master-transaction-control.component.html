@@ -1,47 +1,59 @@
 <app-house-keeping-wrapper>
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, labels, handlers,
+    form array and element order as before (class select, Update, then the control grid).
+  -->
   <form
     [formGroup]="setupForm"
     novalidate
-    class="mx-auto border main-container"
+    class="cu-page cu-ui hks"
     >
-    <p class="title">Transaction Control Maintenance</p>
-    <div class="form-row col-md-6 border mx-auto pt-4 pb-3">
-
-      <label class="ml-3 col-md-3">Account Type Class :<span class="text-danger">*</span></label
-      >
-      <div class="form-group col-md-7">
-        <select
-          formControlName="AccountClassId"
-          class="form-control pt-0"
-          (change)="onAccountClassChange(setupForm.value.AccountClassId)"
-          >
-          <option value="0">-Select-</option>
-          @for (item of accountClassList; track item) {
-            <option [value]="item.Id">
-              {{ item.Description }}
-            </option>
-          }
-        </select>
-      </div>
-
-    </div>
-    <div class="form-row">
-      <div class="col-md-3 mx-auto" >
-        <button type="button" (click)="onUpdate()" class="btn btn-success ml-4">
-          Update
-        </button>
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; System Setup Maintenance &rsaquo; Master Transaction Control SetUp</div>
+        <h1 class="cu-page-title">Master Transaction Control SetUp</h1>
       </div>
     </div>
 
-    <div class="form-row table_data">
-      <div class="col-md-12">
-        <div class="row div-table-header">
-          <div class="col-md-2">Function</div>
-          <div class="col-md-3">Transaction Head</div>
-          <div class="col-md-1">GL Code Debit</div>
-          <div class="col-md-2">Dr.Flag</div>
-          <div class="col-md-1">GL Code Credit</div>
-          <div class="col-md-2">Cr.Flag</div>
+    <div class="hks-card">
+      <div class="hks-card__head">
+        <div class="hks-ttl">
+          <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
+          <p class="hks-card__title">Transaction Control Maintenance</p>
+        </div>
+        <span class="hks-card__sub">Debit / credit flag per function</span>
+      </div>
+      <div class="hks-card__body hks-grid">
+        <div class="cu-field hks-s6">
+          <label>Account Type Class :<span class="cu-req">*</span></label>
+          <select
+            formControlName="AccountClassId"
+            class="cu-input cu-select"
+            (change)="onAccountClassChange(setupForm.value.AccountClassId)"
+            >
+            <option value="0">-Select-</option>
+            @for (item of accountClassList; track item) {
+              <option [value]="item.Id">
+                {{ item.Description }}
+              </option>
+            }
+          </select>
+        </div>
+        <div class="hks-s6 hks-cellbtn hks-cellbtn--end">
+          <button type="button" (click)="onUpdate()" class="cu-btn cu-btn--primary">
+            Update
+          </button>
+        </div>
+      </div>
+
+      <div class="hks-dgrid hks-dgrid--trn">
+        <div class="hks-dgrid__head">
+          <div>Function</div>
+          <div>Transaction Head</div>
+          <div>GL Code Debit</div>
+          <div>Dr.Flag</div>
+          <div>GL Code Credit</div>
+          <div>Cr.Flag</div>
         </div>
         @for (
           item of setupForm.get('AccountItems')['controls']; track
@@ -49,59 +61,55 @@
           <div
             formArrayName="AccountItems"
             >
-            <div class="row" [formGroupName]="i">
-              <div class="col-md-2">
-                <input
-                  disabled
-                  class="form-control formatting-text-box"
-                  formControlName="FuncOptDesc"
-                  />
-                </div>
-                <div class="col-md-3">
-                  <input
-                    disabled
-                    class="form-control formatting-text-box"
-                    formControlName="TrnRecDesc"
-                    />
-                  </div>
-                  <div class="col-md-1">
-                    <input
-                      class="form-control formatting-text-box"
-                      disabled
-                      formControlName="GLAccNoDR"
-                      />
-                    </div>
-                    <div class="col-md-2">
-                      <select formControlName="GLAccDRFlag" class="form-control pt-0">
-                        <option value="0">-Select-</option>
-                        @for (f of transactionFlagList; track f) {
-                          <option [value]="f.Id">
-                            {{ f.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                    <div class="col-md-1">
-                      <input
-                        class="form-control formatting-text-box"
-                        disabled
-                        formControlName="GLAccNoCR"
-                        />
-                      </div>
-                      <div class="col-md-2">
-                        <select formControlName="GLAccCRFlag" class="form-control pt-0">
-                          <option value="0">-Select-</option>
-                          @for (f of transactionFlagList; track f) {
-                            <option [value]="f.Id">
-                              {{ f.Description }}
-                            </option>
-                          }
-                        </select>
-                      </div>
-                    </div>
-                  </div>
+            <div class="hks-dgrid__row" [formGroupName]="i">
+              <input
+                disabled
+                class="cu-input"
+                formControlName="FuncOptDesc"
+                />
+              <input
+                disabled
+                class="cu-input"
+                formControlName="TrnRecDesc"
+                />
+              <input
+                class="cu-input hks-num"
+                disabled
+                formControlName="GLAccNoDR"
+                />
+              <select formControlName="GLAccDRFlag" class="cu-input cu-select">
+                <option value="0">-Select-</option>
+                @for (f of transactionFlagList; track f) {
+                  <option [value]="f.Id">
+                    {{ f.Description }}
+                  </option>
                 }
-              </div>
+              </select>
+              <input
+                class="cu-input hks-num"
+                disabled
+                formControlName="GLAccNoCR"
+                />
+              <select formControlName="GLAccCRFlag" class="cu-input cu-select">
+                <option value="0">-Select-</option>
+                @for (f of transactionFlagList; track f) {
+                  <option [value]="f.Id">
+                    {{ f.Description }}
+                  </option>
+                }
+              </select>
             </div>
-          </form>
-        </app-house-keeping-wrapper>
+          </div>
+        }
+        @if (setupForm.get('AccountItems')['controls'].length == 0) {
+          <div class="hks-empty hks-empty--inline" aria-hidden="true">
+            <div>
+              <b>No class picked yet</b>
+              Pick an account type class to see its transaction controls.
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </form>
+</app-house-keeping-wrapper>

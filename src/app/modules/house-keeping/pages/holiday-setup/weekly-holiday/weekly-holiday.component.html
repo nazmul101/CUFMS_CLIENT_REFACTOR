@@ -1,34 +1,49 @@
 <app-house-keeping-wrapper>
-  <form [formGroup]='setupForm' novalidate class="mx-auto mt-3 border col-md-6 main-container">
-    <p class="bg-secondary text-light title">Weekly Holiday Maintenance</p>
-    <div class="form-row">
-      <label class="col-md-2">Day 1 :</label>
-      <div class="form-group col-md-8">
-        <select formControlName="Day1" class="form-control pt-0">
-          <option value="0">-Select-</option>
-          @for (item of dataList; track item) {
-            <option [value]="item.Id">{{item.Description}}
-            </option>
-          }
-        </select>
-      </div>
-    </div>
-    <div class="form-row">
-      <label class="col-md-2">Day 2 :</label>
-      <div class="form-group col-md-8">
-        <select formControlName="Day2" class="form-control pt-0">
-          <option value="0">-Select-</option>
-          @for (item of dataList; track item) {
-            <option [value]="item.Id">{{item.Description}}
-            </option>
-          }
-        </select>
+  <!--
+    New look (House Keeping System Control family, shared ../../_hk-system.css). Same controls, labels,
+    handlers and element order as before.
+  -->
+  <div class="cu-page cu-ui hks hks--narrow">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; Holiday Maintenance &rsaquo; Weekly Holiday Maintenance</div>
+        <h1 class="cu-page-title">Weekly Holiday Maintenance</h1>
       </div>
     </div>
 
-    <div class="buttons">
-      <button type="button" (click)="Update()" class="btn btn-success">Update</button>
-    </div>
-  </form>
-
+    <form [formGroup]='setupForm' novalidate class="hks-card">
+      <div class="hks-card__head">
+        <div class="hks-ttl">
+          <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+          <p class="hks-card__title">Weekly Holiday Maintenance</p>
+        </div>
+        <span class="hks-card__sub">Up to two days off each week</span>
+      </div>
+      <div class="hks-card__body hks-grid">
+        <div class="cu-field hks-s6">
+          <label>Day 1 :</label>
+          <select formControlName="Day1" class="cu-input cu-select">
+            <option value="0">-Select-</option>
+            @for (item of dataList; track item) {
+              <option [value]="item.Id">{{item.Description}}
+              </option>
+            }
+          </select>
+        </div>
+        <div class="cu-field hks-s6">
+          <label>Day 2 :</label>
+          <select formControlName="Day2" class="cu-input cu-select">
+            <option value="0">-Select-</option>
+            @for (item of dataList; track item) {
+              <option [value]="item.Id">{{item.Description}}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="hks-bar">
+        <button type="button" (click)="Update()" class="cu-btn cu-btn--primary">Update</button>
+      </div>
+    </form>
+  </div>
 </app-house-keeping-wrapper>
