@@ -1,0 +1,70 @@
+{
+  "fields": [
+    "label: Cheque Prefix:",
+    "label: Number Of Pages :",
+    "label: Beginning No:",
+    "label: Ending No :",
+    "label: Issue Date :",
+    "--",
+    "input[text]: ChqeFx id=inputDesc readonly=false disabled=false",
+    "input[text]: ChqbPage id=ChqbPage readonly=false disabled=false",
+    "input[text]: BeginNo id=BeginNo readonly=false disabled=false",
+    "input[text]: EndNo id=EndNo readonly=false disabled=false",
+    "input[text]: ChqBIssDt id=dateFormat readonly=false disabled=false",
+    "--",
+    "button: Submit type=button disabled=false",
+    "button: View type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--"
+  ],
+  "load": [
+    "GET /Accounting/ChequeBookCounter/GetAllInfo",
+    "GET /Accounting/MemberMaintenance/GetInputHelpData"
+  ],
+  "enter": [
+    "start: ChqeFx#inputDesc",
+    "ChqbPage",
+    "BeginNo",
+    "EndNo",
+    "ChqBIssDt#dateFormat",
+    "body:"
+  ],
+  "loaded": [
+    "label: Cheque Prefix:",
+    "label: Number Of Pages :",
+    "label: Beginning No:",
+    "label: Ending No :",
+    "label: Issue Date :",
+    "--",
+    "input[text]: ChqeFx id=inputDesc readonly=false disabled=false",
+    "input[text]: ChqbPage id=ChqbPage readonly=false disabled=false",
+    "input[text]: BeginNo id=BeginNo readonly=false disabled=false",
+    "input[text]: EndNo id=EndNo readonly=false disabled=false",
+    "input[text]: ChqBIssDt id=dateFormat readonly=false disabled=false",
+    "--",
+    "button: Submit type=button disabled=false",
+    "button: View type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "th: Chq. Prefix",
+    "th: Chq.No.",
+    "th: Issue Date",
+    "th: Chq.Status",
+    "th: Status Date",
+    "rows: 2",
+    "--"
+  ],
+  "values": [
+    "ChqeFx = ",
+    "ChqbPage = ",
+    "BeginNo = ",
+    "EndNo = ",
+    "ChqBIssDt = 01/07/2027"
+  ],
+  "dialogs": [],
+  "requests": [
+    "POST /Accounting/ChequeBookCounter/BegNoChanged"
+  ]
+}

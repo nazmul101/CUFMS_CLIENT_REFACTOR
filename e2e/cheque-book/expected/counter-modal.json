@@ -1,0 +1,67 @@
+{
+  "fields": [
+    "label: Cheque Prefix:",
+    "label: Number Of Pages :",
+    "label: Beginning No:",
+    "label: Ending No :",
+    "--",
+    "input[text]: ChkPre id=ChkPre readonly=false disabled=false",
+    "input[text]: NoOfPages id=NoOfPages readonly=false disabled=false",
+    "input[text]: BeginNo id=BeginNo readonly=false disabled=false",
+    "input[text]: EndNo id=EndNo readonly=false disabled=false",
+    "--",
+    "button: × type=button disabled=false",
+    "button: Update type=button disabled=false",
+    "button: View type=button disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "span: ×"
+  ],
+  "load": [
+    "GET /Accounting/ChequeBookIssue/GetAccInfo",
+    "GET /Accounting/MemberMaintenance/GetInputHelpData"
+  ],
+  "enter": [
+    "start: ChkPre",
+    "NoOfPages",
+    "BeginNo",
+    "EndNo",
+    "EndNo",
+    "EndNo",
+    "EndNo"
+  ],
+  "loaded": [
+    "label: Cheque Prefix:",
+    "label: Number Of Pages :",
+    "label: Beginning No:",
+    "label: Ending No :",
+    "--",
+    "input[text]: ChkPre id=ChkPre readonly=false disabled=false",
+    "input[text]: NoOfPages id=NoOfPages readonly=false disabled=false",
+    "input[text]: BeginNo id=BeginNo readonly=false disabled=false",
+    "input[text]: EndNo id=EndNo readonly=false disabled=false",
+    "--",
+    "button: × type=button disabled=false",
+    "button: Update type=button disabled=false",
+    "button: View type=button disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "span: ×"
+  ],
+  "values": [
+    "ChkPre = ",
+    "NoOfPages = ",
+    "BeginNo = ",
+    "EndNo = "
+  ],
+  "closed": [
+    "modal windows open: 0"
+  ],
+  "dialogs": [],
+  "requests": [
+    "POST /Accounting/ChequeBookIssue/CheckBeginningNo",
+    "POST /Accounting/ChequeBookIssue/ChequeDetails"
+  ]
+}
