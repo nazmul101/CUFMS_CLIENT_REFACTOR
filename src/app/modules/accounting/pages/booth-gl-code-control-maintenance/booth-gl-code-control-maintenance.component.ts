@@ -9,7 +9,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-booth-gl-code-control-maintenance',
     templateUrl: './booth-gl-code-control-maintenance.component.html',
-    styleUrls: ['./booth-gl-code-control-maintenance.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', '../_gl-maintenance.css', './booth-gl-code-control-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

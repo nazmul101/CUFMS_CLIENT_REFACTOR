@@ -1,47 +1,49 @@
-.title {
-  background: #6c757d !important;
-  color: #fff;
-  font-weight: 600;
-  padding: 2px;
+/*
+ * Booth GL Code Control Maintenance, new look. Shared rules: ../_loan-maintenance.css (cards, action bar),
+ * ../_cs-transaction.css (ctx-table) and ../_gl-maintenance.css (GL codes, sticky list heads, pills).
+ * Only what those files do not cover is here. Styling only: DOM order and controls unchanged.
+ */
+.glm-booth__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: calc(18px * var(--cu-scale));
+  align-items: start;
 }
-#Data {
-  font-family: Arial, Helvetica, sans-serif;
-  border-collapse: collapse;
-  width: 100%;
+.glm-booth__cols > :only-child {
+  grid-column: 1 / -1;
 }
-
-.set-height {
-  height: 500px;
-  overflow-x: auto;
+@media (max-width: 1100px) {
+  .glm-booth__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
-
-#Data td,
-#Data th {
-  border: 1px solid #ddd;
-  padding: 6px 0px;
+/* the lists fill the screen height and scroll inside their card */
+.glm-booth__scroll {
+  max-height: max(calc(320px * var(--cu-scale)), calc(100vh - 360px * var(--cu-scale)));
+}
+.glm-booth .ctx-table th.c,
+.glm-booth .ctx-table td.c {
+  width: calc(96px * var(--cu-scale));
+}
+.glm-booth .ctx-table td.m {
+  width: calc(150px * var(--cu-scale));
+}
+.glm-booth__sel .ctx-table td.m {
+  width: calc(130px * var(--cu-scale));
+}
+.glm-booth__flag {
+  min-width: calc(26px * var(--cu-scale));
   text-align: center;
+  font-family: var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
 }
-
-#Data tr:nth-child(even) {
-  background-color: #f2f2f2;
-}
-
-#Data tr:hover {
-  background-color: #ddd;
-}
-
-#Data th {
-  padding-top: 5px;
-  padding-bottom: 5px;
-  text-align: left;
-  background-color: #0069aa;
-  color: white;
-  text-align: center;
-}
-
-.btn {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  background: #28A745;
-  color: #fff;
+/* Save: a slim footer under the lists, button on the right */
+.glm-booth .glm-booth__bar {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
 }

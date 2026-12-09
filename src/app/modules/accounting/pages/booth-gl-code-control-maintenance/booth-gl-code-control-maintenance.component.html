@@ -1,57 +1,78 @@
 <app-accounting-wrapper>
+  <!--
+    New look (G/L Code Maintenance family). Same two lists (all GL codes with their tick boxes, selected items),
+    same (change) handler on the tick cell, same Save button, conditions and element order as before.
+  -->
   <form
     [formGroup]="boothGlCodeForm"
-    class="mx-auto  border col-md-12 pb-3"
+    class="cu-page cu-ui lnx glm glm-booth"
     >
-    <div class="row mx-auto">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; G/L Code Maintenance &rsaquo; Booth GL Code Control Maintenance</div>
+        <h1 class="cu-page-title">Booth GL Code Control Maintenance</h1>
+      </div>
+    </div>
+
+    <div class="glm-booth__cols">
       @if (dataList.length != 0) {
-        <div class="col-md-6 border ml-2 set-height">
-          <p class="bg-dark title mt-1">Booth GL Code Control Maintenance</p>
-          <table id="Data">
-            <tr>
-              <th>Select</th>
-              <th>GLAccNo</th>
-              <th>GLAccDesc</th>
-              <th>BoothFlag</th>
-            </tr>
-            @for (item of dataList; track item; let i = $index) {
+        <section class="lnx-card glm-booth__card">
+          <div class="lnx-card__head">
+            <b>GL Codes</b>
+            <span class="glm-count">{{ dataList.length }}</span>
+          </div>
+          <div class="glm-scroll glm-booth__scroll">
+            <table id="Data" class="ctx-table">
               <tr>
-                @if (item.selected == true) {
-                  <td  (change)="changeCheck(i)"><input checked type="checkbox" /></td>
-                }
-                @if (item.selected == false) {
-                  <td (change)="changeCheck(i)"><input type="checkbox"></td>
-                }
-                <td>{{ item.GLAccNo }}</td>
-                <td>{{ item.GLAccDesc }}</td>
-                <td>{{ item.BoothFlag }}</td>
+                <th class="c">Select</th>
+                <th>GLAccNo</th>
+                <th>GLAccDesc</th>
+                <th class="c">BoothFlag</th>
               </tr>
-            }
-          </table>
-        </div>
+              @for (item of dataList; track item; let i = $index) {
+                <tr>
+                  @if (item.selected == true) {
+                    <td class="c" (change)="changeCheck(i)"><input checked type="checkbox" /></td>
+                  }
+                  @if (item.selected == false) {
+                    <td class="c" (change)="changeCheck(i)"><input type="checkbox"></td>
+                  }
+                  <td class="m">{{ item.GLAccNo }}</td>
+                  <td>{{ item.GLAccDesc }}</td>
+                  <td class="c"><span class="glm-pill glm-booth__flag" [class.glm-pill--ok]="item.BoothFlag == 1" [class.glm-pill--mut]="item.BoothFlag != 1">{{ item.BoothFlag }}</span></td>
+                </tr>
+              }
+            </table>
+          </div>
+        </section>
       }
       @if (selectedList.length != 0) {
-        <div
-          class="col-md-5 ml-1 border set-height mx-auto"
+        <section
+          class="lnx-card glm-booth__card glm-booth__sel"
           >
-          <p class="bg-dark title mt-1">Selected Items</p>
-          <table id="Data">
-            <tr>
-              <th>GLAccNo</th>
-              <th>GLAccDesc</th>
-            </tr>
-            @for (item of selectedList; track item) {
+          <div class="lnx-card__head">
+            <b>Selected Items</b>
+            <span class="glm-count">{{ selectedList.length }}</span>
+          </div>
+          <div class="glm-scroll glm-booth__scroll">
+            <table id="Data" class="ctx-table">
               <tr>
-                <td>{{ item.GLAccNo }}</td>
-                <td>{{ item.GLAccDesc }}</td>
+                <th>GLAccNo</th>
+                <th>GLAccDesc</th>
               </tr>
-            }
-          </table>
-        </div>
+              @for (item of selectedList; track item) {
+                <tr>
+                  <td class="m">{{ item.GLAccNo }}</td>
+                  <td>{{ item.GLAccDesc }}</td>
+                </tr>
+              }
+            </table>
+          </div>
+        </section>
       }
     </div>
-    <div class="col-md-2 mx-auto mt-2 ml-5">
-      <button type="button" class="btn mt-3" (click)="SubmitData()">
+    <div class="lnx-card lnx-bar glm-booth__bar">
+      <button type="button" class="cu-btn cu-btn--primary" (click)="SubmitData()">
         Save
       </button>
     </div>
