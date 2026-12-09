@@ -11,7 +11,7 @@ import { SlabMaintainService } from '../../../services/slab-maintain.service';
 @Component({
     selector: 'app-slab-maintain-loan',
     templateUrl: './slab-maintain-loan.component.html',
-    styleUrls: ['./slab-maintain-loan.component.css'],
+    styleUrls: ['./slab-maintain-loan.component.css', '../../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

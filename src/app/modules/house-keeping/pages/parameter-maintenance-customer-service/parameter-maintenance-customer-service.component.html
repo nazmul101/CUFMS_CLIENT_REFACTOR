@@ -1,32 +1,53 @@
 <app-house-keeping-wrapper>
-  <form [formGroup]='CustomerServiceForm' class="mx-auto border col-md-7 main-container pb-2">
-    <p class="bg-dark title">
-    Parameter Maintenance - Customer Service</p>
-    <div class="form-row ml-0 mt-2">
-      <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type:<span class="text-danger">*</span></label>
-      <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
-        <input type="text" (change)="selectChangeHandler($event)" formControlName="AccTypeCode"
-          class="form-control mt-0 pt-0" id="TrnCode" name="TrnCode" required>
-        </div>
-        <div class="form-group col-md-4">
-          <select (change)="selectChangeHandler($event)" formControlName="AccType" class="form-control  mt-0 pt-0">
-            <option value="0" class="mt-0 pt-0">-Select-</option>
-            @for (item of dataList; track item) {
-              <option [value]="item.AccTypeCode" class="mt-0 pt-0">
-                {{item.AccTypeDescription}}
-              </option>
-            }
-          </select>
+  <!--
+    New look (House Keeping Parameter family, shared ../_hk-param.css). Same account type pick, the same
+    fields shown for each account type (each still behind its own @if), labels, Slab Maintain pop-up,
+    Submit / Update buttons (still after the form) and element order as before.
+  -->
+  <div class="hkp hkp--wide cu-page cu-ui">
+    <div class="hkp-top">
+      <div class="hkp-tl">
+        <span class="hkp-ki hkp-ki--gear" aria-hidden="true"></span>
+        <div>
+          <div class="hkp-crumb">Parameter Control &rsaquo; Parameter Maintenance - Customer Service</div>
+          <h1 class="hkp-title">Parameter Maintenance - Customer Service</h1>
         </div>
       </div>
+    </div>
+
+    <div class="hkp-card">
+      <form [formGroup]='CustomerServiceForm'>
+        <div class="hkp-card__head">
+          <b><span class="hkp-gl" aria-hidden="true">CS</span>Account type parameters</b>
+          <small>Pick an account type; only the parameters that apply to it are shown</small>
+        </div>
+        <div class="hkp-card__body">
+          <div class="hkp-rows hkp-rows--2 hkp-cs-acc" style="--hkp-lw: 46%">
+            <div class="hkp-row">
+              <label>Account Type:<span class="hkp-req">*</span></label>
+              <div class="hkp-cl">
+                <input type="text" (change)="selectChangeHandler($event)" formControlName="AccTypeCode"
+                  class="cu-input cu-mono" id="TrnCode" name="TrnCode" required>
+                <select (change)="selectChangeHandler($event)" formControlName="AccType" class="cu-input cu-select">
+                  <option value="0">-Select-</option>
+                  @for (item of dataList; track item) {
+                    <option [value]="item.AccTypeCode">
+                      {{item.AccTypeDescription}}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="hkp-rows hkp-rows--2 hkp-cs" style="--hkp-lw: 46%">
       @if (accTypeData.CalculationPeriodVisible) {
-        <div class="form-row ml-0 mt-2">
-          <label class="col-md-3" class="col-md-3">Calculation Period:</label>
-          <div class=" form-group ml-4 pl-2  col-md-6">
-            <select formControlName="CalculationPeriod" class="form-control  mt-0 pt-0">
-              <option value="0" class="mt-0 pt-0">-Select-</option>
+        <div class="hkp-row">
+          <label>Calculation Period:</label>
+          <div class="hkp-c">
+            <select formControlName="CalculationPeriod" class="cu-input cu-select">
+              <option value="0">-Select-</option>
               @for (item of enumData.PaymentModeEnum; track item) {
-                <option [value]="item.Id" class="mt-0 pt-0">
+                <option [value]="item.Id">
                   {{item.Description}}
                 </option>
               }
@@ -35,14 +56,14 @@
         </div>
       }
       @if (accTypeData.CalculationMethodVisible) {
-        <div class="form-row ml-0 mt-2">
-          <label class="col-md-3" class="col-md-3 pl-1">Calculation Method:</label>
-          <div class=" form-group pl-2 ml-4 col-md-6">
+        <div class="hkp-row">
+          <label>Calculation Method:</label>
+          <div class="hkp-c">
             <!-- (change)="selectChangeHandler($event)" -->
-            <select formControlName="CalculationMethod" class="form-control  mt-0 pt-0">
-              <option value="0" class="mt-0 pt-0">-Select-</option>
+            <select formControlName="CalculationMethod" class="cu-input cu-select">
+              <option value="0">-Select-</option>
               @for (item of enumData.CalculationMethodEnum; track item) {
-                <option [value]="item.Id" class="mt-0 pt-0">
+                <option [value]="item.Id">
                   {{item.Description}}
                 </option>
               }
@@ -51,14 +72,14 @@
         </div>
       }
       @if (accTypeData.LoanCalculationMethodVisible) {
-        <div class="form-row ml-0 mt-2">
-          <label class="col-md-3" class="col-md-3">Loan Calculation Method:</label>
-          <div class=" form-group pl-3 ml-3 col-md-6">
+        <div class="hkp-row">
+          <label>Loan Calculation Method:</label>
+          <div class="hkp-c">
             <!-- (change)="selectChangeHandler($event)" -->
-            <select formControlName="LoanCalculationMethod" class="form-control  mt-0 pt-0">
-              <option value="0" class="mt-0 pt-0">-Select-</option>
+            <select formControlName="LoanCalculationMethod" class="cu-input cu-select">
+              <option value="0">-Select-</option>
               @for (item of enumData.LoanCalculationMethodEnum; track item) {
-                <option [value]="item.Id" class="mt-0 pt-0">
+                <option [value]="item.Id">
                   {{item.Description}}
                 </option>
               }
@@ -67,31 +88,31 @@
         </div>
       }
       @if (accTypeData.InterestRateVisible) {
-        <div class="form-row ml-0 mt-2">
-          <label class="col-md-3" for="inputDesc">Interest Rate:</label>
-          <div class=" form-group pl-1 col-md-6">
+        <div class="hkp-row">
+          <label for="inputDesc">Interest Rate:</label>
+          <div class="hkp-c">
             <input formControlName="InterestRate" type="text" name="AccType"
-              class="form-control desc-input mt-0 pt-0" appOnlyNumber>
+              class="cu-input hkp-num" appOnlyNumber>
             </div>
           </div>
         }
         @if (accTypeData.FundRateVisible) {
-          <div class="form-row ml-0 mt-2">
-            <label class="col-md-3" for="inputDesc">Fund Rate:</label>
-            <div class=" form-group  col-md-6">
-              <input formControlName="FundRate" type="text" name="AccType" class="form-control desc-input mt-0 pt-0">
+          <div class="hkp-row">
+            <label for="inputDesc">Fund Rate:</label>
+            <div class="hkp-c">
+              <input formControlName="FundRate" type="text" name="AccType" class="cu-input">
             </div>
           </div>
         }
         @if (accTypeData.ProductConditionVisible) {
-          <div class="form-row ml-0 mt-2">
-            <label class="col-md-3">Product Condition:</label>
-            <div class=" form-group  col-md-6">
+          <div class="hkp-row">
+            <label>Product Condition:</label>
+            <div class="hkp-c">
               <!-- (change)="selectChangeHandler($event)" -->
-              <select formControlName="ProductCondition" class="form-control  mt-0 pt-0">
-                <option value="0" class="mt-0 pt-0">-Select-</option>
+              <select formControlName="ProductCondition" class="cu-input cu-select">
+                <option value="0">-Select-</option>
                 @for (item of enumData.ProductConditionEnum; track item) {
-                  <option [value]="item.Id" class="mt-0 pt-0">
+                  <option [value]="item.Id">
                     {{item.Description}}
                   </option>
                 }
@@ -100,14 +121,14 @@
           </div>
         }
         @if (accTypeData.ProductInterestTypeVisible) {
-          <div class="form-row ml-0 mt-2">
-            <label class="col-md-3">Product Interest Type:</label>
-            <div class=" form-group ml-3 pl-3 col-md-6">
+          <div class="hkp-row">
+            <label>Product Interest Type:</label>
+            <div class="hkp-c">
               <!-- (change)="selectChangeHandler($event)" -->
-              <select formControlName="ProductInterestType" class="form-control  mt-0 pt-0">
-                <option value="0" class="mt-0 pt-0">-Select-</option>
+              <select formControlName="ProductInterestType" class="cu-input cu-select">
+                <option value="0">-Select-</option>
                 @for (item of enumData.ProductInterestType; track item) {
-                  <option [value]="item.Id" class="mt-0 pt-0">
+                  <option [value]="item.Id">
                     {{item.Description}}
                   </option>
                 }
@@ -116,23 +137,23 @@
           </div>
         }
         @if (accTypeData.MinDepositAmtVisible) {
-          <div class="form-row ml-0 mt-2">
-            <label class="col-md-3" for="inputDesc">Min. Deposit Amount:</label>
-            <div class=" form-group pl-1 col-md-6">
+          <div class="hkp-row">
+            <label for="inputDesc">Min. Deposit Amount:</label>
+            <div class="hkp-c">
               <input formControlName="MinDepositAmt" type="text" name="AccType"
-                class="form-control desc-input mt-0 pt-0" appOnlyNumber>
+                class="cu-input hkp-num" appOnlyNumber>
               </div>
             </div>
           }
           @if (accTypeData.RoundFlagVisible) {
-            <div class="form-row ml-0 mt-2">
-              <label class="col-md-3">Amount Rounding Flag:</label>
-              <div class="form-group col-md-6">
+            <div class="hkp-row">
+              <label>Amount Rounding Flag:</label>
+              <div class="hkp-c">
                 <!-- (change)="selectChangeHandler($event)" -->
-                <select formControlName="RoundFlag" class="form-control  desc-input mt-0 pt-0">
-                  <option value="0" class="mt-0 pt-0">-Select-</option>
+                <select formControlName="RoundFlag" class="cu-input">
+                  <option value="0">-Select-</option>
                   @for (item of enumData.RoundFlagEnum; track item) {
-                    <option [value]="item.Id" class="mt-0 pt-0">
+                    <option [value]="item.Id">
                       {{item.Description}}
                     </option>
                   }
@@ -141,31 +162,31 @@
             </div>
           }
           @if (accTypeData.IntWithdrDaysVisible) {
-            <div class="form-row ml-0 mt-2">
-              <label class="col-md-3" for="inputDesc">Int.Withdrawal Days:</label>
-              <div class=" form-group pl-1 col-md-6">
+            <div class="hkp-row">
+              <label for="inputDesc">Int.Withdrawal Days:</label>
+              <div class="hkp-c">
                 <input formControlName="IntWithdrDays" type="text" name="AccType"
-                  class="form-control desc-input mt-0 pt-0">
+                  class="cu-input">
                 </div>
               </div>
             }
             @if (accTypeData.AccProcFeesVisible) {
-              <div class="form-row ml-0 mt-2">
-                <label class="col-md-3 " for="inputDesc">Service Charge Amt.:</label>
-                <div class=" form-group pl-0 col-md-6 ml-1">
+              <div class="hkp-row">
+                <label for="inputDesc">Service Charge Amt.:</label>
+                <div class="hkp-c">
                   <input formControlName="AccProcFees" type="text" name="AccType"
-                    class="form-control desc-input mt-0 pt-0" appOnlyNumber>
+                    class="cu-input hkp-num" appOnlyNumber>
                   </div>
                 </div>
               }
               @if (accTypeData.AccProcFlagVisible) {
-                <div class="form-row ml-0 mt-2">
-                  <label class="col-md-3">Service Charge Deb. Flag:</label>
-                  <div class=" form-group col-md-6">
+                <div class="hkp-row">
+                  <label>Service Charge Deb. Flag:</label>
+                  <div class="hkp-c">
                     <!-- (change)="selectChangeHandler($event)" -->
-                    <select formControlName="AccProcFlag" class="form-control  mt-0 pt-0 desc-input">
+                    <select formControlName="AccProcFlag" class="cu-input cu-select">
                       @for (item of enumData.YesNoEnum; track item) {
-                        <option [value]="(item.Id-1)==0?1:0" class="mt-0 pt-0">
+                        <option [value]="(item.Id-1)==0?1:0">
                           {{item.Description}}
                         </option>
                       }
@@ -174,41 +195,41 @@
                 </div>
               }
               @if (accTypeData.AccClosingFeesVisible) {
-                <div class="form-row ml-0 mt-2">
-                  <label class="col-md-3" for="inputDesc">Account Closing Fees:</label>
-                  <div class=" form-group  col-md-6">
+                <div class="hkp-row">
+                  <label for="inputDesc">Account Closing Fees:</label>
+                  <div class="hkp-c">
                     <input formControlName="AccClosingFees" type="text" name="AccType"
-                      class="form-control desc-input mt-0 pt-0">
+                      class="cu-input">
                     </div>
                   </div>
                 }
                 @if (accTypeData.PenalAmountVisible) {
-                  <div class="form-row ml-0 mt-2">
-                    <label class="col-md-3" for="inputDesc">Penal Amount:</label>
-                    <div class=" form-group  col-md-6">
+                  <div class="hkp-row">
+                    <label for="inputDesc">Penal Amount:</label>
+                    <div class="hkp-c">
                       <input formControlName="PenalAmount" type="text" name="AccType"
-                        class="form-control desc-input mt-0 pt-0" appOnlyNumber>
+                        class="cu-input hkp-num" appOnlyNumber>
                       </div>
                     </div>
                   }
                   @if (accTypeData.MaxPenalAmountVisible) {
-                    <div class="form-row ml-0 mt-2">
-                      <label class="col-md-3" for="inputDesc">Max. Penal Amount:</label>
-                      <div class=" form-group  col-md-6">
+                    <div class="hkp-row">
+                      <label for="inputDesc">Max. Penal Amount:</label>
+                      <div class="hkp-c">
                         <input formControlName="MaxPenalAmount" type="text" name="AccType"
-                          class="form-control desc-input mt-0 pt-0" appOnlyNumber>
+                          class="cu-input hkp-num" appOnlyNumber>
                         </div>
                       </div>
                     }
                     @if (accTypeData.BenefitByVisible) {
-                      <div class="form-row ml-0 mt-2">
-                        <label class="col-md-3">Benefit Amt. By:</label>
-                        <div class=" form-group pl-3 ml-3 col-md-6">
+                      <div class="hkp-row">
+                        <label>Benefit Amt. By:</label>
+                        <div class="hkp-c">
                           <!-- (change)="selectChangeHandler($event)" -->
-                          <select formControlName="BenefitBy" class="form-control  mt-0 pt-0">
-                            <option value="0" class="mt-0 pt-0">-Select-</option>
+                          <select formControlName="BenefitBy" class="cu-input cu-select">
+                            <option value="0">-Select-</option>
                             @for (item of enumData.BenefitByEnum; track item) {
-                              <option [value]="item.Id" class="mt-0 pt-0">
+                              <option [value]="item.Id">
                                 {{item.Description}}
                               </option>
                             }
@@ -217,13 +238,13 @@
                       </div>
                     }
                     @if (accTypeData.MandatoryDepFlagVisible) {
-                      <div class="form-row ml-0 mt-2">
-                        <label class="col-md-3">Mandatory Deposit Flag:</label>
-                        <div class="form-group col-md-6">
+                      <div class="hkp-row">
+                        <label>Mandatory Deposit Flag:</label>
+                        <div class="hkp-c">
                           <!-- (change)="selectChangeHandler($event)" -->
-                          <select formControlName="MandatoryDepFlag" class="form-control desc-input mt-0 pt-0">
+                          <select formControlName="MandatoryDepFlag" class="cu-input">
                             @for (item of enumData.YesNoEnum; track item) {
-                              <option [value]="(item.Id-1)==0?1:0" class="mt-0 pt-0">
+                              <option [value]="(item.Id-1)==0?1:0">
                                 {{item.Description}}
                               </option>
                             }
@@ -232,14 +253,14 @@
                       </div>
                     }
                     @if (accTypeData.AutoDepositFlagVisible) {
-                      <div class="form-row ml-0  mt-2">
-                        <label class="col-md-3">Auto Deposit Flag:</label>
-                        <div class=" form-group col-md-6">
+                      <div class="hkp-row">
+                        <label>Auto Deposit Flag:</label>
+                        <div class="hkp-c">
                           <!-- (change)="selectChangeHandler($event)" -->
-                          <select formControlName="AutoDepositFlag" class="form-control desc-input mt-0 pt-0">
-                            <option value="0" class="mt-0 pt-0">-Select-</option>
+                          <select formControlName="AutoDepositFlag" class="cu-input">
+                            <option value="0">-Select-</option>
                             @for (item of enumData.YesNoEnum; track item) {
-                              <option [value]="item.Id" class="mt-0 pt-0">
+                              <option [value]="item.Id">
                                 {{item.Description}}
                               </option>
                             }
@@ -248,41 +269,41 @@
                       </div>
                     }
                     @if (accTypeData.AutoDepositFeesVisible) {
-                      <div class="form-row ml-0 mt-2">
-                        <label class="col-md-3" for="inputDesc">Auto Deposit Fees:</label>
-                        <div class=" form-group  col-md-6">
+                      <div class="hkp-row">
+                        <label for="inputDesc">Auto Deposit Fees:</label>
+                        <div class="hkp-c">
                           <input formControlName="AutoDepositFees" type="text" name="AccType"
-                            class="form-control desc-input mt-0 pt-0">
+                            class="cu-input">
                           </div>
                         </div>
                       }
                       @if (accTypeData.ProvBegDateVisible) {
-                        <div class="form-row ml-0 mt-2">
-                          <label class="col-md-3" for="inputDesc">Beg. Provision Date:</label>
-                          <div class=" form-group pl-3 ml-3 col-md-6">
-                            <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="form-control" bsDatepicker
+                        <div class="hkp-row">
+                          <label for="inputDesc">Beg. Provision Date:</label>
+                          <div class="hkp-c">
+                            <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="cu-input cu-mono hkp-short" bsDatepicker
                               formControlName="ProvBegDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off">
                             </div>
                           </div>
                         }
                         @if (accTypeData.MinBalanceAmtVisible) {
-                          <div class="form-row ml-0 mt-2">
-                            <label class="col-md-3" for="inputDesc">Min. Balance Amount:</label>
-                            <div class=" form-group  col-md-6">
+                          <div class="hkp-row">
+                            <label for="inputDesc">Min. Balance Amount:</label>
+                            <div class="hkp-c">
                               <input formControlName="MinBalanceAmt" type="text" name="AccType"
-                                class="form-control desc-input mt-0 pt-0" appOnlyNumber>
+                                class="cu-input hkp-num" appOnlyNumber>
                               </div>
                             </div>
                           }
                           @if (accTypeData.BenefitWByVisible) {
-                            <div class="form-row ml-0 mt-2">
-                              <label class="col-md-3">Benefit Withdrawal By:</label>
-                              <div class=" form-group pl-3 ml-3 col-md-6">
+                            <div class="hkp-row">
+                              <label>Benefit Withdrawal By:</label>
+                              <div class="hkp-c">
                                 <!-- (change)="selectChangeHandler($event)" -->
-                                <select formControlName="BenefitWBy" class="form-control  mt-0 pt-0">
-                                  <option value="0" class="mt-0 pt-0">-Select-</option>
+                                <select formControlName="BenefitWBy" class="cu-input cu-select">
+                                  <option value="0">-Select-</option>
                                   @for (item of enumData.BenefitWithdrawalByEnum; track item) {
-                                    <option [value]="item.Id" class="mt-0 pt-0">
+                                    <option [value]="item.Id">
                                       {{item.Description}}
                                     </option>
                                   }
@@ -295,31 +316,31 @@
                           <!-- Need to fix here what have they done didn't understand -->
 
                           @if (accTypeData.ProvisionFlagVisible) {
-                            <div class="form-row ml-0 mt-2">
-                              <label class="col-md-3" for="inputDesc">Provision Flag:</label>
-                              <div class=" form-group  col-md-6">
+                            <div class="hkp-row">
+                              <label for="inputDesc">Provision Flag:</label>
+                              <div class="hkp-c">
                                 <checkbox formControlName="ProvisionFlag" type="text" name="AccType"
-                                class="form-control desc-input mt-0 pt-0"></checkbox>
+                                class="cu-input"></checkbox>
                               </div>
                             </div>
                           }
 
                           @if (accTypeData.RenewalFlagVisible) {
-                            <div class="form-row ml-0 mt-2">
-                              <label class="col-md-3" for="inputDesc">Renewal Flag:</label>
-                              <div class=" form-group  col-md-6">
+                            <div class="hkp-row">
+                              <label for="inputDesc">Renewal Flag:</label>
+                              <div class="hkp-c">
                                 <checkbox formControlName="RenewalFlag" type="text" name="AccType"
-                                class="form-control desc-input mt-0 pt-0"></checkbox>
+                                class="cu-input"></checkbox>
                               </div>
                             </div>
                           }
 
                           @if (accTypeData.AnniversaryFlagVisible) {
-                            <div class="form-row ml-0 mt-2">
-                              <label class="col-md-3" for="inputDesc">Anniversary Flag:</label>
-                              <div class=" form-group  col-md-6">
+                            <div class="hkp-row">
+                              <label for="inputDesc">Anniversary Flag:</label>
+                              <div class="hkp-c">
                                 <chcckbox formControlName="AnniversaryFlag" type="text" name="AccType"
-                                class="form-control desc-input mt-0 pt-0"></chcckbox>
+                                class="cu-input"></chcckbox>
                               </div>
                             </div>
                           }
@@ -327,14 +348,14 @@
 
 
                           @if (accTypeData.SurityPictureFromVisible) {
-                            <div class="form-row ml-0 mt-2">
-                              <label class="col-md-3">Loan Surety Picture From:</label>
-                              <div class=" form-group ml-3 pl-3 col-md-6">
+                            <div class="hkp-row">
+                              <label>Loan Surety Picture From:</label>
+                              <div class="hkp-c">
                                 <!-- (change)="selectChangeHandler($event)" -->
-                                <select formControlName="SurityPictureFrom" class="form-control  mt-0 pt-0">
-                                  <option value="0" class="mt-0 pt-0">-Select-</option>
+                                <select formControlName="SurityPictureFrom" class="cu-input cu-select">
+                                  <option value="0">-Select-</option>
                                   @for (item of enumData.LoanPictureFromEnum; track item) {
-                                    <option [value]="item.Id" class="mt-0 pt-0">
+                                    <option [value]="item.Id">
                                       {{item.Description}}
                                     </option>
                                   }
@@ -343,68 +364,68 @@
                             </div>
                           }
                           @if (accTypeData.ShareGuaranteeMonthVisible) {
-                            <div class="form-row ml-0 mt-2">
-                              <label class="col-md-3" for="inputDesc">Share Guarantee (Open Months):</label>
-                              <div class=" form-group  col-md-6">
+                            <div class="hkp-row">
+                              <label for="inputDesc">Share Guarantee (Open Months):</label>
+                              <div class="hkp-c">
                                 <input formControlName="ShareGuaranteeMonth" type="text" name="AccType"
-                                  class="form-control desc-input mt-0 pt-0">
+                                  class="cu-input">
                                 </div>
                               </div>
                             }
                             @if (accTypeData.ShareGuaranteeNoVisible) {
-                              <div class="form-row ml-0 mt-2">
-                                <label class="col-md-3" for="inputDesc">No. of Share Gurantee:</label>
-                                <div class=" form-group  col-md-6">
+                              <div class="hkp-row">
+                                <label for="inputDesc">No. of Share Gurantee:</label>
+                                <div class="hkp-c">
                                   <input formControlName="ShareGuaranteeNo" type="text" name="AccType"
-                                    class="form-control desc-input mt-0 pt-0">
+                                    class="cu-input">
                                   </div>
                                 </div>
                               }
                               @if (accTypeData.MinAgeLoanOpenVisible) {
-                                <div class="form-row ml-0 mt-2">
-                                  <label class="col-md-3" for="inputDesc">Minimum Age for Loan Open:</label>
-                                  <div class=" form-group  col-md-6">
+                                <div class="hkp-row">
+                                  <label for="inputDesc">Minimum Age for Loan Open:</label>
+                                  <div class="hkp-c">
                                     <input formControlName="MinAgeLoanOpen" type="text" name="AccType"
-                                      class="form-control desc-input mt-0 pt-0">
+                                      class="cu-input">
                                     </div>
                                   </div>
                                 }
                                 @if (accTypeData.MaxAgeLoanOpenVisible) {
-                                  <div class="form-row ml-0 mt-2">
-                                    <label class="col-md-3" for="inputDesc">Maximum Age for Loan Open:</label>
-                                    <div class=" form-group  col-md-6">
+                                  <div class="hkp-row">
+                                    <label for="inputDesc">Maximum Age for Loan Open:</label>
+                                    <div class="hkp-c">
                                       <input formControlName="MaxAgeLoanOpen" type="text" name="AccType"
-                                        class="form-control desc-input mt-0 pt-0">
+                                        class="cu-input">
                                       </div>
                                     </div>
                                   }
                                   @if (accTypeData.MinAgeLoanGuaranteeVisible) {
-                                    <div class="form-row ml-0 mt-2">
-                                      <label class="col-md-3" for="inputDesc">Minimum Age for Share Guarantee:</label>
-                                      <div class=" form-group  col-md-6">
+                                    <div class="hkp-row">
+                                      <label for="inputDesc">Minimum Age for Share Guarantee:</label>
+                                      <div class="hkp-c">
                                         <input formControlName="MinAgeLoanGuarantee" type="text" name="AccType"
-                                          class="form-control desc-input mt-0 pt-0">
+                                          class="cu-input">
                                         </div>
                                       </div>
                                     }
                                     @if (accTypeData.MaxAgeLoanGuaranteeVisible) {
-                                      <div class="form-row ml-0 mt-2">
-                                        <label class="col-md-3" for="inputDesc">Maximum Age for Share Guarantee:</label>
-                                        <div class=" form-group  col-md-6">
+                                      <div class="hkp-row">
+                                        <label for="inputDesc">Maximum Age for Share Guarantee:</label>
+                                        <div class="hkp-c">
                                           <input formControlName="MaxAgeLoanGuarantee" type="text" name="AccType"
-                                            class="form-control desc-input mt-0 pt-0">
+                                            class="cu-input">
                                           </div>
                                         </div>
                                       }
                                       @if (accTypeData.GraceFlagVisible) {
-                                        <div class="form-row ml-0 mt-2">
-                                          <label class="col-md-3">Loan Grace Flag:</label>
-                                          <div class=" form-group ml-3 pl-3  col-md-6">
+                                        <div class="hkp-row">
+                                          <label>Loan Grace Flag:</label>
+                                          <div class="hkp-c">
                                             <!-- (change)="selectChangeHandler($event)" -->
-                                            <select formControlName="GraceFlag" class="form-control  mt-0 pt-0">
-                                              <option value="0" class="mt-0 pt-0">-Select-</option>
+                                            <select formControlName="GraceFlag" class="cu-input cu-select">
+                                              <option value="0">-Select-</option>
                                               @for (item of enumData.YesNoEnum; track item) {
-                                                <option [value]="item.Id" class="mt-0 pt-0">
+                                                <option [value]="item.Id">
                                                   {{item.Description}}
                                                 </option>
                                               }
@@ -413,64 +434,68 @@
                                         </div>
                                       }
                                       @if (accTypeData.GraceMonthVisible) {
-                                        <div class="form-row ml-0 mt-2">
-                                          <label class="col-md-3" for="inputDesc">Default Grace Month:</label>
-                                          <div class=" form-group  col-md-6">
+                                        <div class="hkp-row">
+                                          <label for="inputDesc">Default Grace Month:</label>
+                                          <div class="hkp-c">
                                             <input formControlName="GraceMonth" type="text" name="AccType"
-                                              class="form-control desc-input mt-0 pt-0">
+                                              class="cu-input">
                                             </div>
                                           </div>
                                         }
                                         @if (accTypeData.PeriodVisible) {
-                                          <div class="form-row ml-0 mt-2">
-                                            <label class="col-md-3" for="inputDesc">OD Period:</label>
-                                            <div class=" form-group  col-md-6">
-                                              <input formControlName="Period" type="text" name="AccType" class="form-control desc-input mt-0 pt-0">
+                                          <div class="hkp-row">
+                                            <label for="inputDesc">OD Period:</label>
+                                            <div class="hkp-c">
+                                              <input formControlName="Period" type="text" name="AccType" class="cu-input">
                                             </div>
                                           </div>
                                         }
                                         @if (accTypeData.NoDoubleVisible) {
-                                          <div class="form-row ml-0 mt-2">
-                                            <label class="col-md-3" for="inputDesc">No. of Times Double:</label>
-                                            <div class=" form-group  col-md-6">
-                                              <input formControlName="NoDouble" type="text" name="AccType" class="form-control desc-input mt-0 pt-0">
+                                          <div class="hkp-row">
+                                            <label for="inputDesc">No. of Times Double:</label>
+                                            <div class="hkp-c">
+                                              <input formControlName="NoDouble" type="text" name="AccType" class="cu-input">
                                             </div>
                                           </div>
                                         }
                                         @if (accTypeData.LoanGuarantyAmtPercVisible) {
-                                          <div class="form-row ml-0 mt-2">
-                                            <label class="col-md-3" for="inputDesc">Loan Guaranty Amt. Avobe %:</label>
-                                            <div class=" form-group  col-md-6">
+                                          <div class="hkp-row">
+                                            <label for="inputDesc">Loan Guaranty Amt. Avobe %:</label>
+                                            <div class="hkp-c">
                                               <input formControlName="LoanGuarantyAmtPerc" type="text" name="AccType"
-                                                class="form-control desc-input mt-0 pt-0">
+                                                class="cu-input">
                                               </div>
                                             </div>
                                           }
                                           @if (accTypeData.LoanPenaltyAmtPercVisible) {
-                                            <div class="form-row ml-0 mt-2">
-                                              <label class="col-md-3" for="inputDesc">Loan Penalty %</label>
-                                              <div class=" form-group  col-md-6">
+                                            <div class="hkp-row">
+                                              <label for="inputDesc">Loan Penalty %</label>
+                                              <div class="hkp-c">
                                                 <input formControlName="LoanPenaltyAmtPerc" type="text" name="AccType"
-                                                  class="form-control desc-input mt-0 pt-0">
+                                                  class="cu-input">
                                                 </div>
                                               </div>
                                             }
                                             @if (accTypeData.BtnSlabVisible) {
-                                              <div class="form-row ml-0 mt-2">
-                                                <label class="col-md-3 ml-0 pr-3 mr-4" for="inputDesc">Period Slab:</label>
-                                                <button class="mt-0 pl-2 ml-2 slab_btn btn btn-info col-md-3" (click)="slabData()" type="button">Slab Maintain</button>
+                                              <div class="hkp-row">
+                                                <label for="inputDesc">Period Slab:</label>
+                                                <div class="hkp-c"><button class="cu-btn hkp-slab-btn" (click)="slabData()" type="button">Slab Maintain</button></div>
                                               </div>
                                             }
 
 
-                                          </form>
-                                          <div class="buttons col-md-3">
-                                            @if (!accTypeData.BtnUpdate) {
-                                              <button (click)="submitData()" type="button" class="btn btn_1">Submit</button>
-                                            }
-                                            @if (accTypeData.BtnUpdate) {
-                                              <button (click)="updateData()" type="button" class="btn btn_1">Update</button>
-                                            }
-                                            <!-- <button type="button" (click)="exitPage()" class="ml-5 btn">Exit</button> -->
-                                          </div>
-                                        </app-house-keeping-wrapper>
+          </div>
+        </div>
+      </form>
+      <div class="hkp-bar">
+        @if (!accTypeData.BtnUpdate) {
+          <button (click)="submitData()" type="button" class="cu-btn cu-btn--primary">Submit</button>
+        }
+        @if (accTypeData.BtnUpdate) {
+          <button (click)="updateData()" type="button" class="cu-btn cu-btn--primary">Update</button>
+        }
+        <!-- <button type="button" (click)="exitPage()" class="ml-5 btn">Exit</button> -->
+      </div>
+    </div>
+  </div>
+</app-house-keeping-wrapper>

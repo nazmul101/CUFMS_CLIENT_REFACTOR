@@ -1,41 +1,49 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="parameterMaintenanceGLControlForm"
-    class="mx-auto border col-md-6 main-container"
-    >
-    <p class="bg-dark title">Parameter Maintenance - General</p>
-    <div class="ml-1 form-row">
-      <label for="ColMaintenance" class="col-sm-5 col-form-label"
-        >Collector Maintenance :</label
-        >
-
-        <div class="form-group col-sm-3">
-          <select
-            formControlName="MemCollectorFlag"
-            class="form-control pt-0"
-            (change)="onGetIndexChangeDetails()"
-            >
-            <!-- <option value="0">-Select-</option> -->
-            @for (item of inputHelpData.YesNoList; track item) {
-              <option
-                [value]="item.Id"
-                >
-                {{ item.Description }}
-              </option>
-            }
-          </select>
+  <!--
+    New look (House Keeping Parameter family, shared ../_hk-param.css). Same lists, labels, handlers and
+    element order as before (the four auto voucher lists keep their old static "disabled" attribute).
+  -->
+  <div class="hkp cu-page cu-ui">
+    <div class="hkp-top">
+      <div class="hkp-tl">
+        <span class="hkp-ki hkp-ki--gear" aria-hidden="true"></span>
+        <div>
+          <div class="hkp-crumb">Parameter Control &rsaquo; Parameter Maintenance - General</div>
+          <h1 class="hkp-title">Parameter Maintenance - General</h1>
         </div>
       </div>
+    </div>
 
-      <div class="ml-1 form-row">
-        <label for="GroupMaintenance" class="col-sm-5 col-form-label"
-          >Group Maintenance :</label
-          >
-
-          <div class="form-group col-sm-3">
+    <form [formGroup]="parameterMaintenanceGLControlForm" class="hkp-card">
+      <div class="hkp-card__head">
+        <b><span class="hkp-gl" aria-hidden="true">GN</span>General parameters</b>
+        <small>Yes / No switches used across the application</small>
+      </div>
+      <div class="hkp-card__body">
+        <div class="hkp-sh">Member &amp; account</div>
+        <div class="hkp-rows hkp-rows--2" style="--hkp-lw: 52%">
+          <div class="hkp-row">
+            <label for="ColMaintenance">Collector Maintenance :</label>
+            <select
+              formControlName="MemCollectorFlag"
+              class="cu-input cu-select"
+              (change)="onGetIndexChangeDetails()"
+              >
+              <!-- <option value="0">-Select-</option> -->
+              @for (item of inputHelpData.YesNoList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="hkp-row">
+            <label for="GroupMaintenance">Group Maintenance :</label>
             <select
               formControlName="MemGroupFlag"
-              class="form-control pt-0"
+              class="cu-input cu-select"
               (change)="onGetIndexChangeDetails()"
               >
               @for (item of inputHelpData.YesNoList; track item) {
@@ -47,235 +55,181 @@
               }
             </select>
           </div>
-        </div>
-        <div class="ml-1 form-row">
-          <label for="OldAccNo" class="col-sm-5 col-form-label"
-            >Old Account No. :</label
-            >
-
-            <div class="form-group col-sm-3">
-              <select formControlName="OldAccNoFlag" class="form-control pt-0">
-                @for (item of inputHelpData.YesNoList; track item) {
-                  <option
-                    [value]="item.Id"
-                    >
-                    {{ item.Description }}
-                  </option>
-                }
-              </select>
-            </div>
-          </div>
-          <div class="ml-1 form-row">
-            <label for="HOMemberApp" class="col-sm-5 col-form-label"
-              >H/O Member Application :</label
-              >
-
-              <div class="form-group col-sm-3">
-                <select formControlName="PrmMemApplication1" class="form-control pt-0">
-                  @for (item of inputHelpData.YesNoList; track item) {
-                    <option
-                      [value]="item.Id"
-                      >
-                      {{ item.Description }}
-                    </option>
-                  }
-                </select>
-              </div>
-            </div>
-
-            <div class="ml-1 form-row">
-              <label for="OldAccNo" class="col-sm-5 col-form-label">
-                Manual AccNo. :</label
-                >
-
-                <div class="form-group col-sm-3">
-                  <select formControlName="ManualAccNo" class="form-control pt-0">
-                    @for (item of inputHelpData.YesNoList; track item) {
-                      <option
-                        [value]="item.Id"
-                        >
-                        {{ item.Description }}
-                      </option>
-                    }
-                  </select>
-                </div>
-              </div>
-
-              <div class="ml-1 form-row">
-                <label for="BoothMemberApp" class="col-sm-5 col-form-label"
-                  >Booth Member Application :</label
+          <div class="hkp-row">
+            <label for="OldAccNo">Old Account No. :</label>
+            <select formControlName="OldAccNoFlag" class="cu-input cu-select">
+              @for (item of inputHelpData.YesNoList; track item) {
+                <option
+                  [value]="item.Id"
                   >
-
-                  <div class="form-group col-sm-3">
-                    <select formControlName="PrmMemApplication2" class="form-control pt-0">
-                      @for (item of inputHelpData.YesNoList; track item) {
-                        <option
-                          [value]="item.Id"
-                          >
-                          {{ item.Description }}
-                        </option>
-                      }
-                    </select>
-                  </div>
-                </div>
-                <div class="ml-1 form-row">
-                  <label for="HOLoanApp" class="col-sm-5 col-form-label"
-                    >H/O Loan Application :</label
-                    >
-
-                    <div class="form-group col-sm-3">
-                      <select formControlName="PrmLoanApplication1" class="form-control pt-0">
-                        @for (item of inputHelpData.YesNoList; track item) {
-                          <option
-                            [value]="item.Id"
-                            >
-                            {{ item.Description }}
-                          </option>
-                        }
-                      </select>
-                    </div>
-                  </div>
-                  <div class="ml-1 form-row">
-                    <label for="BoothLoanApp" class="col-sm-5 col-form-label"
-                      >Booth Loan Application :</label
-                      >
-
-                      <div class="form-group col-sm-3">
-                        <select formControlName="PrmLoanApplication2" class="form-control pt-0">
-                          @for (item of inputHelpData.YesNoList; track item) {
-                            <option
-                              [value]="item.Id"
-                              >
-                              {{ item.Description }}
-                            </option>
-                          }
-                        </select>
-                      </div>
-                    </div>
-                    <div class="ml-1 form-row">
-                      <label for="CorrAccType" class="col-sm-5 col-form-label"
-                        >Trf. Corr. Account Type :</label
-                        >
-
-                        <div class="form-group col-sm-3">
-                          <select formControlName="PrmCorrAccType" class="form-control pt-0">
-                            <option value="0">-Select-</option>
-                            @for (item of inputHelpData.CorrAccountTypeList; track item) {
-                              <option
-                                [value]="item.Id"
-                                >
-                                {{ item.Description }}
-                              </option>
-                            }
-                          </select>
-                        </div>
-                      </div>
-                      <div class="ml-1 form-row">
-                        <label for="SmsFontType" class="col-sm-5 col-form-label"
-                          >SMS Service Font Type :</label
-                          >
-
-                          <div class="form-group col-sm-3">
-                            <select formControlName="PrmSMSFont" class="form-control pt-0">
-                              @for (item of inputHelpData.SMSFontTypeList; track item) {
-                                <option
-                                  [value]="item.Id"
-                                  >
-                                  {{ item.Description }}
-                                </option>
-                              }
-                            </select>
-                          </div>
-                        </div>
-                        <div class="ml-1 form-row">
-                          <label for="CsAutoVch" class="col-sm-5 col-form-label"
-                            >CS Auto Vch. Control By :</label
-                            >
-
-                            <div class="form-group col-sm-3">
-                              <select
-                                formControlName="PrmCSAutoVchCtrl"
-                                class="form-control pt-0"
-                                disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
-                                (change)="onGetIndexChangeDetails()"
-                                >
-                                @for (item of inputHelpData.CSAutoVchList; track item) {
-                                  <option
-                                    [value]="item.Id"
-                                    >
-                                    {{ item.Description }}
-                                  </option>
-                                }
-                              </select>
-                            </div>
-                          </div>
-                          <div class="ml-1 form-row">
-                            <label for="GLAutoVch" class="col-sm-5 col-form-label"
-                              >GL Auto Vch. Control By :</label
-                              >
-
-                              <div class="form-group col-sm-3">
-                                <select
-                                  formControlName="PrmGLAutoVchCtrl"
-                                  class="form-control pt-0"
-                                  disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
-                                  >
-                                  @for (item of inputHelpData.GLAutoVchList; track item) {
-                                    <option
-                                      [value]="item.Id"
-                                      >
-                                      {{ item.Description }}
-                                    </option>
-                                  }
-                                </select>
-                              </div>
-                            </div>
-                            <div class="ml-1 form-row">
-                              <label for="InzCsAutoVch" class="col-sm-5 col-form-label"
-                                >Initialized CS Auto Vch. No. :</label
-                                >
-
-                                <div class="form-group col-sm-3">
-                                  <select
-                                    formControlName="PrmAutoVchInitializedCS"
-                                    class="form-control pt-0"
-                                    disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
-                                    >
-                                    @for (item of inputHelpData.InitializedAutoVchCSGLList; track item) {
-                                      <option
-                                        [value]="item.Id"
-                                        >
-                                        {{ item.Description }}
-                                      </option>
-                                    }
-                                  </select>
-                                </div>
-                              </div>
-                              <div class="ml-1 form-row">
-                                <label for="InzGLAutoVch" class="col-sm-5 col-form-label"
-                                  >Initialized GL Auto Vch. No. :</label
-                                  >
-
-                                  <div class="form-group col-sm-3">
-                                    <select
-                                      formControlName="PrmAutoVchInitializedGL"
-                                      class="form-control pt-0"
-                                      disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
-                                      >
-                                      @for (item of inputHelpData.InitializedAutoVchCSGLList; track item) {
-                                        <option
-                                          [value]="item.Id"
-                                          >
-                                          {{ item.Description }}
-                                        </option>
-                                      }
-                                    </select>
-                                  </div>
-                                </div>
-                                <div class="buttons col-md-3">
-                                  <button type="button" class="btn btn-success" (click)="onUpdate()">
-                                    Update
-                                  </button>
-                                </div>
-                              </form>
-                            </app-house-keeping-wrapper>
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="hkp-row">
+            <label for="HOMemberApp">H/O Member Application :</label>
+            <select formControlName="PrmMemApplication1" class="cu-input cu-select">
+              @for (item of inputHelpData.YesNoList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="hkp-row">
+            <label for="OldAccNo">Manual AccNo. :</label>
+            <select formControlName="ManualAccNo" class="cu-input cu-select">
+              @for (item of inputHelpData.YesNoList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="hkp-row">
+            <label for="BoothMemberApp">Booth Member Application :</label>
+            <select formControlName="PrmMemApplication2" class="cu-input cu-select">
+              @for (item of inputHelpData.YesNoList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="hkp-row">
+            <label for="HOLoanApp">H/O Loan Application :</label>
+            <select formControlName="PrmLoanApplication1" class="cu-input cu-select">
+              @for (item of inputHelpData.YesNoList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="hkp-row">
+            <label for="BoothLoanApp">Booth Loan Application :</label>
+            <select formControlName="PrmLoanApplication2" class="cu-input cu-select">
+              @for (item of inputHelpData.YesNoList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="hkp-sh">Transfer &amp; SMS</div>
+        <div class="hkp-rows hkp-rows--2" style="--hkp-lw: 52%">
+          <div class="hkp-row">
+            <label for="CorrAccType">Trf. Corr. Account Type :</label>
+            <select formControlName="PrmCorrAccType" class="cu-input cu-select">
+              <option value="0">-Select-</option>
+              @for (item of inputHelpData.CorrAccountTypeList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="hkp-row">
+            <label for="SmsFontType">SMS Service Font Type :</label>
+            <select formControlName="PrmSMSFont" class="cu-input cu-select">
+              @for (item of inputHelpData.SMSFontTypeList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="hkp-sh">Auto voucher</div>
+        <div class="hkp-rows hkp-rows--2" style="--hkp-lw: 52%">
+          <div class="hkp-row">
+            <label for="CsAutoVch">CS Auto Vch. Control By :</label>
+            <select
+              formControlName="PrmCSAutoVchCtrl"
+              class="cu-input cu-select"
+              disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
+              (change)="onGetIndexChangeDetails()"
+              >
+              @for (item of inputHelpData.CSAutoVchList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="hkp-row">
+            <label for="GLAutoVch">GL Auto Vch. Control By :</label>
+            <select
+              formControlName="PrmGLAutoVchCtrl"
+              class="cu-input cu-select"
+              disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
+              >
+              @for (item of inputHelpData.GLAutoVchList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="hkp-row">
+            <label for="InzCsAutoVch">Initialized CS Auto Vch. No. :</label>
+            <select
+              formControlName="PrmAutoVchInitializedCS"
+              class="cu-input cu-select"
+              disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
+              >
+              @for (item of inputHelpData.InitializedAutoVchCSGLList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="hkp-row">
+            <label for="InzGLAutoVch">Initialized GL Auto Vch. No. :</label>
+            <select
+              formControlName="PrmAutoVchInitializedGL"
+              class="cu-input cu-select"
+              disabled="inputHelpData.ShowCSAutoVch === 'false'? 'true':'false'"
+              >
+              @for (item of inputHelpData.InitializedAutoVchCSGLList; track item) {
+                <option
+                  [value]="item.Id"
+                  >
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="hkp-bar">
+        <button type="button" class="cu-btn cu-btn--primary" (click)="onUpdate()">
+          Update
+        </button>
+      </div>
+    </form>
+  </div>
+</app-house-keeping-wrapper>

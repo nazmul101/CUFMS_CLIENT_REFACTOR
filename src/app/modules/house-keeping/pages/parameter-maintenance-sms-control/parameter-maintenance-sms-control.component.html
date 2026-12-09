@@ -1,12 +1,30 @@
 <app-house-keeping-wrapper>
-  <!-- [formGroup]='TransactionCodeForm' -->
-  <form novalidate class="mx-auto border col-md-7 main-container pb-2">
-    <p class="bg-dark mx-auto title col-md-11">SMS Control Information</p>
-    @if (dataList.length != 0) {
-      <div class="mx-auto col-md-11 set_height">
-        <table id="Data">
+  <!--
+    New look (House Keeping Parameter family, shared ../_hk-param.css). Same table, row colour classes,
+    tick boxes, buttons and element order as before.
+  -->
+  <div class="hkp hkp--wide cu-page cu-ui">
+    <div class="hkp-top">
+      <div class="hkp-tl">
+        <span class="hkp-ki hkp-ki--sms" aria-hidden="true"></span>
+        <div>
+          <div class="hkp-crumb">Parameter Control &rsaquo; Parameter Maintenance - SMS Control</div>
+          <h1 class="hkp-title">SMS Control Information</h1>
+        </div>
+      </div>
+    </div>
+
+    <!-- [formGroup]='TransactionCodeForm' -->
+    <form novalidate class="hkp-card">
+      <div class="hkp-card__head">
+        <b><span class="hkp-gl" aria-hidden="true">SM</span>SMS Control Information</b>
+        <small>Tick the functions and account types that send an SMS</small>
+      </div>
+      @if (dataList.length != 0) {
+        <div class="hkp-scroll hkp-scroll--tall">
+        <table id="Data" class="hkp-table hkp-table--c">
           <tr>
-            <th>Select</th>
+            <th class="hkp-c">Select</th>
             <th>FuncOpt</th>
             <th>Flag</th>
             <th>FuncOptDesc</th>
@@ -231,19 +249,20 @@
                     </tr>
                   }
                 </table>
-              </div>
-            }
-            <div class="buttons">
-              <button type="button" (click)="insertData()" class="btn btn-success">
-                Save
-              </button>
-              <button type="button" (click)="allMark()" class="ml-5 btn btn-info">
-                All Mark
-              </button>
-              <button type="button" (click)="allUnMark()" class="ml-5 btn btn-primary">
-                All Un-Mark
-              </button>
-              <!-- <button type="button" (click)="exitPage()" class="ml-5 btn">Exit</button> -->
-            </div>
-          </form>
-        </app-house-keeping-wrapper>
+        </div>
+      }
+      <div class="hkp-bar">
+        <button type="button" (click)="insertData()" class="cu-btn cu-btn--primary">
+          Save
+        </button>
+        <button type="button" (click)="allMark()" class="cu-btn">
+          All Mark
+        </button>
+        <button type="button" (click)="allUnMark()" class="cu-btn">
+          All Un-Mark
+        </button>
+        <!-- <button type="button" (click)="exitPage()" class="ml-5 btn">Exit</button> -->
+      </div>
+    </form>
+  </div>
+</app-house-keeping-wrapper>

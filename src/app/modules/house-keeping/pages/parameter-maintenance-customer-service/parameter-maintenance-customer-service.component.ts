@@ -19,7 +19,7 @@ import { SlabMaintainLoanComponent } from '../slab-maintain/slab-maintain-loan/s
 @Component({
     selector: 'app-parameter-maintenance-customer-service',
     templateUrl: './parameter-maintenance-customer-service.component.html',
-    styleUrls: ['./parameter-maintenance-customer-service.component.css'],
+    styleUrls: ['./parameter-maintenance-customer-service.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

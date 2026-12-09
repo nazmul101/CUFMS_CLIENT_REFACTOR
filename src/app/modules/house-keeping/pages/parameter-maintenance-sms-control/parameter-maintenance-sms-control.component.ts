@@ -11,7 +11,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-parameter-maintenance-sms-control',
     templateUrl: './parameter-maintenance-sms-control.component.html',
-    styleUrls: ['./parameter-maintenance-sms-control.component.css'],
+    styleUrls: ['./parameter-maintenance-sms-control.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

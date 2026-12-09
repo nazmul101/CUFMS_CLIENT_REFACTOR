@@ -10,7 +10,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-parameter-maintenance-rebate-calculation',
     templateUrl: './parameter-maintenance-rebate-calculation.component.html',
-    styleUrls: ['./parameter-maintenance-rebate-calculation.component.css'],
+    styleUrls: ['./parameter-maintenance-rebate-calculation.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

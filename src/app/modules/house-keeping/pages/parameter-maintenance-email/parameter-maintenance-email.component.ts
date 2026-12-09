@@ -11,7 +11,7 @@ import { EmailControlDataListModel } from '../../../Models/HoseKeepingModel';
 @Component({
     selector: 'app-parameter-maintenance-email',
     templateUrl: './parameter-maintenance-email.component.html',
-    styleUrls: ['./parameter-maintenance-email.component.css'],
+    styleUrls: ['./parameter-maintenance-email.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,42 +1,66 @@
 <app-house-keeping-wrapper>
-  <form [formGroup]='InterestCalculationForm'>
-    <div class="mx-auto border col-md-7 main-container pb-2">
-      <p class="bg-dark title">
-      Standard Account - Interest Calculation Parameter</p>
-      <div class="form-row ml-0 mt-2">
-        <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type:<span
-        style="color: red;">*</span></label>
-        <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
-          <input type="text" formControlName="AccTypeCode" class="form-control mt-0 pt-0" id="TrnCode"
-            name="TrnCode" readonly>
-          </div>
-          <div class="form-group col-md-4">
-            <select (change)="selectChangeHandler($event)" class="form-control  mt-0 pt-0">
-              <option value="0" class="mt-0 pt-0">-Select-</option>
-              @for (item of dataList; track item) {
-                <option [value]="item.AccTypeCode" class="mt-0 pt-0">
-                  {{item.AccTypeDescription}}
-                </option>
-              }
-            </select>
+  <!--
+    New look (House Keeping Parameter family, shared ../_hk-param.css). Same radios, fields, lists, labels,
+    handlers and element order as before; the parameter rows stay table rows, Enter still runs through the
+    component's keydown handlers.
+  -->
+  <div class="hkp cu-page cu-ui">
+    <div class="hkp-top">
+      <div class="hkp-tl">
+        <span class="hkp-ki hkp-ki--calc" aria-hidden="true"></span>
+        <div>
+          <div class="hkp-crumb">Parameter Control &rsaquo; Parameter Maintenance - Periodical &rsaquo; Interest Cal.</div>
+          <h1 class="hkp-title">Standard Account - Interest Calculation Parameter</h1>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]='InterestCalculationForm' class="hkp-stack">
+      <div class="hkp-card">
+        <div class="hkp-card__head">
+          <b><span class="hkp-gl" aria-hidden="true">AT</span>Account type</b>
+          <small>Pick a standard account type to see its interest parameters</small>
+        </div>
+        <div class="hkp-card__body">
+          <div class="hkp-rows" style="--hkp-lw: 30%">
+            <div class="hkp-row">
+              <label>Account Type:<span class="hkp-req">*</span></label>
+              <div class="hkp-cl">
+                <input type="text" formControlName="AccTypeCode" class="cu-input cu-mono" id="TrnCode"
+                  name="TrnCode" readonly>
+                <select (change)="selectChangeHandler($event)" class="cu-input cu-select hkp-acc">
+                  <option value="0">-Select-</option>
+                  @for (item of dataList; track item) {
+                    <option [value]="item.AccTypeCode">
+                      {{item.AccTypeDescription}}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
           </div>
         </div>
         <!-- <div class="buttons col-md-6 mx-auto">
         <button type="button" (click)="exitPage()" class="btn ml-4">Exit</button>
       </div> -->
-    </div>
+      </div>
     @if (showAll) {
-      <div class="mx-auto border col-md-7 main-container">
-        <table id="Data">
+      <div class="hkp-card">
+        <div class="hkp-card__head">
+          <b><span class="hkp-gl" aria-hidden="true">%</span>Calculation parameters</b>
+          <small>Period, method, balance limits and the credit account type</small>
+        </div>
+        <div class="hkp-card__body">
+        <table id="Data" class="hkp-pt">
           <tr>
             <td>1.Interest Calculation Period</td>
             <td>
               <input type="radio" value="1" name="rbIntCalPeriod" formControlName="rbIntCalPeriod">
-              <label class="ml-2">Half Yearly</label>
+              <label>Half Yearly</label>
             </td>
             <td>
               <input type="radio" value="2" name="rbIntCalPeriod" formControlName="rbIntCalPeriod">
-              <label class="ml-2">Yearly</label><br>
+              <label>Yearly</label><br>
             </td>
             <td></td>
           </tr>
@@ -44,25 +68,25 @@
             <td>2.Interest Calculation Method</td>
             <td>
               <input type="radio" value="1" name="rbIntCalMethod" formControlName="rbIntCalMethod">
-              <label class="ml-2">Minimum Balance</label>
+              <label>Minimum Balance</label>
             </td>
             <td>
               <input type="radio" value="3" name="rbIntCalMethod" formControlName="rbIntCalMethod">
-              <label class="ml-2">Opening Balance</label><br>
+              <label>Opening Balance</label><br>
             </td>
             <td>
               <input type="radio" value="4" name="rbIntCalMethod" formControlName="rbIntCalMethod">
-              <label class="ml-2">Closing Balance</label><br>
+              <label>Closing Balance</label><br>
             </td>
           </tr>
           <tr>
             <td>3.Interest will be Calculated on the Balance from Day</td>
             <td>
-              <input appOnlyNumberWithoutDecimal maxlength="2" type="text" (keydown)="onEnterPrmCalStartDayHandler($event)"  formControlName="PrmCalStartDay" class="form-control mt-0 pt-0">
+              <input appOnlyNumberWithoutDecimal maxlength="2" type="text" (keydown)="onEnterPrmCalStartDayHandler($event)"  formControlName="PrmCalStartDay" class="cu-input">
             </td>
-            <td>To</td>
+            <td class="hkp-pt__k">To</td>
             <td>
-              <input appOnlyNumberWithoutDecimal maxlength="2" type="text" (keydown)="onEnterPrmCalEndDayHandler($event)" formControlName="PrmCalEndDay" id="PrmCalEndDay" class="form-control mt-0 pt-0">
+              <input appOnlyNumberWithoutDecimal maxlength="2" type="text" (keydown)="onEnterPrmCalEndDayHandler($event)" formControlName="PrmCalEndDay" id="PrmCalEndDay" class="cu-input">
             </td>
           </tr>
           <tr>
@@ -70,12 +94,12 @@
             <td>
               <input type="radio" value="1" name="rbConWithdraw" formControlName="rbConWithdraw"
                 (change)="checkOver25()">
-                <label class="ml-2">No</label>
+                <label>No</label>
               </td>
               <td>
                 <input type="radio" value="2" name="rbConWithdraw" formControlName="rbConWithdraw"
                   (change)="checkOver25()">
-                  <label class="ml-2">Yes</label><br>
+                  <label>Yes</label><br>
                 </td>
                 <td></td>
               </tr>
@@ -85,12 +109,12 @@
                   <td>
                     <input type="radio" value="1" name="rbSevenDay" formControlName="rbSevenDay"
                       (change)="sevenDayNotice()">
-                      <label class="ml-2">No</label>
+                      <label>No</label>
                     </td>
                     <td>
                       <input type="radio" value="2" name="rbSevenDay" formControlName="rbSevenDay"
                         (change)="sevenDayNotice()">
-                        <label class="ml-2">Yes</label><br>
+                        <label>Yes</label><br>
                       </td>
                       <td></td>
                     </tr>
@@ -99,7 +123,7 @@
                     <tr>
                       <td>6.Minimum Withdrawal Amount for 7 day's Notice</td>
                       <td>
-                        <input type="text" formControlName="PrmNoticeAmt" class="form-control mt-0 pt-0">
+                        <input type="text" formControlName="PrmNoticeAmt" class="cu-input">
                       </td>
                       <td></td>
                       <td></td>
@@ -110,11 +134,11 @@
                       <td>7.If any Withdrawal Over 25% of Balance, Give Interest?</td>
                       <td>
                         <input type="radio" value="1" name="rbGiveInt" formControlName="rbGiveInt">
-                        <label class="ml-2">No</label>
+                        <label>No</label>
                       </td>
                       <td>
                         <input type="radio" value="2" name="rbGiveInt" formControlName="rbGiveInt">
-                        <label class="ml-2">Yes</label><br>
+                        <label>Yes</label><br>
                       </td>
                       <td></td>
                     </tr>
@@ -124,12 +148,12 @@
                     <td>
                       <input type="radio" value="1" name="rbSpeInt" formControlName="rbSpeInt"
                         (change)="specialInterest()">
-                        <label class="ml-2">No</label>
+                        <label>No</label>
                       </td>
                       <td>
                         <input type="radio" value="2" name="rbSpeInt" formControlName="rbSpeInt"
                           (change)="specialInterest()">
-                          <label class="ml-2">Yes</label><br>
+                          <label>Yes</label><br>
                         </td>
                         <td></td>
                       </tr>
@@ -137,45 +161,45 @@
                         <tr>
                           <td>If A/C Has Not Debit Transaction WithIn Fin.Year (Int.Rate)</td>
                           <td>
-                            <input type="text" formControlName="PrmSpeIntRate1" class="form-control mt-0 pt-0">
+                            <input type="text" formControlName="PrmSpeIntRate1" class="cu-input">
                           </td>
-                          <td>If A/C Has Debit Transaction WithIn Fin.Year (Int.Rate)</td>
+                          <td class="hkp-pt__k">If A/C Has Debit Transaction WithIn Fin.Year (Int.Rate)</td>
                           <td>
-                            <input type="text" formControlName="PrmSpeIntRate2" class="form-control mt-0 pt-0">
+                            <input type="text" formControlName="PrmSpeIntRate2" class="cu-input">
                           </td>
                         </tr>
                       }
                       <tr>
                         <td>9.Minimum Balance for Interest</td>
                         <td>
-                          <input onfocus="this.select()" appOnlyNumber maxlength="5" type="text" (keydown)="onEnterPrmMinBalForIntHandler($event)"  formControlName="PrmMinBalForInt" id="PrmMinBalForInt" class="form-control mt-0 pt-0">
+                          <input onfocus="this.select()" appOnlyNumber maxlength="5" type="text" (keydown)="onEnterPrmMinBalForIntHandler($event)"  formControlName="PrmMinBalForInt" id="PrmMinBalForInt" class="cu-input">
                         </td>
-                        <td>Minimum Interest Amount</td>
+                        <td class="hkp-pt__k">Minimum Interest Amount</td>
                         <td>
-                          <input onfocus="this.select()" appOnlyNumber maxlength="5" type="text" (keydown)="onEnterPrmMinIntAmtHandler($event)" formControlName="PrmMinIntAmt" id="PrmMinIntAmt" class="form-control mt-0 pt-0">
+                          <input onfocus="this.select()" appOnlyNumber maxlength="5" type="text" (keydown)="onEnterPrmMinIntAmtHandler($event)" formControlName="PrmMinIntAmt" id="PrmMinIntAmt" class="cu-input">
                         </td>
                       </tr>
                       <tr>
                         <td>10.Maximum Balance for Interest</td>
                         <td>
-                          <input onfocus="this.select()" appOnlyNumber maxlength="8" type="text" (keydown)="onEnterPrmMaxBalForIntHandler($event)" formControlName="PrmMaxBalForInt" id="PrmMaxBalForInt" class="form-control mt-0 pt-0">
+                          <input onfocus="this.select()" appOnlyNumber maxlength="8" type="text" (keydown)="onEnterPrmMaxBalForIntHandler($event)" formControlName="PrmMaxBalForInt" id="PrmMaxBalForInt" class="cu-input">
                         </td>
-                        <td>Maximum Interest Amount </td>
+                        <td class="hkp-pt__k">Maximum Interest Amount </td>
                         <td>
-                          <input onfocus="this.select()" appOnlyNumber maxlength="6" type="text" (keydown)="onEnterPrmMaxIntAmtHandler($event)" formControlName="PrmMaxIntAmt" id="PrmMaxIntAmt" class="form-control mt-0 pt-0">
+                          <input onfocus="this.select()" appOnlyNumber maxlength="6" type="text" (keydown)="onEnterPrmMaxIntAmtHandler($event)" formControlName="PrmMaxIntAmt" id="PrmMaxIntAmt" class="cu-input">
                         </td>
                       </tr>
                       <tr>
                         <td>11.Interest Credit Account Type</td>
                         <td>
-                          <input type="text" formControlName="TargetAccType" class="form-control mt-0 pt-0" readonly>
+                          <input type="text" formControlName="TargetAccType" class="cu-input cu-mono" readonly>
                         </td>
                         <td>
                           <select (change)="selectChangeHandlerTarget($event)" formControlName="TargetAccType"
-                            class="form-control  mt-0 pt-0">
-                            <option value="0" class="mt-0 pt-0">-Select-</option>
+                            class="cu-input cu-select">
+                            <option value="0">-Select-</option>
                             @for (item of targetDataList; track item) {
-                              <option [value]="item.AccTypeCode" class="mt-0 pt-0">
+                              <option [value]="item.AccTypeCode">
                                 {{item.AccTypeDescription}}
                               </option>
                             }
@@ -185,76 +209,78 @@
                       </tr>
                     </table>
                     @if (!showSpecialInterest) {
-                      <p class="mt-4 bg-dark title">
+                      <p class="hkp-sh">
                       Interest Rate</p>
                     }
                     @if (!showSpecialInterest) {
-                      <table id="Data">
+                      <table id="Data" class="hkp-pt hkp-pt--rates">
                         <tr>
                           <td>July</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterIntRateJulHandler($event)"  id="IntRateJul" formControlName="IntRateJul" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterIntRateJulHandler($event)"  id="IntRateJul" formControlName="IntRateJul" class="cu-input">
                           </td>
                           <td>October</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterIntRateOctHandler($event)" id="IntRateOct" formControlName="IntRateOct" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterIntRateOctHandler($event)" id="IntRateOct" formControlName="IntRateOct" class="cu-input">
                           </td>
                           <td>January</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterIntRateJanHandler($event)" id="IntRateJan" formControlName="IntRateJan" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" (keydown)="onEnterIntRateJanHandler($event)" id="IntRateJan" formControlName="IntRateJan" class="cu-input">
                           </td>
                           <td>April</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" id="IntRateApr" (keydown)="onEnterIntRateAprHandler($event)" formControlName="IntRateApr" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" id="IntRateApr" (keydown)="onEnterIntRateAprHandler($event)" formControlName="IntRateApr" class="cu-input">
                           </td>
                         </tr>
                         <tr>
                           <td>August</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" id="IntRateAug" (keydown)="onEnterIntRateAugHandler($event)" formControlName="IntRateAug" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" id="IntRateAug" (keydown)="onEnterIntRateAugHandler($event)" formControlName="IntRateAug" class="cu-input">
                           </td>
                           <td>November</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" id="IntRateNov" (keydown)="onEnterIntRateNovHandler($event)" formControlName="IntRateNov" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" id="IntRateNov" (keydown)="onEnterIntRateNovHandler($event)" formControlName="IntRateNov" class="cu-input">
                           </td>
                           <td>February</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" id="IntRateFeb" (keydown)="onEnterIntRateFebHandler($event)" formControlName="IntRateFeb" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" id="IntRateFeb" (keydown)="onEnterIntRateFebHandler($event)" formControlName="IntRateFeb" class="cu-input">
                           </td>
                           <td>May</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" id="IntRateMay" (keydown)="onEnterIntRateMayHandler($event)"  formControlName="IntRateMay" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" id="IntRateMay" (keydown)="onEnterIntRateMayHandler($event)"  formControlName="IntRateMay" class="cu-input">
                           </td>
                         </tr>
                         <tr>
                           <td>September</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" id="IntRateSep" (keydown)="onEnterIntRateSepHandler($event)" formControlName="IntRateSep" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" id="IntRateSep" (keydown)="onEnterIntRateSepHandler($event)" formControlName="IntRateSep" class="cu-input">
                           </td>
                           <td>December</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" id="IntRateDec" (keydown)="onEnterIntRateDecHandler($event)" formControlName="IntRateDec" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" id="IntRateDec" (keydown)="onEnterIntRateDecHandler($event)" formControlName="IntRateDec" class="cu-input">
                           </td>
                           <td>March</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" id="IntRateMar" (keydown)="onEnterIntRateMarHandler($event)" formControlName="IntRateMar" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" id="IntRateMar" (keydown)="onEnterIntRateMarHandler($event)" formControlName="IntRateMar" class="cu-input">
                           </td>
                           <td>June</td>
                           <td>
-                            <input appOnlyNumber maxlength="5" type="text" id="IntRateJun" formControlName="IntRateJun" class="form-control mt-0 pt-0">
+                            <input appOnlyNumber maxlength="5" type="text" id="IntRateJun" formControlName="IntRateJun" class="cu-input">
                           </td>
                         </tr>
                       </table>
                     }
-                    <div class="buttons mt-2 mb-2">
+                    </div>
+                    <div class="hkp-bar">
                       @if (ShowSubmit) {
-                        <button type="button" (click)="submitData()" class="btn btn-success">Submit</button>
+                        <button type="button" (click)="submitData()" class="cu-btn cu-btn--primary">Submit</button>
                       }
                       @if (!ShowSubmit) {
-                        <button type="button" (click)="updateData()" class="btn btn-success">Update</button>
+                        <button type="button" (click)="updateData()" class="cu-btn cu-btn--primary">Update</button>
                       }
                     </div>
                   </div>
                 }
               </form>
-            </app-house-keeping-wrapper>
+  </div>
+</app-house-keeping-wrapper>

@@ -1,64 +1,94 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="ParameterSlabReportForm"
-    class="mx-auto border col-md-6 main-container pb-3"
-    >
-    <p class="bg-dark title">Parameter Report</p>
-    <div class="form-row">
-      <label class="lblClass1" for="inputProCode"
-        >A/C Type :<span class="text-danger">*</span></label
-        >
-        <div class="form-group col-md-4">
-          <input
-            (change)="onChangeAccTypeCode($event)"
-            type="text"
-            class="form-control"
-            id="CodeNumber"
-            formControlName="AccTypeCode"
-            name="CodeNumber"
-            />
-          </div>
+  <!--
+    New look (report parameter page family, shared accounting ../reports/_report-page.css). Same A/C type code
+    and list, Preview button, report frame and element order as before.
+  -->
+  <div class="rpt cu-page">
+    <div class="rpt-top">
+      <div class="rpt-tl">
+        <span class="rpt-ki rpt-ki--filter"></span>
+        <div>
+          <div class="rpt-crumb">Reports › Parameter Slab Reports</div>
+          <h1 class="rpt-title">Parameter Report</h1>
+        </div>
+      </div>
+    </div>
 
-          <div class="form-group col-md-6">
-            <select
-              class="form-control pt-0"
-              formControlName="AccType"
-              (change)="onChangeAccType($event)"
-              >
-              <option value="0">-Select-</option>
-              @for (item of inputHelpData.pmSlabAccountTypeList; track item) {
-                <option
-                  [value]="item.Id"
+    <div class="rpt-cols">
+      <div class="rpt-stack">
+        <form [formGroup]="ParameterSlabReportForm" class="rpt-card">
+          <div class="rpt-card__head">
+            <b>Report parameters</b><small class="rpt-enter">Pick the account type whose slabs to print</small>
+          </div>
+          <div class="rpt-card__body">
+            <div class="rpt-grid">
+              <div class="rpt-f rpt-s8">
+                <label for="inputProCode">A/C Type :<span class="text-danger">*</span></label>
+                <div class="rpt-cl">
+                  <input
+                    (change)="onChangeAccTypeCode($event)"
+                    type="text"
+                    class="rpt-in rpt-mono"
+                    id="CodeNumber"
+                    formControlName="AccTypeCode"
+                    name="CodeNumber"
+                  />
+                  <select
+                    class="rpt-in"
+                    formControlName="AccType"
+                    (change)="onChangeAccType($event)"
                   >
-                  {{ item.Description }}
-                </option>
-              }
-            </select>
+                    <option value="0">-Select-</option>
+                    @for (item of inputHelpData.pmSlabAccountTypeList; track item) {
+                      <option [value]="item.Id">
+                        {{ item.Description }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="buttons">
-          <button
-            type="button"
-            class="btn btn-success ml-1"
-            (click)="getReportToken()"
+          <div class="rpt-actions">
+            <span class="rpt-hint">Preview — report opens in a new tab, as today</span>
+            <span class="rpt-sp"></span>
+            <div class="rpt-btns">
+              <button type="button" class="rpt-btn rpt-btn--preview" (click)="getReportToken()">
+                Preview
+              </button>
+            </div>
+          </div>
+        </form>
+        @if (displayIFrame) {
+          <iframe
+            [src]="iFrameUrl"
+            class="iframeStyle"
+            id="reportIFrame"
+            scrolling="no"
             >
-            Preview
-          </button>
+            >
+          </iframe>
+        }
+        <!-- onload="resizeIframe(this);" -->
+        <!-- height: 65%; -->
+        <!-- onload="resizeIframe(this);" -->
+        <!-- onload="this.style.height=(this.contentWindow.document.body.scrollHeight+20)+'px';" -->
+      </div>
+
+      <aside class="rpt-sum" aria-hidden="true">
+        <div class="rpt-sum__h">
+          <small>Selected parameters</small>
+          <b>Parameter Report</b>
+          <div class="rpt-sum__per">{{ ParameterSlabReportForm.value.AccTypeCode || '—' }}</div>
+          <div class="rpt-sum__per2">A/C type slabs</div>
         </div>
-      </form>
-      @if (displayIFrame) {
-        <iframe
-          [src]="iFrameUrl"
-          class="iframeStyle"
-          id="reportIFrame"
-          scrolling="no"
-          >
-          >
-        </iframe>
-      }
-      <!-- onload="resizeIframe(this);" -->
-      <!-- height: 65%; -->
-      <!-- onload="resizeIframe(this);" -->
-      <!-- onload="this.style.height=(this.contentWindow.document.body.scrollHeight+20)+'px';" -->
-    </app-house-keeping-wrapper>
+        <div class="rpt-sum__r">
+          <span>A/C Type</span>
+          <b><span class="rpt-pl" [class.rpt-pl--b]="ParameterSlabReportForm.value.AccTypeCode" [class.rpt-pl--r]="!ParameterSlabReportForm.value.AccTypeCode">{{ ParameterSlabReportForm.value.AccTypeCode ? ParameterSlabReportForm.value.AccTypeCode : 'not picked' }}</span></b>
+        </div>
+        <div class="rpt-sum__f">The list holds the account types the slab report covers.</div>
+      </aside>
+    </div>
+  </div>
+</app-house-keeping-wrapper>

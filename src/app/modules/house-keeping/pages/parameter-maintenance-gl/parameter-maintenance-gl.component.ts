@@ -14,7 +14,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-parameter-maintenance-gl',
     templateUrl: './parameter-maintenance-gl.component.html',
-    styleUrls: ['./parameter-maintenance-gl.component.css'],
+    styleUrls: ['./parameter-maintenance-gl.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

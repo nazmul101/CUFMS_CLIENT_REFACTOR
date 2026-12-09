@@ -12,7 +12,7 @@ import { ParameterMainSysService } from 'src/app/services/parameter-maintenance-
 @Component({
     selector: 'app-parameter-maintenance-sys',
     templateUrl: './parameter-maintenance-sys.component.html',
-    styleUrls: ['./parameter-maintenance-sys.component.css'],
+    styleUrls: ['./parameter-maintenance-sys.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
