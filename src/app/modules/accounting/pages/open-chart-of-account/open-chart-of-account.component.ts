@@ -7,7 +7,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
     selector: 'app-open-chart-of-account',
     templateUrl: './open-chart-of-account.component.html',
-    styleUrls: ['./open-chart-of-account.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', '../_gl-maintenance.css', './open-chart-of-account.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

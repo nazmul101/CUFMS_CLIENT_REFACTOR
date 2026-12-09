@@ -1,195 +1,254 @@
 <app-accounting-wrapper>
-  <form [formGroup]="OpenChartofAccountForm">
-    <div class="mx-auto border col-md-6 main-container pb-2">
-      <p class="title">Open Chart Of Account</p>
-      <div class="form-row header">
-        <input
-          type="radio"
-          value="1"
-          formControlName="rbtMethod1"
-          name="rbtMethod1"
-          class="mt-1 ml-2 ratio"
-          (click)="clickMain($event)"
-          />
-          <label for="main" class="ml-1">Main Head</label>
-          <input
-            type="radio"
-            value="2"
-            formControlName="rbtMethod1"
-            name="rbtMethod1"
-            class="mt-1 ml-2 ratio"
-            (click)="clickSub($event)"
-            />
-            <label for="sub" class="ml-1">SubHead</label>
-            <input
-              type="radio"
-              value="3"
-              formControlName="rbtMethod1"
-              name="rbtMethod1"
-              class="mt-1 ml-2 ratio"
-              (click)="clickdts($event)"
-              />
-              <label for="details" class="ml-1">Detail</label>
-            </div>
-            <div class="form-row mt-2">
-              <label class="col-md-5">Header :</label>
-              <div class="form-group col-md-4">
-                <select
-                  formControlName="header"
-                  class="form-control mt-0 pt-0"
-                  (change)="selectChangeHandler()"
-                  >
-                  <option value="0">-Select-</option>
-                  @for (item of dataList; track item) {
-                    <option [value]="item.GLHead">
-                      {{ item.Description }}
-                    </option>
-                  }
-                </select>
-              </div>
-            </div>
-            <div class="form-row">
-              <label class="col-md-5">Main Head :</label>
-              <div class="form-group col-md-4">
-                <select
-                  formControlName="mainHeader"
-                  class="form-control mt-0 pt-0"
-                  (change)="selectHeaderChangeHandler()"
-                  >
-                  <option value="0">-Select-</option>
-                  @for (item of mainHeadList; track item) {
-                    <option [value]="item.GLHead">
-                      {{ item.Description }}
-                    </option>
-                  }
-                </select>
-              </div>
-            </div>
-            <div class="form-row">
-              <label class="col-md-5">Sub Head :</label>
-              <div class="form-group col-md-4">
-                <select
-                  formControlName="subHeader"
-                  class="form-control mt-0 pt-0"
-                  (change)="patchValue($event)"
-                  >
-                  <option value="0">-Select-</option>
-                  @for (item of subHeadList; track item) {
-                    <option [value]="item.GLHead">
-                      {{ item.Description }}
-                    </option>
-                  }
-                </select>
-              </div>
-            </div>
-            @if (showHeader) {
-              <div class="form-row">
-                <label class="col-md-5">New Main Head Code :</label>
-                <div class="form-group col-md-4">
-                  <input
-                    type="text"
-                    formControlName="newMainHead"
-                    class="form-control"
-                    />
-                  </div>
-                </div>
+  <!--
+    New look (G/L Code Maintenance family). Same radios, selects, inputs, checkboxes, Add button, handlers,
+    conditions and element order as before. The Code path card on the right only repeats values already on
+    the form (display only).
+  -->
+  <form [formGroup]="OpenChartofAccountForm" class="cu-page cu-ui lnx glm glm-coa">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; G/L Code Maintenance &rsaquo; Open Chart Of Account</div>
+        <h1 class="cu-page-title">Open Chart Of Account</h1>
+      </div>
+    </div>
+
+    <div class="glm-cols">
+      <section class="lnx-card">
+        <div class="lnx-card__head">
+          <div class="glm-seg">
+            <span class="glm-seg__opt">
+              <input
+                type="radio"
+                value="1"
+                formControlName="rbtMethod1"
+                name="rbtMethod1"
+                (click)="clickMain($event)"
+                />
+              <label for="main">Main Head</label>
+            </span>
+            <span class="glm-seg__opt">
+              <input
+                type="radio"
+                value="2"
+                formControlName="rbtMethod1"
+                name="rbtMethod1"
+                (click)="clickSub($event)"
+                />
+              <label for="sub">SubHead</label>
+            </span>
+            <span class="glm-seg__opt">
+              <input
+                type="radio"
+                value="3"
+                formControlName="rbtMethod1"
+                name="rbtMethod1"
+                (click)="clickdts($event)"
+                />
+              <label for="details">Detail</label>
+            </span>
+          </div>
+        </div>
+
+        <div class="lnx-card__body lnx-grid">
+          <div class="lnx-sh">Parent</div>
+          <div class="cu-field lnx-s4">
+            <label>Header :</label>
+            <select
+              formControlName="header"
+              class="cu-input cu-select glm-psel"
+              (change)="selectChangeHandler()"
+              >
+              <option value="0">-Select-</option>
+              @for (item of dataList; track item) {
+                <option [value]="item.GLHead">
+                  {{ item.Description }}
+                </option>
               }
-              @if (showMainHeader) {
-                <div class="form-row">
-                  <label class="col-md-5">New Sub Head Code :</label>
-                  <div class="form-group col-md-4">
-                    <input
-                      type="text"
-                      formControlName="newMainSubHead"
-                      disabled
-                      class="form-control"
-                      />
-                    </div>
-                  </div>
+            </select>
+          </div>
+          <div class="cu-field lnx-s4">
+            <label>Main Head :</label>
+            <select
+              formControlName="mainHeader"
+              class="cu-input cu-select glm-psel"
+              (change)="selectHeaderChangeHandler()"
+              >
+              <option value="0">-Select-</option>
+              @for (item of mainHeadList; track item) {
+                <option [value]="item.GLHead">
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="cu-field lnx-s4">
+            <label>Sub Head :</label>
+            <select
+              formControlName="subHeader"
+              class="cu-input cu-select glm-psel"
+              (change)="patchValue($event)"
+              >
+              <option value="0">-Select-</option>
+              @for (item of subHeadList; track item) {
+                <option [value]="item.GLHead">
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+
+          @if (showHeader || showMainHeader || showSubHeader) {
+            <div class="lnx-sh">New head</div>
+          }
+          @if (showHeader) {
+            <div class="cu-field lnx-s4 lnx-row">
+              <label>New Main Head Code :</label>
+              <input
+                type="text"
+                formControlName="newMainHead"
+                class="cu-input glm-new"
+                />
+            </div>
+          }
+          @if (showMainHeader) {
+            <div class="cu-field lnx-s4 lnx-row">
+              <label>New Sub Head Code :</label>
+              <input
+                type="text"
+                formControlName="newMainSubHead"
+                disabled
+                class="cu-input glm-new"
+                />
+            </div>
+          }
+          @if (showSubHeader) {
+            <div class="cu-field lnx-s4 lnx-row">
+              <label>New Detail Code :</label>
+              <input
+                type="text"
+                formControlName="newdetails"
+                disabled
+                class="cu-input glm-new"
+                />
+            </div>
+          }
+          @if (showHeader || showMainHeader || showSubHeader) {
+            <div class="cu-field lnx-s6 lnx-row">
+              <label>Description - English :</label>
+              <input type="text" formControlName="desc" class="cu-input" />
+            </div>
+          }
+          @if (showHeader || showMainHeader || showSubHeader) {
+            <div class="cu-field lnx-s6">
+              <label>Description - Bangla :</label>
+              <input
+                type="text"
+                formControlName="descBeng"
+                class="cu-input bijoy-text"
+                />
+            </div>
+          }
+          @if (showSubHeader) {
+            <div class="cu-field lnx-s4 lnx-row">
+              <label>Transaction Mode :</label>
+              <select formControlName="TrnMode" class="cu-input cu-select">
+                <option value="0">G/L Code</option>
+                <option value="1">Non G/L Code</option>
+              </select>
+            </div>
+          }
+          @if (overDaft) {
+            <div class="lnx-check lnx-s4">
+              <label class="form-check-label"> OverDraft A/c </label>
+              <input
+                type="checkbox"
+                formControlName="OverDaft"
+                />
+            </div>
+          }
+          @if (showSubHeader) {
+            <div class="lnx-check lnx-s4">
+              <label class="form-check-label"> Msic. A/C </label>
+              <input
+                type="checkbox"
+                formControlName="Msic"
+                />
+            </div>
+          }
+        </div>
+
+        @if (showHeader || showSubHeader || showMainHeader) {
+          <div class="lnx-bar">
+            <button
+              type="button"
+              class="cu-btn cu-btn--primary"
+              (click)="submit()"
+              >
+              Add
+            </button>
+          </div>
+        }
+      </section>
+
+      <!-- Code path: display only, repeats the codes the form already holds -->
+      <aside class="lnx-card glm-rail">
+        <div class="lnx-card__head">
+          <b>
+            <span class="glm-rail__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+            </span>
+            Code path
+          </b>
+        </div>
+        <ol class="glm-path">
+          <li class="glm-node" [class.glm-node--on]="OpenChartofAccountForm.get('header')?.value != '0'">
+            <span class="glm-node__dot">1</span>
+            <span class="glm-node__lvl">Header</span>
+            <span class="glm-node__code">{{ OpenChartofAccountForm.get('header')?.value != '0' ? OpenChartofAccountForm.get('header')?.value : '— — — —' }}</span>
+            <span class="glm-node__desc">
+              @for (item of dataList; track item) {
+                @if (item.GLHead == OpenChartofAccountForm.get('header')?.value) {
+                  {{ item.Description?.substring(item.Description.indexOf('-') + 1) }}
                 }
-                @if (showSubHeader) {
-                  <div class="form-row">
-                    <label class="col-md-5">New Detail Code :</label>
-                    <div class="form-group col-md-4">
-                      <input
-                        type="text"
-                        formControlName="newdetails"
-                        disabled
-                        class="form-control"
-                        />
-                      </div>
-                    </div>
-                  }
-                  @if (showHeader || showMainHeader || showSubHeader) {
-                    <div
-                      class="form-row"
-                      >
-                      <label class="col-md-5">Description - English :</label>
-                      <div class="form-group col-md-4">
-                        <input type="text" formControlName="desc" class="form-control" />
-                      </div>
-                    </div>
-                  }
-                  @if (showHeader || showMainHeader || showSubHeader) {
-                    <div
-                      class="form-row"
-                      >
-                      <label class="col-md-5">Description - Bangla :</label>
-                      <div class="form-group col-md-4">
-                        <input
-                          type="text"
-                          formControlName="descBeng"
-                          class="form-control bijoy-text"
-                          />
-                        </div>
-                      </div>
-                    }
-                    @if (showSubHeader) {
-                      <div class="form-row">
-                        <label class="col-md-5">Transaction Mode :</label>
-                        <div class="form-group col-md-4">
-                          <select formControlName="TrnMode" class="form-control mt-0 pt-0">
-                            <option value="0">G/L Code</option>
-                            <option value="1">Non G/L Code</option>
-                          </select>
-                        </div>
-                      </div>
-                    }
-                    @if (overDaft) {
-                      <div class="form-row mt-3">
-                        <label class="form-check-label col-md-5"> OverDraft A/c </label>
-                        <div class="form-group col-md-4">
-                          <input
-                            class="form-check-input ml-1 msic"
-                            type="checkbox"
-                            formControlName="OverDaft"
-                            />
-                          </div>
-                        </div>
-                      }
-                      @if (showSubHeader) {
-                        <div class="form-row mt-3">
-                          <label class="form-check-label col-md-5"> Msic. A/C </label>
-                          <div class="form-group col-md-4">
-                            <input
-                              class="form-check-input ml-1 msic"
-                              type="checkbox"
-                              formControlName="Msic"
-                              />
-                            </div>
-                          </div>
-                        }
-                        <div class="mt-4">
-                          @if (showHeader || showSubHeader || showMainHeader) {
-                            <button
-                              type="button"
-                              class="btn btn-success"
-                              (click)="submit()"
-                              >
-                              Add
-                            </button>
-                          }
-                        </div>
-                      </div>
-                    </form>
-                  </app-accounting-wrapper>
+              }
+            </span>
+          </li>
+          <li class="glm-node" [class.glm-node--on]="OpenChartofAccountForm.get('mainHeader')?.value != '0'">
+            <span class="glm-node__dot">2</span>
+            <span class="glm-node__lvl">Main Head</span>
+            <span class="glm-node__code">{{ OpenChartofAccountForm.get('mainHeader')?.value != '0' ? OpenChartofAccountForm.get('mainHeader')?.value : '— — — —' }}</span>
+            <span class="glm-node__desc">
+              @for (item of mainHeadList; track item) {
+                @if (item.GLHead == OpenChartofAccountForm.get('mainHeader')?.value) {
+                  {{ item.Description?.substring(item.Description.indexOf('-') + 1) }}
+                }
+              }
+            </span>
+          </li>
+          <li class="glm-node" [class.glm-node--on]="OpenChartofAccountForm.get('subHeader')?.value != '0'">
+            <span class="glm-node__dot">3</span>
+            <span class="glm-node__lvl">Sub Head</span>
+            <span class="glm-node__code">{{ OpenChartofAccountForm.get('subHeader')?.value != '0' ? OpenChartofAccountForm.get('subHeader')?.value : '— — — —' }}</span>
+            <span class="glm-node__desc">
+              @for (item of subHeadList; track item) {
+                @if (item.GLHead == OpenChartofAccountForm.get('subHeader')?.value) {
+                  {{ item.Description?.substring(item.Description.indexOf('-') + 1) }}
+                }
+              }
+            </span>
+          </li>
+          @if (showHeader || showMainHeader || showSubHeader) {
+            <li class="glm-node glm-node--new">
+              <span class="glm-node__dot">+</span>
+              <span class="glm-node__lvl">{{ showHeader ? 'New Main Head' : showMainHeader ? 'New Sub Head' : 'New Detail' }}</span>
+              <div class="glm-node__box">
+                <div class="glm-node__code">{{ (showHeader ? OpenChartofAccountForm.get('newMainHead')?.value : showMainHeader ? OpenChartofAccountForm.get('newMainSubHead')?.value : OpenChartofAccountForm.get('newdetails')?.value) || '— — — —' }}</div>
+                <div class="glm-node__desc">{{ OpenChartofAccountForm.get('desc')?.value }}</div>
+              </div>
+            </li>
+          }
+        </ol>
+      </aside>
+    </div>
+  </form>
+</app-accounting-wrapper>

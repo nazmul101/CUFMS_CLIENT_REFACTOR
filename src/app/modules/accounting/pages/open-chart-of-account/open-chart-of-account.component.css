@@ -1,33 +1,32 @@
+/*
+ * Open Chart Of Account, new look. Shared rules: ../_loan-maintenance.css (cards, field grid, section titles,
+ * checkbox, action bar), ../_cs-transaction.css and ../_gl-maintenance.css (segmented choice, GL codes,
+ * Code path rail). Only what those files do not cover is here. Styling only: DOM order and controls unchanged.
+ */
 .ng-invalid.ng-dirty:not(form),
 .ng-invalid:not(form).form-submitted {
   border: solid 2px red;
 }
 
-.ratio {
-  width: 15px !important;
-  height: 15px !important;
+.glm-coa .lnx-card__head {
+  padding: calc(12px * var(--cu-scale)) calc(22px * var(--cu-scale));
 }
-.msic {
-  width: 25px !important;
-  height: 25px !important;
+/* the three parent selects read as a path: Header > Main Head > Sub Head */
+.glm-coa .lnx-grid > .cu-field:has(> select.glm-psel) {
+  position: relative;
 }
-.title {
-  background: #6c757d !important;
-  color: #fff;
-  font-weight: 600;
-  padding: 2px;
+.glm-coa .lnx-grid > .cu-field:has(> select.glm-psel) + .cu-field:has(> select.glm-psel)::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--cu-space-4) + 4px);
+  bottom: calc(var(--cu-field-h) / 2 - 4px);
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #b9c6d6;
+  border-right: 2px solid #b9c6d6;
+  transform: rotate(45deg);
 }
-
-.header {
-  border-bottom: 2px solid #ced4da;
-}
-.btn {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  color: #fff;
-}
-
-.btn:focus {
-  outline: none !important;
-  box-shadow: none !important;
+/* parent selects: the code part reads in tabular figures */
+.glm-coa .cu-input.glm-psel {
+  font-variant-numeric: tabular-nums;
 }
