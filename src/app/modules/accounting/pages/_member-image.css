@@ -1,0 +1,318 @@
+/*
+ * Member Image Maintenance (Member Card / Picture / Signature / Referance Picture Authorization, Verify Member
+ * Signature Card), new look. Imported through each component's styleUrls after ./_loan-maintenance.css (cards,
+ * field grid, action bar), ./_cs-transaction.css and ./_code-maintenance.css (page width, card glyph, mono
+ * inputs, focus ring), so every rule is scoped to that component. Styling only: the templates keep their ids,
+ * formControlNames, handlers, labels, buttons, pop-ups and DOM order; the image slot sits beside the fields
+ * through CSS grid while it stays after them in the DOM.
+ */
+.mix.cu-page {
+  max-width: calc(1120px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+.mix-stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(18px * var(--cu-scale));
+}
+.mix-card {
+  overflow: hidden;
+}
+
+/* ---------- Member card: fields on the left, image slot on the right ---------- */
+.mix-body {
+  --mix-slot-w: calc(420px * var(--cu-scale));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--mix-slot-w);
+  gap: calc(28px * var(--cu-scale));
+  padding: calc(22px * var(--cu-scale)) calc(24px * var(--cu-scale)) calc(24px * var(--cu-scale));
+  align-items: start;
+}
+.mix-body--portrait {
+  --mix-slot-w: calc(300px * var(--cu-scale));
+}
+.mix-body--wide {
+  --mix-slot-w: calc(460px * var(--cu-scale));
+}
+.mix-fields {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--cu-scale));
+  min-width: 0;
+}
+.mix-fields > .lnx-sh {
+  margin: 0;
+}
+
+/* label on top, input + member name chip(s) on one line */
+.mix-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-height: var(--cu-field-h);
+}
+.mix-inline > .cu-input {
+  width: calc(170px * var(--cu-scale));
+  flex: none;
+}
+.mix-inline > .cu-input.mix-wide {
+  width: calc(260px * var(--cu-scale));
+}
+.mix .cu-codelist.mix-codelist {
+  grid-template-columns: calc(84px * var(--cu-scale)) minmax(0, calc(300px * var(--cu-scale)));
+}
+
+/* member name returned for the number (label, shown as a chip) */
+.mix-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  height: calc(30px * var(--cu-scale));
+  padding: 0 calc(12px * var(--cu-scale)) 0 calc(4px * var(--cu-scale));
+  border-radius: 999px;
+  background: var(--cu-primary-soft);
+  color: var(--cu-primary-dark);
+  font-size: var(--cu-fs-body);
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mix-name::before {
+  content: '';
+  width: calc(22px * var(--cu-scale));
+  height: calc(22px * var(--cu-scale));
+  border-radius: 50%;
+  flex: none;
+  background: var(--cu-surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='5.6' r='2.8' fill='%231d5c8f'/%3E%3Cpath d='M2.8 14c.5-2.9 2.6-4.4 5.2-4.4s4.7 1.5 5.2 4.4' fill='%231d5c8f'/%3E%3C/svg%3E")
+    center / 62% no-repeat;
+}
+.mix-name:empty {
+  display: none;
+}
+
+/* file picker: native input, its button styled like a secondary button, in a dashed drop box */
+.mix-file {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: calc(12px * var(--cu-scale)) calc(14px * var(--cu-scale));
+  border: 1.5px dashed var(--cu-dashed);
+  border-radius: 10px;
+  background: #f9fbfd;
+  transition: border-color 0.15s, background 0.15s;
+  max-width: calc(560px * var(--cu-scale));
+}
+.mix-file:hover,
+.mix-file:focus-within {
+  border-color: var(--cu-primary);
+  background: #f4f8fc;
+}
+.mix-file input[type='file'] {
+  flex: 1 1 calc(220px * var(--cu-scale));
+  min-width: 0;
+  font-size: var(--cu-fs-small);
+  color: var(--cu-muted);
+  cursor: pointer;
+}
+.mix-file input[type='file']::file-selector-button {
+  height: calc(32px * var(--cu-scale));
+  margin-right: 12px;
+  padding: 0 calc(14px * var(--cu-scale));
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-button);
+  background: var(--cu-surface);
+  color: var(--cu-primary-dark);
+  font: 600 var(--cu-fs-body) var(--cu-font-sans);
+  cursor: pointer;
+  box-shadow: 0 1px 2px #16253a0f;
+}
+.mix-file input[type='file']::file-selector-button:hover {
+  background: var(--cu-primary-soft);
+  border-color: #bcd2e8;
+}
+.mix-file input[type='file']:focus-visible {
+  outline: 2px solid var(--cu-focus-ring);
+  outline-offset: 2px;
+}
+.mix-file .cu-btn {
+  height: calc(32px * var(--cu-scale));
+  flex: none;
+}
+
+/* ---------- Image slot (framed) ---------- */
+.mix-slot {
+  position: relative;
+  aspect-ratio: 10 / 7;
+  width: 100%;
+  border-radius: 12px;
+  border: 1.5px dashed var(--cu-dashed);
+  background:
+    radial-gradient(circle at 1px 1px, #dfe6ef 1px, transparent 1.2px) 0 0 / 14px 14px,
+    #f7f9fc;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.mix-slot--portrait {
+  aspect-ratio: 4 / 5;
+}
+.mix-slot--sign {
+  aspect-ratio: 5 / 2;
+}
+.mix-slot.is-filled {
+  border: 1px solid var(--cu-border);
+  background: #ffffff;
+  box-shadow: 0 1px 2px #16253a0f, 0 8px 24px #16253a14;
+  padding: calc(10px * var(--cu-scale));
+}
+.mix-slot.is-filled::after {
+  content: '';
+  position: absolute;
+  inset: calc(6px * var(--cu-scale));
+  border: 1px solid #eef1f5;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.mix-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.mix-slot__tag {
+  position: absolute;
+  top: calc(10px * var(--cu-scale));
+  left: calc(10px * var(--cu-scale));
+  z-index: 1;
+  font: 700 var(--cu-fs-xs) var(--cu-font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cu-muted);
+  background: #ffffffe6;
+  border: 1px solid var(--cu-border);
+  border-radius: 999px;
+  padding: 1px 9px;
+}
+.mix-slot.is-filled .mix-slot__tag {
+  color: var(--cu-success);
+  border-color: #bfe3cf;
+  background: #f1faf5f2;
+}
+.mix-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: calc(18px * var(--cu-scale));
+  text-align: center;
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-small);
+  line-height: 1.45;
+  max-width: calc(260px * var(--cu-scale));
+}
+.mix-empty b {
+  color: var(--cu-text);
+  font-size: var(--cu-fs-body);
+  font-weight: 600;
+}
+.mix-empty__ico {
+  width: calc(48px * var(--cu-scale));
+  height: calc(48px * var(--cu-scale));
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  color: #8aa4bf;
+  box-shadow: 0 1px 2px #16253a0f;
+}
+.mix-empty__ico svg {
+  width: 56%;
+  height: 56%;
+}
+.mix-slot-cap {
+  margin-top: 8px;
+  font-size: var(--cu-fs-small);
+  color: var(--cu-muted);
+  text-align: center;
+}
+
+/* ---------- Folder upload card ---------- */
+.mix-folder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(16px * var(--cu-scale)) calc(24px * var(--cu-scale));
+  padding: calc(18px * var(--cu-scale)) calc(24px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  align-items: start;
+}
+/* "C201.JPG (Example : C = Card, 201 = Member No.)" */
+.mix-fmt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--cu-field-h);
+  margin: 0;
+  padding: 0 calc(12px * var(--cu-scale));
+  border: 1px solid var(--cu-divider);
+  border-radius: var(--cu-radius-field);
+  background: var(--cu-readonly);
+  font-family: var(--cu-font-mono);
+  font-size: var(--cu-fs-small);
+  color: var(--cu-text);
+}
+.mix-fmt::before {
+  content: '';
+  width: calc(14px * var(--cu-scale));
+  height: calc(14px * var(--cu-scale));
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235f6b7c' stroke-width='1.4'%3E%3Crect x='2' y='2.5' width='12' height='11' rx='2'/%3E%3Ccircle cx='6' cy='6.5' r='1.3'/%3E%3Cpath d='m3 12 3.5-3.5 2.5 2.5 1.5-1.5L13 12'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.mix-path {
+  position: relative;
+}
+.mix-path > .cu-input {
+  width: 100%;
+  padding-left: calc(34px * var(--cu-scale));
+  font-family: var(--cu-font-mono);
+  font-size: var(--cu-fs-small);
+}
+.mix-path::before {
+  content: '';
+  position: absolute;
+  left: calc(11px * var(--cu-scale));
+  top: 50%;
+  width: calc(15px * var(--cu-scale));
+  height: calc(15px * var(--cu-scale));
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.8 4.2c0-.8.6-1.4 1.4-1.4h3l1.4 1.6h5.2c.8 0 1.4.6 1.4 1.4v6.4c0 .8-.6 1.4-1.4 1.4H3.2c-.8 0-1.4-.6-1.4-1.4z' fill='%23d9a441'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.mix .cu-input[readonly] {
+  background: var(--cu-readonly);
+}
+.mix-bar {
+  justify-content: flex-end;
+  padding: calc(14px * var(--cu-scale)) calc(24px * var(--cu-scale));
+}
+.mix-bar .cu-btn {
+  min-width: calc(150px * var(--cu-scale));
+}
+
+@media (max-width: 1100px) {
+  .mix-body,
+  .mix-folder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mix-body > .mix-slot-wrap {
+    max-width: calc(420px * var(--cu-scale));
+  }
+}
