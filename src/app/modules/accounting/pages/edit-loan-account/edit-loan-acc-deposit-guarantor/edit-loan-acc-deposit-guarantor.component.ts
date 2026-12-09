@@ -12,7 +12,7 @@ import { DepositGuarantorDisplayModel, DepositDisplayModel, DepositGuarantorDeta
 @Component({
     selector: 'app-edit-loan-acc-deposit-guarantor',
     templateUrl: './edit-loan-acc-deposit-guarantor.component.html',
-    styleUrls: ['./edit-loan-acc-deposit-guarantor.component.css'],
+    styleUrls: ['./edit-loan-acc-deposit-guarantor.component.css', '../../_loan-maintenance.css', '../_edit-loan.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

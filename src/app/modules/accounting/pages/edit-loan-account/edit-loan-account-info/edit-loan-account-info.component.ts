@@ -17,7 +17,7 @@ import { DatePipe } from '@angular/common';
 @Component({
     selector: 'app-edit-loan-account-info',
     templateUrl: './edit-loan-account-info.component.html',
-    styleUrls: ['./edit-loan-account-info.component.css'],
+    styleUrls: ['./edit-loan-account-info.component.css', '../../_loan-maintenance.css', '../../_cs-transaction.css', '../_edit-loan.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

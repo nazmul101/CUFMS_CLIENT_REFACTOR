@@ -1,67 +1,72 @@
 <app-accounting-wrapper>
   <ng-container [formGroup]="loanApplicationForm">
-    <p class="bg-primary text-center text-light bg-secondary title">Edit Loan Account Maintenance</p>
-    <div class="card">
-      <div class="row card-body">
-        <div class="col-md-12 col-xl-12">
-          <ul class="nav nav-pills navtab-bg nav-justified col-md-8">
-            <li class="nav-item col-md-3">
-              <a href="#loan-application-b1" data-toggle="tab" aria-expanded="false" class="nav-link active">
-                <span class="d-block d-sm-none"><i class="mdi mdi-home-variant-outline font-18"></i></span>
-                <span class="d-none d-sm-block">Edit Loan Account</span>
-              </a>
-            </li>
-            @if (showOtherComponent) {
-              <li class="nav-item">
-                <a href="#share-guarantor-b1" data-toggle="tab" aria-expanded="true" class="nav-link">
-                  <span class="d-block d-sm-none"><i class="mdi mdi-account-outline font-18"></i></span>
-                  <span class="d-none d-sm-block">Share Guarantor</span>
-                </a>
-              </li>
-            }
-            @if (showOtherComponent) {
-              <li class="nav-item">
-                <a href="#deposit-guarantor-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
-                  <span class="d-block d-sm-none"><i class="mdi mdi-email-outline font-18"></i></span>
-                  <span class="d-none d-sm-block">Deposit Guarantor</span>
-                </a>
-              </li>
-            }
-            @if (showOtherComponent) {
-              <li class="nav-item">
-                <a href="#property-guarantor-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
-                  <span class="d-block d-sm-none"><i class="mdi mdi-email-outline font-18"></i></span>
-                  <span class="d-none d-sm-block">Property Guarantor</span>
-                </a>
-              </li>
-            }
-          </ul>
+    <!--
+      New look (sibling of the Loan Account Maintenance pages). Same tabs, controls, labels, handlers and
+      element order as before; Bootstrap's tab script (data-toggle) still switches the panes.
+    -->
+    <div class="cu-page cu-ui lnx elx">
+      <div class="lnx-top">
+        <div>
+          <div class="cu-crumb">Maintenance &rsaquo; Account Maintenance &rsaquo; Edit Loan Account Informations</div>
+          <h1 class="cu-page-title">Edit Loan Account Maintenance</h1>
+        </div>
+      </div>
 
-          <div class="tab-content" style="margin-top: 20px;">
-            <div class="tab-pane active col-md-8" id="loan-application-b1">
-              <app-edit-loan-account-info formGroupName="editLoanAccountForm" (callParentFunction)="parentFunction($event)"></app-edit-loan-account-info>
-            </div>
-            @if (showOtherComponent) {
-              <div class="tab-pane" id="share-guarantor-b1">
-                <app-edit-loan-acc-share-guarantor formGroupName="shareGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-edit-loan-acc-share-guarantor>
-              </div>
-            }
-            @if (showOtherComponent) {
-              <div class="tab-pane" id="deposit-guarantor-b1">
-                <app-edit-loan-acc-deposit-guarantor formGroupName = "depositGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-edit-loan-acc-deposit-guarantor>
-              </div>
-            }
-            @if (showOtherComponent) {
-              <div class="tab-pane" id="property-guarantor-b1">
-                <app-edit-loan-acc-property-guarantor formGroupName = "propertyGuarantorInfo"  (callParentFunction)="parentFunction($event)"></app-edit-loan-acc-property-guarantor>
-              </div>
-            }
+      <!-- segmented tabs; the guarantor tabs appear once a loan account is loaded (showOtherComponent) -->
+      <ul class="nav elx-seg">
+        <li class="nav-item">
+          <a href="#loan-application-b1" data-toggle="tab" aria-expanded="false" class="nav-link active">
+            <span>Edit Loan Account</span>
+          </a>
+        </li>
+        @if (showOtherComponent) {
+          <li class="nav-item">
+            <a href="#share-guarantor-b1" data-toggle="tab" aria-expanded="true" class="nav-link">
+              <span>Share Guarantor</span>
+            </a>
+          </li>
+        }
+        @if (showOtherComponent) {
+          <li class="nav-item">
+            <a href="#deposit-guarantor-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
+              <span>Deposit Guarantor</span>
+            </a>
+          </li>
+        }
+        @if (showOtherComponent) {
+          <li class="nav-item">
+            <a href="#property-guarantor-b1" data-toggle="tab" aria-expanded="false" class="nav-link">
+              <span>Property Guarantor</span>
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="tab-content elx-panes">
+        <div class="tab-pane active" id="loan-application-b1">
+          <app-edit-loan-account-info formGroupName="editLoanAccountForm" (callParentFunction)="parentFunction($event)"></app-edit-loan-account-info>
+        </div>
+        @if (showOtherComponent) {
+          <div class="tab-pane" id="share-guarantor-b1">
+            <app-edit-loan-acc-share-guarantor formGroupName="shareGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-edit-loan-acc-share-guarantor>
           </div>
-
-          <div class="col-md-8 mx-auto pt-2">
-            <button type="button" class="btn btn_1" (click)="onCreate()">Update</button>
+        }
+        @if (showOtherComponent) {
+          <div class="tab-pane" id="deposit-guarantor-b1">
+            <app-edit-loan-acc-deposit-guarantor formGroupName = "depositGuarantorInfo" (callParentFunction)="parentFunction($event)"></app-edit-loan-acc-deposit-guarantor>
           </div>
+        }
+        @if (showOtherComponent) {
+          <div class="tab-pane" id="property-guarantor-b1">
+            <app-edit-loan-acc-property-guarantor formGroupName = "propertyGuarantorInfo"  (callParentFunction)="parentFunction($event)"></app-edit-loan-acc-property-guarantor>
+          </div>
+        }
+      </div>
 
+      <!-- Update saves all tabs together, as before -->
+      <div class="elx-acts">
+        <div class="lnx-bar">
+          <button type="button" class="cu-btn cu-btn--primary elx-update" (click)="onCreate()">Update</button>
         </div>
       </div>
     </div>

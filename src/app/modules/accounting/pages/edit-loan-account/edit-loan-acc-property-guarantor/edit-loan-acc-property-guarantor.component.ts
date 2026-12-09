@@ -13,7 +13,7 @@ import { NewLoanApplicationService } from '../../../services/loan-application.se
 @Component({
     selector: 'app-edit-loan-acc-property-guarantor',
     templateUrl: './edit-loan-acc-property-guarantor.component.html',
-    styleUrls: ['./edit-loan-acc-property-guarantor.component.css'],
+    styleUrls: ['./edit-loan-acc-property-guarantor.component.css', '../../_loan-maintenance.css', '../_edit-loan.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
