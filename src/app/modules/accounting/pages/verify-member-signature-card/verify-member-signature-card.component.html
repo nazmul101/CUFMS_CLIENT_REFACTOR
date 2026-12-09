@@ -1,85 +1,119 @@
 <app-accounting-wrapper [formGroup]="VerifyMemberSignatureCardForm">
-  <div class="mx-auto border col-md-7 pb-3">
-    <p class="bg-dark title">Verify Members Signature Card</p>
-
-    <div class="form-row">
-      <label for="AccountType" class="col-md-3">A/C Type:</label>
-      <div class="pl-2 form-group col-md-3">
-        <input
-          type="text"
-          formControlName="AccountType"
-          class="form-control"
-          id="AccountType"
-          (change)="accTypeChange()"
-          (keydown)="onEnterAccountTypeHandler($event)"
-          />
-        </div>
-        <select
-          formControlName="AccountType"
-          class="form-control col-md-5 mt-0 pt-0 pl-1"
-          (change)="accTypeChange()"
-          >
-          <option value="0" class="mt-0 pt-0 ml-0 pl-0">-Select-</option>
-          @for (item of accountType; track item) {
-            <option
-              [value]="item.Id"
-              class="mt-0 pt-0 ml-0 pl-0"
-              >
-              {{ item.Description }}
-            </option>
-          }
-        </select>
+  <!--
+    New look (Member Image Maintenance family, shared ../_member-image.css). Same controls, ids, labels,
+    handlers, buttons and element order as before; the card slot shows beside the fields through CSS grid.
+  -->
+  <div class="cu-page cu-ui lnx cmx mix">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Member Image Maintenance &rsaquo; Verify Member Signature Card</div>
+        <h1 class="cu-page-title">Verify Members Signature Card</h1>
       </div>
+    </div>
 
-      <div class="form-row">
-        <label for="OldAccountNo" class="col-md-3">Old A/C No:</label>
-        <div class="pl-2 form-group col-md-3">
-          <input
-            type="text"
-            formControlName="OldAccountNo"
-            class="form-control"
-            id="OldAccountNo"
-            (change)="oldAccNoChange()"
-            (keydown)="onEnterOldAccountNoHandler($event)"
-            />
+    <div class="lnx-card mix-card">
+      <div class="lnx-card__head">
+        <b><span class="cmx-ico" aria-hidden="true">VS</span>Signature card</b>
+        <span class="lnx-card__sub">Find the member by account or by Member No.</span>
+      </div>
+      <div class="mix-body">
+        <div class="mix-fields">
+          <div class="cu-field">
+            <label for="AccountType">A/C Type:</label>
+            <div class="cu-codelist mix-codelist">
+              <input
+                type="text"
+                formControlName="AccountType"
+                class="cu-input cu-mono"
+                id="AccountType"
+                (change)="accTypeChange()"
+                (keydown)="onEnterAccountTypeHandler($event)"
+                />
+              <select
+                formControlName="AccountType"
+                class="cu-input cu-select"
+                (change)="accTypeChange()"
+                >
+                <option value="0">-Select-</option>
+                @for (item of accountType; track item) {
+                  <option
+                    [value]="item.Id"
+                    >
+                    {{ item.Description }}
+                  </option>
+                }
+              </select>
+            </div>
           </div>
-          @if (showOld) {
-            <span>
-              @for (item of memInfo; track item) {
-                <label>{{ item.MemName }}</label>
+
+          <div class="cu-field">
+            <label for="OldAccountNo">Old A/C No:</label>
+            <div class="mix-inline">
+              <input
+                type="text"
+                formControlName="OldAccountNo"
+                class="cu-input cu-mono"
+                id="OldAccountNo"
+                (change)="oldAccNoChange()"
+                (keydown)="onEnterOldAccountNoHandler($event)"
+                />
+              @if (showOld) {
+                <span class="mix-inline">
+                  @for (item of memInfo; track item) {
+                    <label class="mix-name">{{ item.MemName }}</label>
+                  }
+                </span>
               }
-            </span>
-          }
+            </div>
+          </div>
+
+          <div class="cu-field">
+            <label for="MemNo">Member No:</label>
+            <div class="mix-inline">
+              <input
+                type="text"
+                formControlName="MemNo"
+                class="cu-input cu-mono"
+                id="MemNo"
+                (change)="GetMemInformation()"
+                />
+              @for (item of memInfo; track item) {
+                <label class="mix-name">{{ item.MemName }}</label>
+              }
+            </div>
+          </div>
         </div>
 
-        <div class="form-row">
-          <label for="MemNo" class="col-md-3">Member No:</label>
-          <div class="pl-2 form-group col-md-3">
-            <input
-              type="text"
-              formControlName="MemNo"
-              class="form-control"
-              id="MemNo"
-              (change)="GetMemInformation()"
-              />
-            </div>
-            @for (item of memInfo; track item) {
-              <label>{{ item.MemName }}</label>
-            }
-          </div>
-
-          <div class="img__show">
+        <div class="mix-slot-wrap">
+          <div class="mix-slot" [class.is-filled]="url">
+            <span class="mix-slot__tag">Signature card</span>
             @if (url) {
               <img [src]="url" />
+            } @else {
+              <div class="mix-empty">
+                <span class="mix-empty__ico" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="3" width="13" height="10" rx="1.8"/><circle cx="5.4" cy="7" r="1.6"/><path d="M3.4 11c.4-1.2 1.1-1.8 2-1.8s1.6.6 2 1.8M9.5 6.5h3M9.5 9h2.2" stroke-linecap="round"/></svg>
+                </span>
+                @if (memInfo.length) {
+                  <b>No card image</b>
+                  <span>This member has no signature card on file.</span>
+                } @else {
+                  <b>No member selected</b>
+                  <span>The member's signature card shows here.</span>
+                }
+              </div>
             }
-            <div class="col-md-7 mx-auto mt-2">
-              <button type="button" class="btn ml-4" (click)="ngOnInit()">
-                Cancel
-              </button>
-              <!-- <button type="button" class="btnn my-3" (click)="exitPage()">
-              Exit
-            </button> -->
           </div>
         </div>
       </div>
-    </app-accounting-wrapper>
+      <div class="lnx-bar mix-bar">
+        <button type="button" class="cu-btn" (click)="ngOnInit()">
+          Cancel
+        </button>
+        <!-- <button type="button" class="btnn my-3" (click)="exitPage()">
+        Exit
+      </button> -->
+      </div>
+    </div>
+  </div>
+</app-accounting-wrapper>
