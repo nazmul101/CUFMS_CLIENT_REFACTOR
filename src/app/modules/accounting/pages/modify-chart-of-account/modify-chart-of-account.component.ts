@@ -10,7 +10,7 @@ import { GLCodeDetailsModel } from '../../models/gl-code-maintenance.model';
 @Component({
     selector: 'app-modify-chart-of-account',
     templateUrl: './modify-chart-of-account.component.html',
-    styleUrls: ['./modify-chart-of-account.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', '../_gl-maintenance.css', './modify-chart-of-account.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

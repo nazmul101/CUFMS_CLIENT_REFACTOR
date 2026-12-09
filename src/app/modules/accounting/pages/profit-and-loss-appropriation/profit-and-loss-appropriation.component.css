@@ -1,54 +1,24 @@
-.title {
-  background: #6c757d !important;
-  color: #fff;
+/*
+ * Profit & Loss Appropriation Maint., new look. Shared rules: ../_loan-maintenance.css (cards, field grid,
+ * section titles, action bar), ../_cs-transaction.css (ctx-table) and ../_gl-maintenance.css (GL codes,
+ * sticky list heads, row action icons). Only what those files do not cover is here.
+ * Styling only: DOM order and controls unchanged.
+ */
+.glm-pl .cu-codelist.glm-pl__code {
+  grid-template-columns: calc(120px * var(--cu-scale)) minmax(0, 1fr);
+  gap: 8px;
+}
+.glm-pl__scroll {
+  max-height: max(calc(320px * var(--cu-scale)), 60vh);
+}
+.glm-pl .ctx-table .glm-pl__id {
+  width: calc(56px * var(--cu-scale));
+  color: var(--cu-muted);
+}
+.glm-pl .ctx-table td.r {
   font-weight: 600;
-  padding: 2px;
+  padding-right: calc(18px * var(--cu-scale));
 }
-
-.btn {
-  padding: 4px 30px !important;
-  transition: 0.7s ease-in;
-  background: #28A745;
-  color: #fff;
-  margin-bottom: 5px;
-}
-
-.btn:focus {
-  outline: none !important;
-  box-shadow: none !important;
-}
-#Data {
-  font-family: Arial, Helvetica, sans-serif;
-  border-collapse: collapse;
-  width: 100%;
-}
-
-.set-height {
-  height: 310px;
-  overflow-x: auto;
-  padding: 0px !important;
-}
-
-#Data td,
-#Data th {
-  border: 1px solid #ddd;
-  padding: 6px 0px;
-  text-align: center;
-}
-
-#Data tr:nth-child(even) {
-  background-color: #f2f2f2;
-}
-
-#Data tr:hover {
-  background-color: #ddd;
-}
-
-#Data th {
-  padding-top: 5px;
-  padding-bottom: 5px;
-  text-align: left;
-  background-color: #0069aa;
-  color: white;
-  text-align: center;
+.glm-pl .ctx-table th.r {
+  padding-right: calc(18px * var(--cu-scale));
 }

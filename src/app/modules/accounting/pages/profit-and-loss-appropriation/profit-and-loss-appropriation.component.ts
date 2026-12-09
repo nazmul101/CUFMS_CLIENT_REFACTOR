@@ -8,7 +8,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
     selector: 'app-profit-and-loss-appropriation',
     templateUrl: './profit-and-loss-appropriation.component.html',
-    styleUrls: ['./profit-and-loss-appropriation.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', '../_gl-maintenance.css', './profit-and-loss-appropriation.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

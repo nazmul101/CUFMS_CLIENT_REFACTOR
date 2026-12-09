@@ -1,0 +1,367 @@
+/*
+ * G/L Code Maintenance pages, new look (Open Chart Of Account, Modify Chart Of Account, Booth GL Code Control
+ * Maintenance, Profit & Loss Appropriation Maint.). Loaded after ../_loan-maintenance.css (lnx-*) and
+ * ../_cs-transaction.css (ctx-*) through each component's styleUrls, so every rule is scoped to that
+ * component. Only the GL maintenance additions live here (glm-*). Styling only: the templates keep their
+ * ids, formControlNames, handlers, labels and DOM order; blocks are only placed differently on screen.
+ */
+.glm.cu-page {
+  max-width: calc(1320px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+.glm .lnx-card {
+  overflow: hidden;
+}
+.glm .lnx-card__body.lnx-grid {
+  padding: calc(20px * var(--cu-scale)) calc(22px * var(--cu-scale)) calc(22px * var(--cu-scale));
+  row-gap: calc(14px * var(--cu-scale));
+}
+.glm .lnx-sh {
+  margin-top: calc(6px * var(--cu-scale));
+}
+.glm .cu-input.bijoy-text {
+  font-family: 'SutonnyMJ', var(--cu-font-sans);
+  font-size: var(--cu-fs-bijoy);
+}
+.glm .cu-input:focus {
+  outline: none;
+  border-color: var(--cu-primary);
+  box-shadow: 0 0 0 3px var(--cu-focus-ring);
+}
+
+/* ---------- Main card + side rail ---------- */
+.glm-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 30%, calc(390px * var(--cu-scale)));
+  gap: calc(18px * var(--cu-scale));
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .glm-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- GL codes: mono figures ---------- */
+.glm .glm-code,
+.glm .cu-input.glm-code {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+/* code the page will create / is editing: tinted, bold */
+.glm .cu-input.glm-new {
+  font-family: var(--cu-font-mono);
+  font-weight: 600;
+  font-size: calc(14px * var(--cu-scale));
+  letter-spacing: 0.04em;
+  color: var(--cu-primary-dark);
+  background: var(--cu-primary-soft);
+  border-color: #c9dbee;
+}
+/* money and rates: number font, tabular figures */
+.glm .glm-num,
+.glm .cu-input.glm-num {
+  font-family: var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.glm .cu-input.glm-num {
+  text-align: right;
+}
+
+/* ---------- Segmented choice (radio + sibling label kept as they were) ---------- */
+.glm-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: #e9eef5;
+  border-radius: calc(10px * var(--cu-scale));
+  padding: calc(4px * var(--cu-scale));
+  gap: 2px;
+}
+.glm-seg__opt {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7px * var(--cu-scale));
+  padding: calc(7px * var(--cu-scale)) calc(16px * var(--cu-scale));
+  border-radius: calc(7px * var(--cu-scale));
+  font-size: var(--cu-fs-body);
+  font-weight: 600;
+  color: var(--cu-muted);
+  transition: background 0.15s, color 0.15s;
+}
+.glm-seg__opt:has(input:checked) {
+  background: var(--cu-surface);
+  color: var(--cu-primary-dark);
+  box-shadow: 0 1px 2px #16253a1f;
+}
+.glm-seg__opt input {
+  width: calc(15px * var(--cu-scale));
+  height: calc(15px * var(--cu-scale));
+  margin: 0;
+  accent-color: var(--cu-primary);
+  cursor: pointer;
+}
+.glm-seg__opt label {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Action bar: the action button on the right ---------- */
+.glm .lnx-bar {
+  justify-content: flex-end;
+  padding: calc(14px * var(--cu-scale)) calc(22px * var(--cu-scale));
+  min-height: calc(64px * var(--cu-scale));
+  box-sizing: border-box;
+}
+.glm .lnx-bar .cu-btn {
+  min-width: calc(120px * var(--cu-scale));
+}
+
+/* ---------- Side rail: code path / summary ---------- */
+.glm-rail .lnx-card__head > b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.glm-rail__ic {
+  width: calc(26px * var(--cu-scale));
+  height: calc(26px * var(--cu-scale));
+  border-radius: 7px;
+  background: var(--cu-primary-soft);
+  color: var(--cu-primary);
+  display: inline-grid;
+  place-items: center;
+}
+.glm-rail__ic svg {
+  width: calc(15px * var(--cu-scale));
+  height: calc(15px * var(--cu-scale));
+}
+.glm-path {
+  list-style: none;
+  margin: 0;
+  padding: calc(16px * var(--cu-scale)) calc(18px * var(--cu-scale)) calc(18px * var(--cu-scale));
+  display: flex;
+  flex-direction: column;
+}
+.glm-node {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(22px * var(--cu-scale)) minmax(0, 1fr);
+  column-gap: calc(10px * var(--cu-scale));
+  padding-bottom: calc(14px * var(--cu-scale));
+}
+.glm-node:last-child {
+  padding-bottom: 0;
+}
+/* connector line between dots */
+.glm-node:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: calc(11px * var(--cu-scale) - 1px);
+  top: calc(20px * var(--cu-scale));
+  bottom: 2px;
+  width: 2px;
+  background: #e3e9f1;
+  border-radius: 2px;
+}
+.glm-node__dot {
+  width: calc(22px * var(--cu-scale));
+  height: calc(22px * var(--cu-scale));
+  border-radius: 50%;
+  border: 2px solid #d3dce8;
+  background: var(--cu-surface);
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  color: #9aa6b6;
+  grid-row: span 3;
+}
+.glm-node--on .glm-node__dot {
+  border-color: var(--cu-primary);
+  color: var(--cu-primary);
+}
+.glm-node--new .glm-node__dot {
+  border-color: var(--cu-success);
+  background: var(--cu-success);
+  color: #fff;
+}
+.glm-node__lvl {
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  color: #7a8698;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  line-height: calc(22px * var(--cu-scale));
+}
+.glm-node__code {
+  font-family: var(--cu-font-mono);
+  font-size: calc(14px * var(--cu-scale));
+  font-weight: 600;
+  color: var(--cu-text);
+  letter-spacing: 0.03em;
+}
+.glm-node:not(.glm-node--on):not(.glm-node--new) .glm-node__code {
+  color: #b3bdca;
+  font-weight: 500;
+}
+.glm-node__desc {
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+}
+.glm-node--new .glm-node__code {
+  color: var(--cu-success);
+}
+.glm-node--new .glm-node__box {
+  border: 1px dashed #a9d8bf;
+  background: var(--cu-success-soft);
+  border-radius: 8px;
+  padding: calc(6px * var(--cu-scale)) calc(10px * var(--cu-scale));
+  margin-top: 2px;
+}
+
+/* key / value rows of the summary rail */
+.glm-kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--cu-space-3);
+  padding: calc(11px * var(--cu-scale)) calc(18px * var(--cu-scale));
+  border-top: 1px solid #eef1f5;
+  font-size: var(--cu-fs-body);
+}
+.glm-kv > span:first-child {
+  color: var(--cu-muted);
+}
+.glm-kv > span:last-child {
+  font-weight: 600;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.glm-hero {
+  padding: calc(18px * var(--cu-scale));
+  background: linear-gradient(135deg, var(--cu-primary-dark), var(--cu-primary));
+  color: #fff;
+}
+.glm-hero__k {
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a9c4de;
+}
+.glm-hero__code {
+  font-family: var(--cu-font-mono);
+  font-size: calc(26px * var(--cu-scale));
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+  min-height: calc(34px * var(--cu-scale));
+}
+.glm-hero__desc {
+  font-size: var(--cu-fs-body);
+  color: #dce8f4;
+  margin-top: 2px;
+  min-height: 1.3em;
+}
+
+/* ---------- Pills ---------- */
+.glm-pill {
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+  padding: 2px 10px;
+  display: inline-block;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.glm-pill--ok { background: #e3f4ea; color: #17663a; }
+.glm-pill--bad { background: var(--cu-danger-soft); color: var(--cu-danger); }
+.glm-pill--info { background: var(--cu-primary-soft); color: var(--cu-primary-dark); }
+.glm-pill--mut { background: #eef1f5; color: var(--cu-muted); }
+.glm-count {
+  font-size: var(--cu-fs-small);
+  font-weight: 600;
+  color: var(--cu-muted);
+  background: #eef1f5;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-family: var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Lists / tables ---------- */
+.glm-scroll {
+  overflow: auto;
+}
+.glm .ctx-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+.glm .ctx-table tr:hover > td {
+  background: #f7fafd;
+}
+.glm .ctx-table td.m {
+  color: var(--cu-primary-dark);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.glm .ctx-table td.r {
+  font-family: var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
+}
+.glm .ctx-table .c {
+  text-align: center;
+}
+.glm .ctx-table input[type='checkbox'] {
+  width: calc(16px * var(--cu-scale));
+  height: calc(16px * var(--cu-scale));
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--cu-primary);
+  cursor: pointer;
+}
+.glm .ctx-table tr:has(input[type='checkbox']:checked) > td {
+  background: #f1f7fd;
+}
+/* row action icons (span type=button inside the clickable cell) */
+.glm .ctx-table td.glm-act {
+  width: 1%;
+  padding-left: 4px;
+  padding-right: 4px;
+  text-align: center;
+  cursor: pointer;
+}
+.glm .ctx-table td.glm-act > span {
+  width: calc(30px * var(--cu-scale));
+  height: calc(30px * var(--cu-scale));
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  font-size: calc(16px * var(--cu-scale));
+  line-height: 1;
+  border: 1px solid var(--cu-border);
+  background: var(--cu-surface);
+  color: var(--cu-primary);
+  transition: background 0.15s, border-color 0.15s;
+}
+.glm .ctx-table td.glm-act:hover > span {
+  background: var(--cu-primary-soft);
+  border-color: #c9dbee;
+}
+.glm .ctx-table td.glm-act--del > span {
+  color: var(--cu-danger);
+  border-color: var(--cu-danger-border);
+}
+.glm .ctx-table td.glm-act--del:hover > span {
+  background: var(--cu-danger-soft);
+  border-color: var(--cu-danger-border);
+}

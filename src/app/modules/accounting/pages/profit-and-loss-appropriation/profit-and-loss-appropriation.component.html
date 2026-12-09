@@ -1,32 +1,41 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="ProvAndLossForm"
-    class="mx-auto border col-md-7 main-container"
-    >
-    <p class="bg-dark title">Profit & Loss Appropriation Maintenance</p>
-    <div class="d-none">
-      <input type="text" formControlName="Id" />
+  <!--
+    New look (G/L Code Maintenance family). Same inputs, selects, ids, Enter / focusout / change handlers,
+    Submit / Update buttons, row Delete / Edit cells, conditions and element order as before.
+  -->
+  <div class="cu-page cu-ui lnx glm glm-pl">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; G/L Code Maintenance &rsaquo; Profit &amp; Loss Appropriation Maint.</div>
+        <h1 class="cu-page-title">Profit &amp; Loss Appropriation Maintenance</h1>
+      </div>
     </div>
-    <div class="form-row">
-      <label class="col-md-2"
-        >Prov Code :<span class="text-danger">*</span></label
-        >
-        <div class="form-group col-md-4">
-          <input
-            type="text"
-            class="form-control"
-            id="ProvCode"
-            formControlName="ProvCode"
-            name="ProvCode"
-            (focusout)="changeSelectValue($event)"
-            (keydown)="onEnterProvCodeHandler($event)"
-            required
-            />
-          </div>
-          <div class="form-group col-md-4">
+
+    <form
+      [formGroup]="ProvAndLossForm"
+      class="lnx-card glm-pl__form"
+      >
+      <div class="d-none">
+        <input type="text" formControlName="Id" />
+      </div>
+      <div class="lnx-card__body lnx-grid">
+        <div class="lnx-sh">Provision</div>
+        <div class="cu-field lnx-s6 lnx-row">
+          <label>Prov Code :<span class="cu-req">*</span></label>
+          <div class="cu-codelist glm-pl__code">
+            <input
+              type="text"
+              class="cu-input glm-code"
+              id="ProvCode"
+              formControlName="ProvCode"
+              name="ProvCode"
+              (focusout)="changeSelectValue($event)"
+              (keydown)="onEnterProvCodeHandler($event)"
+              required
+              />
             <select
               formControlName="ProvCodeSelect"
-              class="form-control pt-0"
+              class="cu-input cu-select"
               (change)="selectChangeHandler($event)"
               >
               <option value="0">- Select -</option>
@@ -38,125 +47,127 @@
             </select>
           </div>
         </div>
-        <div class="form-row">
-          <label class="col-md-2">Prov Code Desc :</label>
-          <div class="form-group col-md-4">
+        <div class="cu-field lnx-s4">
+          <label>Prov Code Desc :</label>
+          <input
+            type="text"
+            class="cu-input"
+            id="ProvCodeDesc"
+            formControlName="ProvCodeDesc"
+            name="ProvCodeDesc"
+            />
+        </div>
+
+        <div class="lnx-sh">Expense</div>
+        <div class="cu-field lnx-s6 lnx-row">
+          <label>Expenses Code :<span class="cu-req">*</span>
+          </label>
+          <div class="cu-codelist glm-pl__code">
             <input
               type="text"
-              class="form-control"
-              id="ProvCodeDesc"
-              formControlName="ProvCodeDesc"
-              name="ProvCodeDesc"
+              class="cu-input glm-code"
+              id="ExpCode"
+              formControlName="ExpCode"
+              name="ExpCode"
+              (focusout)="expenseCodeChangeHandler($event)"
+              (keydown)="onEnterExpCodeHandler($event)"
+              required
               />
-            </div>
-          </div>
-          <div class="form-row">
-            <label class="col-md-2"
-              >Expenses Code :<span class="text-danger">*</span>
-            </label>
-            <div class="form-group col-md-4">
-              <input
-                type="text"
-                class="form-control"
-                id="ExpCode"
-                formControlName="ExpCode"
-                name="ExpCode"
-                (focusout)="expenseCodeChangeHandler($event)"
-                (keydown)="onEnterExpCodeHandler($event)"
-                required
-                />
-              </div>
-              <div class="form-group col-md-4">
-                <select
-                  formControlName="ExpCodeSelect"
-                  class="form-control pt-0"
-                  (change)="selectExpChangeHandler($event)"
-                  >
-                  <option value="0">- Select -</option>
-                  @for (item of glExpCodeList; track item) {
-                    <option [value]="item.GLAccNo">
-                      {{ item.DescriptionwithCode }}
-                    </option>
-                  }
-                </select>
-              </div>
-            </div>
-            <div class="form-row">
-              <label class="col-md-2">Exp.Code Desc:</label>
-              <div class="form-group col-md-4">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="ExpCode"
-                  formControlName="ExpCodeDesc"
-                  name="ExpCode"
-                  />
-                </div>
-              </div>
-              <div class="form-row">
-                <label class="col-md-2">Rate :<span class="text-danger">*</span></label>
-                <div class="form-group col-md-4">
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="rate"
-                    formControlName="Rate"
-                    name="Rate"
-                    required
-                    />
-                  </div>
-                </div>
-                <div class="buttons col-md-9 mt-3 mx-auto">
-                  @if (submitBtn) {
-                    <button
-                      type="button"
-                      class="btn ml-4"
-                      (click)="Saveinfo()"
-                      >
-                      Submit
-                    </button>
-                  }
-                  @if (updateBtn) {
-                    <button
-                      type="button"
-                      class="btn ml-4"
-                      (click)="Updateinfo()"
-                      >
-                      Update
-                    </button>
-                  }
-                </div>
-              </form>
-              @if (AllData.length != 0) {
-                <div class="mx-auto col-md-7 set-height">
-                  <table id="Data">
-                    <tr>
-                      <th>Id</th>
-                      <th>Prov Code</th>
-                      <th>Description</th>
-                      <th>Exp Code</th>
-                      <th>Description</th>
-                      <th>Rate</th>
-                      <th>Action</th>
-                      <th>Action</th>
-                    </tr>
-                    @for (item of AllData; track item) {
-                      <tr>
-                        <td>{{ item.Id }}</td>
-                        <td>{{ item.ProvCode }}</td>
-                        <td>{{ item.ProvCodeDesc }}</td>
-                        <td>{{ item.ExpCode }}</td>
-                        <td>{{ item.ExpCodeDesc }}</td>
-                        <td>{{ item.Rate }}</td>
-                        <td (click)="DeleteData(item)">
-                          <span type="button" class="mdi mdi-delete"></span>
-                        </td>
-                        <td (click)="patchValue(item)">
-                          <span type="button" class="mdi mdi-square-edit-outline"></span>
-                        </td>
-                      </tr>
-                    }
-                  </table>
-                </div>
+            <select
+              formControlName="ExpCodeSelect"
+              class="cu-input cu-select"
+              (change)="selectExpChangeHandler($event)"
+              >
+              <option value="0">- Select -</option>
+              @for (item of glExpCodeList; track item) {
+                <option [value]="item.GLAccNo">
+                  {{ item.DescriptionwithCode }}
+                </option>
               }
-            </app-accounting-wrapper>
+            </select>
+          </div>
+        </div>
+        <div class="cu-field lnx-s4">
+          <label>Exp.Code Desc:</label>
+          <input
+            type="text"
+            class="cu-input"
+            id="ExpCode"
+            formControlName="ExpCodeDesc"
+            name="ExpCode"
+            />
+        </div>
+
+        <div class="cu-field lnx-s2 glm-pl__rate">
+          <label>Rate :<span class="cu-req">*</span></label>
+          <input
+            type="text"
+            class="cu-input glm-num"
+            id="rate"
+            formControlName="Rate"
+            name="Rate"
+            required
+            />
+        </div>
+      </div>
+      <div class="lnx-bar">
+        @if (submitBtn) {
+          <button
+            type="button"
+            class="cu-btn cu-btn--primary"
+            (click)="Saveinfo()"
+            >
+            Submit
+          </button>
+        }
+        @if (updateBtn) {
+          <button
+            type="button"
+            class="cu-btn cu-btn--primary"
+            (click)="Updateinfo()"
+            >
+            Update
+          </button>
+        }
+      </div>
+    </form>
+    @if (AllData.length != 0) {
+      <section class="lnx-card glm-pl__list">
+        <div class="lnx-card__head">
+          <b>Appropriation</b>
+          <span class="glm-count">{{ AllData.length }}</span>
+        </div>
+        <div class="glm-scroll glm-pl__scroll">
+          <table id="Data" class="ctx-table">
+            <tr>
+              <th class="glm-pl__id">Id</th>
+              <th>Prov Code</th>
+              <th>Description</th>
+              <th>Exp Code</th>
+              <th>Description</th>
+              <th class="r">Rate</th>
+              <th class="c">Action</th>
+              <th class="c">Action</th>
+            </tr>
+            @for (item of AllData; track item) {
+              <tr>
+                <td class="glm-pl__id glm-num">{{ item.Id }}</td>
+                <td class="m">{{ item.ProvCode }}</td>
+                <td>{{ item.ProvCodeDesc }}</td>
+                <td class="m">{{ item.ExpCode }}</td>
+                <td>{{ item.ExpCodeDesc }}</td>
+                <td class="r">{{ item.Rate }}</td>
+                <td class="glm-act glm-act--del" (click)="DeleteData(item)">
+                  <span type="button" class="mdi mdi-delete"></span>
+                </td>
+                <td class="glm-act" (click)="patchValue(item)">
+                  <span type="button" class="mdi mdi-square-edit-outline"></span>
+                </td>
+              </tr>
+            }
+          </table>
+        </div>
+      </section>
+    }
+  </div>
+</app-accounting-wrapper>

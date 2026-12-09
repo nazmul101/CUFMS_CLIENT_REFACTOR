@@ -1,26 +1,12 @@
-.title {
-  background: #6c757d !important;
-  color: #fff;
+/*
+ * Modify Chart Of Account, new look. Shared rules: ../_loan-maintenance.css (cards, field grid, section titles,
+ * checkbox, action bar), ../_cs-transaction.css and ../_gl-maintenance.css (GL codes, summary rail).
+ * Only what those files do not cover is here. Styling only: DOM order and controls unchanged.
+ */
+.glm-mod .cu-codelist.glm-mod__code {
+  grid-template-columns: calc(130px * var(--cu-scale)) minmax(0, 1fr);
+  gap: 8px;
+}
+.glm-mod .glm-mod__yn {
   font-weight: 600;
-  padding: 2px;
-}
-input {
-  box-shadow: none !important;
-}
-
-.buttons {
-  margin-left: 250px;
-  margin-top: 8px;
-}
-
-.btn {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  background: #28A745;
-  color: #fff;
-}
-
-.btn:focus {
-  outline: none !important;
-  box-shadow: none !important;
 }

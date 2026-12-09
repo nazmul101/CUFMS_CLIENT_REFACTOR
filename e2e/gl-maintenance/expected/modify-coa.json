@@ -1,0 +1,31 @@
+{
+  "fields": [
+    "label: GL Code:*",
+    "label: Description - English :",
+    "label: Description - Bangla :",
+    "label: Transaction Mode :",
+    "label: Status :",
+    "--",
+    "input[text]: GLCodeId readonly=false disabled=false",
+    "select: GLCodeDescription ro=false opts=true",
+    "input[text]: GLAccDesc readonly=false disabled=false",
+    "input[text]: GLAccDescB readonly=false disabled=false",
+    "select: GLAccMode ro=false opts=true",
+    "select: Status ro=false opts=true",
+    "--",
+    "button: Modify",
+    "button: About",
+    "icons: 0",
+    "--"
+  ],
+  "enter": [
+    "start: GLCodeId",
+    "GLCodeId",
+    "GLCodeId",
+    "GLCodeId",
+    "GLCodeId"
+  ],
+  "calls": [
+    "GET /Accounting/GLCodeMaintenance/GLCode"
+  ]
+}
