@@ -1,28 +1,37 @@
 <app-accounting-wrapper>
-  <form [formGroup]="ModifyChartOfAccount">
-    <div class="mx-auto border col-md-7 pb-3">
-      <p class="bg-dark title">Modify Chart Of Account</p>
-      <div class="form-group row">
-        <label class="col-md-3 col-form-label"
-          >GL Code:<span class="text-danger">*</span></label
-          >
-          <div class="col-md-2">
-            <!-- 5 May 24 Modified for Enter Event -->
-            <input
-              type="text"
-              class="form-control"
-              formControlName="GLCodeId"
-              (focusout)="onGLCodeChange($event)"
-              (keydown.enter)="onEnterKeySubmit($event)"
-              appOnlyNumber
-              maxlength="8"
-              pattern="\d*"
-              inputmode="numeric"
-              />
-            </div>
-            <div class="col-md-4">
+  <!--
+    New look (G/L Code Maintenance family). Same inputs, selects, checkboxes, Modify button, handlers
+    (focusout / Enter on GL Code), conditions and element order as before. The G/L Code card on the right
+    only repeats values already on the form (display only).
+  -->
+  <form [formGroup]="ModifyChartOfAccount" class="cu-page cu-ui lnx glm glm-mod">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; G/L Code Maintenance &rsaquo; Modify Chart of Account</div>
+        <h1 class="cu-page-title">Modify Chart Of Account</h1>
+      </div>
+    </div>
+
+    <div class="glm-cols">
+      <section class="lnx-card">
+        <div class="lnx-card__body lnx-grid">
+          <div class="cu-field lnx-s8">
+            <label>GL Code:<span class="cu-req">*</span></label>
+            <div class="cu-codelist glm-mod__code">
+              <!-- 5 May 24 Modified for Enter Event -->
+              <input
+                type="text"
+                class="cu-input glm-new"
+                formControlName="GLCodeId"
+                (focusout)="onGLCodeChange($event)"
+                (keydown.enter)="onEnterKeySubmit($event)"
+                appOnlyNumber
+                maxlength="8"
+                pattern="\d*"
+                inputmode="numeric"
+                />
               <select
-                class="form-control pt-0"
+                class="cu-input cu-select"
                 formControlName="GLCodeDescription"
                 (change)="onGLCodeChange($event)"
                 >
@@ -35,65 +44,100 @@
               </select>
             </div>
           </div>
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">Description - English :</label>
-            <div class="col-md-6">
-              <input type="text" class="form-control" formControlName="GLAccDesc" />
-            </div>
+
+          <div class="lnx-sh">Account head</div>
+          <div class="cu-field lnx-s6 lnx-row">
+            <label>Description - English :</label>
+            <input type="text" class="cu-input" formControlName="GLAccDesc" />
           </div>
-          <div class="form-group row">
-            <label class="col-md-3 col-form-label">Description - Bangla :</label>
-            <div class="col-md-6">
+          <div class="cu-field lnx-s6">
+            <label>Description - Bangla :</label>
+            <input
+              type="text"
+              class="cu-input bijoy-text"
+              formControlName="GLAccDescB"
+              />
+          </div>
+          <div class="cu-field lnx-s4 lnx-row">
+            <label>Transaction Mode :</label>
+            <select class="cu-input cu-select" formControlName="GLAccMode">
+              <option value="0">G/L Code</option>
+              <option value="1">Non G/L Code</option>
+            </select>
+          </div>
+          @if (GLCodeViewModel.ShowOverDraft) {
+            <div class="lnx-check lnx-s4">
+              <label>OverDraft A/c :</label>
               <input
-                type="text"
-                class="form-control bijoy-text"
-                formControlName="GLAccDescB"
+                type="checkbox"
+                formControlName="OverDraft"
                 />
-              </div>
             </div>
-            <div class="form-group row">
-              <label class="col-md-3 col-form-label">Transaction Mode :</label>
-              <div class="col-md-6">
-                <select class="form-control pt-0" formControlName="GLAccMode">
-                  <option value="0">G/L Code</option>
-                  <option value="1">Non G/L Code</option>
-                </select>
-              </div>
+          }
+          @if (GLCodeViewModel.ShowMsicAcc) {
+            <div class="lnx-check lnx-s4">
+              <label>Msic. A/C :</label>
+              <input type="checkbox" formControlName="Msic" />
             </div>
-            @if (GLCodeViewModel.ShowOverDraft) {
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">OverDraft A/c :</label>
-                <div class="col-md-1">
-                  <input
-                    type="checkbox"
-                    class="form-control"
-                    formControlName="OverDraft"
-                    />
-                  </div>
-                </div>
-              }
-              @if (GLCodeViewModel.ShowMsicAcc) {
-                <div class="form-group row">
-                  <label class="col-md-3 col-form-label">Msic. A/C :</label>
-                  <div class="col-md-1">
-                    <input type="checkbox" class="form-control" formControlName="Msic" />
-                  </div>
-                </div>
-              }
-              <div class="form-group row">
-                <label class="col-md-3 col-form-label">Status :</label>
-                <div class="col-md-6">
-                  <select class="form-control pt-0" formControlName="Status">
-                    <option value="1">Active</option>
-                    <option value="99">Closed</option>
-                  </select>
-                </div>
-              </div>
-              <div class="buttons">
-                <button type="button" class="btn" (click)="ModifyHandler()">
-                  Modify
-                </button>
-              </div>
-            </div>
-          </form>
-        </app-accounting-wrapper>
+          }
+          <div class="cu-field lnx-s4">
+            <label>Status :</label>
+            <select class="cu-input cu-select" formControlName="Status">
+              <option value="1">Active</option>
+              <option value="99">Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lnx-bar">
+          <button type="button" class="cu-btn cu-btn--primary" (click)="ModifyHandler()">
+            Modify
+          </button>
+        </div>
+      </section>
+
+      <!-- G/L Code summary: display only, repeats values the form already holds -->
+      <aside class="lnx-card glm-rail">
+        <div class="glm-hero">
+          <div class="glm-hero__k">G/L Code</div>
+          <div class="glm-hero__code">{{ ModifyChartOfAccount.get('GLCodeId')?.value || '— — — —' }}</div>
+          <div class="glm-hero__desc">{{ ModifyChartOfAccount.get('GLAccDesc')?.value }}</div>
+        </div>
+        <div class="glm-kv">
+          <span>Transaction Mode</span>
+          <span>
+            @if (ModifyChartOfAccount.get('GLAccMode')?.value == '0') {
+              <span class="glm-pill glm-pill--info">G/L Code</span>
+            }
+            @if (ModifyChartOfAccount.get('GLAccMode')?.value == '1') {
+              <span class="glm-pill glm-pill--mut">Non G/L Code</span>
+            }
+          </span>
+        </div>
+        @if (GLCodeViewModel.ShowOverDraft) {
+          <div class="glm-kv">
+            <span>OverDraft A/c</span>
+            <span class="glm-mod__yn">{{ ModifyChartOfAccount.get('OverDraft')?.value ? 'Yes' : 'No' }}</span>
+          </div>
+        }
+        @if (GLCodeViewModel.ShowMsicAcc) {
+          <div class="glm-kv">
+            <span>Msic. A/C</span>
+            <span class="glm-mod__yn">{{ ModifyChartOfAccount.get('Msic')?.value ? 'Yes' : 'No' }}</span>
+          </div>
+        }
+        <div class="glm-kv">
+          <span>Status</span>
+          <span>
+            @if (ModifyChartOfAccount.get('Status')?.value == '1') {
+              <span class="glm-pill glm-pill--ok">Active</span>
+            }
+            @if (ModifyChartOfAccount.get('Status')?.value == '99') {
+              <span class="glm-pill glm-pill--bad">Closed</span>
+            }
+          </span>
+        </div>
+      </aside>
+    </div>
+  </form>
+</app-accounting-wrapper>
