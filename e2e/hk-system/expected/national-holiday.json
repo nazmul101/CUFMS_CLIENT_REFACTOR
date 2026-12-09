@@ -1,0 +1,63 @@
+{
+  "fields": [
+    "url: /housekeeping/national-holiday-maintenance",
+    "label: Holiday Date:",
+    "label: Holiday Type :",
+    "label: Holiday Note:",
+    "--",
+    "input[text]: HolidayDate id=dateFormat readonly=false disabled=false",
+    "select: HolType disabled=false opts=-Select-|Govt. Holiday",
+    "input[text]: HolNote id= readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Submit type=button disabled=false",
+    "button: View type=submit disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: National Holiday Maintenance",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [
+    "GET /Accounting/MemberMaintenance/GetInputHelpData",
+    "GET /HouseKeeping/HolidaySetup/NationalHolidaySetup/GetNationalHolidayTypes"
+  ],
+  "enter": [
+    "start: HolidayDate#dateFormat",
+    "body:",
+    "-- map",
+    "HolidayDate#dateFormat -> body:",
+    "HolType -> HolType",
+    "HolNote -> HolNote"
+  ],
+  "loaded": [
+    "label: Holiday Date:",
+    "label: Holiday Type :",
+    "label: Holiday Note:",
+    "--",
+    "input[text]: HolidayDate id=dateFormat readonly=false disabled=false",
+    "select: HolType disabled=false opts=-Select-|Govt. Holiday",
+    "input[text]: HolNote id= readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Submit type=button disabled=false",
+    "button: View type=submit disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: National Holiday Maintenance",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "HolidayDate = 01/07/2027",
+    "HolType =  (-Select-) disabled=false",
+    "HolNote = "
+  ],
+  "dialogs": [],
+  "requests": [
+    "GET /HouseKeeping/HolidaySetup/NationalHolidaySetup/GetNationalHolidayList",
+    "GET /HouseKeeping/HolidaySetup/NationalHolidaySetup/GetNationalHolidayList"
+  ]
+}

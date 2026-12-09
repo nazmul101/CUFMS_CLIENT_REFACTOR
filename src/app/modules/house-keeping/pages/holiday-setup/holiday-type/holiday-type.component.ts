@@ -16,7 +16,7 @@ import { HolidaySetupService } from '../../../services/holiday-setup.service';
 @Component({
     selector: 'app-holiday-type',
     templateUrl: './holiday-type.component.html',
-    styleUrls: ['./holiday-type.component.css'],
+    styleUrls: ['../../_hk-system.css', './holiday-type.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

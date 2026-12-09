@@ -1,0 +1,31 @@
+{
+  "fields": [
+    "url: /housekeeping",
+    "--",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [],
+  "enter": [
+    "(no focusable input)",
+    "-- map"
+  ],
+  "loaded": [
+    "--",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [],
+  "dialogs": [],
+  "requests": []
+}

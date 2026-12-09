@@ -8,7 +8,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-add-new-user',
     templateUrl: './add-new-user.component.html',
-    styleUrls: ['./add-new-user.component.css'],
+    styleUrls: ['../_hk-system.css', './add-new-user.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

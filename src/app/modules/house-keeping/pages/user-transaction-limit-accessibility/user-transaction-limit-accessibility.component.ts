@@ -8,7 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-user-transaction-limit-accessibility',
     templateUrl: './user-transaction-limit-accessibility.component.html',
-    styleUrls: ['./user-transaction-limit-accessibility.component.css'],
+    styleUrls: ['../_hk-system.css', './user-transaction-limit-accessibility.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

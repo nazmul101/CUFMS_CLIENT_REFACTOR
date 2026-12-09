@@ -1,60 +1,81 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="UserInitializeControlForm"
-    class="mx-auto border col-md-6 main-container pb-3"
-    >
-    <p class="bg-dark title">User Initialize</p>
-    <div class="form-row">
-      <label>ID No.</label>
-      <div class="form-group col-md-4">
-        <input
-          type="text"
-          class="form-control"
-          id="ID Nummber"
-          formControlName="IDNumber"
-          name="IDNumber"
-          (change)="onUserNameChange(UserInitializeControlForm.value.IDNumber)"
-          />
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, ids, labels,
+    handlers and element order as before; the locked-user table stays inside the form, header row included.
+  -->
+  <div class="cu-page cu-ui hks hks--mid">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; User's Maintenance &rsaquo; Initialize User's Id</div>
+        <h1 class="cu-page-title">Initialize User's Id</h1>
+      </div>
+    </div>
+
+    <form [formGroup]="UserInitializeControlForm" class="hks-card">
+      <div class="hks-card__head">
+        <div class="hks-ttl">
+          <span class="hks-ico hks-ico--warn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 7.6-1.7"/></svg></span>
+          <p class="hks-card__title">User Initialize</p>
         </div>
-        <div class="form-group col-md-6">
-          <select formControlName="selectedOptionCode" (change)="onUserNameChange(UserInitializeControlForm.value.selectedOptionCode)" class="form-control pt-1">
-            <option value="0">-Select-</option>
-            @for (item of userNameIdList; track item) {
-              <option [value]="item.Id">
-                {{ item.Description }}
-              </option>
-            }
-          </select>
+        <span class="hks-card__sub">Clears a user's login lock</span>
+      </div>
+      <div class="hks-card__body hks-grid">
+        <div class="cu-field hks-s9">
+          <label>ID No.</label>
+          <div class="cu-codelist">
+            <input
+              type="text"
+              class="cu-input cu-mono"
+              id="ID Nummber"
+              formControlName="IDNumber"
+              name="IDNumber"
+              (change)="onUserNameChange(UserInitializeControlForm.value.IDNumber)"
+              />
+            <select formControlName="selectedOptionCode" (change)="onUserNameChange(UserInitializeControlForm.value.selectedOptionCode)" class="cu-input cu-select">
+              <option value="0">-Select-</option>
+              @for (item of userNameIdList; track item) {
+                <option [value]="item.Id">
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="hks-s3 hks-cellbtn">
+          <button type="button" class="cu-btn cu-btn--primary" (click)="onUnlockUser(UserInitializeControlForm.value.IDNumber)">Remove User Lock</button>
         </div>
       </div>
 
-      <div class="buttons">
-        <button type="button" class="ml-5 btn btn-success" (click)="onUnlockUser(UserInitializeControlForm.value.IDNumber)">Remove User Lock</button>
+      <div class="hks-subhead">
+        <b>Locked users</b>
+        <span class="hks-count">{{ lockedUserList.length }}</span>
       </div>
-
-      <div class="row" style="margin-top: 30px;">
-        <div class="col-md-12">
-          <table class="table">
-            <tr style="background-color: #DDDDDD">
-              <td>IdsNo</td>
-              <td>IdsName</td>
-              <td>IdsLogInFlag</td>
-              <td>IdsLogInTable</td>
-
+      <div class="hks-scroll">
+        <table class="hks-table">
+          <tr class="hks-thead">
+            <td>IdsNo</td>
+            <td>IdsName</td>
+            <td>IdsLogInFlag</td>
+            <td>IdsLogInTable</td>
+          </tr>
+          @for (item of lockedUserList; track item; let i = $index) {
+            <tr>
+              <td class="m">{{ item.IdsNo }}</td>
+              <td>{{ item.IdsName }}</td>
+              <td><span class="hks-pill" [class.hks-pill--on]="item.IdsLogInFlag == 1">{{ item.IdsLogInFlag }}</span></td>
+              <td class="mut">{{ item.IdsLogInTable }}</td>
             </tr>
-            @for (item of lockedUserList; track item; let i = $index) {
-              <tr
-                >
-                <td>{{ item.IdsNo }}</td>
-                <td>{{ item.IdsName }}</td>
-                <td>{{ item.IdsLogInFlag }}</td>
-                <td>{{ item.IdsLogInTable }}</td>
-              </tr>
-            }
-          </table>
-
-        </div>
+          }
+        </table>
       </div>
-
+      @if (lockedUserList.length == 0) {
+        <div class="hks-empty hks-empty--inline" aria-hidden="true">
+          <div>
+            <b>No locked users</b>
+            Every user can sign in.
+          </div>
+        </div>
+      }
     </form>
-  </app-house-keeping-wrapper>
+  </div>
+</app-house-keeping-wrapper>

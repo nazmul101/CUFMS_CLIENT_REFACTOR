@@ -1,0 +1,58 @@
+{
+  "fields": [
+    "url: /housekeeping/initialize-user-id",
+    "label: ID No.",
+    "--",
+    "input[text]: IDNumber id=ID Nummber readonly=false disabled=false",
+    "select: selectedOptionCode disabled=false opts=-Select-",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Remove User Lock type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 1",
+    "--",
+    "p: User Initialize",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [
+    "GET /Accounting/DayEndProcess/GetLockedUsers"
+  ],
+  "enter": [
+    "start: IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "IDNumber#ID Nummber",
+    "-- map",
+    "IDNumber#ID Nummber -> IDNumber#ID Nummber",
+    "selectedOptionCode -> selectedOptionCode"
+  ],
+  "loaded": [
+    "label: ID No.",
+    "--",
+    "input[text]: IDNumber id=ID Nummber readonly=false disabled=false",
+    "select: selectedOptionCode disabled=false opts=-Select-",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Remove User Lock type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 1",
+    "--",
+    "p: User Initialize",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "IDNumber = ",
+    "selectedOptionCode = 0 (-Select-) disabled=false"
+  ],
+  "dialogs": [],
+  "requests": []
+}

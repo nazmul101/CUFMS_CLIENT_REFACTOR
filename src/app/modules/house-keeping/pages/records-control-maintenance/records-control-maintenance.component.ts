@@ -7,7 +7,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-records-control-maintenance',
     templateUrl: './records-control-maintenance.component.html',
-    styleUrls: ['./records-control-maintenance.component.css'],
+    styleUrls: ['../_hk-system.css', './records-control-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -7,7 +7,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-cash-report-control-by-a-c-type',
     templateUrl: './cash-report-control-by-a-c-type.component.html',
-    styleUrls: ['./cash-report-control-by-a-c-type.component.css'],
+    styleUrls: ['../_hk-system.css', './cash-report-control-by-a-c-type.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

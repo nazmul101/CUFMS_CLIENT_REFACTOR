@@ -1,0 +1,39 @@
+{
+  "fields": [
+    "url: /housekeeping/create-logo-image",
+    "label: Upload Logo Image:",
+    "--",
+    "input[file]: null id= readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Signature/Picture Card Authorization",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [],
+  "enter": [
+    "(no focusable input)",
+    "-- map"
+  ],
+  "loaded": [
+    "label: Upload Logo Image:",
+    "--",
+    "input[file]: null id= readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Signature/Picture Card Authorization",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "input = (file)"
+  ],
+  "dialogs": [],
+  "requests": []
+}

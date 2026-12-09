@@ -1,0 +1,68 @@
+{
+  "fields": [
+    "url: /housekeeping/holidaytype-maintenance",
+    "label: Holiday Type :",
+    "label: Description:",
+    "--",
+    "input[text]: HolidayTypeCode id= readonly=false disabled=false",
+    "select: HolType disabled=false opts=-Select-|Weekly Holiday|Govt. Holiday",
+    "input[text]: HolTypeDescription id=HolTypeDescription readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Submit type=button disabled=false",
+    "button: View type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Holiday Type Maintenance",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [
+    "GET /HouseKeeping/HolidaySetup/HolidayTypeSetup/GetHolidayTypes"
+  ],
+  "enter": [
+    "start: HolidayTypeCode",
+    "HolidayTypeCode",
+    "HolidayTypeCode",
+    "HolidayTypeCode",
+    "HolidayTypeCode",
+    "HolidayTypeCode",
+    "HolidayTypeCode",
+    "HolidayTypeCode",
+    "HolidayTypeCode",
+    "HolidayTypeCode",
+    "HolidayTypeCode",
+    "-- map",
+    "HolidayTypeCode -> HolidayTypeCode",
+    "HolType -> HolType",
+    "HolTypeDescription -> HolTypeDescription"
+  ],
+  "loaded": [
+    "label: Holiday Type :",
+    "label: Description:",
+    "--",
+    "input[text]: HolidayTypeCode id= readonly=false disabled=false",
+    "select: HolType disabled=false opts=-Select-|Weekly Holiday|Govt. Holiday",
+    "input[text]: HolTypeDescription id=HolTypeDescription readonly=false disabled=false",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Submit type=button disabled=false",
+    "button: View type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "th: Type",
+    "th: Description",
+    "rows: 2",
+    "--",
+    "p: Holiday Type Maintenance",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "HolidayTypeCode = ",
+    "HolType =  (-Select-) disabled=false",
+    "HolTypeDescription = "
+  ],
+  "dialogs": [],
+  "requests": []
+}

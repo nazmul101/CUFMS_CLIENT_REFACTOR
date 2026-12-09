@@ -1,119 +1,120 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="transactionControlForm"
-    class="mx-auto border col-md-7 main-container"
-    >
-    <p class="bg-dark title">Transaction Limit</p>
-    <div class="form-row">
-      <label for="IdsNo" class="col-sm-5 col-form-label">Ids No:</label>
-      <div class="form-group col-sm-3">
-        <input
-          appOnlyNumberWithoutDecimal
-          type="text"
-          class="form-control ml-3"
-          id="IDNumber"
-          formControlName="IdsNo"
-          name="IDNumber"
-          (change)="changeSelectValue($event)"
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, ids, labels,
+    handlers and element order as before.
+  -->
+  <div class="cu-page cu-ui hks hks--narrow">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; User's Maintenance &rsaquo; User's Transaction Limit Accessibility</div>
+        <h1 class="cu-page-title">User's Transaction Limit Accessibility</h1>
+      </div>
+    </div>
 
-          />
+    <form [formGroup]="transactionControlForm" class="hks-card">
+      <div class="hks-card__head">
+        <div class="hks-ttl">
+          <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 15V9M10 15V5M14 15v-4M18 15V7"/></svg></span>
+          <p class="hks-card__title">Transaction Limit</p>
         </div>
-        <div class="form-group col-sm-3">
-          <select
-            formControlName="selectedOptionCode"
-            (change)="selectChangeHandler($event)"
-            class="form-control pt-0 ml-2"
-            >
-            <option value="0">-Select-</option>
-            @for (item of userlist; track item) {
-              <option [value]="item.IdsNo">
-                {{ item.IdsName }}
-              </option>
-            }
-          </select>
+        <span class="hks-card__sub">Amount limits per user</span>
+      </div>
+      <div class="hks-card__body hks-grid">
+        <div class="cu-field hks-s12">
+          <label for="IdsNo">Ids No:</label>
+          <div class="cu-codelist">
+            <input
+              appOnlyNumberWithoutDecimal
+              type="text"
+              class="cu-input cu-mono"
+              id="IDNumber"
+              formControlName="IdsNo"
+              name="IDNumber"
+              (change)="changeSelectValue($event)"
+              />
+            <select
+              formControlName="selectedOptionCode"
+              (change)="selectChangeHandler($event)"
+              class="cu-input cu-select"
+              >
+              <option value="0">-Select-</option>
+              @for (item of userlist; track item) {
+                <option [value]="item.IdsNo">
+                  {{ item.IdsName }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="hks-sh">Cash</div>
+        <div class="cu-field hks-s6">
+          <label for="transactionamount">Limit Cash Credit Transaction Amt. :</label>
+          <input
+            appOnlyNumber
+            maxlength="14"
+            type="text"
+            class="cu-input hks-money"
+            id="LIdsCashCredit"
+            formControlName="LIdsCashCredit"
+            (keydown)="onEnterLIdsCashCreditHandler($event)"
+            (change)="onCashCreditChange($event)"
+            onfocus="this.select()"
+            />
+        </div>
+        <div class="cu-field hks-s6">
+          <label for="transactionamount">Limit Cash Debit Transaction Amt. :</label>
+          <input
+            appOnlyNumber
+            maxlength="14"
+            type="text"
+            class="cu-input hks-money"
+            id="LIdsCashDebit"
+            formControlName="LIdsCashDebit"
+            (keydown)="onEnterLIdsCashDebitHandler($event)"
+            (change)="onCashdeditChange($event)"
+            onfocus="this.select()"
+            />
+        </div>
+        <div class="hks-sh">Transfer</div>
+        <div class="cu-field hks-s6">
+          <label for="transactionamount">Limit Transfer Credit Transaction Amt. :</label>
+          <input
+            appOnlyNumber
+            maxlength="14"
+            type="text"
+            class="cu-input hks-money"
+            id="LIdsTrfCredit"
+            formControlName="LIdsTrfCredit"
+            (keydown)="onEnterLIdsTrfCreditHandler($event)"
+            (change)="onTrfCredit($event)"
+            onfocus="this.select()"
+            />
+        </div>
+        <div class="cu-field hks-s6">
+          <label for="transactionamount">Limit Transfer Debit Transaction Amt. :</label>
+          <input
+            appOnlyNumber
+            maxlength="14"
+            type="text"
+            class="cu-input hks-money"
+            id="LIdsTrfDebit"
+            formControlName="LIdsTrfDebit"
+            (keydown)="onEnterLIdsTrfDebitHandler($event)"
+            (change)="onTrfDebit($event)"
+            onfocus="this.select()"
+            />
         </div>
       </div>
-      <div class="form-group row">
-        <label for="transactionamount" class="col-sm-5 col-form-label ml-2"
-          >Limit Cash Credit Transaction Amt. :</label
+      <div class="hks-bar">
+        <button
+          id="update"
+          type="button"
+          (click)="UpdateUserTransactionLimit()"
+          class="cu-btn cu-btn--primary"
           >
-          <div class="col-sm-6">
-            <input
-              appOnlyNumber
-              maxlength="14"
-              type="text"
-              class="form-control"
-              id="LIdsCashCredit"
-              formControlName="LIdsCashCredit"
-              (keydown)="onEnterLIdsCashCreditHandler($event)"
-              (change)="onCashCreditChange($event)"
-              onfocus="this.select()"
-              />
-            </div>
-          </div>
-          <div class="form-group row">
-            <label for="transactionamount" class="col-sm-5 col-form-label ml-2"
-              >Limit Cash Debit Transaction Amt. :</label
-              >
-              <div class="col-sm-6">
-                <input
-                  appOnlyNumber
-                  maxlength="14"
-                  type="text"
-                  class="form-control"
-                  id="LIdsCashDebit"
-                  formControlName="LIdsCashDebit"
-                  (keydown)="onEnterLIdsCashDebitHandler($event)"
-                  (change)="onCashdeditChange($event)"
-                  onfocus="this.select()"
-                  />
-                </div>
-              </div>
-              <div class="form-group row">
-                <label for="transactionamount" class="col-sm-5 col-form-label ml-2"
-                  >Limit Transfer Credit Transaction Amt. :</label
-                  >
-                  <div class="col-sm-6">
-                    <input
-                      appOnlyNumber
-                      maxlength="14"
-                      type="text"
-                      class="form-control"
-                      id="LIdsTrfCredit"
-                      formControlName="LIdsTrfCredit"
-                      (keydown)="onEnterLIdsTrfCreditHandler($event)"
-                      (change)="onTrfCredit($event)"
-                      onfocus="this.select()"
-                      />
-                    </div>
-                  </div>
-                  <div class="form-group row">
-                    <label for="transactionamount" class="col-sm-5 col-form-label ml-2"
-                      >Limit Transfer Debit Transaction Amt. :</label
-                      >
-                      <div class="col-sm-6">
-                        <input
-                          appOnlyNumber
-                          maxlength="14"
-                          type="text"
-                          class="form-control"
-                          id="LIdsTrfDebit"
-                          formControlName="LIdsTrfDebit"
-                          (keydown)="onEnterLIdsTrfDebitHandler($event)"
-                          (change)="onTrfDebit($event)"
-                          onfocus="this.select()"
-                          />
-                        </div>
-                      </div>
-                      <div class="buttons col-md-11">
-                        <button
-                          id="update"
-                          type="button"
-                          (click)="UpdateUserTransactionLimit()"
-                          class="btn btn-success"
-                          >
-                          {{ submitButtonText }}
-                        </button>
-                      </div>
-                    </form>
-                  </app-house-keeping-wrapper>
+          {{ submitButtonText }}
+        </button>
+      </div>
+    </form>
+  </div>
+</app-house-keeping-wrapper>

@@ -9,7 +9,7 @@ import { JsonResponseModel } from 'src/app/Models/user-manager.model';
 @Component({
     selector: 'app-reset-user-passward',
     templateUrl: './reset-user-passward.component.html',
-    styleUrls: ['./reset-user-passward.component.css'],
+    styleUrls: ['../_hk-system.css', './reset-user-passward.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

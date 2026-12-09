@@ -1,0 +1,47 @@
+{
+  "fields": [
+    "url: /housekeeping/reset-unit-day-end-confirmation",
+    "label: Unit Code :",
+    "--",
+    "select: BranchDdl disabled=false opts=-Select-",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Reset Unit Code type=submit disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Reset Unit Day End Confirmation",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [
+    "GET /Reports/LoanReceived/GetInputHelpData"
+  ],
+  "enter": [
+    "start: BranchDdl",
+    "BranchDdl",
+    "BranchDdl",
+    "BranchDdl",
+    "-- map",
+    "BranchDdl -> BranchDdl"
+  ],
+  "loaded": [
+    "label: Unit Code :",
+    "--",
+    "select: BranchDdl disabled=false opts=-Select-",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Reset Unit Code type=submit disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Reset Unit Day End Confirmation",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "BranchDdl = 0 (-Select-) disabled=false"
+  ],
+  "dialogs": [],
+  "requests": []
+}

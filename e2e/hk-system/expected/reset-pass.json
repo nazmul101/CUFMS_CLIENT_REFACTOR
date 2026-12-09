@@ -1,0 +1,58 @@
+{
+  "fields": [
+    "url: /housekeeping/reset-user-passward",
+    "label: ID No.",
+    "--",
+    "input[text]: IdsNo id=ID Nummber readonly=false disabled=false",
+    "select: selectedOptionCode disabled=false opts=-Select-|Operator|Admin",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Reset Passward type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Reset User Password",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [
+    "GET /SystemControl/UserMaintenance/GetUserList"
+  ],
+  "enter": [
+    "start: IdsNo#ID Nummber",
+    "IdsNo#ID Nummber",
+    "IdsNo#ID Nummber",
+    "IdsNo#ID Nummber",
+    "IdsNo#ID Nummber",
+    "IdsNo#ID Nummber",
+    "IdsNo#ID Nummber",
+    "IdsNo#ID Nummber",
+    "IdsNo#ID Nummber",
+    "IdsNo#ID Nummber",
+    "IdsNo#ID Nummber",
+    "-- map",
+    "IdsNo#ID Nummber -> IdsNo#ID Nummber",
+    "selectedOptionCode -> selectedOptionCode"
+  ],
+  "loaded": [
+    "label: ID No.",
+    "--",
+    "input[text]: IdsNo id=ID Nummber readonly=false disabled=false",
+    "select: selectedOptionCode disabled=false opts=-Select-|Operator|Admin",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Reset Passward type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Reset User Password",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "IdsNo = 2",
+    "selectedOptionCode = 2 (Operator) disabled=false"
+  ],
+  "dialogs": [],
+  "requests": []
+}

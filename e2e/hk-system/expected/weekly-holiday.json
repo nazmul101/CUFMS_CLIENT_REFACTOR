@@ -1,0 +1,61 @@
+{
+  "fields": [
+    "url: /housekeeping/weekly-holiday-maintenance",
+    "label: Day 1 :",
+    "label: Day 2 :",
+    "--",
+    "select: Day1 disabled=false opts=-Select-|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday",
+    "select: Day2 disabled=false opts=-Select-|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Update type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Weekly Holiday Maintenance",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "load": [
+    "GET /HouseKeeping/HolidaySetup/WeeklyHolidaySetup/GetAssignedWeekDays",
+    "GET /HouseKeeping/HolidaySetup/WeeklyHolidaySetup/GetWeekDays"
+  ],
+  "enter": [
+    "start: Day1",
+    "Day1",
+    "Day1",
+    "Day1",
+    "Day1",
+    "Day1",
+    "Day1",
+    "Day1",
+    "Day1",
+    "Day1",
+    "Day1",
+    "-- map",
+    "Day1 -> Day1",
+    "Day2 -> Day2"
+  ],
+  "loaded": [
+    "label: Day 1 :",
+    "label: Day 2 :",
+    "--",
+    "select: Day1 disabled=false opts=-Select-|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday",
+    "select: Day2 disabled=false opts=-Select-|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday",
+    "grid checkboxes: 0 ticked 0",
+    "--",
+    "button: Update type=button disabled=false",
+    "button: About type=submit disabled=false",
+    "--",
+    "rows: 0",
+    "--",
+    "p: Weekly Holiday Maintenance",
+    "p: Copyright © 2026 ImpleVista · Management & IT Consulting"
+  ],
+  "values": [
+    "Day1 = 6 (Friday) disabled=false",
+    "Day2 = 0 (-Select-) disabled=false"
+  ],
+  "dialogs": [],
+  "requests": []
+}

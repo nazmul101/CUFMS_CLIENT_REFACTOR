@@ -1,38 +1,92 @@
 <app-house-keeping-wrapper>
-  <div class="row">
-    <form
-      [formGroup]="EditUserForm"
-      class="mx-auto border col-md-8 main-container"
-      >
-      <p class="bg-dark title">Edit User Id</p>
-      <div class="form-row">
-        <label for="IdsNo" class="col-sm-5 col-form-label"
-          >Ids No:<span class="text-danger">*</span></label
-          >
-          <div class="form-group col-sm-6">
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, ids, labels,
+    handlers and element order as before; the old title and "Transaction Limit" paragraphs stay as text.
+  -->
+  <div class="cu-page cu-ui hks">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; User's Maintenance &rsaquo; Edit User's ID</div>
+        <h1 class="cu-page-title">Edit User's ID</h1>
+      </div>
+    </div>
+
+    <div class="hks-cols hks-cols--wide">
+      <form [formGroup]="EditUserForm" class="hks-card">
+        <div class="hks-card__head">
+          <div class="hks-ttl">
+            <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9M14.5 20.5l1-3.5 4.8-4.8a1.6 1.6 0 0 1 2.3 2.3l-4.8 4.8z"/></svg></span>
+            <p class="hks-card__title">Edit User Id</p>
+          </div>
+          <span class="hks-card__sub">Type an ID to load the user</span>
+        </div>
+        <div class="hks-card__body hks-grid">
+          <div class="cu-field hks-s6">
+            <label for="IdsNo">Ids No:<span class="cu-req">*</span></label>
             <input
               appOnlyNumberWithoutDecimal
               type="text"
-              class="form-control ml-2"
+              class="cu-input cu-mono"
               id="IDNumber"
               formControlName="IdsNo"
               name="IDNumber"
               (change)="changeSelectValue($event)"
               maxlength="6"
               />
-            </div>
           </div>
-          <div class="form-group row">
-            <label for="select" class="col-sm-5 col-form-label">ID Level:</label>
-            <div class="col-sm-7">
+          <div class="cu-field hks-s6">
+            <label for="select">ID Level:</label>
+            <select formControlName="IdsLevel" id="select" class="cu-input cu-select" (change)="changeIdsLevel()">
+              <option value="0">-Select-</option>
+              @for (item of dataList; track item) {
+                <option [value]="item.Id">
+                  {{ item.Description }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="cu-field hks-s6">
+            <label for="transactionamount">User Name :</label>
+            <input
+              type="text"
+              class="cu-input"
+              id="IdsName"
+              formControlName="IdsName"
+              (keydown)="onEnterIdsNameHandler($event)"
+              />
+          </div>
+          <div class="cu-field hks-s6">
+            <label for="usernumber">User Mobile No. :</label>
+            <input
+              type="text"
+              (change)="validation()"
+              class="cu-input cu-mono"
+              id="UserPhoneNo"
+              formControlName="IdsMobileNo"
+              (keydown)="onEnterUserPhoneNoHandler($event)"
+              />
+          </div>
+          <!-- 5 May 24 Modified for onchange option to display the gl code on this input -->
+          <div class="cu-field hks-s12">
+            <label for="glcashcode">GL Cash Code :</label>
+            <div class="cu-codelist hks-codelist--wide">
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="glcashcode"
+                formControlName="GLCashCode"
+                name="glcashcodeId"
+                [value]="selectedOptionValue"
+                (keydown)="onEnterGLCashCodeHandler($event)"
+                />
               <select
-                formControlName="IdsLevel"
+                formControlName="GLCashCodeDescription"
                 id="select"
-                class="form-control pt-0"
-                (change)="changeIdsLevel()"
+                class="cu-input cu-select"
+                (change)="onUserGlChange($event.target.value)"
                 >
                 <option value="0">-Select-</option>
-                @for (item of dataList; track item) {
+                @for (item of glcashcodelist; track item) {
                   <option [value]="item.Id">
                     {{ item.Description }}
                   </option>
@@ -40,236 +94,132 @@
               </select>
             </div>
           </div>
-          <div class="form-group row">
-            <label for="transactionamount" class="col-sm-5 col-form-label"
-              >User Name :</label
-              >
-              <div class="col-sm-7">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="IdsName"
-                  formControlName="IdsName"
-                  (keydown)="onEnterIdsNameHandler($event)"
-                  />
-                </div>
+
+          <div class="hks-sh">Permissions</div>
+          <div class="hks-flags hks-s12">
+            @if (sodStatus) {
+              <div class="hks-flag">
+                <label for="blankCheckbox">SOD Permission :</label>
+                <input type="checkbox" id="blankCheckbox" formControlName="SODflag" />
               </div>
-              <div class="form-group row">
-                <label for="usernumber" class="col-sm-5 col-form-label"
-                  >User Mobile No. :</label
-                  >
-                  <div class="col-sm-7">
-                    <input
-                      type="text"
-                      (change)="validation()"
-                      class="form-control"
-                      id="UserPhoneNo"
-                      formControlName="IdsMobileNo"
-                      (keydown)="onEnterUserPhoneNoHandler($event)"
-                      />
-                    </div>
-                  </div>
-                  <!-- 5 May 24 Modified for onchange option to display the gl code on this input -->
-                  <div class="form-row">
-                    <label for="glcashcode" class="col-sm-5 col-form-label"
-                      >GL Cash Code :</label
-                      >
-                      <div class="form-group col-sm-4">
-                        <input
-                          type="text"
-                          class="form-control ml-2"
-                          id="glcashcode"
-                          formControlName="GLCashCode"
-                          name="glcashcodeId"
-                          [value]="selectedOptionValue"
-                          (keydown)="onEnterGLCashCodeHandler($event)"
-                          />
-                        </div>
-                        <div class="form-group col-sm-3">
-                          <select
-                            formControlName="GLCashCodeDescription"
-                            id="select"
-                            class="form-control pt-0"
-                            (change)="onUserGlChange($event.target.value)"
-                            >
-                            <option value="0">-Select-</option>
-                            @for (item of glcashcodelist; track item) {
-                              <option [value]="item.Id">
-                                {{ item.Description }}
-                              </option>
-                            }
-                          </select>
-                        </div>
-                      </div>
-                      @if (sodStatus) {
-                        <div class="form-group row">
-                          <label for="blankCheckbox" class="col-sm-5 col-form-label"
-                            >SOD Permission :</label
-                            >
-                            <div class="col-sm-7">
-                              <input
-                                class="form-check-input position-static ml-1 checkbox"
-                                type="checkbox"
-                                id="blankCheckbox"
-                                formControlName="SODflag"
-                                />
-                              </div>
-                            </div>
-                          }
-                          @if (csVoucherStatus) {
-                            <div class="form-group row">
-                              <label for="blankCheckbox" class="col-sm-5 col-form-label"
-                                >CS Voucher Print :</label
-                                >
-                                <div class="col-sm-7">
-                                  <input
-                                    class="form-check-input position-static ml-1 checkbox"
-                                    type="checkbox"
-                                    id="blankCheckbox"
-                                    formControlName="CSVPrintflag"
-                                    />
-                                  </div>
-                                </div>
-                              }
-                              @if (glVoucherStatus) {
-                                <div class="form-group row">
-                                  <label for="blankCheckbox" class="col-sm-5 col-form-label"
-                                    >GL Voucher Print :</label
-                                    >
-                                    <div class="col-sm-7">
-                                      <input
-                                        class="form-check-input position-static ml-1 checkbox"
-                                        type="checkbox"
-                                        id="blankCheckbox"
-                                        formControlName="GLVPrintflag"
-                                        />
-                                      </div>
-                                    </div>
-                                  }
-                                  <div class="form-group row">
-                                    <label for="blankCheckbox" class="col-sm-5 col-form-label"
-                                      >Generate Auto Voucher No. :</label
-                                      >
-                                      <div class="col-sm-7">
-                                        <input
-                                          class="form-check-input position-static ml-1 checkbox"
-                                          type="checkbox"
-                                          id="blankCheckbox"
-                                          formControlName="AutoVchflag"
-                                          />
-                                        </div>
-                                      </div>
-                                      @if (smsStatus) {
-                                        <div class="form-group row">
-                                          <label for="blankCheckbox" class="col-sm-5 col-form-label"
-                                            >SMS Permission :</label
-                                            >
-                                            <div class="col-sm-7">
-                                              <input
-                                                class="form-check-input position-static ml-1 checkbox"
-                                                type="checkbox"
-                                                id="blankCheckbox"
-                                                formControlName="SMSflag"
-                                                />
-                                              </div>
-                                            </div>
-                                          }
-                                          <p class="transaction-limit">
-                                            Transaction Limit Accessibility ...........
-                                          </p>
-                                          <div class="form-group row">
-                                            <label for="transactionamount" class="col-sm-5 col-form-label"
-                                              >Limit Cash Credit Transaction Amt. :</label
-                                              >
-                                              <div class="col-sm-7">
-                                                <input
-                                                  appOnlyNumber
-                                                  maxlength="14"
-                                                  type="text"
-                                                  class="form-control"
-                                                  id="LIdsCashCredit"
-                                                  formControlName="LIdsCashCredit"
-                                                  (keydown)="onEnterLIdsCashCreditHandler($event)"
-                                                  />
-                                                </div>
-                                              </div>
-                                              <div class="form-group row">
-                                                <label for="transactionamount" class="col-sm-5 col-form-label"
-                                                  >Limit Cash Debit Transaction Amt. :</label
-                                                  >
-                                                  <div class="col-sm-7">
-                                                    <input
-                                                      appOnlyNumber
-                                                      maxlength="14"
-                                                      type="text"
-                                                      class="form-control"
-                                                      id="LIdsCashDebit"
-                                                      formControlName="LIdsCashDebit"
-                                                      (keydown)="onEnterLIdsCashDebitHandler($event)"
-                                                      />
-                                                    </div>
-                                                  </div>
-                                                  <div class="form-group row">
-                                                    <label for="transactionamount" class="col-sm-5 col-form-label"
-                                                      >Limit Transfer Credit Transaction Amt. :</label
-                                                      >
-                                                      <div class="col-sm-7">
-                                                        <input
-                                                          appOnlyNumber
-                                                          maxlength="14"
-                                                          type="text"
-                                                          class="form-control"
-                                                          id="LIdsTrfCredit"
-                                                          formControlName="LIdsTrfCredit"
-                                                          (keydown)="onEnterLIdsTrfCreditHandler($event)"
-                                                          />
-                                                        </div>
-                                                      </div>
-                                                      <div class="form-group row">
-                                                        <label for="transactionamount" class="col-sm-5 col-form-label"
-                                                          >Limit Transfer Debit Transaction Amt. :</label
-                                                          >
-                                                          <div class="col-sm-7">
-                                                            <input
-                                                              appOnlyNumber
-                                                              maxlength="14"
-                                                              type="text"
-                                                              class="form-control"
-                                                              id="LIdsTrfDebit"
-                                                              formControlName="LIdsTrfDebit"
-                                                              />
-                                                            </div>
-                                                          </div>
-                                                          <div class="buttons col-md-7 ml-auto">
-                                                            <button
-                                                              type="button"
-                                                              (click)="UpdateUserInfo()"
-                                                              class="btn btn-success"
-                                                              >
-                                                              Update Info @if (loading) {
-                                                              <i class="fa fa-spinner fa-spin"></i>
-                                                            }
-                                                          </button>
-                                                          <button type="button" (click)="moduleList()" class="btn btn_1 ml-3">
-                                                            Show Id Info
-                                                          </button>
-                                                        </div>
-                                                      </form>
-                                                    </div>
-                                                    @if (modulelist.length != 0) {
-                                                      <div class="mx-auto set-height col-md-8">
-                                                        <table id="Data">
-                                                          <tr>
-                                                            <th>Code</th>
-                                                            <th>Description</th>
-                                                          </tr>
-                                                          @for (item of modulelist; track item) {
-                                                            <tr>
-                                                              <td class="text-center">{{ item.ModuleNo }}</td>
-                                                              <td>{{ item.ModuleName }}</td>
-                                                            </tr>
-                                                          }
-                                                        </table>
-                                                      </div>
-                                                    }
-                                                  </app-house-keeping-wrapper>
+            }
+            @if (csVoucherStatus) {
+              <div class="hks-flag">
+                <label for="blankCheckbox">CS Voucher Print :</label>
+                <input type="checkbox" id="blankCheckbox" formControlName="CSVPrintflag" />
+              </div>
+            }
+            @if (glVoucherStatus) {
+              <div class="hks-flag">
+                <label for="blankCheckbox">GL Voucher Print :</label>
+                <input type="checkbox" id="blankCheckbox" formControlName="GLVPrintflag" />
+              </div>
+            }
+            <div class="hks-flag">
+              <label for="blankCheckbox">Generate Auto Voucher No. :</label>
+              <input type="checkbox" id="blankCheckbox" formControlName="AutoVchflag" />
+            </div>
+            @if (smsStatus) {
+              <div class="hks-flag">
+                <label for="blankCheckbox">SMS Permission :</label>
+                <input type="checkbox" id="blankCheckbox" formControlName="SMSflag" />
+              </div>
+            }
+          </div>
+
+          <p class="hks-sh hks-sh--old">
+            Transaction Limit Accessibility ...........
+          </p>
+          <div class="cu-field hks-s6">
+            <label for="transactionamount">Limit Cash Credit Transaction Amt. :</label>
+            <input
+              appOnlyNumber
+              maxlength="14"
+              type="text"
+              class="cu-input hks-money"
+              id="LIdsCashCredit"
+              formControlName="LIdsCashCredit"
+              (keydown)="onEnterLIdsCashCreditHandler($event)"
+              />
+          </div>
+          <div class="cu-field hks-s6">
+            <label for="transactionamount">Limit Cash Debit Transaction Amt. :</label>
+            <input
+              appOnlyNumber
+              maxlength="14"
+              type="text"
+              class="cu-input hks-money"
+              id="LIdsCashDebit"
+              formControlName="LIdsCashDebit"
+              (keydown)="onEnterLIdsCashDebitHandler($event)"
+              />
+          </div>
+          <div class="cu-field hks-s6">
+            <label for="transactionamount">Limit Transfer Credit Transaction Amt. :</label>
+            <input
+              appOnlyNumber
+              maxlength="14"
+              type="text"
+              class="cu-input hks-money"
+              id="LIdsTrfCredit"
+              formControlName="LIdsTrfCredit"
+              (keydown)="onEnterLIdsTrfCreditHandler($event)"
+              />
+          </div>
+          <div class="cu-field hks-s6">
+            <label for="transactionamount">Limit Transfer Debit Transaction Amt. :</label>
+            <input
+              appOnlyNumber
+              maxlength="14"
+              type="text"
+              class="cu-input hks-money"
+              id="LIdsTrfDebit"
+              formControlName="LIdsTrfDebit"
+              />
+          </div>
+        </div>
+        <div class="hks-bar">
+          <button type="button" (click)="UpdateUserInfo()" class="cu-btn cu-btn--primary">
+            Update Info @if (loading) {
+              <i class="fa fa-spinner fa-spin"></i>
+            }
+          </button>
+          <button type="button" (click)="moduleList()" class="cu-btn">
+            Show Id Info
+          </button>
+        </div>
+      </form>
+
+      @if (modulelist.length != 0) {
+        <section class="hks-card">
+          <div class="hks-card__head">
+            <b>Modules of this user</b>
+            <span class="hks-count">{{ modulelist.length }}</span>
+          </div>
+          <div class="hks-scroll hks-scroll--tall">
+            <table id="Data" class="hks-table">
+              <tr>
+                <th class="c">Code</th>
+                <th>Description</th>
+              </tr>
+              @for (item of modulelist; track item) {
+                <tr>
+                  <td class="m c">{{ item.ModuleNo }}</td>
+                  <td>{{ item.ModuleName }}</td>
+                </tr>
+              }
+            </table>
+          </div>
+        </section>
+      } @else {
+        <section class="hks-card hks-empty" aria-hidden="true">
+          <div>
+            <div class="hks-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></div>
+            <b>Module list</b>
+            Load a user, then press Show Id Info to list the user's modules here.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-house-keeping-wrapper>

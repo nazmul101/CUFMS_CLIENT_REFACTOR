@@ -9,7 +9,7 @@ import { cashCollection } from '../../models/holiday-setup-model';
 @Component({
     selector: 'app-personnal-ledger-report-control',
     templateUrl: './personnal-ledger-report-control.component.html',
-    styleUrls: ['./personnal-ledger-report-control.component.css'],
+    styleUrls: ['../_hk-system.css', './personnal-ledger-report-control.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,52 +1,75 @@
 <app-house-keeping-wrapper>
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, labels and element
+    order as before. The page has no handlers yet (radio buttons without a name or form control, Update without
+    a click handler); that is unchanged.
+  -->
   <form
     [formGroup]="CashReportControlForm"
     novalidate
-    class="mx-auto border col-md-8"
+    class="cu-page cu-ui hks"
     >
-    <p class="bg-dark title">Cash Reports Control Maintenance</p>
-    <div class="form-group row col-md-8 mx-auto">
-      <div class="ml-2 mt-2">
-        <input type="radio" />
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; Report Setup Maintenance &rsaquo; Cash Report Control By A/C Type</div>
+        <h1 class="cu-page-title">Cash Report Control By A/C Type</h1>
       </div>
-      <label for="select" class="col-md-5 col-form-label">Collection</label>
-      <div class="ml-2 mt-2">
-        <input type="radio" />
-      </div>
-      <label for="select" class="col-md-1 col-form-label">Disbursement</label>
     </div>
 
-    <div>
-      <table id="Data">
-        <tr>
-          <th>Select</th>
-          <th>PayType</th>
-          <th>PayTypeDes</th>
-          <th>Select</th>
-          <th>PayType</th>
-          <th>PayTypeDes</th>
-        </tr>
-        @for (items of indexing; track items) {
+    <div class="hks-card">
+      <div class="hks-card__head">
+        <div class="hks-ttl">
+          <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg></span>
+          <p class="hks-card__title">Cash Reports Control Maintenance</p>
+        </div>
+      </div>
+      <div class="hks-card__body">
+        <div class="hks-radios">
+          <div class="hks-radio">
+            <input type="radio" />
+            <label for="select">Collection</label>
+          </div>
+          <div class="hks-radio">
+            <input type="radio" />
+            <label for="select">Disbursement</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="hks-scroll">
+        <table id="Data" class="hks-table">
           <tr>
-            <td>{{items}}</td>
-            <td><input type="text" class="form-control" /></td>
-            <td>
-              <select>
-                <option value="0">-Select-</option>
-                @for (item of dataList; track item) {
-                  <option [value]="item.AccTypeCode">
-                    {{ item.AccTypeDescription }}
-                  </option>
-                }
-              </select>
-            </td>
-            <td><input type="radio" /></td>
-            <td><input type="radio" /></td>
-            <td><input type="radio" /></td>
+            <th class="c">Select</th>
+            <th>PayType</th>
+            <th>PayTypeDes</th>
+            <th class="c">Select</th>
+            <th class="c">PayType</th>
+            <th class="c">PayTypeDes</th>
           </tr>
-        }
-      </table>
-      <button class="btn btn-success mt-2 mb-2">Update</button>
+          @for (items of indexing; track items) {
+            <tr>
+              <td class="m c">{{items}}</td>
+              <td><input type="text" class="cu-input" /></td>
+              <td>
+                <select>
+                  <option value="0">-Select-</option>
+                  @for (item of dataList; track item) {
+                    <option [value]="item.AccTypeCode">
+                      {{ item.AccTypeDescription }}
+                    </option>
+                  }
+                </select>
+              </td>
+              <td class="c"><input type="radio" /></td>
+              <td class="c"><input type="radio" /></td>
+              <td class="c"><input type="radio" /></td>
+            </tr>
+          }
+        </table>
+      </div>
+      <div class="hks-bar">
+        <button class="cu-btn cu-btn--primary">Update</button>
+      </div>
     </div>
   </form>
 </app-house-keeping-wrapper>

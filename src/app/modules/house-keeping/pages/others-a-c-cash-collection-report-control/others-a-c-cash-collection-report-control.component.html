@@ -1,54 +1,71 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="OthersACCashCollectionReportControlForm"
-    novalidate
-    class="mx-auto border col-md-6"
-    >
-    <p class="bg-dark title">Cash Collection Report Control</p>
-    <div class="form-group row">
-      <label for="select" class="col-sm-5 col-form-label"
-        >Report Columns:</label
-        >
-        <div class="col-sm-7">
-          <select formControlName="columns" id="select" class="form-control pt-0" (change)="GetExistingList($event)">
-            <option value="0">-Select-</option>
-            <option value="1">Column 1</option>
-            <option value="2">Column 2</option>
-            <option value="3">Column 3</option>
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, ids, labels,
+    handlers and element order as before (column, name, pay type list, Save); ticked rows are highlighted.
+  -->
+  <div class="cu-page cu-ui hks hks--mid">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; Report Setup Maintenance &rsaquo; Others A/C Cash Collection Report Control</div>
+        <h1 class="cu-page-title">Others A/C Cash Collection Report Control</h1>
+      </div>
+    </div>
+
+    <form
+      [formGroup]="OthersACCashCollectionReportControlForm"
+      novalidate
+      class="hks-card"
+      >
+      <div class="hks-card__head">
+        <div class="hks-ttl">
+          <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15M15 4.5v15"/></svg></span>
+          <p class="hks-card__title">Cash Collection Report Control</p>
+        </div>
+        <span class="hks-card__sub">Pick a report column, then tick its pay types</span>
+      </div>
+      <div class="hks-card__body hks-grid">
+        <div class="cu-field hks-s4">
+          <label for="select">Report Columns:</label>
+          <select formControlName="columns" id="select" class="cu-input cu-select" (change)="GetExistingList($event)">
+              <option value="0">-Select-</option>
+              <option value="1">Column 1</option>
+              <option value="2">Column 2</option>
+              <option value="3">Column 3</option>
           </select>
         </div>
+        <div class="cu-field hks-s8">
+          <label for="columnsName">Columns Name :</label>
+          <input
+            type="text"
+            class="cu-input"
+            id="columnsName"
+            formControlName="columnsName"
+            />
+        </div>
       </div>
-      <div class="form-group row">
-        <label for="columnsName" class="col-sm-5 col-form-label"
-          >Columns Name :</label
-          >
-          <div class="col-sm-7">
-            <input
-              type="text"
-              class="form-control"
-              id="columnsName"
-              formControlName="columnsName"
-              />
-            </div>
-          </div>
-          <div class="mx-auto set-height col-md-12">
-            <table id="Data">
-              <tr>
-                <th>Select</th>
-                <th>PayType</th>
-                <th>PayTypeDes</th>
-              </tr>
-              @for (item of dataList; track item) {
-                <tr>
-                  <td><input  type="checkbox" [checked]="item.permission" (change)="postAcctype(item)"/></td>
-                  <td>{{ item.PayType }}</td>
-                  <td>{{ item.PayTypeDes }}</td>
-                </tr>
-              }
-            </table>
-          </div>
-          <div class="buttons">
-            <button type="button" class="btn btn-success" (click)="submit()">Save</button>
-          </div>
-        </form>
-      </app-house-keeping-wrapper>
+      <div class="hks-subhead">
+        <b>Pay types</b>
+        <span class="hks-count">{{ dataList.length }}</span>
+      </div>
+      <div class="hks-scroll hks-scroll--tall">
+        <table id="Data" class="hks-table hks-table--perm">
+          <tr>
+            <th class="c">Select</th>
+            <th class="c">PayType</th>
+            <th>PayTypeDes</th>
+          </tr>
+          @for (item of dataList; track item) {
+            <tr>
+              <td class="c"><input  type="checkbox" [checked]="item.permission" (change)="postAcctype(item)"/></td>
+              <td class="m c">{{ item.PayType }}</td>
+              <td>{{ item.PayTypeDes }}</td>
+            </tr>
+          }
+        </table>
+      </div>
+      <div class="hks-bar">
+        <button type="button" class="cu-btn cu-btn--primary" (click)="submit()">Save</button>
+      </div>
+    </form>
+  </div>
+</app-house-keeping-wrapper>

@@ -27,7 +27,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 @Component({
     selector: 'app-reset-unit-day-end-confirmation',
     templateUrl: './reset-unit-day-end-confirmation.component.html',
-    styleUrls: ['./reset-unit-day-end-confirmation.component.css'],
+    styleUrls: ['../_hk-system.css', './reset-unit-day-end-confirmation.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

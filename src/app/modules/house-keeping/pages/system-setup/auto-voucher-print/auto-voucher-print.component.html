@@ -1,64 +1,72 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="setupForm"
-    novalidate
-    class="mx-auto border col-md-6 main-container pb-3"
-    >
-    <p class="bg-dark title">Auto Voucher Print Control</p>
-    <div class="form-row">
-      <div class="col-md-12">
-        <div class="row div-table-header">
-          <div class="col-md-2">Select</div>
-          <div class="col-md-2">FuncOpt</div>
-          <div class="col-md-8">FuncOptDesc</div>
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same controls, labels, handlers,
+    form array and element order as before; ticked rows are highlighted.
+  -->
+  <div class="cu-page cu-ui hks hks--mid">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; System Setup Maintenance &rsaquo; Auto Voucher Print Control</div>
+        <h1 class="cu-page-title">Auto Voucher Print Control</h1>
+      </div>
+    </div>
+
+    <form
+      [formGroup]="setupForm"
+      novalidate
+      class="hks-card"
+      >
+      <div class="hks-card__head">
+        <div class="hks-ttl">
+          <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 5 9h14a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 19 17h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg></span>
+          <p class="hks-card__title">Auto Voucher Print Control</p>
         </div>
-        @for (
-          item of setupForm.get('selectedItems')['controls']; track
-          item; let i = $index) {
-          <div
-            formArrayName="selectedItems"
-            class="border"
-            >
-            <div class="row" [formGroupName]="i">
-              <div class="col-md-2">
+        <span class="hks-count">{{ setupForm.get('selectedItems')['controls'].length }}</span>
+      </div>
+      <div class="hks-scroll hks-scroll--tall">
+        <div class="hks-dgrid hks-dgrid--avp">
+          <div class="hks-dgrid__head">
+            <div class="hks-c">Select</div>
+            <div>FuncOpt</div>
+            <div>FuncOptDesc</div>
+          </div>
+          @for (
+            item of setupForm.get('selectedItems')['controls']; track
+            item; let i = $index) {
+            <div
+              formArrayName="selectedItems"
+              >
+              <div class="hks-dgrid__row" [formGroupName]="i">
                 <input
                   type="checkbox"
-                  style="font-size: 10px; margin-top: 6px"
-                  class="form-control"
                   formControlName="IsChecked"
                   />
-                </div>
-                <div class="col-md-2">
-                  <input
-                    disabled
-                    class="form-control formatting-text-box"
-                    formControlName="FuncOpt"
-                    />
-                  </div>
-                  <div class="col-md-8">
-                    <input
-                      class="form-control formatting-text-box"
-                      disabled
-                      formControlName="FuncOptDesc"
-                      />
-                    </div>
-                  </div>
-                </div>
-              }
+                <input
+                  disabled
+                  class="cu-input hks-num"
+                  formControlName="FuncOpt"
+                  />
+                <input
+                  class="cu-input"
+                  disabled
+                  formControlName="FuncOptDesc"
+                  />
+              </div>
             </div>
-          </div>
-          <div class="row mt-2">
-            <div class="col-md-11 mx-auto">
-              <button type="button" (click)="Update()" class="btn btn-success ml-2">
-                Save
-              </button>
-              <button type="button" (click)="SetMark(true)" class="btn btn-primary ml-3">
-                All Mark
-              </button>
-              <button type="button" (click)="SetMark(false)" class="btn btn_1 ml-3">
-                All Un-Mark
-              </button>
-            </div>
-          </div>
-        </form>
-      </app-house-keeping-wrapper>
+          }
+        </div>
+      </div>
+      <div class="hks-bar">
+        <button type="button" (click)="Update()" class="cu-btn cu-btn--primary hks-order-end">
+          Save
+        </button>
+        <button type="button" (click)="SetMark(true)" class="cu-btn">
+          All Mark
+        </button>
+        <button type="button" (click)="SetMark(false)" class="cu-btn">
+          All Un-Mark
+        </button>
+      </div>
+    </form>
+  </div>
+</app-house-keeping-wrapper>

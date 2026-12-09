@@ -1,32 +1,47 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="ResetUnitDayEndForm"
-    class="mx-auto border col-md-6 main-container pb-3"
-    >
-    <p class="bg-dark title">Reset Unit Day End Confirmation</p>
-    <!-- (change)="onChangeBranch($event)" -->
-
-    <div class="form-group row">
-      <label class="col-md-2 col-form-label">Unit Code :</label>
-
-      <div class="col-md-10">
-        <select class="form-control pt-0" formControlName="BranchDdl">
-          <option value="0">-Select-</option>
-          @for (item of inputHelpData.BranchDdlList; track item) {
-            <option
-              [value]="item.Id"
-              >
-              {{ item.Description }}
-            </option>
-          }
-        </select>
+  <!--
+    New look (House Keeping System Control family, shared ../_hk-system.css). Same control, label, handler and
+    element order as before; the button keeps its default (submit) type.
+  -->
+  <div class="cu-page cu-ui hks hks--narrow">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; Reset Unit Day End Confirmation</div>
+        <h1 class="cu-page-title">Reset Unit Day End Confirmation</h1>
       </div>
     </div>
 
-    <div class="buttons">
-      <button class="btn btn-success ml-2" id="btn2" (click)="SaveOrUpdate()">
-        Reset Unit Code
-      </button>
-    </div>
-  </form>
+    <form
+      [formGroup]="ResetUnitDayEndForm"
+      class="hks-card"
+      >
+      <div class="hks-card__head">
+        <div class="hks-ttl">
+          <span class="hks-ico hks-ico--warn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4.5V8h3.5"/><path d="M12 8v4l2.5 2"/></svg></span>
+          <p class="hks-card__title">Reset Unit Day End Confirmation</p>
+        </div>
+      </div>
+      <!-- (change)="onChangeBranch($event)" -->
+      <div class="hks-card__body hks-grid">
+        <div class="cu-field hks-s12">
+          <label>Unit Code :</label>
+          <select class="cu-input cu-select" formControlName="BranchDdl">
+            <option value="0">-Select-</option>
+            @for (item of inputHelpData.BranchDdlList; track item) {
+              <option
+                [value]="item.Id"
+                >
+                {{ item.Description }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="hks-bar">
+        <button class="cu-btn cu-btn--danger hks-btn--solid" id="btn2" (click)="SaveOrUpdate()">
+          Reset Unit Code
+        </button>
+      </div>
+    </form>
+  </div>
 </app-house-keeping-wrapper>

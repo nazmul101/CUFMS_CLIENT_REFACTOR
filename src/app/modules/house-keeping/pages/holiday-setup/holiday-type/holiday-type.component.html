@@ -1,74 +1,103 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="setupForm"
-    novalidate
-    class="mx-auto border col-md-6 main-container pb-3"
-    >
-    <p class="bg-dark title">Holiday Type Maintenance</p>
-    <div class="form-row">
-      <label>Holiday Type :</label><span class="text-danger">*</span>
-      <div class="form-group col-md-4">
-        <input
-          type="text"
-          class="form-control"
-          formControlName="HolidayTypeCode"
-          (change)="onTypeChange(setupForm.value.HolidayTypeCode)"
-
-          />
-        </div>
-        <div class="form-group col-md-4">
-          <select
-            formControlName="HolType"
-            class="form-control pt-0"
-            (change)="onTypeChange(setupForm.value.HolType)"
-            >
-            <option value="">-Select-</option>
-            @for (item of dataList; track item) {
-              <option [value]="item.Id">
-                {{ item.Description }}
-              </option>
-            }
-          </select>
-        </div>
+  <!--
+    New look (House Keeping System Control family, shared ../../_hk-system.css). Same controls, ids, labels,
+    handlers and element order as before.
+  -->
+  <div class="cu-page cu-ui hks">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">System Control &rsaquo; Holiday Maintenance &rsaquo; HolidayType Maintenance</div>
+        <h1 class="cu-page-title">HolidayType Maintenance</h1>
       </div>
-      <div class="form-row">
-        <label for="inputDesc">Description:</label
-          ><span class="text-danger">*</span>
-          <div class="form-group col-md-8">
+    </div>
+
+    <div class="hks-cols">
+      <form
+        [formGroup]="setupForm"
+        novalidate
+        class="hks-card"
+        >
+        <div class="hks-card__head">
+          <div class="hks-ttl">
+            <span class="hks-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <p class="hks-card__title">Holiday Type Maintenance</p>
+          </div>
+          <span class="hks-card__sub">Type a code or pick a type to edit it</span>
+        </div>
+        <div class="hks-card__body hks-grid">
+          <div class="cu-field hks-s12">
+            <div class="hks-lab"><label>Holiday Type :</label><span class="hks-req">*</span></div>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                formControlName="HolidayTypeCode"
+                (change)="onTypeChange(setupForm.value.HolidayTypeCode)"
+                />
+              <select
+                formControlName="HolType"
+                class="cu-input cu-select"
+                (change)="onTypeChange(setupForm.value.HolType)"
+                >
+                <option value="">-Select-</option>
+                @for (item of dataList; track item) {
+                  <option [value]="item.Id">
+                    {{ item.Description }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cu-field hks-s12">
+            <div class="hks-lab"><label for="inputDesc">Description:</label><span class="hks-req">*</span></div>
             <input
               type="text"
               formControlName="HolTypeDescription"
               id="HolTypeDescription"
-              class="form-control desc-input"
+              class="cu-input desc-input"
               />
-            </div>
           </div>
-          <div class="buttons">
-            <button type="button" (click)="SaveOrUpdate()" class="btn btn-success">
-              {{ submitButtonText }}
-            </button>
-            <button type="button" (click)="ViewList()" class="ml-5 btn btn_1">
-              View
-            </button>
-          </div>
-        </form>
+        </div>
+        <div class="hks-bar">
+          <button type="button" (click)="SaveOrUpdate()" class="cu-btn cu-btn--primary">
+            {{ submitButtonText }}
+          </button>
+          <button type="button" (click)="ViewList()" class="cu-btn">
+            View
+          </button>
+        </div>
+      </form>
 
-        @if (dataList.length != 0 && ShowList) {
-          <div
-            class="mx-auto set-height col-md-6"
-            >
-            <table id="Data">
+      @if (dataList.length != 0 && ShowList) {
+        <section class="hks-card">
+          <div class="hks-card__head">
+            <b>Holiday types</b>
+            <span class="hks-count">{{ dataList.length }}</span>
+          </div>
+          <div class="hks-scroll">
+            <table id="Data" class="hks-table">
               <tr>
-                <th>Type</th>
+                <th class="c">Type</th>
                 <th>Description</th>
               </tr>
               @for (item of dataList; track item) {
                 <tr>
-                  <td class="text-center">{{ item.Id }}</td>
+                  <td class="m c">{{ item.Id }}</td>
                   <td>{{ item.Description }}</td>
                 </tr>
               }
             </table>
           </div>
-        }
-      </app-house-keeping-wrapper>
+        </section>
+      } @else {
+        <section class="hks-card hks-empty" aria-hidden="true">
+          <div>
+            <div class="hks-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+            <b>Holiday type list</b>
+            Press View to show the saved types here.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-house-keeping-wrapper>
