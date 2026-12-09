@@ -1,0 +1,72 @@
+{
+  "landed": "/housekeeping/nature-code-maintenance",
+  "fields": [
+    "label: Nature Code:",
+    "label: Description:",
+    "--",
+    "input[text]: NatureCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: NatureDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: NatureCode",
+    "NatureCode",
+    "NatureCode",
+    "NatureCode",
+    "NatureCode",
+    "NatureCode",
+    "NatureCode",
+    "NatureCode",
+    "NatureCode",
+    "NatureCode",
+    "NatureCode",
+    "NatureCode",
+    "NatureCode"
+  ],
+  "viewed": [
+    "label: Nature Code:",
+    "label: Description:",
+    "--",
+    "input[text]: NatureCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: NatureDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 18"
+  ],
+  "picked": [
+    "label: Nature Code:",
+    "label: Description:",
+    "--",
+    "input[text]: NatureCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: NatureDescription readonly=false disabled=false",
+    "--",
+    "button: Update type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 18"
+  ],
+  "values": [
+    "NatureCode = 1",
+    "selectedOptionCode = 1 (Individual)",
+    "NatureDescription = Individual                                        "
+  ],
+  "requests": [
+    "GET /HouseKeeping/NatureCode/getall"
+  ]
+}

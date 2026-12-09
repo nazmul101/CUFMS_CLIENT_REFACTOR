@@ -1,0 +1,23 @@
+{
+  "landed": "/housekeeping",
+  "fields": [
+    "--",
+    "--",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "(no focusable input)"
+  ],
+  "viewed": [
+    "--",
+    "--",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "picked": [],
+  "values": [],
+  "requests": []
+}

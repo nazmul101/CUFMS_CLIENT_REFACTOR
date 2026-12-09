@@ -1,0 +1,72 @@
+{
+  "landed": "/housekeeping/nationality-code-maintenance",
+  "fields": [
+    "label: Nationality Code:",
+    "label: Description:",
+    "--",
+    "input[text]: NationalityCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: NationalityDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=submit",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode",
+    "NationalityCode#nationalitycode"
+  ],
+  "viewed": [
+    "label: Nationality Code:",
+    "label: Description:",
+    "--",
+    "input[text]: NationalityCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: NationalityDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=submit",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 2"
+  ],
+  "picked": [
+    "label: Nationality Code:",
+    "label: Description:",
+    "--",
+    "input[text]: NationalityCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: NationalityDescription readonly=false disabled=false",
+    "--",
+    "button: Update type=button",
+    "button: View type=submit",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 2"
+  ],
+  "values": [
+    "NationalityCode = 1",
+    "selectedOptionCode = 1 (Bangladeshi)",
+    "NationalityDescription = Bangladeshi"
+  ],
+  "requests": [
+    "GET /HouseKeeping/NationalityCode/getall"
+  ]
+}

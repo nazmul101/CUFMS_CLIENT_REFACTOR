@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-member-reject-note',
     templateUrl: './member-reject-note.component.html',
-    styleUrls: ['./member-reject-note.component.css'],
+    styleUrls: ['../_hk-code.css', './member-reject-note.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

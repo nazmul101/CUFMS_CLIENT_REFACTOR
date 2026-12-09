@@ -10,7 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-loan-rejected-note',
     templateUrl: './loan-rejected-note.component.html',
-    styleUrls: ['./loan-rejected-note.component.css'],
+    styleUrls: ['../_hk-code.css', './loan-rejected-note.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

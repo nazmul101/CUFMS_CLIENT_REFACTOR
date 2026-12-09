@@ -1,0 +1,72 @@
+{
+  "landed": "/housekeeping/account-status-maintenance",
+  "fields": [
+    "label: Account Status Code:",
+    "label: Description:",
+    "--",
+    "input[text]: AccStatusCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: AccStatusDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=submit",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: AccStatusCode",
+    "AccStatusCode",
+    "AccStatusCode",
+    "AccStatusCode",
+    "AccStatusCode",
+    "AccStatusCode",
+    "AccStatusCode",
+    "AccStatusCode",
+    "AccStatusCode",
+    "AccStatusCode",
+    "AccStatusCode",
+    "AccStatusCode",
+    "AccStatusCode"
+  ],
+  "viewed": [
+    "label: Account Status Code:",
+    "label: Description:",
+    "--",
+    "input[text]: AccStatusCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: AccStatusDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=submit",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 13"
+  ],
+  "picked": [
+    "label: Account Status Code:",
+    "label: Description:",
+    "--",
+    "input[text]: AccStatusCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: AccStatusDescription readonly=false disabled=false",
+    "--",
+    "button: Update type=button",
+    "button: View type=submit",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 13"
+  ],
+  "values": [
+    "AccStatusCode = 1",
+    "selectedOptionCode = 1 (NORMAL)",
+    "AccStatusDescription = NORMAL              "
+  ],
+  "requests": [
+    "GET /HouseKeeping/AccountStatusCode/getall"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "landed": "/housekeeping/section-code-maintenance",
+  "fields": [
+    "label: Section Code:",
+    "label: Description:",
+    "--",
+    "input[text]: SectionCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: SectionName readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: SectionCode",
+    "SectionCode",
+    "SectionCode",
+    "SectionCode",
+    "SectionCode",
+    "SectionCode",
+    "SectionCode",
+    "SectionCode",
+    "SectionCode",
+    "SectionCode",
+    "SectionCode",
+    "SectionCode",
+    "SectionCode"
+  ],
+  "viewed": [
+    "label: Section Code:",
+    "label: Description:",
+    "--",
+    "input[text]: SectionCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: SectionName readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 5"
+  ],
+  "picked": [
+    "label: Section Code:",
+    "label: Description:",
+    "--",
+    "input[text]: SectionCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: SectionName readonly=false disabled=false",
+    "--",
+    "button: Update type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 5"
+  ],
+  "values": [
+    "SectionCode = 1",
+    "selectedOptionCode = 1 (Head Office)",
+    "SectionName = Head Office"
+  ],
+  "requests": [
+    "GET /HouseKeeping/SectionCode/getall"
+  ]
+}

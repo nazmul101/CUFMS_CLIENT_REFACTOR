@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-professional-code',
     templateUrl: './professional-code.component.html',
-    styleUrls: ['./professional-code.component.css'],
+    styleUrls: ['../_hk-code.css', './professional-code.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

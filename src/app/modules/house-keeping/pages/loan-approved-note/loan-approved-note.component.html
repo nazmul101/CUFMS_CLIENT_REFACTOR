@@ -1,88 +1,105 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="ApproveCodeForm"
-    novalidate
-    class="mx-auto border col-md-6 main-container pb-3"
-    >
-    <p class="bg-dark title">Loan Approve Code Maintenance</p>
-    <div class="form-row">
-      <label for="inputProCode">Loan Approve Code:</label>
-      <div class="form-group col-md-4 ml-1">
-        <input
-          type="text"
-          (change)="changeSelectValue($event)"
-          class="form-control pl-2"
-          id="LApproveCode"
-          formControlName="LApproveCode"
-          name="LApproveCode"
-          />
-        </div>
-        <div class="form-group col-md-4">
-          <select
-            formControlName="selectedOptionCode"
-            (change)="selectChangeHandler($event)"
-            class="form-control pt-0"
-            >
-            <option value="0">-Select-</option>
-            @for (item of dataList; track item) {
-              <option [value]="item.LApproveCode">
-                {{ item.LApproveDescription }}
-              </option>
-            }
-          </select>
-        </div>
+  <!--
+    New look (House Keeping Code Setup family, shared ../_hk-code.css). Same controls, ids, labels, handlers
+    and element order as before.
+  -->
+  <div class="cu-page cu-ui hkc">
+    <div class="hkc-top">
+      <div>
+        <div class="cu-crumb">House Keeping &rsaquo; Code Setup &rsaquo; Code Maintenance - CS - Loan</div>
+        <h1 class="cu-page-title">Loan Approve Code Maintenance</h1>
       </div>
-      <div class="form-row">
-        <label for="inputDesc">Note Description:</label
-          ><span class="text-danger">*</span>
-          <div class="form-group col-md-8">
+    </div>
+
+    <div class="hkc-cols">
+      <form
+        [formGroup]="ApproveCodeForm"
+        novalidate
+        class="hkc-card hkc-form"
+        >
+        <div class="hkc-card__head">
+          <b><span class="hkc-ico" aria-hidden="true">LA</span>Loan Approve Note</b>
+          <span class="hkc-card__sub">Type a code or pick one to edit it</span>
+        </div>
+        <div class="hkc-grid">
+          <div class="cu-field hkc-s12">
+            <label for="inputProCode">Loan Approve Code:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                (change)="changeSelectValue($event)"
+                class="cu-input cu-mono"
+                id="LApproveCode"
+                formControlName="LApproveCode"
+                name="LApproveCode"
+                />
+              <select
+                formControlName="selectedOptionCode"
+                (change)="selectChangeHandler($event)"
+                class="cu-input cu-select"
+                >
+                <option value="0">-Select-</option>
+                @for (item of dataList; track item) {
+                  <option [value]="item.LApproveCode">
+                    {{ item.LApproveDescription }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cu-field hkc-s12">
+            <div class="hkc-lab"><label for="inputDesc">Note Description:</label><span class="cu-req text-danger">*</span></div>
             <textarea
               formControlName="LApproveDescription"
-              class="form-control desc-input"
+              class="cu-input"
               id="LApproveDescription"
             ></textarea>
             @if (
               ApproveCodeForm.controls['LApproveDescription'].invalid &&
               ApproveCodeForm.controls['LApproveDescription'].touched
               ) {
-              <div
-                class="text-danger ml-4"
-                >
-                Required*
-              </div>
+              <div class="hkc-err">Required*</div>
             }
           </div>
         </div>
-        <div class="buttons">
-          <button type="button" (click)="saveOrUpdate()" class="btn btn-success">
+        <div class="hkc-bar">
+          <button type="button" (click)="saveOrUpdate()" class="cu-btn cu-btn--primary">
             {{ submitButtonText }}
           </button>
-          <button
-            type="button"
-            (click)="getTableReportData()"
-            class="ml-5 btn btn_1"
-            >
-            View
-          </button>
+          <button type="button" (click)="getTableReportData()" class="cu-btn">View</button>
         </div>
       </form>
 
       @if (dataList.length != 0 && displayTabularData) {
-        <div
-          class="mx-auto set-height col-md-6"
-          >
-          <table id="Data">
-            <tr>
-              <th>Code</th>
-              <th>Description</th>
-            </tr>
-            @for (item of dataList; track item) {
+        <section class="hkc-card hkc-list">
+          <div class="hkc-card__head">
+            <b>Notes</b>
+            <span class="hkc-count">{{ dataList.length }}</span>
+          </div>
+          <div class="hkc-scroll">
+            <table id="Data" class="hkc-table">
               <tr>
-                <td class="text-center">{{ item.LApproveCode }}</td>
-                <td>{{ item.LApproveDescription }}</td>
+                <th>Code</th>
+                <th>Description</th>
               </tr>
-            }
-          </table>
-        </div>
+              @for (item of dataList; track item) {
+                <tr>
+                  <td class="m">{{ item.LApproveCode }}</td>
+                  <td>{{ item.LApproveDescription }}</td>
+                </tr>
+              }
+            </table>
+          </div>
+        </section>
+      } @else {
+        <section class="hkc-card hkc-empty" aria-hidden="true">
+          <div>
+            <div class="hkc-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+            <b>Note list</b>
+            Press View to show the saved codes here.
+          </div>
+        </section>
       }
-    </app-house-keeping-wrapper>
+    </div>
+  </div>
+</app-house-keeping-wrapper>

@@ -10,7 +10,7 @@ import { TransactionCode, AccType } from '../../../Models/HoseKeepingModel';
 @Component({
     selector: 'app-transaction-code-maintenance',
     templateUrl: './transaction-code-maintenance.component.html',
-    styleUrls: ['./transaction-code-maintenance.component.css'],
+    styleUrls: ['../_hk-code.css', './transaction-code-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

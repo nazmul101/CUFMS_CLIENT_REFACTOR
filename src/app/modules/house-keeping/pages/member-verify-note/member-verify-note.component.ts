@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-member-verify-note',
     templateUrl: './member-verify-note.component.html',
-    styleUrls: ['./member-verify-note.component.css'],
+    styleUrls: ['../_hk-code.css', './member-verify-note.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,0 +1,72 @@
+{
+  "landed": "/housekeeping/loan-rejected-note-maintenance",
+  "fields": [
+    "label: Loan Reject Code:",
+    "label: Note Description:",
+    "--",
+    "input[text]: LRejectCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "textarea[textarea]: LRejectDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: LRejectCode",
+    "LRejectCode",
+    "LRejectCode",
+    "LRejectCode",
+    "LRejectCode",
+    "LRejectCode",
+    "LRejectCode",
+    "LRejectCode",
+    "LRejectCode",
+    "LRejectCode",
+    "LRejectCode",
+    "LRejectCode",
+    "LRejectCode"
+  ],
+  "viewed": [
+    "label: Loan Reject Code:",
+    "label: Note Description:",
+    "--",
+    "input[text]: LRejectCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "textarea[textarea]: LRejectDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 1"
+  ],
+  "picked": [
+    "label: Loan Reject Code:",
+    "label: Note Description:",
+    "--",
+    "input[text]: LRejectCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "textarea[textarea]: LRejectDescription readonly=false disabled=false",
+    "--",
+    "button: Update type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 1"
+  ],
+  "values": [
+    "LRejectCode = 1",
+    "selectedOptionCode = 1 (Reject)",
+    "LRejectDescription = Reject"
+  ],
+  "requests": [
+    "GET /HouseKeeping/RejectCode/getall"
+  ]
+}

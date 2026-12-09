@@ -10,7 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-nationality-code',
     templateUrl: './nationality-code.component.html',
-    styleUrls: ['./nationality-code.component.css'],
+    styleUrls: ['../_hk-code.css', './nationality-code.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

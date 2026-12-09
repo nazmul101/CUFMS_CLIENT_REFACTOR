@@ -1,0 +1,72 @@
+{
+  "landed": "/housekeeping/loan-security-code-maintenance",
+  "fields": [
+    "label: Loan Security Code:",
+    "label: Description:",
+    "--",
+    "input[text]: LSecurityCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: LSecurityDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: LSecurityCode",
+    "LSecurityCode",
+    "LSecurityCode",
+    "LSecurityCode",
+    "LSecurityCode",
+    "LSecurityCode",
+    "LSecurityCode",
+    "LSecurityCode",
+    "LSecurityCode",
+    "LSecurityCode",
+    "LSecurityCode",
+    "LSecurityCode",
+    "LSecurityCode"
+  ],
+  "viewed": [
+    "label: Loan Security Code:",
+    "label: Description:",
+    "--",
+    "input[text]: LSecurityCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: LSecurityDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 8"
+  ],
+  "picked": [
+    "label: Loan Security Code:",
+    "label: Description:",
+    "--",
+    "input[text]: LSecurityCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: LSecurityDescription readonly=false disabled=false",
+    "--",
+    "button: Update type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 8"
+  ],
+  "values": [
+    "LSecurityCode = 1",
+    "selectedOptionCode = 1 (Against FDR)",
+    "LSecurityDescription = Against FDR"
+  ],
+  "requests": [
+    "GET /HouseKeeping/LoanSecurityCode/getall"
+  ]
+}

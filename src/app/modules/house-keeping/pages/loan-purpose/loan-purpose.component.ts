@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-loan-purpose',
     templateUrl: './loan-purpose.component.html',
-    styleUrls: ['./loan-purpose.component.css'],
+    styleUrls: ['../_hk-code.css', './loan-purpose.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

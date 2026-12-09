@@ -9,7 +9,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-member-approved-note',
     templateUrl: './member-approved-note.component.html',
-    styleUrls: ['./member-approved-note.component.css'],
+    styleUrls: ['../_hk-code.css', './member-approved-note.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

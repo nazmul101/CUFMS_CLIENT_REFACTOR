@@ -9,7 +9,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-section-code',
     templateUrl: './section-code.component.html',
-    styleUrls: ['./section-code.component.css'],
+    styleUrls: ['../_hk-code.css', './section-code.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

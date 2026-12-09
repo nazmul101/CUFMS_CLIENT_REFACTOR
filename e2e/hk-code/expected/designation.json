@@ -1,0 +1,69 @@
+{
+  "landed": "/housekeeping/designation-code-maintenance",
+  "fields": [
+    "label: Designation Code:",
+    "label: Description:*",
+    "--",
+    "input[text]: DesignationCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: DesignationDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: DesignationCode#professionCode",
+    "DesignationCode#professionCode",
+    "DesignationCode#professionCode",
+    "DesignationCode#professionCode",
+    "DesignationCode#professionCode",
+    "DesignationCode#professionCode",
+    "DesignationCode#professionCode",
+    "DesignationCode#professionCode",
+    "DesignationCode#professionCode",
+    "DesignationCode#professionCode",
+    "DesignationCode#professionCode",
+    "DesignationCode#professionCode",
+    "DesignationCode#professionCode"
+  ],
+  "viewed": [
+    "label: Designation Code:",
+    "label: Description:*",
+    "--",
+    "input[text]: DesignationCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: DesignationDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "picked": [
+    "(no entry in selectedOptionCode)",
+    "label: Designation Code:",
+    "label: Description:*",
+    "--",
+    "input[text]: DesignationCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: DesignationDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "values": [
+    "DesignationCode = ",
+    "selectedOptionCode = 0 (-Select-)",
+    "DesignationDescription = "
+  ],
+  "requests": [
+    "GET /HouseKeeping/DesignationCode/GetAll"
+  ]
+}
