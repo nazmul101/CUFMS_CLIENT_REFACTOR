@@ -1,66 +1,81 @@
 <app-accounting-wrapper>
-  <form [formGroup]="UpzilaCodeForm" class="mx-auto border col-md-6 pb-3">
-    <p class="bg-dark title">Upzila Code Maintenance</p>
-    <div class="form-row">
-      <label class="col-md-2">Division Code:</label>
-      <div class="form-group col-md-4">
-        <input
-          type="text"
-          class="form-control"
-          id="DivisionCode"
-          formControlName="DivisionCode"
-          name="DivisionCode"
-          (change)="changeSelectValue($event)"
-          />
-        </div>
-        <div class="form-group col-md-4">
-          <select
-            formControlName="DivisionDescription"
-            class="form-control pt-0"
-            (change)="selectChangeHandler($event)"
-            >
-            @for (item of divisionList; track item) {
-              <option [value]="item.DivisionCode">
-                {{ item.DivisionDescription }}
-              </option>
-            }
-          </select>
-        </div>
+  <!--
+    New look (Code Maintenance family, shared ../_code-maintenance.css). Same controls, ids, labels, handlers
+    and element order as before (both buttons are type="button" here, as before).
+  -->
+  <div class="cu-page cu-ui lnx cmx">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Code Maintenance &rsaquo; Upzila Code Maintenance</div>
+        <h1 class="cu-page-title">Upzila Code Maintenance</h1>
       </div>
-      <div class="form-row">
-        <label class="col-md-2">District Code:</label>
-        <div class="form-group col-md-4">
-          <input
-            type="text"
-            class="form-control"
-            id="DistrictCode"
-            formControlName="DistrictCode"
-            name="DistrictCode"
-            (change)="changedistValue($event)"
-            />
-          </div>
-          <div class="form-group col-md-4">
-            <select
-              formControlName="DistDescription"
-              class="form-control pt-0"
-              (change)="distChangeHandler($event)"
-              >
-              <option value="0">-Select-</option>
-              @for (item of districtList; track item) {
-                <option [value]="item.DistrictCode">
-                  {{ item.DestrictDiscription }}
-                </option>
-              }
-            </select>
-          </div>
+    </div>
+
+    <div class="cmx-cols">
+      <form [formGroup]="UpzilaCodeForm" class="lnx-card cmx-form">
+        <div class="lnx-card__head">
+          <b><span class="cmx-ico" aria-hidden="true">UZ</span>Upzila</b>
+          <span class="lnx-card__sub">Pick the division and district, then an upzila to edit it</span>
         </div>
-        <div class="form-row">
-          <label class="col-md-2">Upzila Code:</label>
-          <div class="form-group col-md-8">
+        <div class="lnx-card__body lnx-grid">
+          <div class="lnx-sh">Location</div>
+          <div class="cu-field lnx-s6">
+            <label>Division Code:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="DivisionCode"
+                formControlName="DivisionCode"
+                name="DivisionCode"
+                (change)="changeSelectValue($event)"
+                />
+              <select
+                formControlName="DivisionDescription"
+                class="cu-input cu-select"
+                (change)="selectChangeHandler($event)"
+                >
+                @for (item of divisionList; track item) {
+                  <option [value]="item.DivisionCode">
+                    {{ item.DivisionDescription }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cu-field lnx-s6">
+            <label>District Code:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="DistrictCode"
+                formControlName="DistrictCode"
+                name="DistrictCode"
+                (change)="changedistValue($event)"
+                />
+              <select
+                formControlName="DistDescription"
+                class="cu-input cu-select"
+                (change)="distChangeHandler($event)"
+                >
+                <option value="0">-Select-</option>
+                @for (item of districtList; track item) {
+                  <option [value]="item.DistrictCode">
+                    {{ item.DestrictDiscription }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="lnx-sh">Upzila</div>
+          <div class="cu-field lnx-s12">
+            <label>Upzila Code:</label>
             <select
               formControlName="UpzilaCode"
               id="UpzilaCode"
-              class="form-control pt-0"
+              class="cu-input cu-select"
               (change)="viewDescription()"
               >
               <option value="0">Select</option>
@@ -71,62 +86,73 @@
               }
             </select>
           </div>
-        </div>
-        <div class="form-row">
-          <label class="col-md-2">Description:</label>
-          <div class="form-group col-md-8">
+          <div class="cu-field lnx-s12">
+            <label>Description:</label>
             <input
               type="text"
-              class="form-control"
+              class="cu-input"
               id="Discription"
               formControlName="UpzilaDescription"
               name="Discription"
               />
-            </div>
           </div>
+          <div class="cu-field lnx-s12">
+            <label>Description - Bangla:</label>
+            <input
+              type="text"
+              class="cu-input bijoy-text"
+              id="Discription"
+              formControlName="UpzilaDescriptionBang"
+              name="Discription"
+              />
+          </div>
+        </div>
+        <div class="lnx-bar cmx-bar">
+          <button type="button" class="cu-btn cu-btn--primary" (click)="saveOrUpdate()">
+            {{ submitButtonText }}
+          </button>
+          <button type="button" class="cu-btn" (click)="viewTabularData()">
+            View
+          </button>
+        </div>
+      </form>
 
-          <div class="form-row">
-            <label class="col-md-2">Description - Bangla:</label>
-            <div class="form-group col-md-8">
-              <input
-                type="text"
-                class="form-control bijoy-text"
-                id="Discription"
-                formControlName="UpzilaDescriptionBang"
-                name="Discription"
-                />
-              </div>
-            </div>
-
-            <div class="buttons col-md-9 mx-auto">
-              <button type="button" class="btn_1 btn ml-4" (click)="saveOrUpdate()">
-                {{ submitButtonText }}
-              </button>
-              <button type="button" class="ml-5 btn" (click)="viewTabularData()">
-                View
-              </button>
-            </div>
-          </form>
-          @if (viewTableData.length != 0) {
-            <div class="mx-auto set-height col-md-6">
-              <table id="Data">
+      @if (viewTableData.length != 0) {
+        <section class="lnx-card cmx-list">
+          <div class="lnx-card__head">
+            <b>Upzilas</b>
+            <span class="cmx-count">{{ viewTableData.length }}</span>
+          </div>
+          <div class="cmx-scroll">
+            <table id="Data" class="lnx-table">
+              <tr>
+                <th class="c">Divi Code</th>
+                <th class="c">Dist Code</th>
+                <th class="c">Upzila Code</th>
+                <th>Description</th>
+                <th>Description-Bangla</th>
+              </tr>
+              @for (item of viewTableData; track item) {
                 <tr>
-                  <th>Divi Code</th>
-                  <th>Dist Code</th>
-                  <th>Upzila Code</th>
-                  <th>Description</th>
-                  <th>Description-Bangla</th>
+                  <td class="m c">{{ item.DivisionCode }}</td>
+                  <td class="m c">{{ item.DistrictCode }}</td>
+                  <td class="m c">{{ item.UpzilaCode }}</td>
+                  <td>{{ item.UpzilaDescription }}</td>
+                  <td class="bijoy-text">{{ item.UpzilaDescriptionBang }}</td>
                 </tr>
-                @for (item of viewTableData; track item) {
-                  <tr>
-                    <td>{{ item.DivisionCode }}</td>
-                    <td>{{ item.DistrictCode }}</td>
-                    <td>{{ item.UpzilaCode }}</td>
-                    <td>{{ item.UpzilaDescription }}</td>
-                    <td class="bijoy-text">{{ item.UpzilaDescriptionBang }}</td>
-                  </tr>
-                }
-              </table>
-            </div>
-          }
-        </app-accounting-wrapper>
+              }
+            </table>
+          </div>
+        </section>
+      } @else {
+        <section class="lnx-card cmx-empty" aria-hidden="true">
+          <div>
+            <div class="cmx-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+            <b>Upzila list</b>
+            Pick a district and press View to show its upzilas here.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-accounting-wrapper>

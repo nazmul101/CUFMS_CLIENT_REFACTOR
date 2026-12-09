@@ -1,160 +1,152 @@
 <app-accounting-wrapper>
-  <form [formGroup]="VillageCodeForm" class="mx-auto border col-md-6 pb-3">
-    <p class="bg-dark title">Village/Area Code Maintenance</p>
-
-    <div class="form-row">
-      <label class="col-md-3">Village/Area Code:</label>
-      <div class="form-group col-md-2">
-        <input
-          type="text"
-          class="form-control"
-          id="VillageCode"
-          formControlName="VillageCode"
-          name="VillageCode"
-          (change)="sentVillageCode($event)"
-          />
-        </div>
-
-        <div class="form-group col-md-4">
-          <select
-            formControlName="Village"
-            class="form-control"
-            (change)="sentVillageCode($event)"
-            >
-            <option value="0">Select</option>
-            @for (item of villageList; track item) {
-              <option [value]="item.VillageCode">
-                {{ item.VillageName }}
-              </option>
-            }
-          </select>
-        </div>
+  <!--
+    New look (Code Maintenance family, shared ../_code-maintenance.css). Same controls, ids, labels, handlers
+    and element order as before; View stays the form's first submit button (Enter in a field still runs it).
+  -->
+  <div class="cu-page cu-ui lnx cmx">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Code Maintenance &rsaquo; Village/Area Code Maintenance</div>
+        <h1 class="cu-page-title">Village/Area Code Maintenance</h1>
       </div>
+    </div>
 
-      <div class="form-row">
-        <label class="col-md-3" for="inputDesc">Description:</label>
-        <div class="form-group col-md-6">
-          <input
-            type="text"
-            formControlName="VillageDescription"
-            class="form-control"
-            id="inputDesc"
-            />
-          </div>
+    <div class="cmx-cols">
+      <form [formGroup]="VillageCodeForm" class="lnx-card cmx-form">
+        <div class="lnx-card__head">
+          <b><span class="cmx-ico" aria-hidden="true">VA</span>Village/Area</b>
+          <span class="lnx-card__sub">Type a code or pick one to edit it</span>
         </div>
-
-        <div class="form-row">
-          <label class="col-md-3" for="inputDesc">Description-Bangla:</label>
-          <div class="form-group col-md-6">
+        <div class="lnx-card__body lnx-grid">
+          <div class="cu-field lnx-s12">
+            <label>Village/Area Code:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="VillageCode"
+                formControlName="VillageCode"
+                name="VillageCode"
+                (change)="sentVillageCode($event)"
+                />
+              <select
+                formControlName="Village"
+                class="cu-input cu-select"
+                (change)="sentVillageCode($event)"
+                >
+                <option value="0">Select</option>
+                @for (item of villageList; track item) {
+                  <option [value]="item.VillageCode">
+                    {{ item.VillageName }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cu-field lnx-s12">
+            <label for="inputDesc">Description:</label>
+            <input
+              type="text"
+              formControlName="VillageDescription"
+              class="cu-input"
+              id="inputDesc"
+              />
+          </div>
+          <div class="cu-field lnx-s12 cmx-hinted">
+            <label for="inputDesc">Description-Bangla:</label>
             <input
               type="text"
               formControlName="VillageDescriptionBeng"
-              class="form-control bijoy-text"
+              class="cu-input bijoy-text"
               id="inputDesc"
               />
-            </div>
-            <div class="col-md-3">
-              <label class="bijoy-waring">Ctrl+Alt+b</label>
-            </div>
+            <label class="bijoy-waring">Ctrl+Alt+b</label>
           </div>
 
-          <div class="form-row">
-            <label class="col-md-3">Division Code:</label>
-            <div class="form-group col-md-6">
-              <select
-                formControlName="DivisionDescription"
-                class="form-control pt-0"
-                (change)="getDist($event)"
-                >
-                @for (item of divisionList; track item) {
-                  <option
-                    [value]="item.DivisionOrgCode"
-                    >
-                    {{ item.DivisionDescription }}
-                  </option>
-                }
-              </select>
-            </div>
+          <div class="lnx-sh">Location</div>
+          <div class="cu-field lnx-s6">
+            <label>Division Code:</label>
+            <select
+              formControlName="DivisionDescription"
+              class="cu-input cu-select"
+              (change)="getDist($event)"
+              >
+              @for (item of divisionList; track item) {
+                <option [value]="item.DivisionOrgCode">
+                  {{ item.DivisionDescription }}
+                </option>
+              }
+            </select>
           </div>
+          <div class="cu-field lnx-s6">
+            <label>District Code:</label>
+            <select
+              formControlName="DistDescription"
+              class="cu-input cu-select"
+              (change)="getUpz($event)"
+              >
+              <option value="0">Select</option>
+              @for (item of distList; track item) {
+                <option [value]="item.DistOrgCode">
+                  {{ item.DistDescription }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="cu-field lnx-s6">
+            <label>Upzila Code:</label>
+            <select
+              formControlName="UpzilaDescription"
+              class="cu-input cu-select"
+              (change)="getThana($event)"
+              >
+              <option value="0">Select</option>
+              @for (item of upzilaList; track item) {
+                <option [value]="item.UpzilaOrgCode">
+                  {{ item.UpzilaDescription }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="cu-field lnx-s6">
+            <label>Thana Code:</label>
+            <select formControlName="ThanaName" class="cu-input cu-select">
+              <option value="0">Select</option>
+              @for (item of thanaList; track item) {
+                <option [value]="item.ThanaOrgCode">
+                  {{ item.ThanaDescription }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="cu-field lnx-s6">
+            <label>Post Office :</label>
+            <select formControlName="PostOfficeName" class="cu-input cu-select">
+              <option value="0">Select</option>
+              @for (item of postOfficeList; track item) {
+                <option [value]="item.PostOfficeCode">
+                  {{ item.PostOfficeName }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="lnx-bar cmx-bar">
+          <button type="button" class="cu-btn cu-btn--primary" (click)="saveOrUpdate()">
+            {{ submitButtonText }}
+          </button>
+          <button class="cu-btn" (click)="getTableReportData()">View</button>
+        </div>
+      </form>
 
-          <div class="form-row">
-            <label class="col-md-3">District Code:</label>
-            <div class="form-group col-md-6">
-              <select
-                formControlName="DistDescription"
-                class="form-control pt-0"
-                (change)="getUpz($event)"
-                >
-                <option value="0">Select</option>
-                @for (item of distList; track item) {
-                  <option [value]="item.DistOrgCode">
-                    {{ item.DistDescription }}
-                  </option>
-                }
-              </select>
-            </div>
+      @if (villageList.length != 0 && displayTabularData) {
+        <section class="lnx-card cmx-list">
+          <div class="lnx-card__head">
+            <b>Villages / Areas</b>
+            <span class="cmx-count">{{ villageList.length }}</span>
           </div>
-
-          <div class="form-row">
-            <label class="col-md-3">Upzila Code:</label>
-            <div class="form-group col-md-6">
-              <select
-                formControlName="UpzilaDescription"
-                class="form-control pt-0"
-                (change)="getThana($event)"
-                >
-                <option value="0">Select</option>
-                @for (item of upzilaList; track item) {
-                  <option [value]="item.UpzilaOrgCode">
-                    {{ item.UpzilaDescription }}
-                  </option>
-                }
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <label class="col-md-3">Thana Code:</label>
-            <div class="form-group col-md-6">
-              <select formControlName="ThanaName" class="form-control pt-0">
-                <option value="0">Select</option>
-                @for (item of thanaList; track item) {
-                  <option [value]="item.ThanaOrgCode">
-                    {{ item.ThanaDescription }}
-                  </option>
-                }
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <label class="col-md-3">Post Office :</label>
-            <div class="form-group col-md-6">
-              <select formControlName="PostOfficeName" class="form-control">
-                <option value="0">Select</option>
-                @for (item of postOfficeList; track item) {
-                  <option
-                    [value]="item.PostOfficeCode"
-                    >
-                    {{ item.PostOfficeName }}
-                  </option>
-                }
-              </select>
-            </div>
-          </div>
-
-          <div class="buttons col-md-7 mx-auto d-flex">
-            <button type="button" class="btn_1 btn ml-4" (click)="saveOrUpdate()">
-              {{ submitButtonText }}
-            </button>
-            <button class="ml-5 btn" (click)="getTableReportData()">View</button>
-          </div>
-        </form>
-        @if (villageList.length != 0 && displayTabularData) {
-          <div
-            class="mx-auto col-md-6 set-height"
-            >
-            <table id="Data">
+          <div class="cmx-scroll">
+            <table id="Data" class="lnx-table">
               <tr>
                 <th>Code</th>
                 <th>Description</th>
@@ -162,12 +154,23 @@
               </tr>
               @for (item of villageList; track item) {
                 <tr>
-                  <td class="text-center">{{ item.VillageCode }}</td>
+                  <td class="m">{{ item.VillageCode }}</td>
                   <td>{{ item.VillageName }}</td>
                   <td class="bijoy-text">{{ item.VillageNameBang }}</td>
                 </tr>
               }
             </table>
           </div>
-        }
-      </app-accounting-wrapper>
+        </section>
+      } @else {
+        <section class="lnx-card cmx-empty" aria-hidden="true">
+          <div>
+            <div class="cmx-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+            <b>Village/Area list</b>
+            Press View to show the saved codes here.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-accounting-wrapper>

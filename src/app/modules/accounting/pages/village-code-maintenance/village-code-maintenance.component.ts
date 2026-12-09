@@ -13,7 +13,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
     selector: 'app-village-code-maintenance',
     templateUrl: './village-code-maintenance.component.html',
-    styleUrls: ['./village-code-maintenance.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', '../_code-maintenance.css', './village-code-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

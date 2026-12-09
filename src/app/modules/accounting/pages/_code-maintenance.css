@@ -1,0 +1,224 @@
+/*
+ * Code Maintenance (Post Office, Village/Area, Division, District, Upzila, Thana) and Collector / Group
+ * Maintenance, new look. Imported through each component's styleUrls after ./_loan-maintenance.css (cards,
+ * 12-column field grid, section titles, action bar, table) and ./_cs-transaction.css, so every rule is
+ * scoped to that component. Styling only: the templates keep their ids, formControlNames, handlers,
+ * labels, buttons and DOM order (a form whose first submit button is View keeps it where it was).
+ */
+.cmx.cu-page {
+  max-width: calc(1320px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+
+/* form card on the left, list card on the right */
+.cmx-cols {
+  display: grid;
+  grid-template-columns: minmax(0, calc(560px * var(--cu-scale))) minmax(0, 1fr);
+  gap: calc(18px * var(--cu-scale));
+  align-items: start;
+}
+/* Collector / Group: the long form takes the room, the list is the narrow column */
+.cmx-cols--wide {
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 32%, calc(440px * var(--cu-scale)));
+}
+@media (max-width: 1100px) {
+  .cmx-cols,
+  .cmx-cols--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cmx-form {
+  overflow: hidden;
+}
+.cmx .lnx-card__head > b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* small square glyph in front of a card title */
+.cmx-ico {
+  width: calc(26px * var(--cu-scale));
+  height: calc(26px * var(--cu-scale));
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--cu-primary-soft);
+  color: var(--cu-primary);
+  font: 700 var(--cu-fs-xs) var(--cu-font-mono);
+  letter-spacing: 0.02em;
+  flex: none;
+}
+.cmx .lnx-card__body.lnx-grid {
+  padding: calc(20px * var(--cu-scale)) calc(22px * var(--cu-scale)) calc(22px * var(--cu-scale));
+  row-gap: calc(14px * var(--cu-scale));
+}
+.cmx .lnx-sh {
+  margin-top: calc(6px * var(--cu-scale));
+}
+.cmx .lnx-sh:first-child {
+  margin-top: 0;
+}
+
+/* code + list pair: the code box is mono, the list takes the rest */
+.cmx .cu-codelist {
+  grid-template-columns: calc(84px * var(--cu-scale)) minmax(0, 1fr);
+  gap: 8px;
+}
+.cmx .cu-input.cu-mono {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.cmx .cu-input:focus {
+  outline: none;
+  border-color: var(--cu-primary);
+  box-shadow: 0 0 0 3px var(--cu-focus-ring);
+}
+.cmx .cu-input.ng-invalid.ng-dirty:not(form) {
+  border-color: var(--cu-danger);
+}
+.cmx .cu-input.bijoy-text {
+  font-size: var(--cu-fs-bijoy);
+}
+
+/* field with a hint on the label line (Bangla field: "Ctrl+Alt+b" stays after the input in the DOM) */
+.cmx-hinted {
+  position: relative;
+}
+.cmx-hinted > label.bijoy-waring {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0;
+  font: 500 var(--cu-fs-xs) var(--cu-font-mono);
+  color: var(--cu-muted);
+  background: #f4f6fa;
+  border: 1px solid var(--cu-border);
+  border-radius: 4px;
+  padding: 0 6px;
+  line-height: 1.5;
+}
+.cmx-err {
+  font-size: var(--cu-fs-small);
+  color: var(--cu-danger);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* action bar: buttons keep their DOM order */
+.cmx-bar {
+  justify-content: flex-end;
+  padding: calc(14px * var(--cu-scale)) calc(22px * var(--cu-scale));
+}
+.cmx-bar .cu-btn {
+  min-width: calc(104px * var(--cu-scale));
+}
+
+/* ---------- List card ---------- */
+.cmx-list {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.cmx-count {
+  font: 600 var(--cu-fs-small) var(--cu-font-mono);
+  color: var(--cu-primary-dark);
+  background: var(--cu-primary-soft);
+  border-radius: 999px;
+  padding: 1px 9px;
+}
+.cmx-scroll {
+  overflow: auto;
+  max-height: calc(560px * var(--cu-scale));
+}
+.cmx .lnx-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+.cmx .lnx-table td {
+  padding-top: calc(8px * var(--cu-scale));
+  padding-bottom: calc(8px * var(--cu-scale));
+}
+.cmx .lnx-table tr:nth-child(odd) td {
+  background: #fcfdfe;
+}
+.cmx .lnx-table tr:hover td {
+  background: #f2f7fc;
+}
+.cmx .lnx-table td.m {
+  color: var(--cu-primary-dark);
+  width: 1%;
+  white-space: nowrap;
+}
+.cmx .lnx-table th.c,
+.cmx .lnx-table td.c {
+  text-align: center;
+  width: 1%;
+  white-space: nowrap;
+}
+.cmx .lnx-table td.bijoy-text {
+  font-size: var(--cu-fs-bijoy);
+}
+.cmx .lnx-table input[type='checkbox'] {
+  width: calc(16px * var(--cu-scale));
+  height: calc(16px * var(--cu-scale));
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--cu-primary);
+}
+
+/* list not shown yet */
+.cmx-empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 10px;
+  min-height: calc(220px * var(--cu-scale));
+  padding: calc(28px * var(--cu-scale));
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-body);
+  border-style: dashed;
+  border-color: var(--cu-dashed);
+  background: #fbfcfe;
+  box-shadow: none;
+}
+.cmx-empty__ico {
+  width: calc(44px * var(--cu-scale));
+  height: calc(44px * var(--cu-scale));
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 4px;
+  background: var(--cu-primary-soft);
+  color: var(--cu-primary);
+}
+.cmx-empty__ico svg {
+  width: 55%;
+  height: 55%;
+}
+.cmx-empty b {
+  display: block;
+  color: var(--cu-text);
+  font-size: var(--cu-fs-card-title);
+  font-weight: 600;
+}
+
+/* both card heads the same height, with or without the glyph */
+.cmx .lnx-card__head {
+  min-height: calc(52px * var(--cu-scale));
+  box-sizing: border-box;
+}
+/* Group page: no list to show, the form takes the row */
+.cmx-cols--wide:not(:has(> .cmx-list)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* spans _loan-maintenance.css does not define */
+.cmx .lnx-grid > .lnx-s7 { grid-column: span 7; }
+.cmx .lnx-grid > .lnx-row.lnx-s5 { grid-column: 1 / span 5; }
+@media (max-width: 1100px) {
+  .cmx .lnx-grid > .lnx-s7 { grid-column: span 6; }
+  .cmx .lnx-grid > .lnx-row.lnx-s5 { grid-column: 1 / span 6; }
+}

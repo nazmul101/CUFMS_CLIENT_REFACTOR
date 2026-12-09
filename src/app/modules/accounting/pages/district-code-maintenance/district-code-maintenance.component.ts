@@ -8,7 +8,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
     selector: 'app-district-code-maintenance',
     templateUrl: './district-code-maintenance.component.html',
-    styleUrls: ['./district-code-maintenance.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', '../_code-maintenance.css', './district-code-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

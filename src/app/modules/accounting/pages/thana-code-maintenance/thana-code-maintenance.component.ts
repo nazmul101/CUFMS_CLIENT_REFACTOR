@@ -11,7 +11,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
     selector: 'app-thana-code-maintenance',
     templateUrl: './thana-code-maintenance.component.html',
-    styleUrls: ['./thana-code-maintenance.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', '../_code-maintenance.css', './thana-code-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
