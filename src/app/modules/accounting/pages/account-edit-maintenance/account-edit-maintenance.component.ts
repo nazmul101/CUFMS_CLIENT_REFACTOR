@@ -110,6 +110,8 @@ export class AccountEditMaintenanceComponent implements OnInit {
 
     var value = this.accountEditForm.value.OpenDate;
     var opChangedDate = this.accountEditForm.controls['OpenDate'].value;
+    // a cleared date (or an account without one) has nothing to check
+    if (!opChangedDate) return;
 
     if (opChangedDate.toString().length > 10) {
       value = this.datepipe.transform(opChangedDate, 'dd/MM/yyyy');
@@ -119,7 +121,11 @@ export class AccountEditMaintenanceComponent implements OnInit {
         valueSplit[2] + '-' + valueSplit[1] + '-' + valueSplit[0];
     }
 
-    if (this.accountViewModel.AccountClassId == 2) {
+    // The maturity date is worked out again only when a new open date was picked (a Date, split above).
+    // On load (SetEditDetails) the open date is still the API's 'dd/MM/yyyy' string, valueSplit is not
+    // set yet and the maturity date already came from the API; reading valueSplit[2] there threw
+    // "Cannot read properties of undefined (reading '2')" for every class-2 (DPS/FDR) account.
+    if (this.accountViewModel.AccountClassId == 2 && valueSplit) {
       var yearAdd = this.accountEditForm.value.Period / 12;
       var yearAfterAdd = +valueSplit[2] + yearAdd;
       var strdateMatFinal =
