@@ -1,59 +1,9 @@
-.title {
-  background: #6c757d !important;
-  color: #fff;
-  font-weight: 600;
-  padding: 2px;
-}
-
-
-.img__show img {
-  height: 280px;
-  width: 400px;
-}
-.btn {
-  padding: 4px 35px !important;
-  transition: 10s ease-in;
-  background: #28A745;
-  color: #fff;
-  width: 200px;
-  line-height: 1.4em;
-}
-.btn-danger {
-  padding: 4px 35px !important;
-  transition: 0.7s ease-in;
-  background: red;
-  color: #fff;
-  width: 200px;
-  line-height: 1.4em;
-}
+/* New look: styling comes from ../_loan-maintenance.css, ../_cs-transaction.css, ../_code-maintenance.css and
+   ../_member-image.css. The picture keeps its gentle zoom on hover. */
 .animated-image {
-  transition: transform 0.4s  ease-out; 
-  width: 200px; 
-  height: auto; 
+  transition: transform 0.4s ease-out;
 }
-
 .animated-image:hover {
-  transform: scale(1.1); 
-  
-  cursor: pointer; 
-}
-
-
-.animated-image.animated { 
-  animation: pulse 1s infinite alternate; 
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(1.1);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
+  transform: scale(1.04);
+  cursor: pointer;
 }

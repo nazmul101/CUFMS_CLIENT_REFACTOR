@@ -1,0 +1,68 @@
+{
+  "fields": [
+    "label: Member No:",
+    "label: Referance Member No:",
+    "label: Relation With Member:",
+    "label: Upload a Photo:",
+    "label: Referance Image File Format :",
+    "label: Referance Image Folder :",
+    "--",
+    "input[text]: MemNo id=MemNo readonly=false disabled=false",
+    "input[text]: RefMemNo id=RefMemNo readonly=false disabled=false",
+    "input[text]: Relation id=RelWithMem readonly=false disabled=false",
+    "input[file]: null id= readonly=false disabled=false",
+    "input[text]: FolderPath id=folder readonly=false disabled=false",
+    "--",
+    "button: Update All Referance type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: MemNo",
+    "RefMemNo",
+    "Relation#RelWithMem",
+    "Relation#RelWithMem",
+    "Relation#RelWithMem",
+    "Relation#RelWithMem",
+    "Relation#RelWithMem",
+    "Relation#RelWithMem",
+    "Relation#RelWithMem",
+    "Relation#RelWithMem",
+    "Relation#RelWithMem"
+  ],
+  "loaded": [
+    "label: Member No:",
+    "label: Test Member 07",
+    "label: Referance Member No:",
+    "label: Relation With Member:",
+    "label: Upload a Photo:",
+    "label: Referance Image File Format :",
+    "label: Referance Image Folder :",
+    "--",
+    "input[text]: MemNo id=MemNo readonly=false disabled=false",
+    "input[text]: RefMemNo id=RefMemNo readonly=false disabled=false",
+    "input[text]: Relation id=RelWithMem readonly=false disabled=false",
+    "input[file]: null id= readonly=false disabled=false",
+    "input[text]: FolderPath id=folder readonly=false disabled=false",
+    "--",
+    "button: Update All Referance type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "values": [
+    "MemNo = 7",
+    "RefMemNo = ",
+    "Relation = ",
+    "input = (file 0)",
+    "FolderPath = D:\\ATOZPICTURE\\PICTURE\\"
+  ],
+  "images": [],
+  "dialogs": [],
+  "requests": [
+    "GET /Accounting/ChequeBookStatusChange/GetMemInfo",
+    "GET /ImageProcessing/GetMemberImages",
+    "GET /ImageProcessing/MemberPictureLoadData"
+  ]
+}

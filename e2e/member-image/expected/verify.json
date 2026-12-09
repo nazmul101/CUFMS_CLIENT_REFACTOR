@@ -1,0 +1,59 @@
+{
+  "fields": [
+    "label: A/C Type:",
+    "label: Old A/C No:",
+    "label: Member No:",
+    "--",
+    "input[text]: AccountType id=AccountType readonly=false disabled=false",
+    "select: AccountType ro=false opts=true",
+    "input[text]: OldAccountNo id=OldAccountNo readonly=false disabled=false",
+    "input[text]: MemNo id=MemNo readonly=false disabled=false",
+    "--",
+    "button: Cancel type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: AccountType",
+    "OldAccountNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo"
+  ],
+  "loaded": [
+    "label: A/C Type:",
+    "label: Old A/C No:",
+    "label: Member No:",
+    "label: Test Member 07",
+    "--",
+    "input[text]: AccountType id=AccountType readonly=false disabled=false",
+    "select: AccountType ro=false opts=true",
+    "input[text]: OldAccountNo id=OldAccountNo readonly=false disabled=false",
+    "input[text]: MemNo id=MemNo readonly=false disabled=false",
+    "--",
+    "button: Cancel type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "values": [
+    "AccountType = 0",
+    "AccountType = 0 (-Select-)",
+    "OldAccountNo = ",
+    "MemNo = 7"
+  ],
+  "images": [],
+  "dialogs": [],
+  "requests": [
+    "GET /Accounting/ChequeBookStatusChange/GetMemInfo",
+    "GET /ImageProcessing/GetMemberImages",
+    "GET /ImageProcessing/VerifyMemSignaturePageLoad"
+  ]
+}

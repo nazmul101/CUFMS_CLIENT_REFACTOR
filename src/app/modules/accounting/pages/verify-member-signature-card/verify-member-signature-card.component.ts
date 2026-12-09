@@ -9,7 +9,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
     selector: 'app-verify-member-signature-card',
     templateUrl: './verify-member-signature-card.component.html',
-    styleUrls: ['./verify-member-signature-card.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', '../_code-maintenance.css', '../_member-image.css', './verify-member-signature-card.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

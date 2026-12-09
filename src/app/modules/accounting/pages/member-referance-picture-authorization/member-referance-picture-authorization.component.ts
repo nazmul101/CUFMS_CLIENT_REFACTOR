@@ -8,7 +8,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
     selector: 'app-member-referance-picture-authorization',
     templateUrl: './member-referance-picture-authorization.component.html',
-    styleUrls: ['./member-referance-picture-authorization.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', '../_code-maintenance.css', '../_member-image.css', './member-referance-picture-authorization.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
