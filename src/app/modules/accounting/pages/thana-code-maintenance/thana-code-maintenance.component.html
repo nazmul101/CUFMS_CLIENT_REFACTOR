@@ -1,75 +1,87 @@
 <app-accounting-wrapper>
-  <form [formGroup]="ThanaCodeForm" class="mx-auto border col-md-6 pb-3">
-    <p class="bg-dark title">Thana Code Maintenance</p>
-    <div class="form-row">
-      <label class="col-md-3">Division Code:</label>
-      <div class="form-group col-md-4">
-        <input
-          type="text"
-          class="form-control"
-          id="DivisionCode"
-          formControlName="DivisionCode"
-          name="DivisionCode"
-          (change)="changeSelectValue($event)"
-          />
-        </div>
-        <div class="form-group col-md-4">
-          <select
-            formControlName="DivisionDescription"
-            class="form-control pt-0"
-            (change)="selectChangeHandler($event)"
-            >
-            @for (item of divisionList; track item) {
-              <option [value]="item.DivisionCode">
-                {{ item.DivisionDescription }}
-              </option>
-            }
-          </select>
-        </div>
+  <!--
+    New look (Code Maintenance family, shared ../_code-maintenance.css). Same controls, ids, labels, handlers
+    and element order as before; View stays the form's first submit button (Enter in a field still runs it).
+  -->
+  <div class="cu-page cu-ui lnx cmx">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Code Maintenance &rsaquo; Thana Code Maintenance</div>
+        <h1 class="cu-page-title">Thana Code Maintenance</h1>
       </div>
-      <div class="form-row">
-        <label class="col-md-3">District Code:</label>
-        <div class="form-group col-md-4">
-          <input
-            type="text"
-            class="form-control"
-            id="DistrictCode"
-            formControlName="DistrictCode"
-            name="DistrictCode"
-            (change)="changedistValue($event)"
-            />
-          </div>
-          <div class="form-group col-md-4">
-            <select
-              formControlName="DistDescription"
-              class="form-control pt-0"
-              (change)="distChangeHandler($event)"
-              >
-              <option value="0">-Select-</option>
-              @for (item of districtList; track item) {
-                <option [value]="item.DistrictCode">
-                  {{ item.DestrictDiscription }}
-                </option>
-              }
-            </select>
-          </div>
+    </div>
+
+    <div class="cmx-cols">
+      <form [formGroup]="ThanaCodeForm" class="lnx-card cmx-form">
+        <div class="lnx-card__head">
+          <b><span class="cmx-ico" aria-hidden="true">TH</span>Thana</b>
+          <span class="lnx-card__sub">Pick division, district and upzila, then a thana to edit it</span>
         </div>
-        <div class="form-row">
-          <label class="col-md-3">Upzila Code:</label>
-          <div class="form-group col-md-4">
-            <input
-              type="text"
-              class="form-control"
-              id="UpzilaCode"
-              formControlName="UpzilaCode"
-              name="UpzilaCode"
-              (change)="changeUpizilaValue($event)"
-              />
+        <div class="lnx-card__body lnx-grid">
+          <div class="lnx-sh">Location</div>
+          <div class="cu-field lnx-s6">
+            <label>Division Code:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="DivisionCode"
+                formControlName="DivisionCode"
+                name="DivisionCode"
+                (change)="changeSelectValue($event)"
+                />
+              <select
+                formControlName="DivisionDescription"
+                class="cu-input cu-select"
+                (change)="selectChangeHandler($event)"
+                >
+                @for (item of divisionList; track item) {
+                  <option [value]="item.DivisionCode">
+                    {{ item.DivisionDescription }}
+                  </option>
+                }
+              </select>
             </div>
-            <div class="form-group col-md-4">
+          </div>
+          <div class="cu-field lnx-s6">
+            <label>District Code:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="DistrictCode"
+                formControlName="DistrictCode"
+                name="DistrictCode"
+                (change)="changedistValue($event)"
+                />
+              <select
+                formControlName="DistDescription"
+                class="cu-input cu-select"
+                (change)="distChangeHandler($event)"
+                >
+                <option value="0">-Select-</option>
+                @for (item of districtList; track item) {
+                  <option [value]="item.DistrictCode">
+                    {{ item.DestrictDiscription }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cu-field lnx-s6 lnx-row">
+            <label>Upzila Code:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="UpzilaCode"
+                formControlName="UpzilaCode"
+                name="UpzilaCode"
+                (change)="changeUpizilaValue($event)"
+                />
               <select
                 formControlName="UpzilaDist"
-                class="form-control pt-0"
+                class="cu-input cu-select"
                 (change)="upizilaChangeHandler($event)"
                 >
                 <option value="0">Select</option>
@@ -82,75 +94,88 @@
             </div>
           </div>
 
-          <div class="form-row">
-            <label class="col-md-3">Thana Code:</label>
-            <div class="form-group col-md-8">
-              <select
-                formControlName="ThanaCode"
-                id="ThanaCode"
-                class="form-control pt-0"
-                (change)="viewDescription()"
-                >
-                <option value="0">Select</option>
-                @for (item of thanaList; track item) {
-                  <option [value]="item.ThanaCode">
-                    {{ item.ThanaDescription }}
-                  </option>
-                }
-              </select>
-            </div>
+          <div class="lnx-sh">Thana</div>
+          <div class="cu-field lnx-s12">
+            <label>Thana Code:</label>
+            <select
+              formControlName="ThanaCode"
+              id="ThanaCode"
+              class="cu-input cu-select"
+              (change)="viewDescription()"
+              >
+              <option value="0">Select</option>
+              @for (item of thanaList; track item) {
+                <option [value]="item.ThanaCode">
+                  {{ item.ThanaDescription }}
+                </option>
+              }
+            </select>
           </div>
-          <div class="form-row">
-            <label class="col-md-3">Description:</label>
-            <div class="form-group col-md-8">
-              <input
-                type="text"
-                class="form-control"
-                id="Discription"
-                formControlName="ThanaDescription"
-                name="ThanaDescription"
-                />
-              </div>
-            </div>
-            <div class="form-row">
-              <label class="col-md-3">Description - Bangla:</label>
-              <div class="form-group col-md-8">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="Discription"
-                  formControlName="ThanaDescriptionBang"
-                  name="ThanaDescriptionBang"
-                  />
-                </div>
-              </div>
-              <div class="buttons">
-                <button type="button" class="btn_1 btn ml-4" (click)="saveOrUpdate()">
-                  {{ submitButtonText }}
-                </button>
-                <button class="ml-5 btn" (click)="viewTabularData()">View</button>
-              </div>
-            </form>
-            @if (viewTableData.length != 0) {
-              <div class="mx-auto set-height col-md-6">
-                <table id="Data">
-                  <tr>
-                    <th>Divi Code</th>
-                    <th>Dist Code</th>
-                    <th>Thana Code</th>
-                    <th>Description</th>
-                    <th>Description-Bangla</th>
-                  </tr>
-                  @for (item of viewTableData; track item) {
-                    <tr>
-                      <td>{{ item.DivisionCode }}</td>
-                      <td>{{ item.DistrictCode }}</td>
-                      <td>{{ item.ThanaCode }}</td>
-                      <td>{{ item.ThanaDescription }}</td>
-                      <td>{{ item.ThanaDescriptionBang }}</td>
-                    </tr>
-                  }
-                </table>
-              </div>
-            }
-          </app-accounting-wrapper>
+          <div class="cu-field lnx-s12">
+            <label>Description:</label>
+            <input
+              type="text"
+              class="cu-input"
+              id="Discription"
+              formControlName="ThanaDescription"
+              name="ThanaDescription"
+              />
+          </div>
+          <div class="cu-field lnx-s12">
+            <label>Description - Bangla:</label>
+            <input
+              type="text"
+              class="cu-input"
+              id="Discription"
+              formControlName="ThanaDescriptionBang"
+              name="ThanaDescriptionBang"
+              />
+          </div>
+        </div>
+        <div class="lnx-bar cmx-bar">
+          <button type="button" class="cu-btn cu-btn--primary" (click)="saveOrUpdate()">
+            {{ submitButtonText }}
+          </button>
+          <button class="cu-btn" (click)="viewTabularData()">View</button>
+        </div>
+      </form>
+
+      @if (viewTableData.length != 0) {
+        <section class="lnx-card cmx-list">
+          <div class="lnx-card__head">
+            <b>Thanas</b>
+            <span class="cmx-count">{{ viewTableData.length }}</span>
+          </div>
+          <div class="cmx-scroll">
+            <table id="Data" class="lnx-table">
+              <tr>
+                <th class="c">Divi Code</th>
+                <th class="c">Dist Code</th>
+                <th class="c">Thana Code</th>
+                <th>Description</th>
+                <th>Description-Bangla</th>
+              </tr>
+              @for (item of viewTableData; track item) {
+                <tr>
+                  <td class="m c">{{ item.DivisionCode }}</td>
+                  <td class="m c">{{ item.DistrictCode }}</td>
+                  <td class="m c">{{ item.ThanaCode }}</td>
+                  <td>{{ item.ThanaDescription }}</td>
+                  <td>{{ item.ThanaDescriptionBang }}</td>
+                </tr>
+              }
+            </table>
+          </div>
+        </section>
+      } @else {
+        <section class="lnx-card cmx-empty" aria-hidden="true">
+          <div>
+            <div class="cmx-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+            <b>Thana list</b>
+            Pick an upzila and press View to show its thanas here.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-accounting-wrapper>

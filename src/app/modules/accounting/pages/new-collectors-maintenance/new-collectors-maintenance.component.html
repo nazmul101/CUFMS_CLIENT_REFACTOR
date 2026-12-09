@@ -1,231 +1,240 @@
 <app-accounting-wrapper>
-  <form [formGroup]="CollectorsCodeForm" class="mx-auto border col-md-10 pb-3">
-    <p class="bg-primary text-center text-light bg-secondary title">
-      Collector Code Maintenance
-    </p>
-    <div class="form-row mx-auto">
-      <label class="col-md-2">Collector No :</label>
-      <div class="form-group col-md-3">
-        <input
-          type="text"
-          class="form-control"
-          id="CollectorNo"
-          formControlName="CollectorNo"
-          name="CollectorNo"
-          (focusout)="changeSelectValue($event)"
-          (keydown)="changeSelectValuekeydown($event)"
-          />
-        </div>
-        <div class="form-group col-md-2">
-          <select
-            formControlName="Collectordesc"
-            class="form-control pt-0"
-            (change)="selectChangeHandler($event)"
-            >
-            <option value="0">-Select-</option>
-            @for (item of collectorList; track item) {
-              <option [value]="item.CollectorNo">
-                {{ item.CollectorName }}
-              </option>
-            }
-          </select>
-        </div>
+  <!--
+    New look (Code Maintenance family, shared ../_code-maintenance.css). Same controls, ids, labels, handlers
+    and element order as before; Enter still moves field to field through the component's keydown handlers.
+  -->
+  <div class="cu-page cu-ui lnx cmx">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Collector/Group Maintenance &rsaquo; New Collector Maintenance</div>
+        <h1 class="cu-page-title">Collector Code Maintenance</h1>
       </div>
-      <div class="form-row">
-        <label for="inputDesc" class="col-md-2">Collector Name:</label>
-        <div class="pl-2 form-group col-md-5">
-          <input
-            type="text"
-            formControlName="CollectorName"
-            (keydown)="onEnterCollectorNameHandler($event)"
-            class="form-control"
-            id="CollectorName"
-            />
-          </div>
+    </div>
+
+    <div class="cmx-cols cmx-cols--wide">
+      <form [formGroup]="CollectorsCodeForm" class="lnx-card cmx-form">
+        <div class="lnx-card__head">
+          <b><span class="cmx-ico" aria-hidden="true">CO</span>Collector</b>
+          <span class="lnx-card__sub">Type a collector no. or pick one to edit it</span>
         </div>
-        <div class="form-row">
-          <label for="inputDesc" class="col-md-2">National ID No:</label>
-          <div class="pl-2 form-group col-md-5">
+        <div class="lnx-card__body lnx-grid">
+          <div class="lnx-sh">Collector</div>
+          <div class="cu-field lnx-s5">
+            <label>Collector No :</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="CollectorNo"
+                formControlName="CollectorNo"
+                name="CollectorNo"
+                (focusout)="changeSelectValue($event)"
+                (keydown)="changeSelectValuekeydown($event)"
+                />
+              <select
+                formControlName="Collectordesc"
+                class="cu-input cu-select"
+                (change)="selectChangeHandler($event)"
+                >
+                <option value="0">-Select-</option>
+                @for (item of collectorList; track item) {
+                  <option [value]="item.CollectorNo">
+                    {{ item.CollectorName }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cu-field lnx-s7">
+            <label for="inputDesc">Collector Name:</label>
+            <input
+              type="text"
+              formControlName="CollectorName"
+              (keydown)="onEnterCollectorNameHandler($event)"
+              class="cu-input"
+              id="CollectorName"
+              />
+          </div>
+          <div class="cu-field lnx-s5 lnx-row">
+            <label for="inputDesc">National ID No:</label>
             <input
               type="text"
               formControlName="NationalIdNo"
               (keydown)="onEnterNationalIdNoHandler($event)"
-              class="form-control"
+              class="cu-input cu-mono"
               id="NationalIdNo"
               />
-            </div>
           </div>
-          <div class="form-row">
-            <label for="inputDesc" class="col-md-2">Address Line1:</label>
-            <div class="pl-2 form-group col-md-5">
-              <input
-                type="text"
-                formControlName="AddressL1"
-                (keydown)="onEnterAddressL1Handler($event)"
-                class="form-control"
-                id="AddressL1"
-                />
-              </div>
-            </div>
-            <div class="form-row">
-              <label for="inputDesc" class="col-md-2">Address Line2:</label>
-              <div class="pl-2 form-group col-md-5">
-                <input
-                  type="text"
-                  formControlName="AddressL2"
-                  (keydown)="onEnterAddressL2Handler($event)"
-                  class="form-control"
-                  id="AddressL2"
-                  />
-                </div>
-              </div>
-              <div class="form-row">
-                <label for="inputDesc" class="col-md-2">Address Line3:</label>
-                <div class="pl-2 form-group col-md-5">
-                  <input
-                    type="text"
-                    formControlName="AddressL3"
-                    (keydown)="onEnterAddressL3Handler($event)"
-                    class="form-control"
-                    id="AddressL3"
-                    />
-                  </div>
-                </div>
-                <div class="form-row">
-                  <label for="inputDesc" class="mt-1 col-md-2">Division:</label>
-                  <div class="pl-2 form-group col-md-2">
-                    <select
-                      formControlName="Division"
-                      class="form-control pt-0"
-                      (change)="sentDiviCode()"
-                      >
-                      @for (item of divisionList; track item) {
-                        <option [value]="item.DivisionCode">
-                          {{ item.DivisionDescription }}
-                        </option>
-                      }
-                    </select>
-                  </div>
 
-                  <label for="inputDesc" class="ml-5 mt-1">District:</label>
-                  <div class="form-group col-md-2 ml-3">
-                    <select
-                      formControlName="District"
-                      class="form-control pt-0"
-                      (change)="getUpizila()"
-                      >
-                      <option value="0">-Select-</option>
-                      @for (item of districtList; track item) {
-                        <option [value]="item.DistrictCode">
-                          {{ item.DestrictDiscription }}
-                        </option>
-                      }
-                    </select>
-                  </div>
-                </div>
-                <div class="form-row">
-                  <label for="inputDesc" class="mt-1 col-md-2">Upazila:</label>
-                  <div class="pl-2 form-group col-md-2">
-                    <select
-                      formControlName="UpZila"
-                      class="form-control pt-0"
-                      (change)="getThana()"
-                      >
-                      <option value="0">-Select-</option>
-                      @for (item of upzilaList; track item) {
-                        <option [value]="item.UpzilaCode">
-                          {{ item.UpzilaDescription }}
-                        </option>
-                      }
-                    </select>
-                  </div>
-                  <label for="inputDesc" class="mt-1 ml-5">Thana:</label>
-                  <div class="form-group col-md-2 ml-4">
-                    <select formControlName="Thana" class="form-control pt-0">
-                      <option value="0">-Select-</option>
-                      @for (item of thanaList; track item) {
-                        <option [value]="item.ThanaCode">
-                          {{ item.ThanaDescription }}
-                        </option>
-                      }
-                    </select>
-                  </div>
-                </div>
+          <div class="lnx-sh">Address</div>
+          <div class="cu-field lnx-s4">
+            <label for="inputDesc">Address Line1:</label>
+            <input
+              type="text"
+              formControlName="AddressL1"
+              (keydown)="onEnterAddressL1Handler($event)"
+              class="cu-input"
+              id="AddressL1"
+              />
+          </div>
+          <div class="cu-field lnx-s4">
+            <label for="inputDesc">Address Line2:</label>
+            <input
+              type="text"
+              formControlName="AddressL2"
+              (keydown)="onEnterAddressL2Handler($event)"
+              class="cu-input"
+              id="AddressL2"
+              />
+          </div>
+          <div class="cu-field lnx-s4">
+            <label for="inputDesc">Address Line3:</label>
+            <input
+              type="text"
+              formControlName="AddressL3"
+              (keydown)="onEnterAddressL3Handler($event)"
+              class="cu-input"
+              id="AddressL3"
+              />
+          </div>
+          <div class="lnx-sh">Location</div>
+          <div class="cu-field lnx-s3">
+            <label for="inputDesc">Division:</label>
+            <select
+              formControlName="Division"
+              class="cu-input cu-select"
+              (change)="sentDiviCode()"
+              >
+              @for (item of divisionList; track item) {
+                <option [value]="item.DivisionCode">
+                  {{ item.DivisionDescription }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="cu-field lnx-s3">
+            <label for="inputDesc">District:</label>
+            <select
+              formControlName="District"
+              class="cu-input cu-select"
+              (change)="getUpizila()"
+              >
+              <option value="0">-Select-</option>
+              @for (item of districtList; track item) {
+                <option [value]="item.DistrictCode">
+                  {{ item.DestrictDiscription }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="cu-field lnx-s3">
+            <label for="inputDesc">Upazila:</label>
+            <select
+              formControlName="UpZila"
+              class="cu-input cu-select"
+              (change)="getThana()"
+              >
+              <option value="0">-Select-</option>
+              @for (item of upzilaList; track item) {
+                <option [value]="item.UpzilaCode">
+                  {{ item.UpzilaDescription }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="cu-field lnx-s3">
+            <label for="inputDesc">Thana:</label>
+            <select formControlName="Thana" class="cu-input cu-select">
+              <option value="0">-Select-</option>
+              @for (item of thanaList; track item) {
+                <option [value]="item.ThanaCode">
+                  {{ item.ThanaDescription }}
+                </option>
+              }
+            </select>
+          </div>
 
-                <div class="form-row">
-                  <label for="inputDesc" class="col-md-2">Telephone No:</label>
-                  <div class="pl-2 form-group col-md-5">
-                    <input
-                      type="text"
-                      formControlName="TelephoneNo"
-                      (keydown)="onEnterTelephoneNoHandler($event)"
-                      class="form-control"
-                      id="TelephoneNo"
-                      />
-                    </div>
-                  </div>
-                  <div class="form-row">
-                    <label for="inputDesc" class="col-md-2">Mobile No:</label>
-                    <div class="pl-2 form-group col-md-5">
-                      <input
-                        type="text"
-                        formControlName="MobileNo"
-                        (keydown)="onEnterMobileNoHandler($event)"
-                        class="form-control"
-                        id="MobileNo"
-                        />
-                      </div>
-                    </div>
+          <div class="lnx-sh">Contact</div>
+          <div class="cu-field lnx-s3">
+            <label for="inputDesc">Telephone No:</label>
+            <input
+              type="text"
+              formControlName="TelephoneNo"
+              (keydown)="onEnterTelephoneNoHandler($event)"
+              class="cu-input cu-mono"
+              id="TelephoneNo"
+              />
+          </div>
+          <div class="cu-field lnx-s3">
+            <label for="inputDesc">Mobile No:</label>
+            <input
+              type="text"
+              formControlName="MobileNo"
+              (keydown)="onEnterMobileNoHandler($event)"
+              class="cu-input cu-mono"
+              id="MobileNo"
+              />
+          </div>
+          <div class="cu-field lnx-s3">
+            <label for="inputDesc">Fax:</label>
+            <input
+              type="text"
+              formControlName="Fax"
+              (keydown)="onEnterFaxHandler($event)"
+              class="cu-input cu-mono"
+              id="Fax"
+              />
+          </div>
+          <div class="cu-field lnx-s3">
+            <label for="inputDesc">E-mail:</label>
+            <input
+              type="text"
+              formControlName="email"
+              class="cu-input"
+              id="email"
+              />
+          </div>
+        </div>
+        <div class="lnx-bar cmx-bar">
+          <button type="button" class="cu-btn cu-btn--primary" (click)="saveOrUpdate()">
+            {{ submitButtonText }}
+          </button>
+          <button type="button" class="cu-btn" (click)="getTableReportData()">
+            View
+          </button>
+        </div>
+      </form>
 
-                    <div class="form-row">
-                      <label for="inputDesc" class="col-md-2">Fax:</label>
-                      <div class="pl-2 form-group col-md-5">
-                        <input
-                          type="text"
-                          formControlName="Fax"
-                          (keydown)="onEnterFaxHandler($event)"
-                          class="form-control"
-                          id="Fax"
-                          />
-                        </div>
-                      </div>
-                      <div class="form-row">
-                        <label for="inputDesc" class="col-md-2">E-mail:</label>
-                        <div class="pl-2 form-group col-md-5">
-                          <input
-                            type="text"
-                            formControlName="email"
-                            class="form-control"
-                            id="email"
-                            />
-                          </div>
-                        </div>
-
-                        <div class="col-md-6 mt-2 buttons">
-                          <button type="button" class="btn btn_1" (click)="saveOrUpdate()">
-                            {{ submitButtonText }}
-                          </button>
-                          <button type="button" class="btn ml-5" (click)="getTableReportData()">
-                            View
-                          </button>
-                        </div>
-                      </form>
-                      @if (collectorList.length != 0 && displayTabularData) {
-                        <div
-                          class="mx-auto mt-1 mt-5 col-md-8 set-height"
-                          >
-                          <table id="Data">
-                            <tr>
-                              <th>Code</th>
-                              <th>Description</th>
-                            </tr>
-                            @for (item of collectorList; track item) {
-                              <tr>
-                                <td>{{ item.CollectorNo }}</td>
-                                <td>{{ item.CollectorName }}</td>
-                              </tr>
-                            }
-                          </table>
-                        </div>
-                      }
-                    </app-accounting-wrapper>
+      @if (collectorList.length != 0 && displayTabularData) {
+        <section class="lnx-card cmx-list">
+          <div class="lnx-card__head">
+            <b>Collectors</b>
+            <span class="cmx-count">{{ collectorList.length }}</span>
+          </div>
+          <div class="cmx-scroll">
+            <table id="Data" class="lnx-table">
+              <tr>
+                <th>Code</th>
+                <th>Description</th>
+              </tr>
+              @for (item of collectorList; track item) {
+                <tr>
+                  <td class="m">{{ item.CollectorNo }}</td>
+                  <td>{{ item.CollectorName }}</td>
+                </tr>
+              }
+            </table>
+          </div>
+        </section>
+      } @else {
+        <section class="lnx-card cmx-empty" aria-hidden="true">
+          <div>
+            <div class="cmx-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+            <b>Collector list</b>
+            Press View to show the saved collectors here.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-accounting-wrapper>

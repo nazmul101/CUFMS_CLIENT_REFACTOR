@@ -14,7 +14,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
     selector: 'app-new-collectors-maintenance',
     templateUrl: './new-collectors-maintenance.component.html',
-    styleUrls: ['./new-collectors-maintenance.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', '../_code-maintenance.css', './new-collectors-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

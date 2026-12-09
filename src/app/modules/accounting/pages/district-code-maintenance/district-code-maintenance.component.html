@@ -1,112 +1,133 @@
 <app-accounting-wrapper>
-  <form [formGroup]="DistrictCodeForm" class="mx-auto border col-md-6 pb-3">
-    <p class="bg-dark title">District Code Maintenance</p>
-    <div class="form-row">
-      <label class="col-md-3">Division Code:</label>
-      <div class="form-group col-md-2">
-        <input
-          type="text"
-          class="form-control"
-          id="DivisionCode"
-          formControlName="DivisionCode"
-          name="DivisionCode"
-          (change)="changeSelectValue($event)"
-          />
-        </div>
-        <div class="form-group col-md-4">
-          <select
-            formControlName="DivisionDescription"
-            (change)="selectChangeHandler($event)"
-            class="form-control pt-0"
-            >
-            @for (item of divisionList; track item) {
-              <option [value]="item.DivisionCode">
-                {{ item.DivisionDescription }}
-              </option>
-            }
-          </select>
-        </div>
+  <!--
+    New look (Code Maintenance family, shared ../_code-maintenance.css). Same controls, ids, labels, handlers
+    and element order as before; View stays the form's first submit button (Enter in a field still runs it).
+  -->
+  <div class="cu-page cu-ui lnx cmx">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Code Maintenance &rsaquo; District Code Maintenance</div>
+        <h1 class="cu-page-title">District Code Maintenance</h1>
       </div>
+    </div>
 
-      <div class="form-row">
-        <label class="col-md-3">District Code:</label>
-        <div class="form-group col-md-6">
-          <select
-            formControlName="DistrictCode"
-            class="form-control pt-0"
-            (change)="viewDescription()"
-            >
-            <option value="0">-Select-</option>
-            @for (item of districtList; track item) {
-              <option [value]="item.DistrictCode">
-                {{ item.DestrictDiscription }}
-              </option>
-            }
-          </select>
+    <div class="cmx-cols">
+      <form [formGroup]="DistrictCodeForm" class="lnx-card cmx-form">
+        <div class="lnx-card__head">
+          <b><span class="cmx-ico" aria-hidden="true">DS</span>District</b>
+          <span class="lnx-card__sub">Pick the division, then a district to edit it</span>
         </div>
-      </div>
-      <div class="form-row">
-        <label class="col-md-3" for="inputDesc"
-          >Description: <span class="text-danger">*</span></label
-          >
-          <div class="form-group col-md-6">
+        <div class="lnx-card__body lnx-grid">
+          <div class="lnx-sh">Division</div>
+          <div class="cu-field lnx-s12">
+            <label>Division Code:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="DivisionCode"
+                formControlName="DivisionCode"
+                name="DivisionCode"
+                (change)="changeSelectValue($event)"
+                />
+              <select
+                formControlName="DivisionDescription"
+                (change)="selectChangeHandler($event)"
+                class="cu-input cu-select"
+                >
+                @for (item of divisionList; track item) {
+                  <option [value]="item.DivisionCode">
+                    {{ item.DivisionDescription }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="lnx-sh">District</div>
+          <div class="cu-field lnx-s12">
+            <label>District Code:</label>
+            <select
+              formControlName="DistrictCode"
+              class="cu-input cu-select"
+              (change)="viewDescription()"
+              >
+              <option value="0">-Select-</option>
+              @for (item of districtList; track item) {
+                <option [value]="item.DistrictCode">
+                  {{ item.DestrictDiscription }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="cu-field lnx-s12">
+            <label for="inputDesc">Description: <span class="cu-req text-danger">*</span></label>
             <input
               type="text"
               formControlName="DistrictDescription"
-              class="form-control"
+              class="cu-input"
               id="inputDesc"
               />
-            </div>
             @if (
               DistrictCodeForm.controls['DistrictDescription'].invalid &&
               DistrictCodeForm.controls['DistrictDescription'].touched
               ) {
-              <div
-                class="text-danger ml-5"
-                >
-                Required*
-              </div>
+              <div class="cmx-err">Required*</div>
             }
           </div>
-          <div class="form-row">
-            <label for="inputDesc" class="col-md-3">Description - Bangla:</label>
-            <div class="form-group col-md-6">
-              <input
-                type="text"
-                formControlName="DistDescriptionBang"
-                class="form-control bijoy-text"
-                id="inputDesc"
-                />
-              </div>
-              <div class="col-md-3">
-                <label class="bijoy-waring">Ctrl+Alt+b</label>
-              </div>
-            </div>
-            <div class="buttons col-md-7 mx-auto">
-              <button type="button" class="btn_1 btn ml-4" (click)="saveOrUpdate()">
-                {{ submitButtonText }}
-              </button>
-              <button class="ml-3 btn" (click)="viewDetails()">View</button>
-            </div>
-          </form>
-          @if (viewTableData.length != 0) {
-            <div class="mx-auto set-height col-md-6">
-              <table id="Data">
+          <div class="cu-field lnx-s12 cmx-hinted">
+            <label for="inputDesc">Description - Bangla:</label>
+            <input
+              type="text"
+              formControlName="DistDescriptionBang"
+              class="cu-input bijoy-text"
+              id="inputDesc"
+              />
+            <label class="bijoy-waring">Ctrl+Alt+b</label>
+          </div>
+        </div>
+        <div class="lnx-bar cmx-bar">
+          <button type="button" class="cu-btn cu-btn--primary" (click)="saveOrUpdate()">
+            {{ submitButtonText }}
+          </button>
+          <button class="cu-btn" (click)="viewDetails()">View</button>
+        </div>
+      </form>
+
+      @if (viewTableData.length != 0) {
+        <section class="lnx-card cmx-list">
+          <div class="lnx-card__head">
+            <b>Districts</b>
+            <span class="cmx-count">{{ viewTableData.length }}</span>
+          </div>
+          <div class="cmx-scroll">
+            <table id="Data" class="lnx-table">
+              <tr>
+                <th class="c">Divi Code</th>
+                <th class="c">Dist Code</th>
+                <th>Description</th>
+                <th>Description-Bangla</th>
+              </tr>
+              @for (item of viewTableData; track item) {
                 <tr>
-                  <th>Divi Code</th>
-                  <th>Dist Code</th>
-                  <th>Description</th>
-                  <th>Description-Bangla</th>
+                  <td class="m c">{{ item.DivisionCode }}</td>
+                  <td class="m c">{{ item.DistrictCode }}</td>
+                  <td>{{ item.DestrictDiscription }}</td>
+                  <td>{{ item.DistDescriptionBang }}</td>
                 </tr>
-                @for (item of viewTableData; track item) {
-                  <tr>
-                    <td class="text-center">{{ item.DivisionCode }}</td>
-                    <td class="text-center">{{ item.DistrictCode }}</td>
-                    <td>{{ item.DestrictDiscription }}</td>
-                    <td>{{ item.DistDescriptionBang }}</td>
-                  </tr>
-                }
-              </table>
-            </div>
-          }
-        </app-accounting-wrapper>
+              }
+            </table>
+          </div>
+        </section>
+      } @else {
+        <section class="lnx-card cmx-empty" aria-hidden="true">
+          <div>
+            <div class="cmx-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+            <b>District list</b>
+            Pick a division and press View to show its districts here.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-accounting-wrapper>

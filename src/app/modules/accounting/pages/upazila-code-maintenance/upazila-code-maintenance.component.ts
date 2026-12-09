@@ -8,7 +8,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
     selector: 'app-upazila-code-maintenance',
     templateUrl: './upazila-code-maintenance.component.html',
-    styleUrls: ['./upazila-code-maintenance.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', '../_code-maintenance.css', './upazila-code-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

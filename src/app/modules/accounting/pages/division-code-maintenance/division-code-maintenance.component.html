@@ -1,99 +1,113 @@
 <app-accounting-wrapper>
-  <form
-    novalidate
-    [formGroup]="DivisionCodeForm"
-    class="mx-auto border col-md-6 pb-3"
-    >
-    <p class="bg-dark title">Division Code Maintenance</p>
-    <div class="form-row">
-      <label class="col-md-3">Division Code:</label>
-      <div class="form-group col-md-2">
-        <input
-          type="text"
-          (change)="changeSelectValue($event)"
-          class="form-control"
-          id="DivisionCode"
-          formControlName="DivisionCode"
-          name="DivisionCode"
-          />
-        </div>
-
-        <div class="form-group col-md-4">
-          <select
-            formControlName="selectedOptionCode"
-            (change)="selectChangeHandler($event)"
-            class="form-control pt-1"
-            >
-            @for (item of dataList; track item) {
-              <option [value]="item.DivisionCode">
-                {{ item.DivisionDescription }}
-              </option>
-            }
-          </select>
-        </div>
+  <!--
+    New look (Code Maintenance family, shared ../_code-maintenance.css). Same controls, ids, labels, handlers
+    and element order as before; View stays the form's first submit button (Enter in a field still runs it).
+  -->
+  <div class="cu-page cu-ui lnx cmx">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Code Maintenance &rsaquo; Division Code Maintenance</div>
+        <h1 class="cu-page-title">Division Code Maintenance</h1>
       </div>
-      <div class="form-row">
-        <label for="inputDesc" class="col-md-3"
-          >Description: <span class="text-danger">*</span></label
-          >
-          <div class="form-group col-md-6">
+    </div>
+
+    <div class="cmx-cols">
+      <form novalidate [formGroup]="DivisionCodeForm" class="lnx-card cmx-form">
+        <div class="lnx-card__head">
+          <b><span class="cmx-ico" aria-hidden="true">DV</span>Division</b>
+          <span class="lnx-card__sub">Type a code or pick one to edit it</span>
+        </div>
+        <div class="lnx-card__body lnx-grid">
+          <div class="cu-field lnx-s12">
+            <label>Division Code:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                (change)="changeSelectValue($event)"
+                class="cu-input cu-mono"
+                id="DivisionCode"
+                formControlName="DivisionCode"
+                name="DivisionCode"
+                />
+              <select
+                formControlName="selectedOptionCode"
+                (change)="selectChangeHandler($event)"
+                class="cu-input cu-select"
+                >
+                @for (item of dataList; track item) {
+                  <option [value]="item.DivisionCode">
+                    {{ item.DivisionDescription }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cu-field lnx-s12">
+            <label for="inputDesc">Description: <span class="cu-req text-danger">*</span></label>
             <input
               type="text"
               formControlName="DivisionDescription"
-              class="form-control desc-input"
+              class="cu-input desc-input"
               id="inputDesc"
               />
-            </div>
             @if (
               DivisionCodeForm.controls['DivisionDescription'].invalid &&
               DivisionCodeForm.controls['DivisionDescription'].touched
               ) {
-              <div
-                class="text-danger ml-5"
-                >
-                Required*
-              </div>
+              <div class="cmx-err">Required*</div>
             }
           </div>
-          <div class="form-row">
-            <label for="inputDesc" class="col-md-3">Description - Bangla:</label>
-            <div class="form-group col-md-6">
-              <input
-                type="text"
-                formControlName="DiviDescriptionBang"
-                class="form-control desc-input bijoy-text"
-                id="inputDesc"
-                />
-              </div>
-              <div class="col-md-3">
-                <label class="bijoy-waring">Ctrl+Alt+b</label>
-              </div>
-            </div>
-            <div class="buttons col-md-7 mx-auto">
-              <button type="button" (click)="saveOrUpdate()" class="btn btn_1 ml-4">
-                {{ submitButtonText }}
-              </button>
-              <button (click)="getTableReportData()" class="ml-2 btn">View</button>
-            </div>
-          </form>
-          @if (dataList.length != 0 && displayTabularData) {
-            <div
-              class="mx-auto set-height col-md-6 set-height"
-              >
-              <table id="Data">
+          <div class="cu-field lnx-s12 cmx-hinted">
+            <label for="inputDesc">Description - Bangla:</label>
+            <input
+              type="text"
+              formControlName="DiviDescriptionBang"
+              class="cu-input desc-input bijoy-text"
+              id="inputDesc"
+              />
+            <label class="bijoy-waring">Ctrl+Alt+b</label>
+          </div>
+        </div>
+        <div class="lnx-bar cmx-bar">
+          <button type="button" (click)="saveOrUpdate()" class="cu-btn cu-btn--primary">
+            {{ submitButtonText }}
+          </button>
+          <button (click)="getTableReportData()" class="cu-btn">View</button>
+        </div>
+      </form>
+
+      @if (dataList.length != 0 && displayTabularData) {
+        <section class="lnx-card cmx-list">
+          <div class="lnx-card__head">
+            <b>Divisions</b>
+            <span class="cmx-count">{{ dataList.length }}</span>
+          </div>
+          <div class="cmx-scroll">
+            <table id="Data" class="lnx-table">
+              <tr>
+                <th>Code</th>
+                <th>Description</th>
+                <th>Description-Bangla</th>
+              </tr>
+              @for (item of dataList; track item) {
                 <tr>
-                  <th>Code</th>
-                  <th>Description</th>
-                  <th>Description-Bangla</th>
+                  <td class="m">{{ item.DivisionCode }}</td>
+                  <td>{{ item.DivisionDescription }}</td>
+                  <td>{{ item.DiviDescriptionBang }}</td>
                 </tr>
-                @for (item of dataList; track item) {
-                  <tr>
-                    <td class="text-center">{{ item.DivisionCode }}</td>
-                    <td>{{ item.DivisionDescription }}</td>
-                    <td>{{ item.DiviDescriptionBang }}</td>
-                  </tr>
-                }
-              </table>
-            </div>
-          }
-        </app-accounting-wrapper>
+              }
+            </table>
+          </div>
+        </section>
+      } @else {
+        <section class="lnx-card cmx-empty" aria-hidden="true">
+          <div>
+            <div class="cmx-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+            <b>Division list</b>
+            Press View to show the saved codes here.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-accounting-wrapper>
