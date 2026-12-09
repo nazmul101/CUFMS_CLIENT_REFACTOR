@@ -1,102 +1,101 @@
-<form [formGroup]="shareGuarantorInfoForm" class="mx-auto border col-md-12">
-  <div class="row mx-auto">
-    <div class="col-md-2 mt-2">
-      <label class="h6">Member No</label>
-    </div>
-    <div class="col-md-4 mt-2">
-      <label class="h6"> Member Name</label>
-    </div>
-    <div class="col-md-2 mt-2">
-      <label class="h6">Share Amount</label>
-    </div>
-    <div class="col-md-2 mt-2">
-      <label class="h6">No of Guarantor</label>
-    </div>
-  </div>
-  <div class="row mb-3 pb-3 mx-auto">
-    <div class="col-md-2 mt-2">
-      <input
-        appOnlyNumber
-        type="text"
-        class="form-control desc-input"
-        (change)="onMemberNoChange()"
-        formControlName="MemberNo"
-        />
+<!-- New look: label row and entry row keep their DOM order; one grid lines the labels up over the inputs -->
+<form [formGroup]="shareGuarantorInfoForm" class="lnx lnx-card elx-card elx-g">
+  <div class="lnx-card__head"><b>Share Guarantor</b><span class="lnx-card__sub">Share of a guarantor member</span></div>
+  <div class="elx-entry elx-entry--share">
+    <div class="elx-lrow">
+      <div>
+        <label>Member No</label>
       </div>
-      <div class="col-md-4 mt-2">
+      <div>
+        <label> Member Name</label>
+      </div>
+      <div>
+        <label>Share Amount</label>
+      </div>
+      <div>
+        <label>No of Guarantor</label>
+      </div>
+    </div>
+    <div class="elx-irow">
+      <div>
+        <input
+          appOnlyNumber
+          type="text"
+          class="cu-input cu-mono"
+          (change)="onMemberNoChange()"
+          formControlName="MemberNo"
+          />
+      </div>
+      <div>
         <input
           type="text"
-          class="form-control desc-input"
+          class="cu-input"
           formControlName="MemberName"
           readonly
           />
+      </div>
+      <div>
+        <input
+          appOnlyNumber
+          type="text"
+          class="cu-input elx-money"
+          formControlName="ShareAmount"
+          />
+      </div>
+      <div class="elx-last">
+        <input
+          appOnlyNumber
+          type="text"
+          class="cu-input elx-money"
+          formControlName="NoOfGuarantor"
+          readonly
+          />
+        <button
+          (click)="addShareData()"
+          value="MemberNo"
+          class="cu-btn cu-btn--primary elx-add"
+          >
+          Add
+        </button>
+        <div>
+          <button (click)="initializeForm()" class="lnx-ibtn elx-x" title="Clear">&#10060;</button>
         </div>
-        <div class="col-md-2 mt-2 ml-1">
-          <input
-            appOnlyNumber
-            type="text"
-            class="form-control desc-input"
-            formControlName="ShareAmount"
-            />
-          </div>
-          <div class="col-md-3 mt-2 ml-1 row">
-            <input
-              appOnlyNumber
-              type="text"
-              class="form-control col-md-7"
-              formControlName="NoOfGuarantor"
-              readonly
-              />
+      </div>
+    </div>
+  </div>
+  @if (dataList.length != 0) {
+    <div class="lnx-scroll elx-tbl">
+      <table id="Data" class="lnx-table">
+        <tr>
+          <th>Member No</th>
+          <th>A/C Type</th>
+          <th>Acc No</th>
+          <th class="r">Amount</th>
+          <th>Action</th>
+        </tr>
+        @for (item of dataList; track item) {
+          <tr>
+            <td class="m">{{ item.MemNo }}</td>
+            <td class="m">{{ item.AccType }}</td>
+            <td class="m">{{ item.AccNo }}</td>
+            <td class="r">{{ item.AccAmount }}</td>
+            <td>
               <button
-                (click)="addShareData()"
-                value="MemberNo"
-                class="btn btn-primary ml-2 pt-0 pb-0 pl-2 pr-2"
+                (click)="deleteData(item)"
+                value="{{ item.MemNo }}"
+                class="cu-btn cu-btn--danger elx-del"
                 >
-                Add
+                Delete
               </button>
-              <div>
-                <button (click)="initializeForm()" class="ml-2">&#10060;</button>
-              </div>
-            </div>
-
-
-          </div>
-          @if (dataList.length != 0) {
-            <div class="mx-auto mt-1 col-md-12 set-height">
-              <table id="Data" class="col-md-12">
-                <tr>
-                  <th>Member No</th>
-                  <th>A/C Type</th>
-                  <th>Acc No</th>
-                  <th>Amount</th>
-                  <th>Action</th>
-                </tr>
-                @for (item of dataList; track item) {
-                  <tr>
-                    <td class="text-center">{{ item.MemNo }}</td>
-                    <td class="text-center">{{ item.AccType }}</td>
-                    <td class="text-center">{{ item.AccNo }}</td>
-                    <td class="text-center">{{ item.AccAmount }}</td>
-                    <td class="text-center">
-                      <button
-                        (click)="deleteData(item)"
-                        value="{{ item.MemNo }}"
-                        class="btn btn-primary pt-1"
-                        >
-                        Delete
-                      </button>
-                    </td>
-                  </tr>
-                }
-              </table>
-            </div>
-          }
-          @if (dataList.length != 0) {
-            <div class="mx-auto row">
-              <div class="col-md-4"></div>
-              <div class="col-md-8">
-                <label class="h2 ml-5 pl-4">Total Share: {{ totalShare }}</label>
-              </div>
-            </div>
-          }
-        </form>
+            </td>
+          </tr>
+        }
+      </table>
+    </div>
+  }
+  @if (dataList.length != 0) {
+    <div class="lnx-foot">
+      <label>Total Share: <b>{{ totalShare }}</b></label>
+    </div>
+  }
+</form>

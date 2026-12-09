@@ -19,7 +19,7 @@ import { AddNomineeComponent } from '../approve-member-application/auto-new-acco
 @Component({
     selector: 'app-account-edit-maintenance',
     templateUrl: './account-edit-maintenance.component.html',
-    styleUrls: ['./account-edit-maintenance.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_cs-transaction.css', './account-edit-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

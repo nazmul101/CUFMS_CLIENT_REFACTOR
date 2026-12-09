@@ -1,0 +1,281 @@
+/*
+ * Edit Loan Account Informations, new look. Imported through the styleUrls of the page and its four tab
+ * components (each gets its own scoped copy), next to ../_loan-maintenance.css (cards, field grid, section
+ * titles, checkbox, action bar, tables) and, for the loan account tab, ../_cs-transaction.css (columns and
+ * the A/C Information rail). Styling only: templates keep their ids, formControlNames, handlers, labels and
+ * DOM order; where a label row and an entry row are separate in the DOM, one grid lines them up.
+ */
+:host {
+  display: block;
+}
+
+/* ---------- Page ---------- */
+.elx.cu-page {
+  max-width: calc(1440px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+
+/* segmented tabs (same look as New Loan Application); Bootstrap's tab script still switches the panes */
+.elx-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: 2px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #e9eef5;
+  border-radius: 10px;
+}
+.elx-seg .nav-item {
+  margin: 0;
+}
+.elx-seg .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(8px * var(--cu-scale)) calc(16px * var(--cu-scale));
+  border-radius: 7px;
+  font-size: var(--cu-fs-body);
+  font-weight: 600;
+  color: var(--cu-muted);
+  background: transparent;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.elx-seg .nav-link:hover {
+  color: var(--cu-primary-dark);
+}
+.elx-seg .nav-link.active {
+  background: var(--cu-surface);
+  color: var(--cu-primary-dark);
+  box-shadow: 0 1px 2px #16253a1f;
+}
+
+/* the action bar hangs under the active tab's card (under the main column when the rail is shown) */
+.elx-acts {
+  margin-top: calc(-1 * var(--cu-space-4) - 1px);
+  min-width: 0;
+}
+.elx:has(#loan-application-b1.active) .elx-acts {
+  margin-right: calc(clamp(320px, 26%, calc(420px * var(--cu-scale))) + calc(18px * var(--cu-scale)));
+}
+.elx-acts .lnx-bar {
+  justify-content: flex-end;
+  border: 1px solid var(--cu-border);
+  border-top-color: #eef1f5;
+  box-shadow: 0 1px 2px #16253a0f;
+  padding: calc(14px * var(--cu-scale)) calc(22px * var(--cu-scale));
+}
+.elx-acts .elx-update {
+  min-width: calc(112px * var(--cu-scale));
+}
+@media (max-width: 1100px) {
+  .elx:has(#loan-application-b1.active) .elx-acts {
+    margin-right: 0;
+  }
+}
+
+/* ---------- Tab cards ---------- */
+.elx-card {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  overflow: hidden;
+}
+.elx-card .lnx-card__body.lnx-grid {
+  padding: calc(20px * var(--cu-scale)) calc(22px * var(--cu-scale)) calc(22px * var(--cu-scale));
+  row-gap: calc(14px * var(--cu-scale));
+}
+.elx-card .lnx-sh {
+  margin-top: calc(8px * var(--cu-scale));
+}
+.elx-card .cu-codelist {
+  grid-template-columns: calc(80px * var(--cu-scale)) minmax(0, 1fr);
+}
+
+/* money and counts: tabular figures, right aligned */
+.elx-card .cu-input.elx-money {
+  font-family: var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  text-align: right;
+}
+.elx-card .cu-input.elx-status {
+  font-weight: 600;
+  font-size: var(--cu-fs-label);
+  letter-spacing: 0.04em;
+}
+
+/* member / surety / corr. account name shown next to its number box */
+.elx-who {
+  display: flex;
+  align-items: center;
+  min-height: var(--cu-field-h);
+  min-width: 0;
+}
+.elx-who > label {
+  margin: 0;
+  font-size: calc(13.5px * var(--cu-scale));
+  font-weight: 600;
+  color: var(--cu-primary-dark);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* deposit mode of the loan type (e.g. Monthly) as a small pill */
+.elx-mode {
+  display: flex;
+  align-items: center;
+  min-height: var(--cu-field-h);
+}
+.elx-mode > label {
+  margin: 0;
+  font-size: var(--cu-fs-small);
+  font-weight: 600;
+  color: var(--cu-primary);
+  background: var(--cu-primary-soft);
+  border-radius: 999px;
+  padding: 3px 11px;
+}
+
+/* ---------- A/C Information rail (display only) ---------- */
+.elx-rail .ctx-info__acno > span:first-child {
+  white-space: nowrap;
+}
+.elx-rail .ctx-info__bal > .elx-k {
+  display: block;
+  font-size: var(--cu-fs-label);
+  color: #a9c4de;
+}
+.elx-rail .ctx-info__bal > .ctx-sub:empty {
+  display: none;
+}
+.elx-rail .ctx-ir:last-child {
+  border-bottom: 0;
+}
+.elx-rail .ctx-ir > .elx-k {
+  color: var(--cu-muted);
+  font-size: inherit;
+}
+.elx-rail .ctx-ir > .ctx-v.elx-code {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+}
+.elx-rail .ctx-ir > .ctx-v.elx-st:not(:empty) {
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #17663a;
+  background: #e3f4ea;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+/* ---------- Guarantor tabs: entry grid (label row over entry row) ---------- */
+.elx-entry {
+  display: grid;
+  column-gap: calc(10px * var(--cu-scale));
+  row-gap: var(--cu-space-1);
+  align-items: end;
+  padding: calc(16px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  background: #f7f9fc;
+  border-bottom: 1px solid #eef1f5;
+}
+.elx-lrow,
+.elx-irow {
+  display: contents;
+}
+.elx-lrow > div,
+.elx-irow > div {
+  min-width: 0;
+}
+.elx-lrow > div {
+  grid-row: 1;
+}
+.elx-irow > div {
+  grid-row: 2;
+}
+.elx-lrow label {
+  margin: 0;
+  font-size: var(--cu-fs-label);
+  font-weight: 500;
+  color: var(--cu-muted);
+  white-space: nowrap;
+}
+.elx-entry--share {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.7fr);
+}
+.elx-entry--share .elx-last {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.elx-entry--share .elx-last > input {
+  flex: 1;
+  min-width: calc(56px * var(--cu-scale));
+}
+.elx-entry--dep {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1.2fr) auto;
+}
+.elx-entry--prop {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.2fr) auto;
+}
+/* Add / clear are first in the DOM (label row) but drawn at the end of the entry row */
+.elx-entry .elx-btns {
+  grid-row: 2;
+  grid-column: -2;
+  display: flex;
+  gap: 8px;
+}
+.elx-g .elx-add {
+  min-width: calc(70px * var(--cu-scale));
+}
+/* the clear button keeps its original text (snapshot); a plain cross is drawn instead of the emoji */
+.elx-g .elx-x {
+  font-size: 0;
+  flex: none;
+}
+.elx-g .elx-x::before {
+  content: '\2715';
+  font-size: calc(14px * var(--cu-scale));
+}
+/* Member Name / Account Type of the deposit being added */
+.elx-names {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px calc(12px * var(--cu-scale));
+  align-items: center;
+  padding: calc(12px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  border-bottom: 1px solid #eef1f5;
+}
+.elx-names__k {
+  font-size: var(--cu-fs-label);
+  font-weight: 500;
+  color: var(--cu-muted);
+  white-space: nowrap;
+}
+.elx-tbl {
+  max-height: calc(320px * var(--cu-scale));
+}
+.elx-g .lnx-table th:first-child,
+.elx-g .lnx-table td:first-child {
+  padding-left: calc(20px * var(--cu-scale));
+}
+.elx-g .lnx-table td.r {
+  font-family: var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
+}
+.elx-g .lnx-table .elx-del {
+  height: calc(28px * var(--cu-scale));
+  padding: 0 12px;
+  font-size: var(--cu-fs-body);
+}
+.elx-g .lnx-foot b {
+  font-family: var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--cu-fs-money);
+}
+.elx-g > .elx-entry:last-child,
+.elx-g > .elx-names:last-child {
+  border-bottom: 0;
+}

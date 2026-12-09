@@ -1,0 +1,28 @@
+{
+  "fields": [
+    "label: Member No:*",
+    "label: A/C Type:*",
+    "label: Account No:",
+    "label: Status:",
+    "--",
+    "input[number]: MemberNo readonly=false disabled=false",
+    "input[text]: MemberName readonly=false disabled=true",
+    "input[number]: AccountTypeCode readonly=false disabled=false",
+    "select: AccountTypeId ro=false opts=true",
+    "input[number]: AccountNo readonly=false disabled=false",
+    "input[text]: Status readonly=false disabled=true",
+    "--",
+    "button: Update",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo"
+  ]
+}

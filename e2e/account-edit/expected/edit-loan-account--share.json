@@ -1,0 +1,28 @@
+{
+  "fields": [
+    "label: Member No",
+    "label: Member Name",
+    "label: Share Amount",
+    "label: No of Guarantor",
+    "--",
+    "input[text]: MemberNo readonly=false disabled=false",
+    "input[text]: MemberName readonly=true disabled=false",
+    "input[text]: ShareAmount readonly=false disabled=false",
+    "input[text]: NoOfGuarantor readonly=true disabled=false",
+    "--",
+    "button: Add",
+    "button: ❌",
+    "button: Update",
+    "button: About",
+    "--"
+  ],
+  "enter": [
+    "start: MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo",
+    "MemberNo"
+  ]
+}

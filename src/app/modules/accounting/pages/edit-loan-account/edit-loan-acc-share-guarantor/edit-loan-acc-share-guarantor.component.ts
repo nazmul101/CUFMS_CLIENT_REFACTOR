@@ -14,7 +14,7 @@ import { LoanShareGuarantorEventServiceService } from '../../../services/loan-sh
 @Component({
     selector: 'app-edit-loan-acc-share-guarantor',
     templateUrl: './edit-loan-acc-share-guarantor.component.html',
-    styleUrls: ['./edit-loan-acc-share-guarantor.component.css'],
+    styleUrls: ['./edit-loan-acc-share-guarantor.component.css', '../../_loan-maintenance.css', '../_edit-loan.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
