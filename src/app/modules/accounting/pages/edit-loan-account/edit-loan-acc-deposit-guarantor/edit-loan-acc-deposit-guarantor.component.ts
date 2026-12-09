@@ -205,7 +205,7 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
       })
       this.parentForm.controls['DataDepositList'].setValue(this.dataList);
       this.parentForm.controls['TotalDepositGuarantorAmount'].setValue(this.totalLien);
-      this.removeShareData();
+      this.removeDepositData();
     }
   }
 
@@ -236,7 +236,8 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
     this.parentForm.controls['TotalDepositGuarantorAmount'].setValue(this.totalLien);
   }
 
-  public removeShareData(){
+  /** Clear (x) button and after Add: empties the deposit guarantor entry fields. */
+  public removeDepositData(){
     this.depositGuarantorInfoForm.controls['MemberNo'].setValue('');
     this.depositGuarantorInfoForm.controls['MemberName'].setValue('');
     this.depositGuarantorInfoForm.controls['AccountType'].setValue('');
