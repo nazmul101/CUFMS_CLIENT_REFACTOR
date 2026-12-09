@@ -47,12 +47,12 @@
   ],
   "enter": [
     "start: MemberNo",
-    "(7) MemberNo",
-    "MemberNo",
-    "MemberNo",
-    "MemberNo",
-    "MemberNo",
-    "MemberNo"
+    "(7) AccountType",
+    "AccountNo",
+    "OpenDate#dateFormat",
+    "SanctionDate#dateFormat",
+    "SanctionAmount",
+    "LoanExpiryDate#dateFormat"
   ],
   "filled": [
     "label: Member No:*",

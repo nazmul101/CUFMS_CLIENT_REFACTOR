@@ -25,7 +25,7 @@ interface Shot {
   /** extra wait (ms) after each Enter */
   settle?: number;
   /** after the Enter sequence: values typed into these inputs (by formControlName), each followed by Tab
-   * (the original pages keep the cursor on Member No. / A/C Type after Enter, so later fields are filled directly) */
+   * (filled directly, so a value does not depend on where Enter left the cursor) */
   post?: Record<string, string>;
   /** Edit Loan: show the guarantor tabs as after a loan account is loaded (the DB has no loan account):
    * sets the component's showOtherComponent through the Angular dev-mode `ng` debug API */

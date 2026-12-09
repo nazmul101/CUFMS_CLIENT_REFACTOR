@@ -10,6 +10,7 @@ import { LoanApplicationService } from 'src/app/services/loan-application.servic
 import { EditLoanAccShareMemDetails } from '../../../models/edit-loan-account.model';
 import { ShareGuarantorDetailsModel, LoanAccountTypeViewModel } from '../../../models/loan-application.model';
 import { LoanShareGuarantorEventServiceService } from '../../../services/loan-share-guarantor-event-service.service';
+import { focusNextOnEnter } from '../../enter-next';
 
 @Component({
     selector: 'app-edit-loan-acc-share-guarantor',
@@ -30,6 +31,14 @@ export class EditLoanAccShareGuarantorComponent implements OnInit {
   public dataList:EditLoanAccShareMemDetails[] = [];
   public totalShare:number = 0;
   loanMemberNo:string;
+
+  /** Enter order of the fields (next shown field gets the cursor; see enter-next.ts). */
+  private readonly enterOrder = [
+    'MemberNo', 'ShareAmount'
+  ];
+  onEnter(e: KeyboardEvent): void {
+    focusNextOnEnter(e, this.enterOrder);
+  }
 
   constructor(
     private rootFormGroup: FormGroupDirective,

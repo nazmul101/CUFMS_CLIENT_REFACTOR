@@ -9,6 +9,7 @@ import { EditLoanAccountService } from 'src/app/services/edit-loan-account.servi
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
 import { PropertyGuarantorDetailsModel } from '../../../models/loan-application.model';
 import { NewLoanApplicationService } from '../../../services/loan-application.service';
+import { focusNextOnEnter } from '../../enter-next';
 
 @Component({
     selector: 'app-edit-loan-acc-property-guarantor',
@@ -25,6 +26,14 @@ export class EditLoanAccPropertyGuarantorComponent implements OnInit {
   public dataList:PropertyGuarantorDetailsModel[] = [];
   parentForm:UntypedFormGroup;
   private destroy$: Subject<void> = new Subject<void>();
+
+  /** Enter order of the fields (next shown field gets the cursor; see enter-next.ts). */
+  private readonly enterOrder = [
+    'SerialNo', 'NameOfProperty', 'FileNo', 'Description', 'Amount'
+  ];
+  onEnter(e: KeyboardEvent): void {
+    focusNextOnEnter(e, this.enterOrder);
+  }
 
   constructor(
     private rootFormGroup: FormGroupDirective,

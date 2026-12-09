@@ -26,19 +26,19 @@
     </div>
     <div class="elx-irow">
       <div>
-        <input appOnlyNumber type="text" class="cu-input cu-mono" formControlName="SerialNo">
+        <input appOnlyNumber type="text" class="cu-input cu-mono" formControlName="SerialNo" (keydown)="onEnter($event)">
       </div>
       <div>
-        <input type="text" class="cu-input" formControlName="NameOfProperty">
+        <input type="text" class="cu-input" formControlName="NameOfProperty" (keydown)="onEnter($event)">
       </div>
       <div>
-        <input appOnlyNumber type="text" class="cu-input cu-mono" formControlName="FileNo">
+        <input appOnlyNumber type="text" class="cu-input cu-mono" formControlName="FileNo" (keydown)="onEnter($event)">
       </div>
       <div>
-        <input type="text" class="cu-input" formControlName="Description">
+        <input type="text" class="cu-input" formControlName="Description" (keydown)="onEnter($event)">
       </div>
       <div>
-        <input appOnlyNumber type="text" class="cu-input elx-money" formControlName="Amount">
+        <input appOnlyNumber type="text" class="cu-input elx-money" formControlName="Amount" (keydown)="onEnter($event)">
       </div>
     </div>
   </div>

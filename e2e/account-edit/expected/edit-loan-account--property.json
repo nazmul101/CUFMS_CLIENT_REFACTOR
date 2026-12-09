@@ -20,11 +20,11 @@
   ],
   "enter": [
     "start: SerialNo",
-    "SerialNo [dialog alert: Please fillup the empty field!]",
-    "SerialNo [dialog alert: Please fillup the empty field!]",
-    "SerialNo [dialog alert: Please fillup the empty field!]",
-    "SerialNo [dialog alert: Please fillup the empty field!]",
-    "SerialNo [dialog alert: Please fillup the empty field!]",
-    "SerialNo [dialog alert: Please fillup the empty field!]"
+    "NameOfProperty",
+    "FileNo",
+    "Description",
+    "Amount",
+    "Amount",
+    "Amount"
   ]
 }

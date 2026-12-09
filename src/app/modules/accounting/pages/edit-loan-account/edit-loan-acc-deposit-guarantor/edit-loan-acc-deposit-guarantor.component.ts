@@ -8,6 +8,7 @@ import { takeUntil } from 'rxjs/operators';
 import { EditLoanAccountService } from 'src/app/services/edit-loan-account.service';
 import { LoanApplicationService } from 'src/app/services/loan-application.service';
 import { DepositGuarantorDisplayModel, DepositDisplayModel, DepositGuarantorDetailsModel } from '../../../models/loan-application.model';
+import { focusNextOnEnter } from '../../enter-next';
 
 @Component({
     selector: 'app-edit-loan-acc-deposit-guarantor',
@@ -27,6 +28,14 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
   private destroy$: Subject<void> = new Subject<void>();
   parentForm: UntypedFormGroup;
   public depositData = [];
+  /** Enter order of the fields (next shown field gets the cursor; see enter-next.ts). */
+  private readonly enterOrder = [
+    'MemberNo', 'AccountType', 'AccountNo', 'LienAmount', 'TotalLienAmount', 'LedgerBalance'
+  ];
+  onEnter(e: KeyboardEvent): void {
+    focusNextOnEnter(e, this.enterOrder);
+  }
+
   constructor(
     private rootFormGroup: FormGroupDirective,
     private applicationService: LoanApplicationService,
@@ -196,7 +205,7 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
       })
       this.parentForm.controls['DataDepositList'].setValue(this.dataList);
       this.parentForm.controls['TotalDepositGuarantorAmount'].setValue(this.totalLien);
-      this.removeShareData();
+      this.removeDepositData();
     }
   }
 
@@ -227,7 +236,8 @@ export class EditLoanAccDepositGuarantorComponent implements OnInit {
     this.parentForm.controls['TotalDepositGuarantorAmount'].setValue(this.totalLien);
   }
 
-  public removeShareData(){
+  /** Clear (x) button and after Add: empties the deposit guarantor entry fields. */
+  public removeDepositData(){
     this.depositGuarantorInfoForm.controls['MemberNo'].setValue('');
     this.depositGuarantorInfoForm.controls['MemberName'].setValue('');
     this.depositGuarantorInfoForm.controls['AccountType'].setValue('');

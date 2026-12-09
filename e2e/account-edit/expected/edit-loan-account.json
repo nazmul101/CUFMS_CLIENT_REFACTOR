@@ -47,11 +47,11 @@
   ],
   "enter": [
     "start: MemberNo",
-    "MemberNo",
-    "MemberNo",
-    "MemberNo",
-    "MemberNo",
-    "MemberNo",
-    "MemberNo"
+    "AccountType",
+    "AccountNo",
+    "OpenDate#dateFormat",
+    "SanctionDate#dateFormat",
+    "SanctionAmount",
+    "LoanExpiryDate#dateFormat"
   ]
 }

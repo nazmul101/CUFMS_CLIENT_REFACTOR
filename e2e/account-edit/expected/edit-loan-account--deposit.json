@@ -24,11 +24,11 @@
   ],
   "enter": [
     "start: MemberNo",
-    "MemberNo [dialog alert: Should be filled up Empty Fields!]",
-    "MemberNo [dialog alert: Should be filled up Empty Fields!]",
-    "MemberNo [dialog alert: Should be filled up Empty Fields!]",
-    "MemberNo [dialog alert: Should be filled up Empty Fields!]",
-    "MemberNo [dialog alert: Should be filled up Empty Fields!]",
-    "MemberNo [dialog alert: Should be filled up Empty Fields!]"
+    "AccountType",
+    "AccountNo",
+    "LienAmount",
+    "TotalLienAmount",
+    "LedgerBalance",
+    "LedgerBalance"
   ]
 }
