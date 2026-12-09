@@ -1,0 +1,30 @@
+{
+  "fields": [
+    "label: Main Head",
+    "label: SubHead",
+    "label: Detail",
+    "label: Header :",
+    "label: Main Head :",
+    "label: Sub Head :",
+    "--",
+    "input[radio]: rbtMethod1 readonly=false disabled=false",
+    "input[radio]: rbtMethod1 readonly=false disabled=false",
+    "input[radio]: rbtMethod1 readonly=false disabled=false",
+    "select: header ro=true opts=true",
+    "select: mainHeader ro=true opts=true",
+    "select: subHeader ro=true opts=true",
+    "--",
+    "button: About",
+    "icons: 0",
+    "--"
+  ],
+  "enter": [
+    "start: rbtMethod1",
+    "rbtMethod1",
+    "rbtMethod1",
+    "rbtMethod1"
+  ],
+  "calls": [
+    "GET /Accounting/OpenChartOfAccount/GetHeaderDetails"
+  ]
+}

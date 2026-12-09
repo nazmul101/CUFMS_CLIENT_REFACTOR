@@ -1,0 +1,69 @@
+{
+  "fields": [
+    "label: Main Head",
+    "label: SubHead",
+    "label: Detail",
+    "label: Header :",
+    "label: Main Head :",
+    "label: Sub Head :",
+    "--",
+    "input[radio]: rbtMethod1 readonly=false disabled=false",
+    "input[radio]: rbtMethod1 readonly=false disabled=false",
+    "input[radio]: rbtMethod1 readonly=false disabled=false",
+    "select: header ro=true opts=true",
+    "select: mainHeader ro=true opts=true",
+    "select: subHeader ro=true opts=true",
+    "--",
+    "button: About",
+    "icons: 0",
+    "--"
+  ],
+  "enter": [
+    "start: rbtMethod1",
+    "rbtMethod1",
+    "rbtMethod1",
+    "rbtMethod1"
+  ],
+  "filled": [
+    "label: Main Head",
+    "label: SubHead",
+    "label: Detail",
+    "label: Header :",
+    "label: Main Head :",
+    "label: Sub Head :",
+    "label: New Sub Head Code :",
+    "label: Description - English :",
+    "label: Description - Bangla :",
+    "--",
+    "input[radio]: rbtMethod1 readonly=false disabled=false",
+    "input[radio]: rbtMethod1 readonly=false disabled=false",
+    "input[radio]: rbtMethod1 readonly=false disabled=false",
+    "select: header ro=false opts=true",
+    "select: mainHeader ro=false opts=true",
+    "select: subHeader ro=true opts=true",
+    "input[text]: newMainSubHead readonly=false disabled=true",
+    "input[text]: desc readonly=false disabled=false",
+    "input[text]: descBeng readonly=false disabled=false",
+    "--",
+    "button: Add",
+    "button: About",
+    "icons: 0",
+    "--"
+  ],
+  "values": [
+    "rbtMethod1 = false",
+    "rbtMethod1 = true",
+    "rbtMethod1 = false",
+    "header = 10000000 (10000000-Asset)",
+    "mainHeader = 10140000 (10140000-Others Assets)",
+    "subHeader = 0 (-Select-)",
+    "newMainSubHead = 10142000",
+    "desc = ",
+    "descBeng = "
+  ],
+  "calls": [
+    "GET /Accounting/OpenChartOfAccount/GetHeaderDetails",
+    "GET /Accounting/OpenChartOfAccount/GetMainHeaderDetails?GlAccNo=10000000",
+    "POST /Accounting/OpenChartOfAccount/GetSubHeaderDetails"
+  ]
+}
