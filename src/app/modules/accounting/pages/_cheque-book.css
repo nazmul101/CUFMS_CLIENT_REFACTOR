@@ -1,0 +1,517 @@
+/*
+ * Cheque Book Maintenance (Counter Cheque Book, Cheque Book Issue, Cheque Status Change, Reverse Cheque Book,
+ * Search Cheque Number, and the "New Cheque book Issue" pop-up of the Withdrawal page), new look. Imported
+ * through each component's styleUrls after ./_loan-maintenance.css (cards, 12-column field grid, section
+ * titles, action bar, table, pills) and ./_code-maintenance.css (card glyph, mono inputs, focus ring, empty
+ * list card), so every rule is scoped to that component. Styling only: the templates keep their ids,
+ * formControlNames, handlers, labels, buttons, pop-ups and DOM order.
+ */
+.chq.cu-page {
+  max-width: calc(1320px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+.chq.cu-page.chq--narrow {
+  max-width: calc(980px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+
+/* form card on the left, list card on the right */
+.chq-cols {
+  display: grid;
+  grid-template-columns: minmax(0, calc(540px * var(--cu-scale))) minmax(0, 1fr);
+  gap: calc(18px * var(--cu-scale));
+  align-items: start;
+}
+.chq-stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(18px * var(--cu-scale));
+  min-width: 0;
+}
+/* Cheque Status Change / Reverse Cheque Book: the lookup card on top (three fields in a row), the wide
+   book list below it */
+.chq-cols--stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+.chq-cols--stack .chq-inline {
+  flex-wrap: nowrap;
+}
+.chq-cols--stack .chq-inline > .cu-input {
+  width: calc(110px * var(--cu-scale));
+}
+.chq-cols--stack .chq-inline > .chq-name {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.chq-cols--stack .chq-empty {
+  min-height: calc(200px * var(--cu-scale));
+}
+@media (max-width: 1100px) {
+  .chq-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.chq-card {
+  overflow: hidden;
+}
+
+/* card glyph: a cheque leaf */
+.chq-ico {
+  width: calc(26px * var(--cu-scale));
+  height: calc(26px * var(--cu-scale));
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--cu-primary-soft);
+  color: var(--cu-primary);
+  flex: none;
+}
+.chq-ico svg {
+  width: 60%;
+  height: 60%;
+}
+.chq-ico--warn {
+  background: var(--cu-danger-soft);
+  color: var(--cu-danger);
+}
+.chq-ico--ok {
+  background: var(--cu-success-soft);
+  color: var(--cu-success);
+}
+
+.chq .lnx-card__body.lnx-grid {
+  padding: calc(20px * var(--cu-scale)) calc(22px * var(--cu-scale)) calc(22px * var(--cu-scale));
+  row-gap: calc(14px * var(--cu-scale));
+}
+
+/* numbers that run across a series: tabular figures, right aligned reading */
+.chq .cu-input.chq-num {
+  font-family: var(--cu-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+/* the account-type code box next to its list */
+.chq .cu-codelist {
+  grid-template-columns: calc(84px * var(--cu-scale)) minmax(0, 1fr);
+  gap: 8px;
+}
+
+/* "Beginning No — Ending No" pair joined by a dash */
+.chq-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 0 10px;
+}
+.chq-range > .chq-dash {
+  height: var(--cu-field-h);
+  display: grid;
+  place-items: center;
+  color: #9aa7b8;
+  font-weight: 600;
+}
+
+/* label on top, input + member name chip on one line */
+.chq-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-height: var(--cu-field-h);
+}
+.chq-inline > .cu-input {
+  width: calc(170px * var(--cu-scale));
+  flex: none;
+}
+.chq-inline > .cu-input.chq-wide {
+  width: calc(240px * var(--cu-scale));
+}
+/* member name returned for the number (a label, shown as a chip) */
+.chq-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  height: calc(30px * var(--cu-scale));
+  padding: 0 calc(12px * var(--cu-scale)) 0 calc(4px * var(--cu-scale));
+  border-radius: 999px;
+  background: var(--cu-primary-soft);
+  color: var(--cu-primary-dark);
+  font-size: var(--cu-fs-body);
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chq-name::before {
+  content: '';
+  width: calc(22px * var(--cu-scale));
+  height: calc(22px * var(--cu-scale));
+  border-radius: 50%;
+  flex: none;
+  background: var(--cu-surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='5.6' r='2.8' fill='%231d5c8f'/%3E%3Cpath d='M2.8 14c.5-2.9 2.6-4.4 5.2-4.4s4.7 1.5 5.2 4.4' fill='%231d5c8f'/%3E%3C/svg%3E")
+    center / 62% no-repeat;
+}
+.chq-name:empty {
+  display: none;
+}
+
+/* field with a note on the label line ("* No Number Allowed" stays after the input in the DOM) */
+.chq-hinted {
+  position: relative;
+}
+.chq-hint {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font: 500 var(--cu-fs-xs) var(--cu-font-sans);
+  color: var(--cu-danger);
+  background: var(--cu-danger-soft);
+  border-radius: 4px;
+  padding: 0 6px;
+  line-height: 1.6;
+}
+
+/* date box with a calendar glyph */
+.chq-date {
+  position: relative;
+}
+.chq-date > .cu-input {
+  padding-left: calc(34px * var(--cu-scale));
+  font-variant-numeric: tabular-nums;
+}
+.chq-date::before {
+  content: '';
+  position: absolute;
+  left: calc(11px * var(--cu-scale));
+  bottom: calc((var(--cu-field-h) - 15px * var(--cu-scale)) / 2);
+  width: calc(15px * var(--cu-scale));
+  height: calc(15px * var(--cu-scale));
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235f6b7c' stroke-width='1.4'%3E%3Crect x='2' y='3' width='12' height='11' rx='2'/%3E%3Cpath d='M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* read-only looking result boxes of Search Cheque Number (still plain inputs) */
+.chq .cu-input.chq-out {
+  background: var(--cu-readonly);
+  border-color: var(--cu-divider);
+}
+.chq .cu-input.chq-out:focus {
+  background: var(--cu-surface);
+}
+.chq-pair {
+  display: grid;
+  grid-template-columns: calc(180px * var(--cu-scale)) minmax(0, 1fr);
+  gap: 8px;
+}
+
+/* action bar: buttons keep their DOM order */
+.chq-bar {
+  justify-content: flex-end;
+  padding: calc(14px * var(--cu-scale)) calc(22px * var(--cu-scale));
+}
+.chq-bar .cu-btn {
+  min-width: calc(104px * var(--cu-scale));
+}
+.chq-bar--split {
+  justify-content: flex-start;
+}
+
+/* ---------- List card ---------- */
+.chq-list {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.chq .lnx-card__head {
+  min-height: calc(52px * var(--cu-scale));
+  box-sizing: border-box;
+}
+.chq .lnx-card__head > b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chq-count {
+  font: 600 var(--cu-fs-small) var(--cu-font-mono);
+  color: var(--cu-primary-dark);
+  background: var(--cu-primary-soft);
+  border-radius: 999px;
+  padding: 1px 9px;
+}
+.chq-scroll {
+  overflow: auto;
+  max-height: calc(520px * var(--cu-scale));
+}
+.chq .lnx-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+.chq .lnx-table th.c,
+.chq .lnx-table td.c {
+  text-align: center;
+  width: 1%;
+  white-space: nowrap;
+}
+.chq .lnx-table td {
+  padding-top: calc(8px * var(--cu-scale));
+  padding-bottom: calc(8px * var(--cu-scale));
+  white-space: nowrap;
+}
+.chq .lnx-table tr:nth-child(odd) td {
+  background: #fcfdfe;
+}
+.chq .lnx-table tr:hover td {
+  background: #f2f7fc;
+}
+.chq .lnx-table td.m {
+  color: var(--cu-primary-dark);
+}
+.chq .lnx-table td.n {
+  font-family: var(--cu-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.chq .lnx-table td.d {
+  font-variant-numeric: tabular-nums;
+  color: var(--cu-muted);
+}
+.chq .lnx-table input[type='checkbox'] {
+  width: calc(16px * var(--cu-scale));
+  height: calc(16px * var(--cu-scale));
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--cu-primary);
+  cursor: pointer;
+}
+.chq .lnx-table tr:has(input[type='checkbox']:checked) td {
+  background: #fff6f5;
+}
+/* status list inside a row */
+.chq-sel {
+  height: calc(28px * var(--cu-scale));
+  min-width: calc(120px * var(--cu-scale));
+  padding: 0 26px 0 9px;
+  border: 1px solid var(--cu-border);
+  border-radius: 7px;
+  background: var(--cu-surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='m3 4.5 3 3 3-3' stroke='%235f6b7c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E")
+    right 7px center no-repeat;
+  appearance: none;
+  -webkit-appearance: none;
+  font: 500 var(--cu-fs-body) var(--cu-font-sans);
+  color: var(--cu-text);
+  cursor: pointer;
+}
+.chq-sel:focus {
+  outline: none;
+  border-color: var(--cu-primary);
+  box-shadow: 0 0 0 3px var(--cu-focus-ring);
+}
+.chq-sel:disabled {
+  background-color: var(--cu-readonly);
+  color: var(--cu-muted);
+  cursor: default;
+}
+/* small row button ("Select") */
+.chq .cu-btn.chq-rowbtn {
+  height: calc(28px * var(--cu-scale));
+  padding: 0 calc(14px * var(--cu-scale));
+  font-size: var(--cu-fs-small);
+  font-weight: 600;
+}
+.chq .cu-btn.chq-rowbtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* cheque status pills */
+.chq-pill {
+  font-size: var(--cu-fs-small);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 2px 10px 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.4;
+  background: #eef1f5;
+  color: var(--cu-muted);
+}
+.chq-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+.chq-pill--ok { background: #e3f4ea; color: #17663a; }
+.chq-pill--info { background: var(--cu-primary-soft); color: var(--cu-primary-dark); }
+.chq-pill--bad { background: var(--cu-danger-soft); color: var(--cu-danger); }
+.chq-pill--warn { background: var(--cu-warning-soft); color: var(--cu-warning); }
+
+/* list not shown yet */
+.chq-empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: calc(260px * var(--cu-scale));
+  padding: calc(28px * var(--cu-scale));
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-body);
+  border-style: dashed;
+  border-color: var(--cu-dashed);
+  background: #fbfcfe;
+  box-shadow: none;
+}
+.chq-empty > div {
+  max-width: calc(320px * var(--cu-scale));
+  line-height: 1.5;
+}
+.chq-empty__ico {
+  width: calc(48px * var(--cu-scale));
+  height: calc(48px * var(--cu-scale));
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  color: #7f9bb8;
+  box-shadow: 0 1px 2px #16253a0f;
+}
+.chq-empty__ico svg {
+  width: 56%;
+  height: 56%;
+}
+.chq-empty b {
+  display: block;
+  color: var(--cu-text);
+  font-size: var(--cu-fs-card-title);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* ---------- "Cheque Book/Leaf Already Exit will be Stop ...... ?" question ---------- */
+.chq-cf {
+  position: fixed;
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1060;
+  width: calc(460px * var(--cu-scale));
+  max-width: calc(100vw - 32px);
+  background: var(--cu-surface);
+  border: 1px solid #e6ebf2;
+  border-top: 3px solid var(--cu-warning);
+  border-radius: 12px;
+  box-shadow: var(--cu-shadow-pop), 0 0 0 100vmax #16253a29;
+  padding: calc(22px * var(--cu-scale)) calc(22px * var(--cu-scale)) calc(18px * var(--cu-scale));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--cu-font-sans);
+}
+.chq-cf::before {
+  content: '!';
+  width: calc(36px * var(--cu-scale));
+  height: calc(36px * var(--cu-scale));
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cu-warning-soft);
+  color: var(--cu-warning);
+  font-weight: 700;
+  font-size: calc(17px * var(--cu-scale));
+}
+.chq-cf > p {
+  margin: 0;
+  text-align: center;
+  font-size: calc(13.5px * var(--cu-scale));
+  font-weight: 600;
+  color: var(--cu-text);
+}
+.chq-cf__acts {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.chq-cf__acts .cu-btn {
+  min-width: calc(92px * var(--cu-scale));
+}
+
+/* ---------- Pop-up (ngb modal content) ---------- */
+.chq-mdl {
+  display: flex;
+  flex-direction: column;
+  background: var(--cu-surface);
+  border-radius: inherit;
+}
+.chq-mdl > .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(14px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  border-bottom: 1px solid #eef1f5;
+  background: linear-gradient(180deg, #f8fafd, #ffffff);
+}
+.chq-mdl > .modal-header .modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 600 var(--cu-fs-card-title) var(--cu-font-sans);
+  color: var(--cu-text);
+}
+.chq-mdl > .modal-header .modal-title::before {
+  content: '';
+  width: calc(26px * var(--cu-scale));
+  height: calc(26px * var(--cu-scale));
+  border-radius: 7px;
+  flex: none;
+  background: var(--cu-primary-soft)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231d5c8f' stroke-width='1.4'%3E%3Crect x='1.5' y='4' width='13' height='8.5' rx='1.5'/%3E%3Cpath d='M4 7.2h4.5M4 9.6h2.5M10.5 9.6h1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 60% no-repeat;
+}
+.chq-mdl > .modal-header .close {
+  width: calc(30px * var(--cu-scale));
+  height: calc(30px * var(--cu-scale));
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--cu-border);
+  border-radius: 8px;
+  background: var(--cu-surface);
+  color: var(--cu-muted);
+  font-size: calc(18px * var(--cu-scale));
+  line-height: 1;
+  opacity: 1;
+  text-shadow: none;
+  float: none;
+  cursor: pointer;
+}
+.chq-mdl > .modal-header .close:hover {
+  background: var(--cu-danger-soft);
+  border-color: var(--cu-danger-border);
+  color: var(--cu-danger);
+}
+.chq-mdl-form {
+  margin: 0;
+}
+.chq-mdl .lnx-bar {
+  border-radius: 0;
+}
+.chq-mdl-list {
+  border-top: 1px solid #eef1f5;
+}
+.chq-mdl-list .chq-scroll {
+  max-height: calc(300px * var(--cu-scale));
+}

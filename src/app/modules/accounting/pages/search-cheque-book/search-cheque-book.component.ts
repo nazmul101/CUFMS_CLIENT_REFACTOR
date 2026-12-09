@@ -8,7 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-search-cheque-book',
     templateUrl: './search-cheque-book.component.html',
-    styleUrls: ['./search-cheque-book.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_code-maintenance.css', '../_cheque-book.css', './search-cheque-book.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

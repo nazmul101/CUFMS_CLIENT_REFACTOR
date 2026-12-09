@@ -1,100 +1,122 @@
 <app-accounting-wrapper>
-  <form [formGroup]="SearchChequeNumber" class="mx-auto border col-md-7 pb-3">
-    <p class="bg-dark title">Search Cheque Page</p>
-    <div class="form-row">
-      <label for="chequefx" class="col-md-3">Cheque Prefix:</label>
-      <div class="pl-2 form-group col-md-4">
-        <input
-          type="text"
-          formControlName="Chequefx"
-          (keydown)="onEnterChequefxHandler($event)"
-          class="form-control"
-          id="chequefx"
-        />
+  <!--
+    New look (Cheque Book Maintenance family, shared ../_cheque-book.css). Same controls, ids, labels,
+    handlers, button and element order as before: the search boxes, Search, then the result boxes.
+  -->
+  <div class="cu-page cu-ui lnx cmx chq chq--narrow">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Cheque Book Maintenance &rsaquo; Search Cheque Number</div>
+        <h1 class="cu-page-title">Search Cheque Page</h1>
       </div>
-    </div>
-    <div class="form-row">
-      <label for="ChequeNo" class="col-md-3">Cheque No:</label>
-      <div class="pl-2 form-group col-md-4">
-        <input
-          type="text"
-          formControlName="ChequeNo"
-          class="form-control"
-          id="ChequeNo"
-          (keypress)="keyPress($event)"
-        />
-      </div>
-    </div>
-    <div class="col-md-7 buttons">
-      <button type="button" class="btn" (click)="GetChequeInformation()">
-        Search
-      </button>
     </div>
 
-    <div class="border mt-5">
-      <div class="form-row mx-auto mt-3 pl-3">
-        <label for="MemNo" class="col-md-3">Member No.:</label>
-        <div class="form-group col-md-3">
-          <input
-            type="text"
-            class="form-control"
-            id="MemNo"
-            formControlName="MemNo"
-            name="MemNo"
-          />
+    <form [formGroup]="SearchChequeNumber" class="chq-stack">
+      <div class="lnx-card chq-card">
+        <div class="lnx-card__head">
+          <b>
+            <span class="chq-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></svg></span>
+            Find a cheque
+          </b>
+          <span class="lnx-card__sub">Prefix and number as printed on the leaf</span>
         </div>
-        <div class="form-group col-md-4">
-          <input
-            type="text"
-            class="form-control"
-            id="MemName"
-            formControlName="MemName"
-            name="MemName"
-          />
-        </div>
-      </div>
-      <div class="form-row mx-auto pl-3">
-        <label for="AccNo" class="col-md-3">Account No. :</label>
-        <div class="form-group col-md-3">
-          <input
-            type="text"
-            class="form-control"
-            id="AccNo"
-            formControlName="AccNo"
-            name="AccNo"
-          />
-        </div>
-        <div class="form-group col-md-4">
-          <input
-            type="text"
-            class="form-control"
-            id="AccType"
-            formControlName="AccType"
-            name="AccType"
-          />
+        <div class="lnx-card__body lnx-grid">
+          <div class="cu-field lnx-s4">
+            <label for="chequefx">Cheque Prefix:</label>
+            <input
+              type="text"
+              formControlName="Chequefx"
+              (keydown)="onEnterChequefxHandler($event)"
+              class="cu-input cu-mono"
+              id="chequefx"
+            />
+          </div>
+          <div class="cu-field lnx-s4">
+            <label for="ChequeNo">Cheque No:</label>
+            <input
+              type="text"
+              formControlName="ChequeNo"
+              class="cu-input chq-num"
+              id="ChequeNo"
+              (keypress)="keyPress($event)"
+            />
+          </div>
+          <div class="lnx-s4">
+            <button type="button" class="cu-btn cu-btn--primary" (click)="GetChequeInformation()">
+              Search
+            </button>
+          </div>
         </div>
       </div>
-      <div class="form-row mx-auto pl-3">
-        <label for="ChqSt" class="col-md-3">Chq Status :</label>
-        <div class="form-group col-md-3">
-          <input
-            type="text"
-            class="form-control"
-            id="ChqSt"
-            formControlName="ChqSt"
-            name="ChqSt"
-          />
+
+      <div class="lnx-card chq-card">
+        <div class="lnx-card__head">
+          <b>
+            <span class="chq-ico chq-ico--ok" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="4" width="13" height="8.5" rx="1.5"/><path d="M4 7.2h4.5M4 9.6h2.5M10.5 9.6h1.8" stroke-linecap="round"/></svg></span>
+            Cheque details
+          </b>
+          <span class="lnx-card__sub">Owner, account and status of the cheque found</span>
         </div>
-        <div class="form-group col-md-4">
-          <input
-            type="text"
-            class="form-control"
-            id="Chqdt"
-            formControlName="Chqdt"
-            name="Chqdt"
-          />
+        <div class="lnx-card__body lnx-grid">
+          <div class="cu-field lnx-s12">
+            <label for="MemNo">Member No.:</label>
+            <div class="chq-pair">
+              <input
+                type="text"
+                class="cu-input cu-mono chq-out"
+                id="MemNo"
+                formControlName="MemNo"
+                name="MemNo"
+              />
+              <input
+                type="text"
+                class="cu-input chq-out"
+                id="MemName"
+                formControlName="MemName"
+                name="MemName"
+              />
+            </div>
+          </div>
+          <div class="cu-field lnx-s12">
+            <label for="AccNo">Account No. :</label>
+            <div class="chq-pair">
+              <input
+                type="text"
+                class="cu-input cu-mono chq-out"
+                id="AccNo"
+                formControlName="AccNo"
+                name="AccNo"
+              />
+              <input
+                type="text"
+                class="cu-input chq-out"
+                id="AccType"
+                formControlName="AccType"
+                name="AccType"
+              />
+            </div>
+          </div>
+          <div class="cu-field lnx-s12">
+            <label for="ChqSt">Chq Status :</label>
+            <div class="chq-pair">
+              <input
+                type="text"
+                class="cu-input chq-out"
+                id="ChqSt"
+                formControlName="ChqSt"
+                name="ChqSt"
+              />
+              <input
+                type="text"
+                class="cu-input chq-out"
+                id="Chqdt"
+                formControlName="Chqdt"
+                name="Chqdt"
+              />
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </form>
+    </form>
+  </div>
 </app-accounting-wrapper>

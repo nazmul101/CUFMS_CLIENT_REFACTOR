@@ -16,7 +16,7 @@ import { IApplicationCommonModel } from 'src/app/Models/Common.model';
 @Component({
     selector: 'app-cheque-book-counter-modal',
     templateUrl: './cheque-book-counter-modal.component.html',
-    styleUrls: ['./cheque-book-counter-modal.component.css'],
+    styleUrls: ['../../_loan-maintenance.css', '../../_code-maintenance.css', '../../_cheque-book.css', './cheque-book-counter-modal.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

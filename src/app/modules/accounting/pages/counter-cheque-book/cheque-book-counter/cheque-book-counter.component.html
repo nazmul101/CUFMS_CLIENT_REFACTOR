@@ -1,106 +1,136 @@
-
-<form [formGroup]="ChequeCounterForm" class="mx-auto mt-3 border col-md-7 pb-3">
+<!--
+  New look (Cheque Book Maintenance family, shared ../../_cheque-book.css). Same controls, ids, labels,
+  handlers, buttons and element order as before: the form, then the counter cheque list.
+-->
+<div class="cu-page cu-ui lnx cmx chq">
   @if (showHide) {
-    <p class="bg-dark title">Counter Cheque Book Issue</p>
-  }
-  <div class="form-row">
-    <label for="inputDesc" class="col-md-2">Cheque Prefix:</label>
-    <div class="pl-2 form-group col-md-6">
-      <input
-        type="text"
-        formControlName="ChqeFx"
-        (keydown)="onEnterChqeFxHandler($event)"
-        class="form-control"
-        id="inputDesc"
-        />
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Cheque Book Maintenance &rsaquo; Counter Cheque Book</div>
+        <h1 class="cu-page-title">Counter Cheque Book Issue</h1>
       </div>
     </div>
-    <div class="form-row">
-      <label for="inputDesc" class="col-md-2">Number Of Pages :</label>
-      <div class="pl-2 form-group col-md-6">
-        <input
-          type="text"
-          formControlName="ChqbPage"
-          (keydown)="onEnterChqbPageHandler($event)"
-          class="form-control"
-          id="ChqbPage"
-          />
-        </div>
+  }
+
+  <div class="chq-cols">
+    <form [formGroup]="ChequeCounterForm" class="lnx-card chq-card">
+      <div class="lnx-card__head">
+        <b>
+          <span class="chq-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="4" width="13" height="8.5" rx="1.5"/><path d="M4 7.2h4.5M4 9.6h2.5M10.5 9.6h1.8" stroke-linecap="round"/></svg></span>
+          Counter cheque book
+        </b>
+        <span class="lnx-card__sub">Loose cheque leaves kept at the counter</span>
       </div>
-      <div class="form-row">
-        <label for="inputDesc" class="col-md-2">Beginning No:</label>
-        <div class="pl-2 form-group col-md-6">
+      <div class="lnx-card__body lnx-grid">
+        <div class="cu-field lnx-s6">
+          <label for="inputDesc">Cheque Prefix:</label>
           <input
-            appOnlyNumber
             type="text"
-            formControlName="BeginNo"
-            class="form-control"
-            id="BeginNo"
-            (focusout)="begNoChanged()"
-            (keydown)="onEnterBeginNoHandler($event)"
+            formControlName="ChqeFx"
+            (keydown)="onEnterChqeFxHandler($event)"
+            class="cu-input cu-mono"
+            id="inputDesc"
             />
-          </div>
         </div>
-        <div class="form-row">
-          <label for="inputDesc" class="col-md-2">Ending No :</label>
-          <div class="pl-2 form-group col-md-6">
+        <div class="cu-field lnx-s6">
+          <label for="inputDesc">Number Of Pages :</label>
+          <input
+            type="text"
+            formControlName="ChqbPage"
+            (keydown)="onEnterChqbPageHandler($event)"
+            class="cu-input chq-num"
+            id="ChqbPage"
+            />
+        </div>
+        <div class="lnx-s12 chq-range">
+          <div class="cu-field">
+            <label for="inputDesc">Beginning No:</label>
+            <input
+              appOnlyNumber
+              type="text"
+              formControlName="BeginNo"
+              class="cu-input chq-num"
+              id="BeginNo"
+              (focusout)="begNoChanged()"
+              (keydown)="onEnterBeginNoHandler($event)"
+              />
+          </div>
+          <span class="chq-dash" aria-hidden="true">&ndash;</span>
+          <div class="cu-field">
+            <label for="inputDesc">Ending No :</label>
             <input
               appOnlyNumber
               type="text"
               formControlName="EndNo"
               (keydown)="onEnterEndNoHandler($event)"
-              class="form-control"
+              class="cu-input chq-num"
               id="EndNo"
               />
+          </div>
+        </div>
+        @if (showHide) {
+          <div class="cu-field lnx-s6">
+            <label>Issue Date :</label>
+            <div class="chq-date">
+              <input
+                id="dateFormat"
+                type="text"
+                placeholder="DD/MM/YYYY"
+                class="cu-input"
+                bsDatepicker
+                formControlName="ChqBIssDt"
+                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                (input)="dateChanged()"
+                />
             </div>
           </div>
-          @if (showHide) {
-            <div class="form-row">
-              <label class="col-md-2 col-form-label">Issue Date :</label>
-              <div class="pl-2 form-group col-md-6">
-                <input
-                  id="dateFormat"
-                  type="text"
-                  placeholder="DD/MM/YYYY"
-                  class="form-control"
-                  bsDatepicker
-                  formControlName="ChqBIssDt"
-                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-                  (input)="dateChanged()"
-                  />
-                </div>
-              </div>
+        }
+      </div>
+      <div class="lnx-bar chq-bar">
+        <button type="button" class="cu-btn cu-btn--primary" (click)="insertDetails()">
+          Submit
+        </button>
+        <button type="button" class="cu-btn" (click)="getTableReportData()">
+          View
+        </button>
+      </div>
+    </form>
+
+    @if (chequeDetails.length != 0 && displayTabularData) {
+      <section class="lnx-card chq-list">
+        <div class="lnx-card__head">
+          <b>Counter cheques</b>
+          <span class="chq-count">{{ chequeDetails.length }}</span>
+        </div>
+        <div class="chq-scroll">
+          <table id="Data" class="lnx-table">
+            <tr>
+              <th>Chq. Prefix</th>
+              <th>Chq.No.</th>
+              <th>Issue Date</th>
+              <th>Chq.Status</th>
+              <th>Status Date</th>
+            </tr>
+            @for (item of chequeDetails; track item) {
+              <tr>
+                <td class="m">{{ item.ChqeFx }}</td>
+                <td class="n">{{ item.ChqSlNo }}</td>
+                <td class="d">{{ item.ChqBIssDt }}</td>
+                <td><span class="chq-pill" [class.chq-pill--info]="item.ChqPStatDesc == 'Uncashed'" [class.chq-pill--ok]="item.ChqPStatDesc == 'Cashed'" [class.chq-pill--bad]="item.ChqPStatDesc == 'Stopped' || item.ChqPStatDesc == 'Dishonored'" [class.chq-pill--warn]="item.ChqPStatDesc == 'Lost' || item.ChqPStatDesc == 'Destroyed'">{{ item.ChqPStatDesc }}</span></td>
+                <td></td>
+              </tr>
             }
-            <div class="col-md-9 mx-auto buttons">
-              <button type="button" class="btn btn_1 ml-4" (click)="insertDetails()">
-                Submit
-              </button>
-              <button type="button" class="btn ml-5" (click)="getTableReportData()">
-                View
-              </button>
-            </div>
-          </form>
-          @if (chequeDetails.length != 0 && displayTabularData) {
-            <div
-              class="mx-auto mt-1 col-md-7 set-height"
-              >
-              <table id="Data">
-                <tr>
-                  <th>Chq. Prefix</th>
-                  <th>Chq.No.</th>
-                  <th>Issue Date</th>
-                  <th>Chq.Status</th>
-                  <th>Status Date</th>
-                </tr>
-                @for (item of chequeDetails; track item) {
-                  <tr>
-                    <td>{{ item.ChqeFx }}</td>
-                    <td>{{ item.ChqSlNo }}</td>
-                    <td>{{ item.ChqBIssDt }}</td>
-                    <td>{{ item.ChqPStatDesc }}</td>
-                    <td></td>
-                  </tr>
-                }
-              </table>
-            </div>
-          }
+          </table>
+        </div>
+      </section>
+    } @else {
+      <section class="lnx-card chq-empty" aria-hidden="true">
+        <div>
+          <div class="chq-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M6 10.5h7M6 14h4M15.5 14h2.5"/></svg></div>
+          <b>Counter cheque list</b>
+          Press View to list the counter cheque leaves issued so far.
+        </div>
+      </section>
+    }
+  </div>
+</div>

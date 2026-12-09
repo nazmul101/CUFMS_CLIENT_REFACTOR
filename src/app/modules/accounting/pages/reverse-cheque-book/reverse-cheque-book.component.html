@@ -1,77 +1,97 @@
 <app-accounting-wrapper>
-  <form
-    [formGroup]="ChequeBookReverseForm"
-    class="mx-auto border col-md-7 pb-3"
-    >
-    <p class="bg-dark title">Reverse Cheque Book</p>
-    <div class="form-row">
-      <label for="MemNo" class="col-md-3">Member No:</label>
-      <div class="form-group col-md-5">
-        <input
-          type="text"
-          formControlName="MemNo"
-          class="form-control"
-          id="MemNo"
-          (focusout)="GetMemInformation()"
-          (keydown)="onEnterMemNoHandler($event)"
-          />
-        </div>
-        @for (item of memInfo; track item) {
-          <label>{{ item.MemName }}</label>
-        }
+  <!--
+    New look (Cheque Book Maintenance family, shared ../_cheque-book.css). Same controls, ids, labels,
+    handlers, buttons and element order as before: the form, then the list of books that can be reversed.
+  -->
+  <div class="cu-page cu-ui lnx cmx chq">
+    <div class="lnx-top">
+      <div>
+        <div class="cu-crumb">Maintenance &rsaquo; Cheque Book Maintenance &rsaquo; Reverse Cheque Book</div>
+        <h1 class="cu-page-title">Reverse Cheque Book</h1>
       </div>
-      <div class="form-row">
-        <label for="AccType" class="col-md-3">Account Type:</label>
-        <div class="form-group col-md-1">
-          <input
-            type="text"
-            class="form-control"
-            id="AccType"
-            formControlName="AccType"
-            name="AccType"
-            (focusout)="changeSelectValue($event)"
-            (keydown)="onEnterAccTypeHandler($event)"
-            />
-          </div>
-          <div class="form-group col-md-4">
-            <select
-              formControlName="selectedOptionCode"
-              (change)="selectChangeHandler($event)"
-              class="form-control pt-0"
-              >
-              <option value="0">-Select-</option>
-              @for (item of dataList; track item) {
-                <option [value]="item.AccTypeCode">
-                  {{ item.AccTypeDescription }}
-                </option>
-              }
-            </select>
-          </div>
+    </div>
+
+    <div class="chq-cols chq-cols--stack">
+      <form
+        [formGroup]="ChequeBookReverseForm"
+        class="lnx-card chq-card"
+        >
+        <div class="lnx-card__head">
+          <b>
+            <span class="chq-ico chq-ico--warn" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5h6.2a3 3 0 0 1 0 6H6.5"/><path d="M5.8 4.2 3.5 6.5l2.3 2.3"/></svg></span>
+            Account
+          </b>
+          <span class="lnx-card__sub">Tick the books to take back</span>
         </div>
-        <div class="form-row">
-          <label for="AccNo" class="col-md-3">Account No:</label>
-          <div class="form-group col-md-5">
+        <div class="lnx-card__body lnx-grid">
+          <div class="cu-field lnx-s4">
+            <label for="MemNo">Member No:</label>
+            <div class="chq-inline">
+              <input
+                type="text"
+                formControlName="MemNo"
+                class="cu-input cu-mono"
+                id="MemNo"
+                (focusout)="GetMemInformation()"
+                (keydown)="onEnterMemNoHandler($event)"
+                />
+              @for (item of memInfo; track item) {
+                <label class="chq-name">{{ item.MemName }}</label>
+              }
+            </div>
+          </div>
+          <div class="cu-field lnx-s4">
+            <label for="AccType">Account Type:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                class="cu-input cu-mono"
+                id="AccType"
+                formControlName="AccType"
+                name="AccType"
+                (focusout)="changeSelectValue($event)"
+                (keydown)="onEnterAccTypeHandler($event)"
+                />
+              <select
+                formControlName="selectedOptionCode"
+                (change)="selectChangeHandler($event)"
+                class="cu-input cu-select"
+                >
+                <option value="0">-Select-</option>
+                @for (item of dataList; track item) {
+                  <option [value]="item.AccTypeCode">
+                    {{ item.AccTypeDescription }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cu-field lnx-s4">
+            <label for="AccNo">Account No:</label>
             <input
               type="text"
               formControlName="AccNo"
-              class="form-control"
+              class="cu-input cu-mono"
               id="AccNo"
               />
-            </div>
-            <div class="col-md-6 mx-auto">
-              <button type="button" class="btn" (click)="reverseButton()">
-                Reverse
-              </button>
-            </div>
           </div>
-        </form>
-        @if (ChequeGridInfo.length != 0 && gridCheck) {
-          <div
-            class="mx-auto col-md-7 set-height"
-            >
-            <table id="Data">
+        </div>
+        <div class="lnx-bar chq-bar">
+          <button type="button" class="cu-btn cu-btn--danger" (click)="reverseButton()">
+            Reverse
+          </button>
+        </div>
+      </form>
+      @if (ChequeGridInfo.length != 0 && gridCheck) {
+        <section class="lnx-card chq-list">
+          <div class="lnx-card__head">
+            <b>Valid cheque books</b>
+            <span class="chq-count">{{ ChequeGridInfo.length }}</span>
+          </div>
+          <div class="chq-scroll">
+            <table id="Data" class="lnx-table">
               <tr>
-                <th>Action</th>
+                <th class="c">Action</th>
                 <th>Chq. Prefix</th>
                 <th>Beg.SL. No.</th>
                 <th>End SL. No.</th>
@@ -80,15 +100,26 @@
               </tr>
               @for (item of ChequeGridInfo; track item) {
                 <tr>
-                  <td><input type="checkbox" (change)="addOrDeleteData(item)" /></td>
-                  <td>{{ item.ChqeFx }}</td>
-                  <td>{{ item.ChqSlNo }}</td>
-                  <td>{{ item.EndSlNo }}</td>
-                  <td>{{ item.ChqBIssDt }}</td>
-                  <td>{{ item.ChqBStatDesc }}</td>
+                  <td class="c"><input type="checkbox" (change)="addOrDeleteData(item)" /></td>
+                  <td class="m">{{ item.ChqeFx }}</td>
+                  <td class="n">{{ item.ChqSlNo }}</td>
+                  <td class="n">{{ item.EndSlNo }}</td>
+                  <td class="d">{{ item.ChqBIssDt }}</td>
+                  <td><span class="chq-pill" [class.chq-pill--ok]="item.ChqBStatDesc == 'Valid'">{{ item.ChqBStatDesc }}</span></td>
                 </tr>
               }
             </table>
           </div>
-        }
-      </app-accounting-wrapper>
+        </section>
+      } @else {
+        <section class="lnx-card chq-empty" aria-hidden="true">
+          <div>
+            <div class="chq-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M6 10.5h7M6 14h4M15.5 14h2.5"/></svg></div>
+            <b>Cheque books</b>
+            Type the Member No. and the Account Type to list the valid books that can be reversed.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-accounting-wrapper>

@@ -8,7 +8,7 @@ import { AccountingService } from '../../services/accounting.service';
 @Component({
     selector: 'app-cheque-status-change',
     templateUrl: './cheque-status-change.component.html',
-    styleUrls: ['./cheque-status-change.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_code-maintenance.css', '../_cheque-book.css', './cheque-status-change.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
