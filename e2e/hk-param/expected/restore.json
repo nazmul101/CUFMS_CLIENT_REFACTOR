@@ -1,0 +1,43 @@
+{
+  "fields": [
+    "label: Sunday",
+    "label: Monday",
+    "label: Tuesday",
+    "label: Wednesday",
+    "label: Thursday",
+    "label: Friday",
+    "label: Saturday",
+    "--",
+    "input[radio]: radioButton readonly=false disabled=false max=-1 ph=",
+    "input[radio]: radioButton readonly=false disabled=false max=-1 ph=",
+    "input[radio]: radioButton readonly=false disabled=false max=-1 ph=",
+    "input[radio]: radioButton readonly=false disabled=false max=-1 ph=",
+    "input[radio]: radioButton readonly=false disabled=false max=-1 ph=",
+    "input[radio]: radioButton readonly=false disabled=false max=-1 ph=",
+    "input[radio]: radioButton readonly=false disabled=false max=-1 ph=",
+    "input[text]: FromAddress readonly=false disabled=false max=-1 ph=",
+    "--",
+    "button: Restore type=button",
+    "button: About type=submit",
+    "--",
+    "--",
+    "rows: 7"
+  ],
+  "values": [
+    "radioButton = 1:false",
+    "radioButton = 2:false",
+    "radioButton = 3:false",
+    "radioButton = 4:false",
+    "radioButton = 5:false",
+    "radioButton = 6:false",
+    "radioButton = 7:false",
+    "FromAddress = "
+  ],
+  "enter": [],
+  "picks": {},
+  "requests": [
+    "  aborted: /HouseKeeping/RestoreDatabase/LoadData",
+    "GET /HouseKeeping/RestoreDatabase/LoadData"
+  ],
+  "dialogs": []
+}
