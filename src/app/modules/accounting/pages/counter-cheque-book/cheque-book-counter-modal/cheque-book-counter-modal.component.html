@@ -1,106 +1,111 @@
-<div class="modal-header">
-  <h4 class="modal-title">New Cheque book Issue</h4>
-  <button type="button" class="close" (click)="activeModal.dismiss()" aria-label="Close">
-    <span aria-hidden="true">&times;</span>
-  </button>
-</div>
-<form [formGroup]="ChequeBookIssueForm" class="mx-auto border col-md-12 pb-3 mt-2">
-  <div class="form-row">
-    <label for="ChkPre" class="col-md-3">Cheque Prefix:</label>
-    <div class="pl-2 form-group col-md-6">
-      <input
-        type="text"
-        formControlName="ChkPre"
-        (keydown)="onEnterChkPreHandler($event)"
-        class="form-control"
-        id="ChkPre"
-        />
+<!--
+  New look (Cheque Book Maintenance family, shared ../../_cheque-book.css). Same header, close button,
+  controls, ids, labels, handlers, buttons, question pop-up and element order as before.
+-->
+<div class="cu-ui lnx cmx chq chq-mdl">
+  <div class="modal-header">
+    <h4 class="modal-title">New Cheque book Issue</h4>
+    <button type="button" class="close" (click)="activeModal.dismiss()" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <form [formGroup]="ChequeBookIssueForm" class="chq-mdl-form">
+    <div class="lnx-card__body lnx-grid">
+      <div class="cu-field lnx-s6">
+        <label for="ChkPre">Cheque Prefix:</label>
+        <input
+          type="text"
+          formControlName="ChkPre"
+          (keydown)="onEnterChkPreHandler($event)"
+          class="cu-input cu-mono"
+          id="ChkPre"
+          />
       </div>
-    </div>
-    <div class="form-row">
-      <label for="NoOfPages" class="col-md-3">Number Of Pages :</label>
-      <div class="pl-2 form-group col-md-6">
+      <div class="cu-field lnx-s6">
+        <label for="NoOfPages">Number Of Pages :</label>
         <input
           type="text"
           formControlName="NoOfPages"
           (keydown)="onEnterNoOfPagesHandler($event)"
-          class="form-control"
+          class="cu-input chq-num"
           id="NoOfPages"
           />
-        </div>
       </div>
-      <div class="form-row">
-        <label for="BeginNo" class="col-md-3">Beginning No:</label>
-        <div class="pl-2 form-group col-md-6">
+      <div class="lnx-s12 chq-range">
+        <div class="cu-field">
+          <label for="BeginNo">Beginning No:</label>
           <input
             appOnlyNumber
             type="text"
             formControlName="BeginNo"
-            class="form-control"
+            class="cu-input chq-num"
             id="BeginNo"
             (focusout)="BeginNoChk()"
             (keydown)="onEnterBeginNoHandler($event)"
             />
-          </div>
         </div>
-        <div class="form-row">
-          <label for="EndNo" class="col-md-3">Ending No :</label>
-          <div class="pl-2 form-group col-md-6">
-            <input
-              appOnlyNumber
-              type="text"
-              formControlName="EndNo"
-              (keydown)="onEnterEndNoHandler($event)"
-              class="form-control"
-              id="EndNo"
-              />
-            </div>
-          </div>
-          <div class="col-md-7 mx-auto submit">
-            <button
-              type="button"
-              class="btn btn_1 mt-3 ml-4"
-              (click)="PreviousChqBook()"
-              >
-              Update
-            </button>
-            <button type="button" class="btn mt-3 ml-5" (click)="chequeInformation()">
-              View
-            </button>
-          </div>
-        </form>
-        @if (showModal) {
-          <div class="modal_alert py-5">
-            <p class="text-center">Cheque Book/Leaf Already Exit will be Stop ...... ?</p>
-            <div class="col-md-5 mx-auto d-flex justify-content-between buttons pt-3">
-              <button class="btn btn-primary" value="1" (click)="CheckBtnState($event)">
-                No
-              </button>
-              <button class="btn btn-danger" value="0" (click)="CheckBtnState($event)">
-                Stop
-              </button>
-            </div>
-          </div>
-        }
-        @if (chequeInfo.length != 0) {
-          <div class="mx-auto col-md-7 set-height">
-            <table id="Data">
-              <tr>
-                <th>Chq. Prefix</th>
-                <th>Chq.No.</th>
-                <th>Issue Date</th>
-                <th>Chq.Status</th>
-                <th>Status Date</th>
-              </tr>
-              @for (item of chequeInfo; track item) {
-                <tr>
-                  <td>{{ item.ChqeFx }}</td>
-                  <td>{{ item.ChqSlNo }}</td>
-                  <td>{{ item.ChqBIssDt }}</td>
-                  <td>{{ item.ChqPStatDesc }}</td>
-                  <td>{{ item.ChqPDt }}</td>
-                </tr>
-              }
-            </table>
-          </div>
-        }
+        <span class="chq-dash" aria-hidden="true">&ndash;</span>
+        <div class="cu-field">
+          <label for="EndNo">Ending No :</label>
+          <input
+            appOnlyNumber
+            type="text"
+            formControlName="EndNo"
+            (keydown)="onEnterEndNoHandler($event)"
+            class="cu-input chq-num"
+            id="EndNo"
+            />
+        </div>
+      </div>
+    </div>
+    <div class="lnx-bar chq-bar">
+      <button
+        type="button"
+        class="cu-btn cu-btn--primary"
+        (click)="PreviousChqBook()"
+        >
+        Update
+      </button>
+      <button type="button" class="cu-btn" (click)="chequeInformation()">
+        View
+      </button>
+    </div>
+  </form>
+  @if (showModal) {
+    <div class="chq-cf modal_alert" role="alertdialog">
+      <p>Cheque Book/Leaf Already Exit will be Stop ...... ?</p>
+      <div class="chq-cf__acts">
+        <button class="cu-btn cu-btn--primary" value="1" (click)="CheckBtnState($event)">
+          No
+        </button>
+        <button class="cu-btn cu-btn--danger" value="0" (click)="CheckBtnState($event)">
+          Stop
+        </button>
+      </div>
+    </div>
+  }
+  @if (chequeInfo.length != 0) {
+    <div class="chq-mdl-list">
+      <div class="chq-scroll">
+        <table id="Data" class="lnx-table">
+          <tr>
+            <th>Chq. Prefix</th>
+            <th>Chq.No.</th>
+            <th>Issue Date</th>
+            <th>Chq.Status</th>
+            <th>Status Date</th>
+          </tr>
+          @for (item of chequeInfo; track item) {
+            <tr>
+              <td class="m">{{ item.ChqeFx }}</td>
+              <td class="n">{{ item.ChqSlNo }}</td>
+              <td class="d">{{ item.ChqBIssDt }}</td>
+              <td><span class="chq-pill" [class.chq-pill--info]="item.ChqPStatDesc == 'Uncashed'" [class.chq-pill--ok]="item.ChqPStatDesc == 'Cashed'" [class.chq-pill--bad]="item.ChqPStatDesc == 'Stopped' || item.ChqPStatDesc == 'Dishonored'" [class.chq-pill--warn]="item.ChqPStatDesc == 'Lost' || item.ChqPStatDesc == 'Destroyed'">{{ item.ChqPStatDesc }}</span></td>
+              <td class="d">{{ item.ChqPDt }}</td>
+            </tr>
+          }
+        </table>
+      </div>
+    </div>
+  }
+</div>

@@ -1,255 +1,294 @@
 <app-accounting-wrapper>
+  <!--
+    New look (Cheque Book Maintenance family, shared ../_cheque-book.css). Same controls, ids, labels,
+    handlers, buttons and element order as before; both lists stay inside the form (their Select buttons
+    and status lists are part of it).
+  -->
   <form [formGroup]="ChequeBookStatusForm">
-    <div class="mx-auto border col-md-6 pb-3">
-      <p class="bg-dark title">Cheque Status Changes</p>
-      <div class="form-row">
-        <label for="MemNo" class="col-md-3">Member No:</label>
-        <div class="form-group col-md-2">
-          <input
-            type="text"
-            formControlName="MemNo"
-            class="form-control"
-            id="MemNo"
-            (focusout)="GetMemInformation()"
-            (keydown)="onEnterMemNoHandler($event)"
-            />
-          </div>
-          @for (item of memInfo; track item) {
-            <label>{{ item.MemName }}</label>
-          }
+    <div class="cu-page cu-ui lnx cmx chq">
+      <div class="lnx-top">
+        <div>
+          <div class="cu-crumb">Maintenance &rsaquo; Cheque Book Maintenance &rsaquo; Cheque Status Change</div>
+          <h1 class="cu-page-title">Cheque Status Changes</h1>
         </div>
-        <div class="form-row">
-          <label for="AccType" class="col-md-3">Account Type:</label>
-          <div class="form-group col-md-2">
-            <input
-              type="text"
-              class="form-control"
-              id="AccType"
-              formControlName="AccType"
-              name="AccType"
-              (focusout)="changeSelectValue($event)"
-              (keydown)="onEnterAccTypeHandler($event)"
-              />
-            </div>
-            <div class="form-group col-md-5">
-              <select
-                formControlName="selectedOptionCode"
-                (change)="selectChangeHandler($event)"
-                class="form-control pt-0"
-                >
-                <option value="0">-Select-</option>
-                @for (item of dataList; track item) {
-                  <option [value]="item.AccTypeCode">
-                    {{ item.AccTypeDescription }}
-                  </option>
-                }
-              </select>
-            </div>
+      </div>
+
+      <div class="chq-cols chq-cols--stack">
+        <div class="lnx-card chq-card">
+          <div class="lnx-card__head">
+            <b>
+              <span class="chq-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5h9l-2.2-2.2M13.5 10.5h-9l2.2 2.2"/></svg></span>
+              Account
+            </b>
+            <span class="lnx-card__sub">Find the cheque books of an account</span>
           </div>
-          <div class="form-row">
-            <label for="AccNo" class="col-md-3">Account No:</label>
-            <div class="form-group col-md-7">
+          <div class="lnx-card__body lnx-grid">
+            <div class="cu-field lnx-s4">
+              <label for="MemNo">Member No:</label>
+              <div class="chq-inline">
+                <input
+                  type="text"
+                  formControlName="MemNo"
+                  class="cu-input cu-mono"
+                  id="MemNo"
+                  (focusout)="GetMemInformation()"
+                  (keydown)="onEnterMemNoHandler($event)"
+                  />
+                @for (item of memInfo; track item) {
+                  <label class="chq-name">{{ item.MemName }}</label>
+                }
+              </div>
+            </div>
+            <div class="cu-field lnx-s4">
+              <label for="AccType">Account Type:</label>
+              <div class="cu-codelist">
+                <input
+                  type="text"
+                  class="cu-input cu-mono"
+                  id="AccType"
+                  formControlName="AccType"
+                  name="AccType"
+                  (focusout)="changeSelectValue($event)"
+                  (keydown)="onEnterAccTypeHandler($event)"
+                  />
+                <select
+                  formControlName="selectedOptionCode"
+                  (change)="selectChangeHandler($event)"
+                  class="cu-input cu-select"
+                  >
+                  <option value="0">-Select-</option>
+                  @for (item of dataList; track item) {
+                    <option [value]="item.AccTypeCode">
+                      {{ item.AccTypeDescription }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+            <div class="cu-field lnx-s4">
+              <label for="AccNo">Account No:</label>
               <input
                 type="text"
                 formControlName="AccNo"
-                class="form-control"
+                class="cu-input cu-mono"
                 id="AccNo"
                 />
-              </div>
-              <div class="col-md-6 mx-auto buttons">
-                @if (hideDetails) {
-                  <button type="button" class="btn btn_1 mt-2" (click)="updateBData()">
-                    Update
-                  </button>
-                }
-                @if (showDetails) {
-                  <button type="button" class="btn btn_1 mt-2" (click)="updatePData()">
-                    Update
-                  </button>
-                }
-                @if (showDetails) {
-                  <button
-                    type="button"
-                    class="btn mt-2 ml-2"
-                    (click)="backButton()"
-                    >
-                    Back
-                  </button>
-                }
-              </div>
             </div>
           </div>
+          <div class="lnx-bar chq-bar">
+            @if (hideDetails) {
+              <button type="button" class="cu-btn cu-btn--primary" (click)="updateBData()">
+                Update
+              </button>
+            }
+            @if (showDetails) {
+              <button type="button" class="cu-btn cu-btn--primary" (click)="updatePData()">
+                Update
+              </button>
+            }
+            @if (showDetails) {
+              <button
+                type="button"
+                class="cu-btn"
+                (click)="backButton()"
+                >
+                Back
+              </button>
+            }
+          </div>
+        </div>
 
+        <div class="chq-stack">
           @if (infoData.length != 0 && hideDetails) {
-            <div
-              class="col-md-6 mx-auto set-height"
-              >
-              <table id="Data">
-                <tr>
-                  <th>Chq. Prefix</th>
-                  <th>Beg.SL. No.</th>
-                  <th>End SL. No.</th>
-                  <th>Issue Date</th>
-                  <th>Chq.Book Status</th>
-                  <th>Status Date</th>
-                  <th>Action</th>
-                </tr>
-                @for (item of infoData; track item) {
+            <section class="lnx-card chq-list">
+              <div class="lnx-card__head">
+                <b>Cheque books</b>
+                <span class="chq-count">{{ infoData.length }}</span>
+              </div>
+              <div class="chq-scroll">
+                <table id="Data" class="lnx-table">
                   <tr>
-                    <td>{{ item.ChqeFx }}</td>
-                    <td>{{ item.ChqSlNo }}</td>
-                    <td>{{ item.EndSlNo }}</td>
-                    <td>{{ item.ChqBIssDt }}</td>
-                    <td>
-                      <select (change)=changeBData(item) formControlName="ChqBStatChange">
-                        @if (item.ChqBStat==1) {
-                          <option Value="1" selected>Valid</option>
-                        }
-                        @if (item.ChqBStat!=1) {
-                          <option Value="1">Valid</option>
-                        }
-                        @if (item.ChqBStat==3) {
-                          <option Value="3" selected>Stopped</option>
-                        }
-                        @if (item.ChqBStat!=3) {
-                          <option Value="3">Stopped</option>
-                        }
-                        @if (item.ChqBStat==5) {
-                          <option Value="5" selected>Lost</option>
-                        }
-                        @if (item.ChqBStat!=5) {
-                          <option Value="5">Lost</option>
-                        }
-                        @if (item.ChqBStat==6) {
-                          <option Value="6" selected>Destroyed</option>
-                        }
-                        @if (item.ChqBStat!=6) {
-                          <option Value="6">Destroyed</option>
-                        }
-                      </select>
-                    </td>
-                    <td>{{ item.ChqBStatDt }}</td>
-                    <td>
-                      @if (item.ChqBStatDt.length!=0) {
-                        <button class="btn" disabled>
-                          Select
-                        </button>
-                      }
-                      @if (item.ChqBStatDt.length==0) {
-                        <button class="btn" (click)="SelectedValueDetails(item.BookCount)">
-                          Select
-                        </button>
-                      }
-                    </td>
+                    <th>Chq. Prefix</th>
+                    <th>Beg.SL. No.</th>
+                    <th>End SL. No.</th>
+                    <th>Issue Date</th>
+                    <th>Chq.Book Status</th>
+                    <th>Status Date</th>
+                    <th class="c">Action</th>
                   </tr>
-                }
-              </table>
-            </div>
+                  @for (item of infoData; track item) {
+                    <tr>
+                      <td class="m">{{ item.ChqeFx }}</td>
+                      <td class="n">{{ item.ChqSlNo }}</td>
+                      <td class="n">{{ item.EndSlNo }}</td>
+                      <td class="d">{{ item.ChqBIssDt }}</td>
+                      <td>
+                        <select class="chq-sel" (change)=changeBData(item) formControlName="ChqBStatChange">
+                          @if (item.ChqBStat==1) {
+                            <option Value="1" selected>Valid</option>
+                          }
+                          @if (item.ChqBStat!=1) {
+                            <option Value="1">Valid</option>
+                          }
+                          @if (item.ChqBStat==3) {
+                            <option Value="3" selected>Stopped</option>
+                          }
+                          @if (item.ChqBStat!=3) {
+                            <option Value="3">Stopped</option>
+                          }
+                          @if (item.ChqBStat==5) {
+                            <option Value="5" selected>Lost</option>
+                          }
+                          @if (item.ChqBStat!=5) {
+                            <option Value="5">Lost</option>
+                          }
+                          @if (item.ChqBStat==6) {
+                            <option Value="6" selected>Destroyed</option>
+                          }
+                          @if (item.ChqBStat!=6) {
+                            <option Value="6">Destroyed</option>
+                          }
+                        </select>
+                      </td>
+                      <td class="d">{{ item.ChqBStatDt }}</td>
+                      <td class="c">
+                        @if (item.ChqBStatDt.length!=0) {
+                          <button class="cu-btn chq-rowbtn" disabled>
+                            Select
+                          </button>
+                        }
+                        @if (item.ChqBStatDt.length==0) {
+                          <button class="cu-btn cu-btn--primary chq-rowbtn" (click)="SelectedValueDetails(item.BookCount)">
+                            Select
+                          </button>
+                        }
+                      </td>
+                    </tr>
+                  }
+                </table>
+              </div>
+            </section>
           }
           @if (detailsData.length != 0 && showDetails) {
-            <div
-              class="col-md-6 mx-auto set-height"
-              >
-              <table id="Data">
-                <tr>
-                  <th>Chq. Prefix</th>
-                  <th>Chq. No.</th>
-                  <th>Issue Date</th>
-                  <th>Chq. Status</th>
-                  <th>Status Date</th>
-                </tr>
-                @for (items of detailsData; track items) {
+            <section class="lnx-card chq-list">
+              <div class="lnx-card__head">
+                <b>Cheque leaves of the book</b>
+                <span class="chq-count">{{ detailsData.length }}</span>
+              </div>
+              <div class="chq-scroll">
+                <table id="Data" class="lnx-table">
                   <tr>
-                    <td>{{ items.ChqeFx }}</td>
-                    <td>{{ items.ChqSlNo }}</td>
-                    <td>{{ items.ChqBIssDt }}</td>
-                    <td>
-                      @if (items.ChqPStat==1 || items.ChqPStat==3) {
-                        <select (change)=changePData(items,$event)>
-                          @if (items.ChqPStat==1) {
-                            <option value="1" selected>Uncashed</option>
-                          }
-                          @if (items.ChqPStat!=1) {
-                            <option value="1">Uncashed</option>
-                          }
-                          @if (items.ChqPStat==2) {
-                            <option value="2" selected>Cashed</option>
-                          }
-                          @if (items.ChqPStat!=2) {
-                            <option value="2">Cashed</option>
-                          }
-                          @if (items.ChqPStat==3) {
-                            <option value="3" selected>Stopped</option>
-                          }
-                          @if (items.ChqPStat!=3) {
-                            <option value="3">Stopped</option>
-                          }
-                          @if (items.ChqPStat==4) {
-                            <option value="4" selected>Dishonored</option>
-                          }
-                          @if (items.ChqPStat!=4) {
-                            <option value="4">Dishonored</option>
-                          }
-                          @if (items.ChqPStat==5) {
-                            <option value="5" selected>Lost</option>
-                          }
-                          @if (items.ChqPStat!=5) {
-                            <option value="5">Lost</option>
-                          }
-                          @if (items.ChqPStat==6) {
-                            <option value="6" selected>Destroyed</option>
-                          }
-                          @if (items.ChqPStat!=6) {
-                            <option value="6">Destroyed</option>
-                          }
-                        </select>
-                      }
-                      @if (items.ChqPStat!=1 && items.ChqPStat!=3) {
-                        <select (change)=changePData(items,$event) disabled>
-                          @if (items.ChqPStat==1) {
-                            <option value="1" selected>Uncashed</option>
-                          }
-                          @if (items.ChqPStat!=1) {
-                            <option value="1">Uncashed</option>
-                          }
-                          @if (items.ChqPStat==2) {
-                            <option value="2" selected>Cashed</option>
-                          }
-                          @if (items.ChqPStat!=2) {
-                            <option value="2">Cashed</option>
-                          }
-                          @if (items.ChqPStat==3) {
-                            <option value="3" selected>Stopped</option>
-                          }
-                          @if (items.ChqPStat!=3) {
-                            <option value="3">Stopped</option>
-                          }
-                          @if (items.ChqPStat==4) {
-                            <option value="4" selected>Dishonored</option>
-                          }
-                          @if (items.ChqPStat!=4) {
-                            <option value="4">Dishonored</option>
-                          }
-                          @if (items.ChqPStat==5) {
-                            <option value="5" selected>Lost</option>
-                          }
-                          @if (items.ChqPStat!=5) {
-                            <option value="5">Lost</option>
-                          }
-                          @if (items.ChqPStat==6) {
-                            <option value="6" selected>Destroyed</option>
-                          }
-                          @if (items.ChqPStat!=6) {
-                            <option value="6">Destroyed</option>
-                          }
-                        </select>
-                      }
-                    </td>
-                    <td>{{ items.ChqPDt }}</td>
+                    <th>Chq. Prefix</th>
+                    <th>Chq. No.</th>
+                    <th>Issue Date</th>
+                    <th>Chq. Status</th>
+                    <th>Status Date</th>
                   </tr>
-                }
-              </table>
-            </div>
+                  @for (items of detailsData; track items) {
+                    <tr>
+                      <td class="m">{{ items.ChqeFx }}</td>
+                      <td class="n">{{ items.ChqSlNo }}</td>
+                      <td class="d">{{ items.ChqBIssDt }}</td>
+                      <td>
+                        @if (items.ChqPStat==1 || items.ChqPStat==3) {
+                          <select class="chq-sel" (change)=changePData(items,$event)>
+                            @if (items.ChqPStat==1) {
+                              <option value="1" selected>Uncashed</option>
+                            }
+                            @if (items.ChqPStat!=1) {
+                              <option value="1">Uncashed</option>
+                            }
+                            @if (items.ChqPStat==2) {
+                              <option value="2" selected>Cashed</option>
+                            }
+                            @if (items.ChqPStat!=2) {
+                              <option value="2">Cashed</option>
+                            }
+                            @if (items.ChqPStat==3) {
+                              <option value="3" selected>Stopped</option>
+                            }
+                            @if (items.ChqPStat!=3) {
+                              <option value="3">Stopped</option>
+                            }
+                            @if (items.ChqPStat==4) {
+                              <option value="4" selected>Dishonored</option>
+                            }
+                            @if (items.ChqPStat!=4) {
+                              <option value="4">Dishonored</option>
+                            }
+                            @if (items.ChqPStat==5) {
+                              <option value="5" selected>Lost</option>
+                            }
+                            @if (items.ChqPStat!=5) {
+                              <option value="5">Lost</option>
+                            }
+                            @if (items.ChqPStat==6) {
+                              <option value="6" selected>Destroyed</option>
+                            }
+                            @if (items.ChqPStat!=6) {
+                              <option value="6">Destroyed</option>
+                            }
+                          </select>
+                        }
+                        @if (items.ChqPStat!=1 && items.ChqPStat!=3) {
+                          <select class="chq-sel" (change)=changePData(items,$event) disabled>
+                            @if (items.ChqPStat==1) {
+                              <option value="1" selected>Uncashed</option>
+                            }
+                            @if (items.ChqPStat!=1) {
+                              <option value="1">Uncashed</option>
+                            }
+                            @if (items.ChqPStat==2) {
+                              <option value="2" selected>Cashed</option>
+                            }
+                            @if (items.ChqPStat!=2) {
+                              <option value="2">Cashed</option>
+                            }
+                            @if (items.ChqPStat==3) {
+                              <option value="3" selected>Stopped</option>
+                            }
+                            @if (items.ChqPStat!=3) {
+                              <option value="3">Stopped</option>
+                            }
+                            @if (items.ChqPStat==4) {
+                              <option value="4" selected>Dishonored</option>
+                            }
+                            @if (items.ChqPStat!=4) {
+                              <option value="4">Dishonored</option>
+                            }
+                            @if (items.ChqPStat==5) {
+                              <option value="5" selected>Lost</option>
+                            }
+                            @if (items.ChqPStat!=5) {
+                              <option value="5">Lost</option>
+                            }
+                            @if (items.ChqPStat==6) {
+                              <option value="6" selected>Destroyed</option>
+                            }
+                            @if (items.ChqPStat!=6) {
+                              <option value="6">Destroyed</option>
+                            }
+                          </select>
+                        }
+                      </td>
+                      <td class="d">{{ items.ChqPDt }}</td>
+                    </tr>
+                  }
+                </table>
+              </div>
+            </section>
           }
-        </form>
-      </app-accounting-wrapper>
+          @if (!(infoData.length != 0 && hideDetails) && !(detailsData.length != 0 && showDetails)) {
+            <section class="lnx-card chq-empty" aria-hidden="true">
+              <div>
+                <div class="chq-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M6 10.5h7M6 14h4M15.5 14h2.5"/></svg></div>
+                <b>Cheque books</b>
+                Type the Member No. and the Account Type to list the account's cheque books.
+              </div>
+            </section>
+          }
+        </div>
+      </div>
+    </div>
+  </form>
+</app-accounting-wrapper>

@@ -16,7 +16,7 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-cheque-book-issue',
     templateUrl: './cheque-book-issue.component.html',
-    styleUrls: ['./cheque-book-issue.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_code-maintenance.css', '../_cheque-book.css', './cheque-book-issue.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

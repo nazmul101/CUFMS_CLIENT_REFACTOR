@@ -13,7 +13,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 @Component({
     selector: 'app-cheque-book-counter',
     templateUrl: './cheque-book-counter.component.html',
-    styleUrls: ['./cheque-book-counter.component.css'],
+    styleUrls: ['../../_loan-maintenance.css', '../../_code-maintenance.css', '../../_cheque-book.css', './cheque-book-counter.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

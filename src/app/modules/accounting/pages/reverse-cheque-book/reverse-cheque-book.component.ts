@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-reverse-cheque-book',
     templateUrl: './reverse-cheque-book.component.html',
-    styleUrls: ['./reverse-cheque-book.component.css'],
+    styleUrls: ['../_loan-maintenance.css', '../_code-maintenance.css', '../_cheque-book.css', './reverse-cheque-book.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
