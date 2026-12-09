@@ -1,0 +1,62 @@
+{
+  "fields": [
+    "label: Member No:",
+    "label: Upload a Photo:",
+    "label: Picture Image File Format :",
+    "label: Picture Image Folder :",
+    "--",
+    "input[text]: MemNo id=MemNo readonly=false disabled=false",
+    "input[file]: null id= readonly=false disabled=false",
+    "input[text]: FolderPath id=FolderPath readonly=true disabled=false",
+    "--",
+    "button: Update All Picture type=button",
+    "button: Delete Picture type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo"
+  ],
+  "loaded": [
+    "label: Member No:",
+    "label: Test Member 07",
+    "label: Upload a Photo:",
+    "label: Picture Image File Format :",
+    "label: Picture Image Folder :",
+    "--",
+    "input[text]: MemNo id=MemNo readonly=false disabled=false",
+    "input[file]: null id= readonly=false disabled=false",
+    "input[text]: FolderPath id=FolderPath readonly=true disabled=false",
+    "--",
+    "button: Update All Picture type=button",
+    "button: Delete Picture type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "values": [
+    "MemNo = 7",
+    "input = (file 0)",
+    "FolderPath = D:\\ATOZPICTURE\\PICTURE\\"
+  ],
+  "images": [
+    "img: data loaded=true"
+  ],
+  "dialogs": [],
+  "requests": [
+    "GET /Accounting/ChequeBookStatusChange/GetMemInfo",
+    "GET /ImageProcessing/GetMemberImages",
+    "GET /ImageProcessing/MemberPictureLoadData"
+  ]
+}

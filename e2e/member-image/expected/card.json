@@ -1,0 +1,58 @@
+{
+  "fields": [
+    "label: Member No:",
+    "label: Upload a Photo:",
+    "label: Card Image File Format :",
+    "label: Card Image Folder :",
+    "--",
+    "input[text]: MemNo id=MemNo readonly=false disabled=false",
+    "input[file]: null id= readonly=false disabled=false",
+    "input[text]: FolderPath id= readonly=true disabled=false",
+    "--",
+    "button: Upload All Card type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo",
+    "MemNo"
+  ],
+  "loaded": [
+    "label: Member No:",
+    "label: Test Member 07",
+    "label: Upload a Photo:",
+    "label: Card Image File Format :",
+    "label: Card Image Folder :",
+    "--",
+    "input[text]: MemNo id=MemNo readonly=false disabled=false",
+    "input[file]: null id= readonly=false disabled=false",
+    "input[text]: FolderPath id= readonly=true disabled=false",
+    "--",
+    "button: Upload All Card type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "values": [
+    "MemNo = 7",
+    "input = (file 0)",
+    "FolderPath = D:\\ATOZPICTURE\\CARD\\"
+  ],
+  "images": [],
+  "dialogs": [],
+  "requests": [
+    "GET /Accounting/ChequeBookStatusChange/GetMemInfo",
+    "GET /ImageProcessing/GetMemberImages",
+    "GET /ImageProcessing/PictureCardLoadData"
+  ]
+}
