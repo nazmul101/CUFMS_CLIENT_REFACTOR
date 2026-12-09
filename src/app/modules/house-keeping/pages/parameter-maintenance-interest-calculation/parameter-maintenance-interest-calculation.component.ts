@@ -15,7 +15,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-parameter-maintenance-interest-calculation',
     templateUrl: './parameter-maintenance-interest-calculation.component.html',
-    styleUrls: ['./parameter-maintenance-interest-calculation.component.css'],
+    styleUrls: ['./parameter-maintenance-interest-calculation.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

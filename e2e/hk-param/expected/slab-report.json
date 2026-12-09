@@ -1,0 +1,101 @@
+{
+  "fields": [
+    "label: A/C Type :*",
+    "--",
+    "input[text]: AccTypeCode readonly=false disabled=false max=-1 ph=",
+    "select: AccType disabled=false opts=-Select-|Dps 5|E-Test Fixed Deposit|E-Test Class 4|E-Test Class 5",
+    "--",
+    "button: Preview type=button",
+    "button: About type=submit",
+    "--",
+    "--",
+    "rows: 0"
+  ],
+  "values": [
+    "AccTypeCode = ",
+    "AccType = 0 (-Select-)"
+  ],
+  "enter": [
+    "start: AccTypeCode#CodeNumber",
+    "AccTypeCode#CodeNumber",
+    "AccTypeCode#CodeNumber"
+  ],
+  "picks": {
+    "214": {
+      "fields": [
+        "label: A/C Type :*",
+        "--",
+        "input[text]: AccTypeCode readonly=false disabled=false max=-1 ph=",
+        "select: AccType disabled=false opts=-Select-|Dps 5|E-Test Fixed Deposit|E-Test Class 4|E-Test Class 5",
+        "--",
+        "button: Preview type=button",
+        "button: About type=submit",
+        "--",
+        "--",
+        "rows: 0"
+      ],
+      "values": [
+        "AccTypeCode = 214",
+        "AccType = 214 (Dps 5)"
+      ]
+    },
+    "311": {
+      "fields": [
+        "label: A/C Type :*",
+        "--",
+        "input[text]: AccTypeCode readonly=false disabled=false max=-1 ph=",
+        "select: AccType disabled=false opts=-Select-|Dps 5|E-Test Fixed Deposit|E-Test Class 4|E-Test Class 5",
+        "--",
+        "button: Preview type=button",
+        "button: About type=submit",
+        "--",
+        "--",
+        "rows: 0"
+      ],
+      "values": [
+        "AccTypeCode = 311",
+        "AccType = 311 (E-Test Fixed Deposit)"
+      ]
+    },
+    "411": {
+      "fields": [
+        "label: A/C Type :*",
+        "--",
+        "input[text]: AccTypeCode readonly=false disabled=false max=-1 ph=",
+        "select: AccType disabled=false opts=-Select-|Dps 5|E-Test Fixed Deposit|E-Test Class 4|E-Test Class 5",
+        "--",
+        "button: Preview type=button",
+        "button: About type=submit",
+        "--",
+        "--",
+        "rows: 0"
+      ],
+      "values": [
+        "AccTypeCode = 411",
+        "AccType = 411 (E-Test Class 4)"
+      ]
+    },
+    "511": {
+      "fields": [
+        "label: A/C Type :*",
+        "--",
+        "input[text]: AccTypeCode readonly=false disabled=false max=-1 ph=",
+        "select: AccType disabled=false opts=-Select-|Dps 5|E-Test Fixed Deposit|E-Test Class 4|E-Test Class 5",
+        "--",
+        "button: Preview type=button",
+        "button: About type=submit",
+        "--",
+        "--",
+        "rows: 0"
+      ],
+      "values": [
+        "AccTypeCode = 511",
+        "AccType = 511 (E-Test Class 5)"
+      ]
+    }
+  },
+  "requests": [
+    "GET /Reports/LoanReceived/GetInputHelpData"
+  ],
+  "dialogs": []
+}

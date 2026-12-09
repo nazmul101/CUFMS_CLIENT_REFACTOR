@@ -1,0 +1,150 @@
+{
+  "fields": [
+    "label: Account Type: *",
+    "label: Minimum Balance:",
+    "label: Maximum Balance:",
+    "label: Fixed Amount(Per Thousand):",
+    "--",
+    "input[text]: AccTypeCode readonly=false disabled=false max=-1 ph=",
+    "select: AccType disabled=false opts=-Select-|Share Account|Compusary-Savings Account|Shishu Kishore|Loan General",
+    "input[text]: MutualAidMinBalance readonly=false disabled=false max=6 ph=",
+    "input[text]: MutualAidMaxBalance readonly=false disabled=false max=6 ph=",
+    "input[text]: MutualAidFixBalance readonly=false disabled=false max=6 ph=",
+    "--",
+    "button: Submit type=button",
+    "button: About type=submit",
+    "--",
+    "--",
+    "rows: 0"
+  ],
+  "values": [
+    "AccTypeCode = ",
+    "AccType = 0 (-Select-)",
+    "MutualAidMinBalance = ",
+    "MutualAidMaxBalance = ",
+    "MutualAidFixBalance = "
+  ],
+  "enter": [
+    "start: AccTypeCode#TrnCode",
+    "AccTypeCode#TrnCode",
+    "AccTypeCode#TrnCode"
+  ],
+  "picks": {
+    "111": {
+      "fields": [
+        "label: Account Type: *",
+        "label: Minimum Balance:",
+        "label: Maximum Balance:",
+        "label: Fixed Amount(Per Thousand):",
+        "--",
+        "input[text]: AccTypeCode readonly=false disabled=false max=-1 ph=",
+        "select: AccType disabled=false opts=-Select-|Share Account|Compusary-Savings Account|Shishu Kishore|Loan General",
+        "input[text]: MutualAidMinBalance readonly=false disabled=false max=6 ph=",
+        "input[text]: MutualAidMaxBalance readonly=false disabled=false max=6 ph=",
+        "input[text]: MutualAidFixBalance readonly=false disabled=false max=6 ph=",
+        "--",
+        "button: Submit type=button",
+        "button: About type=submit",
+        "--",
+        "--",
+        "rows: 0"
+      ],
+      "values": [
+        "AccTypeCode = 111",
+        "AccType = 111 (Share Account)",
+        "MutualAidMinBalance = 0.00",
+        "MutualAidMaxBalance = 0.00",
+        "MutualAidFixBalance = 0.00"
+      ]
+    },
+    "112": {
+      "fields": [
+        "label: Account Type: *",
+        "label: Minimum Balance:",
+        "label: Maximum Balance:",
+        "label: Fixed Amount(Per Thousand):",
+        "--",
+        "input[text]: AccTypeCode readonly=false disabled=false max=-1 ph=",
+        "select: AccType disabled=false opts=-Select-|Share Account|Compusary-Savings Account|Shishu Kishore|Loan General",
+        "input[text]: MutualAidMinBalance readonly=false disabled=false max=6 ph=",
+        "input[text]: MutualAidMaxBalance readonly=false disabled=false max=6 ph=",
+        "input[text]: MutualAidFixBalance readonly=false disabled=false max=6 ph=",
+        "--",
+        "button: Submit type=button",
+        "button: About type=submit",
+        "--",
+        "--",
+        "rows: 0"
+      ],
+      "values": [
+        "AccTypeCode = 112",
+        "AccType = 112 (Compusary-Savings Account)",
+        "MutualAidMinBalance = 0.00",
+        "MutualAidMaxBalance = 0.00",
+        "MutualAidFixBalance = 0.00"
+      ]
+    },
+    "113": {
+      "fields": [
+        "label: Account Type: *",
+        "label: Minimum Balance:",
+        "label: Maximum Balance:",
+        "label: Fixed Amount(Per Thousand):",
+        "--",
+        "input[text]: AccTypeCode readonly=false disabled=false max=-1 ph=",
+        "select: AccType disabled=false opts=-Select-|Share Account|Compusary-Savings Account|Shishu Kishore|Loan General",
+        "input[text]: MutualAidMinBalance readonly=false disabled=false max=6 ph=",
+        "input[text]: MutualAidMaxBalance readonly=false disabled=false max=6 ph=",
+        "input[text]: MutualAidFixBalance readonly=false disabled=false max=6 ph=",
+        "--",
+        "button: Submit type=button",
+        "button: About type=submit",
+        "--",
+        "--",
+        "rows: 0"
+      ],
+      "values": [
+        "AccTypeCode = 113",
+        "AccType = 113 (Shishu Kishore)",
+        "MutualAidMinBalance = 0.00",
+        "MutualAidMaxBalance = 0.00",
+        "MutualAidFixBalance = 0.00"
+      ]
+    },
+    "761": {
+      "fields": [
+        "label: Account Type: *",
+        "label: Minimum Balance:",
+        "label: Maximum Balance:",
+        "label: Fixed Amount(Per Thousand):",
+        "--",
+        "input[text]: AccTypeCode readonly=false disabled=false max=-1 ph=",
+        "select: AccType disabled=false opts=-Select-|Share Account|Compusary-Savings Account|Shishu Kishore|Loan General",
+        "input[text]: MutualAidMinBalance readonly=false disabled=false max=6 ph=",
+        "input[text]: MutualAidMaxBalance readonly=false disabled=false max=6 ph=",
+        "input[text]: MutualAidFixBalance readonly=false disabled=false max=6 ph=",
+        "--",
+        "button: Submit type=button",
+        "button: About type=submit",
+        "--",
+        "--",
+        "rows: 0"
+      ],
+      "values": [
+        "AccTypeCode = 761",
+        "AccType = 761 (Loan General)",
+        "MutualAidMinBalance = 0.00",
+        "MutualAidMaxBalance = 0.00",
+        "MutualAidFixBalance = 0.00"
+      ]
+    }
+  },
+  "requests": [
+    "GET /HouseKeeping/ParameterMaintenanceMutualAidService/AccTypeChange?accType=111",
+    "GET /HouseKeeping/ParameterMaintenanceMutualAidService/AccTypeChange?accType=112",
+    "GET /HouseKeeping/ParameterMaintenanceMutualAidService/AccTypeChange?accType=113",
+    "GET /HouseKeeping/ParameterMaintenanceMutualAidService/AccTypeChange?accType=761",
+    "GET /HouseKeeping/ParameterMaintenanceMutualAidService/GetInputHelpData"
+  ],
+  "dialogs": []
+}

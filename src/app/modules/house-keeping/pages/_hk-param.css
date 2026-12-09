@@ -1,0 +1,978 @@
+/*
+ * House Keeping > Parameter Control (System, General, Customer Service, Loan Surety, General Ledger, Email,
+ * SMS Control, Interest / Dividend / Rebate Cal., Mutual Aid Service), Database > Restore Database and the
+ * Slab Maintain pop-ups, new look. Imported through each component's styleUrls after the page's own CSS, so
+ * every rule is scoped to that component.
+ *
+ * Styling only: the templates keep their ids, formControlNames, handlers, labels (spelling included), buttons,
+ * pop-ups and DOM order (Enter order and the parity snapshot e2e/hk-param stay the same).
+ *
+ * Page skeleton:
+ *   <div class="hkp cu-page cu-ui">
+ *     <div class="hkp-top"><div class="hkp-tl"><span class="hkp-ki hkp-ki--gear"></span>
+ *       <div><div class="hkp-crumb">Parameter Control › Leaf</div><h1 class="hkp-title">Title</h1></div></div></div>
+ *     <form class="hkp-card"> <div class="hkp-card__head"><b>..</b><small>..</small></div>
+ *       <div class="hkp-card__body"> hkp-rows > hkp-row (label + control) | hkp-pt (parameter table) </div>
+ *       <div class="hkp-bar"> buttons, DOM order kept </div>
+ *     </form>
+ *   </div>
+ */
+
+/* ---------- Page ---------- */
+.hkp {
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
+  --hkp-lw: 44%;
+  --hkp-line: #eef1f5;
+}
+.hkp.cu-page {
+  position: relative;
+  gap: var(--cu-space-4);
+  max-width: calc(1080px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+.hkp.hkp--narrow {
+  max-width: calc(820px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+.hkp.hkp--wide {
+  max-width: calc(1280px * var(--cu-scale) + 2 * var(--cu-page-pad-x));
+}
+.hkp *,
+.hkp *::before,
+.hkp *::after {
+  box-sizing: border-box;
+}
+.hkp form {
+  margin: 0;
+}
+
+/* ---------- Title row ---------- */
+.hkp-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--cu-space-4);
+  min-height: calc(46px * var(--cu-scale));
+}
+.hkp-tl {
+  display: flex;
+  align-items: center;
+  gap: calc(14px * var(--cu-scale));
+  min-width: 0;
+}
+.hkp-crumb {
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hkp-title {
+  margin: 2px 0 0;
+  font-size: calc(24px * var(--cu-scale));
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--cu-text);
+}
+.hkp-note {
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+  text-align: right;
+  max-width: calc(380px * var(--cu-scale));
+}
+
+/* family icon */
+.hkp-ki {
+  width: calc(44px * var(--cu-scale));
+  height: calc(44px * var(--cu-scale));
+  border-radius: calc(12px * var(--cu-scale));
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: #e8f1fa;
+  color: #1d5c8f;
+}
+.hkp-ki::before {
+  content: '';
+  width: calc(20px * var(--cu-scale));
+  height: calc(20px * var(--cu-scale));
+  background: currentColor;
+  -webkit-mask: var(--hkp-ico) center / contain no-repeat;
+  mask: var(--hkp-ico) center / contain no-repeat;
+}
+/* sliders: parameters */
+.hkp-ki--gear { --hkp-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M2 4h7M12 4h2M2 8h2M7 8h7M2 12h8M13 12h1'/%3E%3Ccircle cx='10.5' cy='4' r='1.5'/%3E%3Ccircle cx='5.5' cy='8' r='1.5'/%3E%3Ccircle cx='11.5' cy='12' r='1.5'/%3E%3C/svg%3E"); }
+/* building: the cooperative */
+.hkp-ki--org { --hkp-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M2 14h12M3 14V6.5L8 3l5 3.5V14'/%3E%3Cpath d='M6 14v-3.5h4V14M6 7.5h.01M10 7.5h.01' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* ledger */
+.hkp-ki--ledger { background: #e3f4ea; color: #17663a; --hkp-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round'%3E%3Crect x='3' y='1.8' width='10' height='12.4' rx='1.5'/%3E%3Cpath d='M5.8 5h4.4M5.8 8h4.4M5.8 11h2.4'/%3E%3C/svg%3E"); }
+/* envelope */
+.hkp-ki--mail { background: #f1ecfb; color: #5b3fa8; --hkp-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'%3E%3Crect x='1.8' y='3.3' width='12.4' height='9.4' rx='1.5'/%3E%3Cpath d='m2.4 4.2 5.6 4.4 5.6-4.4'/%3E%3C/svg%3E"); }
+/* speech bubble */
+.hkp-ki--sms { background: #f1ecfb; color: #5b3fa8; --hkp-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M2 3.5h12v7.5H7l-3 2.5V11H2Z'/%3E%3Cpath d='M5 6.5h6M5 8.7h3.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* percent: periodical calculations */
+.hkp-ki--calc { background: #fff4d6; color: #8a5a00; --hkp-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12.5 3.5 3.5 12.5'/%3E%3Ccircle cx='4.6' cy='4.6' r='1.7'/%3E%3Ccircle cx='11.4' cy='11.4' r='1.7'/%3E%3C/svg%3E"); }
+/* shield: surety / mutual aid */
+.hkp-ki--shield { background: #e3f4ea; color: #17663a; --hkp-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M8 1.8 13 3.6v4c0 3.2-2.2 5.4-5 6.6-2.8-1.2-5-3.4-5-6.6v-4Z'/%3E%3Cpath d='m5.8 8 1.6 1.6 3-3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* database */
+.hkp-ki--db { background: #fdeee8; color: #a13d12; --hkp-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cellipse cx='8' cy='3.8' rx='5' ry='1.9'/%3E%3Cpath d='M3 3.8v8.4c0 1 2.2 1.9 5 1.9s5-.9 5-1.9V3.8M3 8c0 1 2.2 1.9 5 1.9s5-.9 5-1.9'/%3E%3C/svg%3E"); }
+
+/* ---------- Cards ---------- */
+.hkp-card {
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: calc(12px * var(--cu-scale));
+  box-shadow: 0 1px 2px #16253a0f;
+  min-width: 0;
+}
+.hkp-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cu-space-3);
+  padding: calc(13px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  border-bottom: 1px solid var(--hkp-line);
+  min-height: calc(50px * var(--cu-scale));
+}
+.hkp-card__head > b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: calc(15px * var(--cu-scale));
+  font-weight: 700;
+}
+.hkp-card__head > small {
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+  text-align: right;
+}
+/* small square glyph in front of a card title */
+.hkp-gl {
+  width: calc(26px * var(--cu-scale));
+  height: calc(26px * var(--cu-scale));
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: var(--cu-primary-soft);
+  color: var(--cu-primary);
+  font: 700 var(--cu-fs-xs) var(--cu-font-mono);
+  letter-spacing: 0.02em;
+}
+.hkp-card__body {
+  padding: calc(8px * var(--cu-scale)) calc(22px * var(--cu-scale)) calc(14px * var(--cu-scale));
+}
+.hkp-card__body--pad {
+  padding-top: calc(18px * var(--cu-scale));
+  padding-bottom: calc(20px * var(--cu-scale));
+}
+.hkp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cu-space-4);
+  min-width: 0;
+}
+/* two cards side by side, one under the other on narrow screens */
+.hkp-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(18px * var(--cu-scale));
+  align-items: start;
+}
+.hkp-cols > .hkp-span {
+  grid-column: 1 / -1;
+}
+@media (max-width: 1100px) {
+  .hkp-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* section title with a hairline: "PATHS ———" */
+.hkp-sh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: calc(14px * var(--cu-scale)) 0 calc(2px * var(--cu-scale));
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  color: #7a8698;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.hkp-sh::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--hkp-line);
+}
+.hkp-sh:first-child {
+  margin-top: calc(8px * var(--cu-scale));
+}
+
+/* ---------- Label | control rows ---------- */
+.hkp-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: calc(36px * var(--cu-scale));
+}
+.hkp-rows--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .hkp-rows--2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.hkp-rows > .hkp-span {
+  grid-column: 1 / -1;
+}
+.hkp-row {
+  display: grid;
+  grid-template-columns: var(--hkp-lw) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(14px * var(--cu-scale));
+  min-height: calc(50px * var(--cu-scale));
+  padding: calc(7px * var(--cu-scale)) 0;
+  border-bottom: 1px solid var(--hkp-line);
+  min-width: 0;
+}
+.hkp-rows > .hkp-row:last-child,
+.hkp-rows--2 > .hkp-row:nth-last-child(2):nth-child(odd) {
+  border-bottom: 0;
+}
+.hkp-row > label,
+.hkp-row > .hkp-lb {
+  margin: 0;
+  font-size: var(--cu-fs-body);
+  font-weight: 500;
+  color: #3a4759;
+  line-height: 1.35;
+}
+.hkp-row > label .text-danger,
+.hkp-req {
+  color: var(--cu-danger);
+  margin-left: 3px;
+}
+.hkp-row > div,
+.hkp-ctl {
+  min-width: 0;
+}
+/* control + unit (Loan Surety "%") */
+.hkp-ctl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cu-muted);
+  font-weight: 600;
+}
+.hkp-ctl > .cu-input {
+  flex: 1;
+}
+.hkp-ctl--short > .cu-input {
+  flex: 0 1 calc(140px * var(--cu-scale));
+}
+/* short controls keep to the left (Yes / No lists, amounts) */
+.hkp-row > .hkp-short {
+  max-width: calc(240px * var(--cu-scale));
+}
+.hkp-row--top {
+  align-items: start;
+}
+.hkp-row--top > label {
+  padding-top: calc(8px * var(--cu-scale));
+}
+/* field message under / beside a field (Email page) */
+.hkp-msg {
+  margin: 0;
+  font-size: var(--cu-fs-small);
+  font-weight: 500;
+  color: var(--cu-danger);
+  min-height: 0;
+}
+.hkp-msg:empty {
+  display: none;
+}
+
+/* code + list pair */
+.hkp-cl {
+  display: grid;
+  grid-template-columns: calc(84px * var(--cu-scale)) minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+.hkp-cl > * {
+  min-width: 0;
+}
+
+/* ---------- Inputs ---------- */
+.hkp .cu-input {
+  height: var(--cu-field-h);
+  font-size: var(--cu-fs-body);
+  box-shadow: none;
+  margin: 0;
+}
+.hkp .cu-input:focus {
+  outline: none;
+  border-color: var(--cu-primary);
+  box-shadow: 0 0 0 3px var(--cu-focus-ring);
+}
+.hkp .cu-input.ng-invalid.ng-dirty:not(form) {
+  border-color: var(--cu-danger);
+}
+.hkp .cu-input.cu-mono,
+.hkp .hkp-num {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.hkp .hkp-num {
+  text-align: right;
+  font-family: var(--cu-font-num);
+  font-variant-numeric: tabular-nums;
+}
+.hkp select.cu-input:disabled {
+  color: var(--cu-muted);
+}
+.hkp input[type='radio'],
+.hkp input[type='checkbox'] {
+  width: calc(16px * var(--cu-scale));
+  height: calc(16px * var(--cu-scale));
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--cu-primary);
+  cursor: pointer;
+  flex: none;
+}
+
+/* ---------- Radio choices as chips (input + label kept side by side in the DOM) ---------- */
+.hkp-ch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: calc(34px * var(--cu-scale));
+  padding: 0 calc(12px * var(--cu-scale));
+  border: 1px solid var(--cu-border);
+  border-radius: 8px;
+  background: var(--cu-surface);
+  font-weight: 500;
+  color: var(--cu-text);
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s;
+}
+.hkp-ch > label {
+  margin: 0;
+  font-weight: 500;
+  cursor: pointer;
+  color: inherit;
+}
+.hkp-ch:has(input:checked) {
+  background: var(--cu-primary-soft);
+  border-color: #b9d1e8;
+  color: var(--cu-primary-dark);
+}
+.hkp-ch:hover {
+  border-color: #b9c7d8;
+}
+
+/* stacked choice list (Loan Surety calculation method) */
+.hkp-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: calc(6px * var(--cu-scale)) 0 calc(4px * var(--cu-scale));
+}
+.hkp-choices > br {
+  display: none;
+}
+.hkp-choices > .hkp-ch {
+  justify-content: flex-start;
+  min-height: calc(42px * var(--cu-scale));
+  padding: 0 calc(14px * var(--cu-scale));
+  white-space: normal;
+}
+.hkp-choices > .hkp-ch > label {
+  font-family: var(--cu-font-mono);
+  font-size: calc(12.5px * var(--cu-scale));
+  font-weight: 500;
+}
+
+/* ---------- Parameter tables (Interest / Dividend / Rebate: label cell, then value cells) ---------- */
+.hkp-pt {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
+}
+.hkp-pt td {
+  padding: calc(8px * var(--cu-scale)) calc(8px * var(--cu-scale));
+  border: 0;
+  border-bottom: 1px solid var(--hkp-line);
+  vertical-align: middle;
+  background: transparent;
+}
+.hkp-pt tr:last-child td {
+  border-bottom: 0;
+}
+.hkp-pt tr:hover td {
+  background: #fafcfe;
+}
+.hkp-pt td:first-child {
+  padding-left: 0;
+  width: 36%;
+  font-weight: 500;
+  color: #3a4759;
+  line-height: 1.4;
+}
+.hkp-pt td:empty {
+  padding: 0;
+}
+/* a cell holding a radio and its label reads as a chip */
+.hkp-pt td:has(> input[type='radio']) {
+  white-space: nowrap;
+}
+.hkp-pt td > input[type='radio'] {
+  margin-right: 7px;
+}
+.hkp-pt td > input[type='radio'] + label,
+.hkp-pt td > label {
+  margin: 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+.hkp-pt td:has(> input[type='radio']:checked) > label {
+  color: var(--cu-primary-dark);
+  font-weight: 600;
+}
+.hkp-pt td > br,
+.hkp-pt td > label + br {
+  display: none;
+}
+.hkp-pt .cu-input {
+  min-width: calc(90px * var(--cu-scale));
+}
+/* in-between captions ("To", "Times", "Month", second label of a pair) */
+.hkp-pt td.hkp-pt__k {
+  color: var(--cu-muted);
+  font-weight: 500;
+  white-space: normal;
+}
+/* sub heading row ("Rebate Calculation for T/A") */
+.hkp-pt u {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  color: var(--cu-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+.hkp-pt tr:has(u) td {
+  padding-top: calc(16px * var(--cu-scale));
+  background: transparent;
+}
+/* note row (Rebate) */
+.hkp-pt tr.hkp-pt__note td:first-child {
+  font-weight: 400;
+  font-size: var(--cu-fs-label);
+  color: var(--cu-warning);
+  background: var(--cu-warning-soft);
+  border-radius: 8px;
+  padding: calc(8px * var(--cu-scale)) calc(12px * var(--cu-scale));
+}
+.hkp-pt tr.hkp-pt__note:hover td {
+  background: transparent;
+}
+.hkp-pt tr.hkp-pt__note:hover td:first-child {
+  background: var(--cu-warning-soft);
+}
+/* label + select in one cell (Rebate "13. Rest Months") */
+.hkp-inl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hkp-inl > p {
+  margin: 0;
+  white-space: nowrap;
+  color: var(--cu-muted);
+  font-weight: 500;
+}
+/* monthly rate grid (Interest) */
+.hkp-pt--rates td {
+  width: auto;
+}
+.hkp-pt--rates td:nth-child(odd) {
+  width: 1%;
+  white-space: nowrap;
+  padding-left: calc(14px * var(--cu-scale));
+  color: var(--cu-muted);
+  font-weight: 500;
+}
+.hkp-pt--rates td:first-child {
+  padding-left: 0;
+}
+.hkp-pt--rates .cu-input {
+  min-width: calc(70px * var(--cu-scale));
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Data tables (SMS Control, Email list, slab lists) ---------- */
+.hkp-scroll {
+  overflow: auto;
+}
+.hkp-scroll--tall {
+  max-height: calc(560px * var(--cu-scale));
+}
+.hkp-scroll--mid {
+  max-height: calc(300px * var(--cu-scale));
+}
+.hkp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
+}
+.hkp-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f7f9fc;
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  padding: calc(9px * var(--cu-scale)) 12px;
+  border: 0;
+  border-bottom: 1px solid #e4e9f0;
+}
+.hkp-table td {
+  padding: calc(8px * var(--cu-scale)) 12px;
+  border: 0;
+  border-bottom: 1px solid var(--hkp-line);
+  vertical-align: middle;
+  text-align: left;
+}
+.hkp-table tr:last-child td {
+  border-bottom: 0;
+}
+.hkp-table tr:hover td {
+  background: #f2f7fc;
+}
+.hkp-table .hkp-c {
+  text-align: center !important;
+  width: 1%;
+  white-space: nowrap;
+}
+.hkp-table .hkp-m {
+  font-family: var(--cu-font-mono);
+  font-weight: 500;
+  color: var(--cu-primary-dark);
+}
+.hkp-table .hkp-r {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+/* a span written straight inside the table (Email "Email List") shows as its caption */
+.hkp-table > span {
+  display: table-caption;
+  caption-side: top;
+  padding: calc(10px * var(--cu-scale)) 12px;
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  color: var(--cu-success);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  text-align: left;
+  border-bottom: 1px solid var(--hkp-line);
+}
+
+/* SMS Control rows: the RowFlag groups alternate in two soft tints; ticked rows read green */
+.hkp-table td.evenNoSelect,
+.hkp-table td.evenNoNot {
+  background: #fbfaf3;
+}
+.hkp-table td.oddNoSelect,
+.hkp-table td.oddNoNot {
+  background: #f6f8fb;
+}
+.hkp-table td.evenNoSelect,
+.hkp-table td.oddNoSelect {
+  color: var(--cu-success);
+  font-weight: 500;
+}
+.hkp-table td.evenNoNot,
+.hkp-table td.oddNoNot {
+  color: var(--cu-text);
+}
+.hkp-table tr:hover td.evenNoSelect,
+.hkp-table tr:hover td.evenNoNot,
+.hkp-table tr:hover td.oddNoSelect,
+.hkp-table tr:hover td.oddNoNot {
+  background: #eef4fb;
+}
+.hkp-table td:first-child:has(> input[type='checkbox']) {
+  width: 1%;
+  text-align: center;
+}
+
+/* icon buttons in a list row (edit / delete) */
+.hkp-ib {
+  width: calc(30px * var(--cu-scale));
+  height: calc(30px * var(--cu-scale));
+  padding: 0 !important;
+  margin: 0 2px !important;
+  display: inline-grid !important;
+  place-items: center;
+  border-radius: 7px;
+  border: 1px solid var(--cu-border) !important;
+  background: var(--cu-surface) !important;
+  color: var(--cu-primary);
+  font-size: calc(16px * var(--cu-scale)) !important;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.hkp-ib:hover {
+  background: var(--cu-primary-soft) !important;
+}
+.hkp-ib--del {
+  color: var(--cu-danger);
+  border-color: var(--cu-danger-border) !important;
+}
+.hkp-ib--del:hover {
+  background: var(--cu-danger-soft) !important;
+}
+.hkp-ib::before {
+  margin: 0;
+}
+
+/* ---------- Action bar: buttons keep their DOM order ---------- */
+.hkp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: calc(13px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  border-top: 1px solid var(--hkp-line);
+  background: #fafbfd;
+  border-radius: 0 0 calc(12px * var(--cu-scale)) calc(12px * var(--cu-scale));
+}
+.hkp-bar--start {
+  justify-content: flex-start;
+}
+.hkp-bar .hkp-sp {
+  flex: 1;
+}
+.hkp-bar .hkp-hint {
+  font-size: var(--cu-fs-label);
+  color: var(--cu-muted);
+}
+.hkp .cu-btn {
+  height: var(--cu-button-h);
+  font-size: var(--cu-fs-body);
+  min-width: calc(104px * var(--cu-scale));
+}
+.hkp .cu-btn--slim {
+  min-width: 0;
+}
+
+/* ---------- Empty state ---------- */
+.hkp-empty {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: calc(26px * var(--cu-scale));
+  color: var(--cu-muted);
+  border: 1px dashed var(--cu-dashed);
+  border-radius: calc(12px * var(--cu-scale));
+  background: #fbfcfe;
+}
+.hkp-empty b {
+  display: block;
+  color: var(--cu-text);
+  font-size: var(--cu-fs-card-title);
+  font-weight: 600;
+}
+
+/* ---------- Restore Database: the seven days as tiles ---------- */
+.hkp-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: calc(6px * var(--cu-scale)) 0 0;
+}
+.hkp-days > tr,
+.hkp-days > tbody,
+.hkp-days > tbody > tr {
+  display: contents;
+}
+.hkp-days td {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: calc(78px * var(--cu-scale));
+  padding: 10px 6px;
+  border: 1px solid var(--cu-border);
+  border-radius: 10px;
+  background: var(--cu-surface);
+  transition: background 0.12s, border-color 0.12s;
+}
+.hkp-days td:has(input:checked) {
+  background: var(--cu-primary-soft);
+  border-color: #b9d1e8;
+  box-shadow: inset 0 0 0 1px #b9d1e8;
+}
+.hkp-days td > label {
+  margin: 0;
+  font-weight: 600;
+  color: var(--cu-text);
+  cursor: pointer;
+}
+.hkp-days td:has(input:checked) > label {
+  color: var(--cu-primary-dark);
+}
+@media (max-width: 900px) {
+  .hkp-days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.hkp-from {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin-top: calc(18px * var(--cu-scale));
+}
+.hkp-from > div:first-child {
+  font-weight: 600;
+  color: #3a4759;
+}
+.hkp-warn {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: calc(16px * var(--cu-scale));
+  padding: calc(10px * var(--cu-scale)) calc(12px * var(--cu-scale));
+  border-radius: 8px;
+  background: var(--cu-warning-soft);
+  color: var(--cu-warning);
+  font-size: var(--cu-fs-label);
+}
+
+/* ---------- Slab Maintain pop-ups (ngb modal content) ---------- */
+.hkp-mdl {
+  display: flex;
+  flex-direction: column;
+  background: var(--cu-surface);
+  border-radius: inherit;
+  font-family: var(--cu-font-sans);
+  font-size: var(--cu-fs-body);
+  color: var(--cu-text);
+}
+.hkp-mdl > .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(14px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  border-bottom: 1px solid var(--hkp-line);
+  background: linear-gradient(180deg, #f8fafd, #ffffff);
+}
+.hkp-mdl > .modal-header .modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 600 var(--cu-fs-card-title) var(--cu-font-sans);
+  color: var(--cu-text);
+}
+.hkp-mdl > .modal-header .modal-title::before {
+  content: '';
+  width: calc(26px * var(--cu-scale));
+  height: calc(26px * var(--cu-scale));
+  border-radius: 7px;
+  flex: none;
+  background: var(--cu-primary-soft)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231d5c8f' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M2.5 13.5h11M4 13.5V9.5M8 13.5V6.5M12 13.5V3.5'/%3E%3C/svg%3E")
+    center / 60% no-repeat;
+}
+.hkp-mdl > .modal-header .close {
+  width: calc(30px * var(--cu-scale));
+  height: calc(30px * var(--cu-scale));
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--cu-border);
+  border-radius: 8px;
+  background: var(--cu-surface);
+  color: var(--cu-muted);
+  font-size: calc(18px * var(--cu-scale));
+  line-height: 1;
+  opacity: 1;
+  text-shadow: none;
+  float: none;
+  cursor: pointer;
+}
+.hkp-mdl > .modal-header .close:hover {
+  background: var(--cu-danger-soft);
+  border-color: var(--cu-danger-border);
+  color: var(--cu-danger);
+}
+.hkp-mdl-form {
+  margin: 0;
+  padding: calc(16px * var(--cu-scale)) calc(20px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  display: flex;
+  flex-direction: column;
+  gap: calc(14px * var(--cu-scale));
+}
+/* entry panel: a captions row over an inputs row; the columns line up because both rows share the
+   same flex sizes and the inputs row's button cell has a fixed width the captions row leaves empty */
+.hkp-slab {
+  border: 1px solid var(--cu-border);
+  border-radius: 10px;
+  background: #fafbfd;
+  padding: calc(12px * var(--cu-scale)) calc(14px * var(--cu-scale)) calc(14px * var(--cu-scale));
+}
+.hkp-slab__t {
+  margin: 0 0 calc(10px * var(--cu-scale));
+  font-size: var(--cu-fs-xs);
+  font-weight: 700;
+  color: #7a8698;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.hkp-slab__h,
+.hkp-slab__i {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hkp-slab__h > :not([hidden]),
+.hkp-slab__i > :not([hidden]) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.hkp-slab__h > .hkp-slab__wide,
+.hkp-slab__i > .hkp-slab__wide {
+  flex-grow: 1.6;
+}
+.hkp-slab__h::after {
+  content: '';
+  flex: 0 0 calc(110px * var(--cu-scale));
+}
+.hkp-slab__i > .hkp-slab__b {
+  flex: 0 0 calc(110px * var(--cu-scale));
+}
+.hkp-slab__i > .hkp-slab__b .cu-btn {
+  width: 100%;
+  min-width: 0;
+}
+.hkp-slab__h {
+  margin-bottom: 6px;
+}
+.hkp-slab__h label {
+  margin: 0;
+  font-size: var(--cu-fs-label);
+  font-weight: 500;
+  color: var(--cu-muted);
+  white-space: nowrap;
+}
+.hkp-slab--short .hkp-slab__h > :not([hidden]),
+.hkp-slab--short .hkp-slab__i > :not([hidden]):not(.hkp-slab__b) {
+  flex: 0 1 calc(200px * var(--cu-scale));
+}
+.hkp-slab--short .hkp-slab__h::after {
+  flex: 1 1 auto;
+}
+.hkp-slab--short .hkp-slab__i > .hkp-slab__b {
+  flex: 0 0 calc(110px * var(--cu-scale));
+  margin-right: auto;
+}
+.hkp-mdl-list {
+  border: 1px solid var(--cu-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.hkp-mdl .cu-input {
+  height: var(--cu-field-h);
+  font-size: var(--cu-fs-body);
+  box-shadow: none;
+  margin: 0;
+}
+.hkp-mdl .cu-input:focus {
+  outline: none;
+  border-color: var(--cu-primary);
+  box-shadow: 0 0 0 3px var(--cu-focus-ring);
+}
+.hkp-mdl .cu-btn {
+  height: var(--cu-button-h);
+  font-size: var(--cu-fs-body);
+}
+.hkp-mdl .hkp-table td,
+.hkp-mdl .hkp-table th {
+  text-align: center;
+}
+
+/* a section title that is itself a label of the old page (Loan Surety "Select Calculation Method:") */
+.hkp-sh__l {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.hkp-row > .hkp-cl {
+  max-width: calc(560px * var(--cu-scale));
+}
+
+/* Customer Service: the field cell of a row, and the Slab Maintain button */
+.hkp-c {
+  min-width: 0;
+}
+.hkp-cs .hkp-c > .cu-input.hkp-num {
+  max-width: calc(220px * var(--cu-scale));
+}
+.hkp .cu-btn.hkp-slab-btn {
+  background: var(--cu-primary-soft);
+  border-color: #b9d1e8;
+  color: var(--cu-primary-dark);
+  min-width: calc(150px * var(--cu-scale));
+}
+.hkp .cu-btn.hkp-slab-btn:hover {
+  background: #d6e6f5;
+}
+.hkp-cs-acc {
+  padding: calc(6px * var(--cu-scale)) 0 calc(4px * var(--cu-scale));
+}
+.hkp-cs-acc + .hkp-cs:not(:empty) {
+  border-top: 1px solid #e4e9f0;
+  margin-top: calc(4px * var(--cu-scale));
+  padding-top: calc(4px * var(--cu-scale));
+}
+
+.hkp-mdl .hkp-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* centred lists (the cells carry Bootstrap's text-center) */
+.hkp-table--c th {
+  text-align: center;
+}

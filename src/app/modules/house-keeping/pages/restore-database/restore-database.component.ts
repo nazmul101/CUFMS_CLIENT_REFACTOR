@@ -10,7 +10,7 @@ import { RestoreProcessService } from '../../services/restore-process.service';
 @Component({
     selector: 'app-restore-database',
     templateUrl: './restore-database.component.html',
-    styleUrls: ['./restore-database.component.css'],
+    styleUrls: ['./restore-database.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

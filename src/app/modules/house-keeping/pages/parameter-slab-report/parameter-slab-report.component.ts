@@ -27,7 +27,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 @Component({
     selector: 'app-parameter-slab-report',
     templateUrl: './parameter-slab-report.component.html',
-    styleUrls: ['./parameter-slab-report.component.css'],
+    styleUrls: ['./parameter-slab-report.component.css', '../../../accounting/pages/reports/_report-page.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

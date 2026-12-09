@@ -14,7 +14,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-parameter-maintenance-loan-surety',
     templateUrl: './parameter-maintenance-loan-surety.component.html',
-    styleUrls: ['./parameter-maintenance-loan-surety.component.css'],
+    styleUrls: ['./parameter-maintenance-loan-surety.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

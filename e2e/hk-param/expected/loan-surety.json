@@ -1,0 +1,46 @@
+{
+  "fields": [
+    "label: Select Calculation Method:",
+    "label: 1. Total Outstanding X G.Amount / Loan Amount",
+    "label: 2. Total Outstanding X G.Amount / Tot.G. Amount",
+    "label: Interest Calculation when refund to Member :",
+    "label: Interest Rate for Refund Amount :",
+    "label: Penalty Percentage during Surety Release Calculation :",
+    "label: Surety Release Account Type :",
+    "label: Surety Release Corresponding Account Type :",
+    "--",
+    "input[radio]: rbtMethod1 readonly=false disabled=false max=-1 ph=",
+    "input[radio]: rbtMethod1 readonly=false disabled=false max=-1 ph=",
+    "select: InterestCalculation disabled=false opts=No|Yes",
+    "input[text]: InterestRate readonly=false disabled=false max=-1 ph=",
+    "input[text]: Penalty readonly=false disabled=false max=-1 ph=",
+    "select: SuretyAccType disabled=false opts=-Select-|Loan General",
+    "select: CorrAccType disabled=false opts=-Select-|Share Account|Compusary-Savings Account|Shishu Kishore",
+    "--",
+    "button: Update type=button",
+    "button: About type=submit",
+    "--",
+    "--",
+    "rows: 0"
+  ],
+  "values": [
+    "rbtMethod1 = 1:true",
+    "rbtMethod1 = 2:false",
+    "InterestCalculation = 0 (No)",
+    "InterestRate = 0.00",
+    "Penalty = 9.75",
+    "SuretyAccType = 761 (Loan General)",
+    "CorrAccType = 112 (Compusary-Savings Account)"
+  ],
+  "enter": [
+    "start: InterestRate#inputDesc",
+    "Penalty",
+    "Penalty",
+    "Penalty"
+  ],
+  "picks": {},
+  "requests": [
+    "GET /HouseKeeping/ParameterMaintenanceLoanSurety/GetInputHelpData"
+  ],
+  "dialogs": []
+}

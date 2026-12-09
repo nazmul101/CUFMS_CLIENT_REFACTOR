@@ -11,7 +11,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-parameter-maintenance-mutual-aid-service',
     templateUrl: './parameter-maintenance-mutual-aid-service.component.html',
-    styleUrls: ['./parameter-maintenance-mutual-aid-service.component.css'],
+    styleUrls: ['./parameter-maintenance-mutual-aid-service.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

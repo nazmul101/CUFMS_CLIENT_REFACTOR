@@ -1,0 +1,36 @@
+{
+  "fields": [
+    "label: Email : *",
+    "label: Password :*",
+    "label: Name : *",
+    "label: Email : *",
+    "--",
+    "input[email]: Email readonly=false disabled=false max=-1 ph=someone@example.com",
+    "input[password]: Password readonly=false disabled=false max=-1 ph=",
+    "input[text]: Name readonly=false disabled=false max=-1 ph=",
+    "input[email]: Email readonly=false disabled=false max=-1 ph=someone@example.com",
+    "--",
+    "button: Update type=button",
+    "button: Insert type=button",
+    "button: About type=submit",
+    "--",
+    "--",
+    "rows: 0"
+  ],
+  "values": [
+    "Email = ",
+    "Password = ",
+    "Name = ",
+    "Email = "
+  ],
+  "enter": [
+    "start: Email",
+    "Email",
+    "Email"
+  ],
+  "picks": {},
+  "requests": [
+    "GET /HouseKeeping/ParameterMaintenanceEmailControl/LoadData"
+  ],
+  "dialogs": []
+}

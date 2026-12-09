@@ -15,7 +15,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-parameter-maintenance-dividend-calculation',
     templateUrl: './parameter-maintenance-dividend-calculation.component.html',
-    styleUrls: ['./parameter-maintenance-dividend-calculation.component.css'],
+    styleUrls: ['./parameter-maintenance-dividend-calculation.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

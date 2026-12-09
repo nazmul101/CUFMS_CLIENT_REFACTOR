@@ -1,96 +1,99 @@
 <app-house-keeping-wrapper>
-  <form
-    novalidate
-    [formGroup]="MutualAidServiceForm"
-    autocomplete="off"
-    class="mx-auto border col-md-7 main-container pb-2"
-    >
-    <p class="bg-dark title">Mutual Aid Service Parameter</p>
-    <div class="form-row mt-2">
-      <label class="col-md-4"
-        >Account Type: <span style="color: red">*</span></label
-        >
-        <div class="form-group col-md-2">
-          <input
-            type="text"
-            (change)="selectChangeHandler($event)"
-            formControlName="AccTypeCode"
-            class="form-control mt-0 pt-0"
-            id="TrnCode"
-            name="TrnCode"
-            required
-            />
-          </div>
-          <div class="form-group col-md-4">
-            <select
-              formControlName="AccType"
-              (change)="selectChangeHandler($event)"
-              class="form-control mt-0 pt-0"
-              >
-              <option value="0" class="mt-0 pt-0">-Select-</option>
-              @for (item of dataList; track item) {
-                <option
-                  [value]="item.AccTypeCode"
-                  class="mt-0 pt-0"
-                  >
-                  {{ item.AccTypeDescription }}
-                </option>
-              }
-            </select>
-          </div>
+  <!--
+    New look (House Keeping Parameter family, shared ../_hk-param.css). Same controls, labels, handlers and
+    element order as before.
+  -->
+  <div class="hkp hkp--narrow cu-page cu-ui">
+    <div class="hkp-top">
+      <div class="hkp-tl">
+        <span class="hkp-ki hkp-ki--shield" aria-hidden="true"></span>
+        <div>
+          <div class="hkp-crumb">Parameter Control &rsaquo; Parameter Maintenance - Periodical &rsaquo; Mutual Aid Service</div>
+          <h1 class="hkp-title">Mutual Aid Service Parameter</h1>
         </div>
-        <div class="form-row mt-2">
-          <label class="col-md-4" for="inputDesc">Minimum Balance:</label>
-          <div class="form-group col-md-6">
+      </div>
+    </div>
+
+    <form novalidate [formGroup]="MutualAidServiceForm" autocomplete="off" class="hkp-card">
+      <div class="hkp-card__head">
+        <b><span class="hkp-gl" aria-hidden="true">MA</span>Mutual aid service</b>
+        <small>Pick the account type, then set its balance band</small>
+      </div>
+      <div class="hkp-card__body">
+        <div class="hkp-rows" style="--hkp-lw: 38%">
+          <div class="hkp-row">
+            <label>Account Type: <span class="hkp-req">*</span></label>
+            <div class="hkp-cl">
+              <input
+                type="text"
+                (change)="selectChangeHandler($event)"
+                formControlName="AccTypeCode"
+                class="cu-input cu-mono"
+                id="TrnCode"
+                name="TrnCode"
+                required
+              />
+              <select
+                formControlName="AccType"
+                (change)="selectChangeHandler($event)"
+                class="cu-input cu-select"
+              >
+                <option value="0">-Select-</option>
+                @for (item of dataList; track item) {
+                  <option [value]="item.AccTypeCode">
+                    {{ item.AccTypeDescription }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="hkp-sh hkp-span">Balance band</div>
+          <div class="hkp-row">
+            <label for="inputDesc">Minimum Balance:</label>
             <input
               appOnlyNumber
               maxlength="6"
               formControlName="MutualAidMinBalance"
               type="text"
-              class="form-control mt-0 pt-0"
+              class="cu-input hkp-num hkp-short"
               id="inputDesc"
               required
               onfocus="this.select()"
-              />
-            </div>
+            />
           </div>
-          <div class="form-row mt-2">
-            <label class="col-md-4" for="inputDesc">Maximum Balance:</label>
-            <div class="form-group col-md-6">
-              <input
-                appOnlyNumber
-                maxlength="6"
-                formControlName="MutualAidMaxBalance"
-                type="text"
-                class="form-control mt-0 pt-0"
-                id="inputDesc"
-                onfocus="this.select()"
-                required
-                />
-              </div>
-            </div>
-            <div class="form-row">
-              <label for="inputDesc" class="col-md-4"
-                >Fixed Amount(Per Thousand):</label
-                >
-                <div class="form-group col-md-6">
-                  <input
-                    appOnlyNumber
-                    maxlength="6"
-                    formControlName="MutualAidFixBalance"
-                    type="text"
-                    class="form-control mt-0 pt-0"
-                    id="inputDesc"
-                    required
-                    onfocus="this.select()"
-                    />
-                  </div>
-                </div>
-                <div class="buttons col-md-4">
-                  <button type="button" (click)="insertData()" class="btn btn-success">
-                    Submit
-                  </button>
-                  <!-- <button type="button"(click)="exitPage()" class="ml-5 btn">Exit</button> -->
-                </div>
-              </form>
-            </app-house-keeping-wrapper>
+          <div class="hkp-row">
+            <label for="inputDesc">Maximum Balance:</label>
+            <input
+              appOnlyNumber
+              maxlength="6"
+              formControlName="MutualAidMaxBalance"
+              type="text"
+              class="cu-input hkp-num hkp-short"
+              id="inputDesc"
+              onfocus="this.select()"
+              required
+            />
+          </div>
+          <div class="hkp-row">
+            <label for="inputDesc">Fixed Amount(Per Thousand):</label>
+            <input
+              appOnlyNumber
+              maxlength="6"
+              formControlName="MutualAidFixBalance"
+              type="text"
+              class="cu-input hkp-num hkp-short"
+              id="inputDesc"
+              required
+              onfocus="this.select()"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="hkp-bar">
+        <button type="button" (click)="insertData()" class="cu-btn cu-btn--primary">
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+</app-house-keeping-wrapper>

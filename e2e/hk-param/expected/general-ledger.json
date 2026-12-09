@@ -1,0 +1,34 @@
+{
+  "fields": [
+    "label: Financial Begining Month :",
+    "label: GL P/L Code :",
+    "label: Undistributed Last Year P/L Code :",
+    "--",
+    "input[text]: FinancialMonth readonly=false disabled=false max=-1 ph=",
+    "input[text]: PLCode readonly=false disabled=false max=-1 ph=",
+    "input[text]: UDPLCode readonly=false disabled=false max=-1 ph=",
+    "--",
+    "button: Update type=button",
+    "button: About type=submit",
+    "--",
+    "--",
+    "rows: 0"
+  ],
+  "values": [
+    "FinancialMonth = 7",
+    "PLCode = 20292001",
+    "UDPLCode = 20291001"
+  ],
+  "enter": [
+    "start: FinancialMonth",
+    "PLCode",
+    "UDPLCode",
+    "UDPLCode",
+    "UDPLCode"
+  ],
+  "picks": {},
+  "requests": [
+    "GET /HouseKeeping/ParameterMainGLedger/GetParameterValue"
+  ],
+  "dialogs": []
+}

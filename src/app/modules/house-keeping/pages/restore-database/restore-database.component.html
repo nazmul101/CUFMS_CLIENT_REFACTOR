@@ -1,121 +1,138 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="RestoreProcessForm"
-    class="mx-auto border col-md-7 main-container pb-2"
-  >
-    <div>
-      <p class="bg-dark title">Restore Database</p>
-      <!-- <div class="mt-1 bg-dark title row-md-12 d-flex">
-                <div class="col-md-9">Restore Database</div>
-            </div> -->
+  <!--
+    New look (House Keeping Parameter family, shared ../_hk-param.css). Same seven day radios, From box,
+    Restore button and element order as before.
+  -->
+  <div class="hkp hkp--narrow cu-page cu-ui">
+    <div class="hkp-top">
+      <div class="hkp-tl">
+        <span class="hkp-ki hkp-ki--db" aria-hidden="true"></span>
+        <div>
+          <div class="hkp-crumb">Database &rsaquo; Restore Database</div>
+          <h1 class="hkp-title">Restore Database</h1>
+        </div>
+      </div>
+    </div>
 
-      <table id="Data" class="mt-3 ml-4">
-        <tr>
-          <td>
-            <input
-              type="radio"
-              value="1"
-              id="1"
-              name="radioButton"
-              formControlName="radioButton"
-              (change)="radioBtnChange()"
-            />
-            <label for="1" class="ml-2">Sunday</label>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <input
-              type="radio"
-              value="2"
-              id="2"
-              name="radioButton"
-              formControlName="radioButton"
-              (change)="radioBtnChange()"
-            />
-            <label for="2" class="ml-2">Monday</label>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <input
-              type="radio"
-              value="3"
-              id="3"
-              name="radioButton"
-              formControlName="radioButton"
-              (change)="radioBtnChange()"
-            />
-            <label for="3" class="ml-2">Tuesday</label>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <input
-              type="radio"
-              value="4"
-              id="4"
-              name="radioButton"
-              formControlName="radioButton"
-              (change)="radioBtnChange()"
-            />
-            <label for="4" class="ml-2">Wednesday</label>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <input
-              type="radio"
-              value="5"
-              id="5"
-              name="radioButton"
-              formControlName="radioButton"
-              (change)="radioBtnChange()"
-            />
-            <label for="5" class="ml-2">Thursday</label>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <input
-              type="radio"
-              value="6"
-              id="6"
-              name="radioButton"
-              formControlName="radioButton"
-              (change)="radioBtnChange()"
-            />
-            <label for="6" class="ml-2">Friday</label>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <input
-              type="radio"
-              value="7"
-              id="7"
-              name="radioButton"
-              formControlName="radioButton"
-              (change)="radioBtnChange()"
-            />
-            <label for="7" class="ml-2">Saturday</label>
-          </td>
-        </tr>
-      </table>
+    <form [formGroup]="RestoreProcessForm" class="hkp-card">
       <div>
-        <div class="col-md-12 d-flex mt-2">
-          <div class="col-md-1">From</div>
-          <div class="col-md-6">
-            <input
-              type="text"
-              formControlName="FromAddress"
-              class="form-control"
-            />
+        <div class="hkp-card__head">
+          <b><span class="hkp-gl" aria-hidden="true">DB</span>Restore from a daily backup</b>
+          <small>Pick the day of the backup to restore</small>
+        </div>
+        <!-- <div class="mt-1 bg-dark title row-md-12 d-flex">
+                  <div class="col-md-9">Restore Database</div>
+              </div> -->
+        <div class="hkp-card__body hkp-card__body--pad">
+          <table id="Data" class="hkp-days">
+            <tr>
+              <td>
+                <input
+                  type="radio"
+                  value="1"
+                  id="1"
+                  name="radioButton"
+                  formControlName="radioButton"
+                  (change)="radioBtnChange()"
+                />
+                <label for="1">Sunday</label>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <input
+                  type="radio"
+                  value="2"
+                  id="2"
+                  name="radioButton"
+                  formControlName="radioButton"
+                  (change)="radioBtnChange()"
+                />
+                <label for="2">Monday</label>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <input
+                  type="radio"
+                  value="3"
+                  id="3"
+                  name="radioButton"
+                  formControlName="radioButton"
+                  (change)="radioBtnChange()"
+                />
+                <label for="3">Tuesday</label>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <input
+                  type="radio"
+                  value="4"
+                  id="4"
+                  name="radioButton"
+                  formControlName="radioButton"
+                  (change)="radioBtnChange()"
+                />
+                <label for="4">Wednesday</label>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <input
+                  type="radio"
+                  value="5"
+                  id="5"
+                  name="radioButton"
+                  formControlName="radioButton"
+                  (change)="radioBtnChange()"
+                />
+                <label for="5">Thursday</label>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <input
+                  type="radio"
+                  value="6"
+                  id="6"
+                  name="radioButton"
+                  formControlName="radioButton"
+                  (change)="radioBtnChange()"
+                />
+                <label for="6">Friday</label>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <input
+                  type="radio"
+                  value="7"
+                  id="7"
+                  name="radioButton"
+                  formControlName="radioButton"
+                  (change)="radioBtnChange()"
+                />
+                <label for="7">Saturday</label>
+              </td>
+            </tr>
+          </table>
+          <div>
+            <div class="hkp-from">
+              <div>From</div>
+              <div>
+                <input
+                  type="text"
+                  formControlName="FromAddress"
+                  class="cu-input cu-mono"
+                />
+              </div>
+            </div>
           </div>
         </div>
-        <div class="buttons">
+        <div class="hkp-bar">
           <!--  [disabled]="showDelete" -->
-          <button type="button" class="btn btn-success" (click)="restoreBtnClick()">
+          <button type="button" class="cu-btn cu-btn--primary" (click)="restoreBtnClick()">
             Restore
           </button>
           <!-- <button type="button" class="btn ml-2" (click)="exitPage()">
@@ -123,6 +140,6 @@
           </button> -->
         </div>
       </div>
-    </div>
-  </form>
+    </form>
+  </div>
 </app-house-keeping-wrapper>

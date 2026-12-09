@@ -1,3 +1,8 @@
+<!--
+  New look (House Keeping Parameter family, shared ../../_hk-param.css). Same header, close button, captions,
+  fields, buttons (still plain <button>, so still submit buttons of the form), list and element order as before.
+-->
+<div class="hkp-mdl cu-ui">
 <div class="modal-header">
   <h4 class="modal-title">{{  titleOftheSlab }}</h4>
   <button type="button" class="close" (click)="activeModal.dismiss()" aria-label="Close">
@@ -5,49 +10,51 @@
   </button>
 </div>
 
-<form [formGroup]='SlabMaintainLoanForm'  class="mx-auto mt-1 mt-5 border mb-5 pb-5 col-md-11 main-container">
-  <div class="container mt-3 row pt-3 pr-0 mr-0 mx-auto">
-    <div class="col-md-3 mt-2">
+<form [formGroup]='SlabMaintainLoanForm'  class="hkp-mdl-form">
+  <div class="hkp-slab">
+  <div class="hkp-slab__h">
+    <div class="hkp-slab__wide">
       <label class="h6">Mem. Type</label>
     </div>
-    <div class="col-md-3 mt-2">
+    <div>
       <label class="h6">Upto Loan Amt.</label>
     </div>
-    <div class="col-md-3 mt-2">
+    <div>
       <label class="h6">No. Instl.</label>
     </div>
   </div>
-  <div class="container row mb-3 pb-3 mx-auto">
-    <div class="col-md-3 mt-2">
-      <select formControlName="SlabFlag" class="form-control  mt-0 pt-0">
-        <option value="0" class="mt-0 pt-0">-Select-</option>
+  <div class="hkp-slab__i">
+    <div class="hkp-slab__wide">
+      <select formControlName="SlabFlag" class="cu-input cu-select">
+        <option value="0">-Select-</option>
         @for (item of memberTypeEnum; track item) {
-          <option [value]="item.Id"  class="mt-0 pt-0"> {{item.Description}}
+          <option [value]="item.Id"> {{item.Description}}
           </option>
         }
       </select>
     </div>
-    <div  class="col-md-3 mt-2">
-      <input formControlName="PensionRecord" type="text" class="form-control desc-input" >
+    <div>
+      <input formControlName="PensionRecord" type="text" class="cu-input hkp-num" >
     </div>
-    <div class="col-md-3 mt-2 ml-1">
-      <input formControlName="PeriodMonth" appOnlyNumber type="text" class="form-control desc-input" >
+    <div>
+      <input formControlName="PeriodMonth" appOnlyNumber type="text" class="cu-input hkp-num" >
     </div>
     @if (!btnUpdate) {
-      <div class="col-md-2 pt-0">
-        <button (click)="onSubmitClick()" class="btn btn-primary pt-1">Submit</button>
+      <div class="hkp-slab__b">
+        <button (click)="onSubmitClick()" class="cu-btn cu-btn--primary">Submit</button>
       </div>
     }
     @if (btnUpdate) {
-      <div class="col-md-1 pt-0">
-        <button (click)="onUpdateClick()" class="btn btn-primary pt-1">Update</button>
+      <div class="hkp-slab__b">
+        <button (click)="onUpdateClick()" class="cu-btn cu-btn--primary">Update</button>
       </div>
     }
   </div>
+  </div>
 
   @if (dataList.length != 0) {
-    <div class="mx-auto mt-1 col-md-12 set-height">
-      <table id="Data" class="col-md-12">
+    <div class="hkp-mdl-list hkp-scroll hkp-scroll--mid">
+      <table id="Data" class="hkp-table">
         <tr>
           <th>A/C Type</th>
           <th>Mem.Type</th>
@@ -57,12 +64,12 @@
         </tr>
         @for (item of dataList; track item) {
           <tr>
-            <td class="text-center">{{item.AtyAccType}}</td>
+            <td class="text-center hkp-m">{{item.AtyAccType}}</td>
             <td class="text-center">{{item.AtyFlag}}</td>
             <td class="text-center">{{item.AtyRecords}}</td>
             <td class="text-center">{{item.AtyPeriod}}</td>
-            <td class="text-center"><button style='font-size:16px' (click)="setDataOnUpdate(item)" class='mdi mdi-square-edit-outline'></button>
-            <button (click)="onDeleteClick(item)" type="button" class="mdi mdi-delete ml-2 pl-0" aria-label="Close"></button></td>
+            <td class="text-center hkp-c"><button (click)="setDataOnUpdate(item)" class='hkp-ib mdi mdi-square-edit-outline'></button>
+            <button (click)="onDeleteClick(item)" type="button" class="hkp-ib hkp-ib--del mdi mdi-delete" aria-label="Close"></button></td>
           </tr>
         }
       </table>
@@ -70,3 +77,4 @@
   }
 
 </form>
+</div>

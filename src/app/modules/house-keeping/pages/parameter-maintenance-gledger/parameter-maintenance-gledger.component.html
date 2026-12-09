@@ -1,57 +1,61 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="parameterMaintenanceGLedgerControlForm"
-    class="mx-auto border col-md-6 main-container"
-  >
-    <p class="bg-dark title">Parameter Maintenance - General Ledger</p>
-
-    <div class="form-group row">
-      <label for="transactionamount" class="col-sm-5 col-form-label"
-        >Financial Begining Month :</label
-      >
-      <div class="col-sm-7">
-        <input
-          type="text"
-          class="form-control"
-          formControlName="FinancialMonth"
-          (keydown)="onEnterFinancialMonthHandler($event)"
-        />
+  <!--
+    New look (House Keeping Parameter family, shared ../_hk-param.css). Same controls, labels, handlers and
+    element order as before; Enter still moves field to field through the component's keydown handlers.
+  -->
+  <div class="hkp hkp--narrow cu-page cu-ui">
+    <div class="hkp-top">
+      <div class="hkp-tl">
+        <span class="hkp-ki hkp-ki--ledger" aria-hidden="true"></span>
+        <div>
+          <div class="hkp-crumb">Parameter Control &rsaquo; Parameter Maintenance - General Ledger</div>
+          <h1 class="hkp-title">Parameter Maintenance - General Ledger</h1>
+        </div>
       </div>
     </div>
 
-    <div class="form-group row">
-      <label for="transactionamount" class="col-sm-5 col-form-label"
-        >GL P/L Code :</label
-      >
-      <div class="col-sm-7">
-        <input
-          type="text"
-          class="form-control"
-          formControlName="PLCode"
-          id="PLCode"
-          (keydown)="onEnterPLCodeHandler($event)"
-        />
+    <form [formGroup]="parameterMaintenanceGLedgerControlForm" class="hkp-card">
+      <div class="hkp-card__head">
+        <b><span class="hkp-gl" aria-hidden="true">GL</span>General ledger parameters</b>
+        <small>Financial year start and the profit / loss codes</small>
       </div>
-    </div>
-
-    <div class="form-group row">
-      <label for="transactionamount" class="col-sm-5 col-form-label"
-        >Undistributed Last Year P/L Code :</label
-      >
-      <div class="col-sm-7">
-        <input
-          type="text"
-          class="form-control"
-          formControlName="UDPLCode"
-          id="UDPLCode"
-        />
+      <div class="hkp-card__body">
+        <div class="hkp-rows">
+          <div class="hkp-row">
+            <label for="transactionamount">Financial Begining Month :</label>
+            <input
+              type="text"
+              class="cu-input cu-mono hkp-short"
+              formControlName="FinancialMonth"
+              (keydown)="onEnterFinancialMonthHandler($event)"
+            />
+          </div>
+          <div class="hkp-row">
+            <label for="transactionamount">GL P/L Code :</label>
+            <input
+              type="text"
+              class="cu-input cu-mono hkp-short"
+              formControlName="PLCode"
+              id="PLCode"
+              (keydown)="onEnterPLCodeHandler($event)"
+            />
+          </div>
+          <div class="hkp-row">
+            <label for="transactionamount">Undistributed Last Year P/L Code :</label>
+            <input
+              type="text"
+              class="cu-input cu-mono hkp-short"
+              formControlName="UDPLCode"
+              id="UDPLCode"
+            />
+          </div>
+        </div>
       </div>
-    </div>
-
-    <div class="buttons col-md-12">
-      <button type="button" class="btn btn-success" (click)="onUpdate()">
-        Update
-      </button>
-    </div>
-  </form>
+      <div class="hkp-bar">
+        <button type="button" class="cu-btn cu-btn--primary" (click)="onUpdate()">
+          Update
+        </button>
+      </div>
+    </form>
+  </div>
 </app-house-keeping-wrapper>

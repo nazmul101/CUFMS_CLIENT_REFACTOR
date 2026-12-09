@@ -12,7 +12,7 @@ import { ParameterMainGLedgerService } from 'src/app/services/parameter-maintena
 @Component({
     selector: 'app-parameter-maintenance-gledger',
     templateUrl: './parameter-maintenance-gledger.component.html',
-    styleUrls: ['./parameter-maintenance-gledger.component.css'],
+    styleUrls: ['./parameter-maintenance-gledger.component.css', '../_hk-param.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

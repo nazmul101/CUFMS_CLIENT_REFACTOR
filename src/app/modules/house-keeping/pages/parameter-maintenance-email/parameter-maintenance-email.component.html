@@ -1,96 +1,102 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="parameterMaintenanceEmailControlForm1"
-    class="mx-auto  border col-md-6 main-container pb-2"
-    >
-    <p class="bg-dark title">Email From Address</p>
-
-    <div class="form-group row">
-      <label for="transactionamount" class="col-sm-2 col-form-label"
-        >Email : <span style="color: red;">*</span></label
-        >
-        <div class="col-sm-6">
-          <input type="email" placeholder="someone@example.com" class="form-control" formControlName="Email" (change)="validateEmail2()">
-        </div>
-        <div class="col-md-4">
-          <label for="transactionamount" class="col-form-label" style="color: red;">{{emailMessage2}}</label>
+  <!--
+    New look (House Keeping Parameter family, shared ../_hk-param.css). Same two forms, fields, messages,
+    buttons, list and element order as before.
+  -->
+  <div class="hkp cu-page cu-ui">
+    <div class="hkp-top">
+      <div class="hkp-tl">
+        <span class="hkp-ki hkp-ki--mail" aria-hidden="true"></span>
+        <div>
+          <div class="hkp-crumb">Parameter Control &rsaquo; Parameter Maintenance - Email Control</div>
+          <h1 class="hkp-title">Parameter Maintenance - Email Control</h1>
         </div>
       </div>
+    </div>
 
-      <div class="form-group row">
-        <label for="transactionamount" class="col-sm-2 col-form-label"
-          >Password :<span style="color: red;">*</span> </label
-          >
-          <div class="col-sm-6">
-            <input type="password" class="form-control" formControlName="Password" (change)="validateName2()">
-          </div>
-          <div class="col-md-4">
-            <label for="transactionamount" class="col-form-label" style="color: red;">{{nameMessage2}}</label>
-          </div>
+    <div class="hkp-cols">
+      <form [formGroup]="parameterMaintenanceEmailControlForm1" class="hkp-card">
+        <div class="hkp-card__head">
+          <b><span class="hkp-gl" aria-hidden="true">FR</span>Email From Address</b>
+          <small>The mailbox the application sends from</small>
         </div>
-
-        <div class="buttons col-md-9 mx-auto">
-          <button type="button" (click)="updateData()"  class="btn btn-success ml-4">Update</button>
-        </div>
-      </form>
-      <form
-        [formGroup]="parameterMaintenanceEmailControlForm2"
-        class="mx-auto mt-2 border col-md-6  main-container pb-2"
-        >
-
-        <p class="mt-1 bg-dark title">Email To Address</p>
-
-        <div class="form-group row">
-          <label for="transactionamount" class="col-sm-2 col-form-label"
-            >Name : <span style="color: red;">*</span></label
-            >
-            <div class="col-sm-6">
-              <input
-                type="text"
-                class="form-control"
-                formControlName="Name"
-                (change)="validateName1()"
-                >
-              </div>
-              <div class="col-md-4">
-                <label for="transactionamount" class="col-form-label" style="color: red;">{{nameMessage1}}</label>
+        <div class="hkp-card__body">
+          <div class="hkp-rows" style="--hkp-lw: 30%">
+            <div class="hkp-row hkp-row--top">
+              <label for="transactionamount">Email : <span class="hkp-req">*</span></label>
+              <div>
+                <input type="email" placeholder="someone@example.com" class="cu-input" formControlName="Email" (change)="validateEmail2()">
+                <label for="transactionamount" class="hkp-msg">{{emailMessage2}}</label>
               </div>
             </div>
+            <div class="hkp-row hkp-row--top">
+              <label for="transactionamount">Password :<span class="hkp-req">*</span> </label>
+              <div>
+                <input type="password" class="cu-input" formControlName="Password" (change)="validateName2()">
+                <label for="transactionamount" class="hkp-msg">{{nameMessage2}}</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hkp-bar">
+          <button type="button" (click)="updateData()" class="cu-btn cu-btn--primary">Update</button>
+        </div>
+      </form>
 
-            <div class="form-group row">
-              <label for="transactionamount" class="col-sm-2 col-form-label"
-                >Email : <span style="color: red;">*</span></label
+      <form [formGroup]="parameterMaintenanceEmailControlForm2" class="hkp-card">
+        <div class="hkp-card__head">
+          <b><span class="hkp-gl" aria-hidden="true">TO</span>Email To Address</b>
+          <small>Add a person who receives the mails</small>
+        </div>
+        <div class="hkp-card__body">
+          <div class="hkp-rows" style="--hkp-lw: 30%">
+            <div class="hkp-row hkp-row--top">
+              <label for="transactionamount">Name : <span class="hkp-req">*</span></label>
+              <div>
+                <input
+                  type="text"
+                  class="cu-input"
+                  formControlName="Name"
+                  (change)="validateName1()"
                 >
-                <div class="col-sm-6">
-                  <input type="email" class="form-control" formControlName="Email" placeholder="someone@example.com" (change)="validateEmail1()">
-                </div>
-                <div class="col-md-4">
-                  <label for="transactionamount" class="col-form-label" style="color: red;">{{emailMessage1}}</label>
-                </div>
+                <label for="transactionamount" class="hkp-msg">{{nameMessage1}}</label>
               </div>
+            </div>
+            <div class="hkp-row hkp-row--top">
+              <label for="transactionamount">Email : <span class="hkp-req">*</span></label>
+              <div>
+                <input type="email" class="cu-input" formControlName="Email" placeholder="someone@example.com" (change)="validateEmail1()">
+                <label for="transactionamount" class="hkp-msg">{{emailMessage1}}</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hkp-bar">
+          <button type="button" (click)="insertData()" class="cu-btn cu-btn--primary">Insert</button>
+        </div>
+      </form>
 
-              <div class="buttons col-md-9 mx-auto">
-                <button type="button" (click)="insertData()" class="btn btn-success ml-4">Insert</button>
-              </div>
-            </form>
-
-            @if (dataList.length != 0) {
-              <div  class="mx-auto mt-1 set-height col-md-6">
-                <table id="Data">
-                  <span class="text-success">Email List</span>
-                  <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Action</th>
-                  </tr>
-                  @for (item of dataList; track item) {
-                    <tr>
-                      <td class="text-center">{{item.Name}}</td>
-                      <td>{{item.Email}}</td>
-                      <td class="pl-0 ml-0" style="width: 100px;"><span (click)="deleteData(item)"  type="button" class="ml-4 pl-3 mdi mdi-delete"></span></td>
-                    </tr>
-                  }
-                </table>
-              </div>
-            }
-          </app-house-keeping-wrapper>
+      @if (dataList.length != 0) {
+        <div class="hkp-card hkp-span">
+          <div class="hkp-scroll hkp-scroll--mid">
+            <table id="Data" class="hkp-table">
+              <span>Email List</span>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th class="hkp-c">Action</th>
+              </tr>
+              @for (item of dataList; track item) {
+                <tr>
+                  <td>{{item.Name}}</td>
+                  <td class="hkp-m">{{item.Email}}</td>
+                  <td class="hkp-c"><span (click)="deleteData(item)" type="button" class="hkp-ib hkp-ib--del mdi mdi-delete"></span></td>
+                </tr>
+              }
+            </table>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</app-house-keeping-wrapper>

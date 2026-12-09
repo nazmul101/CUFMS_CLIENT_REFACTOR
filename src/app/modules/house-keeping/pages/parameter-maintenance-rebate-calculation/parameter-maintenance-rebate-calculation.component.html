@@ -1,48 +1,71 @@
 <app-house-keeping-wrapper>
-  <form [formGroup]='RebateCalculationForm'>
-    <div class="mx-auto border col-md-9 main-container pb-2">
-      <p class="bg-dark title">
-      Rebate Calculation Parameter</p>
-      <div class="form-row ml-0 mt-2">
-        <label class="col-md-3" class="col-md-3 mr-1 pr-0">Account Type:<span
-        style="color: red;">*</span></label>
-        <div class="form-group ml-3 pl-3 col-md-3 mt-0 pt-0">
-          <input type="text" formControlName="AccType" class="form-control mt-0 pt-0" id="TrnCode"
-            name="TrnCode" readonly>
-          </div>
-          <div class="form-group col-md-4">
-            <select class="form-control  mt-0 pt-0" formControlName="AccType"
-              (change)="selectChangeHandler($event)">
-              <option value="0" class="mt-0 pt-0">-Select-</option>
-              @for (item of AccountTypeData; track item) {
-                <option [value]="item.AccTypeCode" class="mt-0 pt-0">
-                  {{item.AccTypeDescription}}
-                </option>
-              }
-            </select>
+  <!--
+    New look (House Keeping Parameter family, shared ../_hk-param.css). Same radios, fields, lists, labels,
+    handlers and element order as before; the parameter rows stay table rows.
+  -->
+  <div class="hkp hkp--wide cu-page cu-ui">
+    <div class="hkp-top">
+      <div class="hkp-tl">
+        <span class="hkp-ki hkp-ki--calc" aria-hidden="true"></span>
+        <div>
+          <div class="hkp-crumb">Parameter Control &rsaquo; Parameter Maintenance - Periodical &rsaquo; Rebate Cal.</div>
+          <h1 class="hkp-title">Rebate Calculation Parameter</h1>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]='RebateCalculationForm' class="hkp-stack">
+      <div class="hkp-card">
+        <div class="hkp-card__head">
+          <b><span class="hkp-gl" aria-hidden="true">AT</span>Account type</b>
+          <small>Pick a loan account type to see its rebate rules</small>
+        </div>
+        <div class="hkp-card__body">
+          <div class="hkp-rows" style="--hkp-lw: 24%">
+            <div class="hkp-row">
+              <label>Account Type:<span class="hkp-req">*</span></label>
+              <div class="hkp-cl">
+                <input type="text" formControlName="AccType" class="cu-input cu-mono" id="TrnCode"
+                  name="TrnCode" readonly>
+                <select class="cu-input cu-select" formControlName="AccType"
+                  (change)="selectChangeHandler($event)">
+                  <option value="0">-Select-</option>
+                  @for (item of AccountTypeData; track item) {
+                    <option [value]="item.AccTypeCode">
+                      {{item.AccTypeDescription}}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="mx-auto border col-md-9 main-container">
-        <table id="Data">
+      <div class="hkp-card">
+        <div class="hkp-card__head">
+          <b><span class="hkp-gl" aria-hidden="true">%</span>Rebate rules</b>
+          <small>Who gets a rebate, how much, and where it is posted</small>
+        </div>
+        <div class="hkp-card__body">
+        <table id="Data" class="hkp-pt">
           <tr>
             <td>1. Rebate Calculation For</td>
             <td>
               <input type="radio" value="1" name="rbCalculationFor" Checked="true"
                 formControlName="rbCalculationFor">
-                <label class="ml-2">Current Financial Year</label>
+                <label>Current Financial Year</label>
               </td>
               <td>
                 <input type="radio" value="2" name="rbCalculationFor"
                   formControlName="rbCalculationFor">Previous Financial Year
                 </td>
-                <td style="width: fit-content;"></td>
+                <td></td>
                 <td></td>
               </tr>
               <tr>
                 <td>2. Rate of Rebate</td>
                 <td>
-                  <input appOnlyNumber maxlength="5" type="text" class="form-control mt-0 pt-0" formControlName="InterestRate">
+                  <input appOnlyNumber maxlength="5" type="text" class="cu-input" formControlName="InterestRate">
                 </td>
                 <td></td>
                 <td></td>
@@ -53,11 +76,11 @@
                 <td>
                   <input type="radio" value="1" name="rbRescheduleFlag" Checked="true"
                     formControlName="rbRescheduleFlag">
-                    <label class="ml-2">No</label>
+                    <label>No</label>
                   </td>
                   <td>
                     <input type="radio" value="2" name="rbRescheduleFlag" formControlName="rbRescheduleFlag">
-                    <label class="ml-2">Yes</label><br>
+                    <label>Yes</label><br>
                   </td>
                   <td></td>
                   <td></td>
@@ -74,11 +97,11 @@
                   <td>
                     <input type="radio" value="1" name="rbTAYesNo" Checked="true" formControlName="rbTAYesNo"
                       checked="true">
-                      <label class="ml-2">No</label>
+                      <label>No</label>
                     </td>
                     <td>
                       <input type="radio" value="2" name="rbTAYesNo" formControlName="rbTAYesNo">
-                      <label class="ml-2">Yes</label><br>
+                      <label>Yes</label><br>
                     </td>
                     <td></td>
                     <td></td>
@@ -87,14 +110,14 @@
                   <tr>
                     <td>4-A Rebate will not Get for T/A <br> if Principal Paid Less Than</td>
                     <td>
-                      <input appOnlyNumber maxlength="2" type="text" class="form-control mt-0 pt-0" maxlength="2"
+                      <input appOnlyNumber maxlength="2" type="text" class="cu-input" maxlength="2"
                         formControlName="TAPrincipalPercent" checked="true">
                       </td>
-                      <td>4-B Rebate will not Get <br> if T/A more Than</td>
+                      <td class="hkp-pt__k">4-B Rebate will not Get <br> if T/A more Than</td>
                       <td>
-                        <input appOnlyNumber maxlength="1" type="text" class="form-control mt-0 pt-0" maxlength="1" formControlName="TANoOfTimes">
+                        <input appOnlyNumber maxlength="1" type="text" class="cu-input" maxlength="1" formControlName="TANoOfTimes">
                       </td>
-                      <td>Times</td>
+                      <td class="hkp-pt__k">Times</td>
                     </tr>
 
                     <tr>
@@ -111,12 +134,12 @@
                       <td>
                         <input type="radio" value="1" name="rbRebateFullMonthFlag" Checked="true"
                           formControlName="rbRebateFullMonthFlag" checked="true">
-                          <label class="ml-2">No</label>
+                          <label>No</label>
                         </td>
                         <td>
                           <input type="radio" value="2" name="rbRebateFullMonthFlag"
                             formControlName="rbRebateFullMonthFlag">
-                            <label class="ml-2">Yes</label><br>
+                            <label>Yes</label><br>
                           </td>
                           <td></td>
                           <td></td>
@@ -125,9 +148,9 @@
                         <tr>
                           <td>5-A Number 5 Facility Only For</td>
                           <td>
-                            <input appOnlyNumber maxlength="1" type="text" class="form-control mt-0 pt-0" formControlName="RebateFullMonthFlagTimes">
+                            <input appOnlyNumber maxlength="1" type="text" class="cu-input" formControlName="RebateFullMonthFlagTimes">
                           </td>
-                          <td>Month</td>
+                          <td class="hkp-pt__k">Month</td>
                           <td></td>
                           <td></td>
                         </tr>
@@ -137,12 +160,12 @@
                           <td>
                             <input type="radio" value="1" name="rbMultipleDepositFlag" Checked="true"
                               formControlName="rbMultipleDepositFlag">
-                              <label class="ml-2">No</label>
+                              <label>No</label>
                             </td>
                             <td>
                               <input type="radio" value="2" name="rbMultipleDepositFlag"
                                 formControlName="rbMultipleDepositFlag">
-                                <label class="ml-2">Yes</label><br>
+                                <label>Yes</label><br>
                               </td>
                               <td></td>
                               <td></td>
@@ -154,17 +177,17 @@
                                 <td>
                                   <input type="radio" value="1" name="rbTwoLoanFlag" Checked="true"
                                     formControlName="rbTwoLoanFlag">
-                                    <label class="ml-2">No</label>
+                                    <label>No</label>
                                   </td>
                                   <td>
                                     <input type="radio" value="2" name="rbTwoLoanFlag" formControlName="rbTwoLoanFlag">
-                                    <label class="ml-2">Yes</label><br>
+                                    <label>Yes</label><br>
                                   </td>
                                   <td></td>
                                   <td></td>
                                 </tr>
 
-                                <tr>
+                                <tr class="hkp-pt__note">
                                   <td>Note : If Yes then only regular account will <br> get Rebate If No then both account will Not
                                     <br> get Rebate
                                     </td>
@@ -179,12 +202,12 @@
                                     <td>
                                       <input type="radio" value="1" name="rbRebateExpireDateFlag" Checked="true"
                                         formControlName="rbRebateExpireDateFlag">
-                                        <label class="ml-2">No</label>
+                                        <label>No</label>
                                       </td>
                                       <td>
                                         <input type="radio" value="2" name="rbRebateExpireDateFlag"
                                           formControlName="rbRebateExpireDateFlag">
-                                          <label class="ml-2">Yes</label><br>
+                                          <label>Yes</label><br>
                                         </td>
                                         <td></td>
                                         <td></td>
@@ -193,15 +216,15 @@
                                       <tr>
                                         <td>9. Rebate will be Transferred to the Target <br> Account Type</td>
                                         <td>
-                                          <input appOnlyNumber maxlength="3" type="text" class="form-control mt-0 pt-0" formControlName="TargetAccType">
+                                          <input appOnlyNumber maxlength="3" type="text" class="cu-input" formControlName="TargetAccType">
                                         </td>
-                                        <td>10. Rebate Debit GL Code</td>
+                                        <td class="hkp-pt__k">10. Rebate Debit GL Code</td>
                                         <td>
-                                          <input appOnlyNumber maxlength="8" type="text" class="form-control mt-0 pt-0" (change)="changeGLCode()"
+                                          <input appOnlyNumber maxlength="8" type="text" class="cu-input" (change)="changeGLCode()"
                                             formControlName="RebateGlDrCode">
                                           </td>
                                           <td>
-                                            <input type="text" class="form-control mt-0 pt-0" readonly formControlName="RebateGlDrDesc">
+                                            <input type="text" class="cu-input" readonly formControlName="RebateGlDrDesc">
                                           </td>
                                         </tr>
 
@@ -209,35 +232,35 @@
                                           <td>11. Rebate Calculation Type</td>
                                           <td>
                                             <!--   (change)="shareProtDeductAccTypeChange($event)" -->
-                                            <select class="form-control  mt-0 pt-0" formControlName="RebateCalType">
-                                              <option value="0" class="mt-0 pt-0">-Select-</option>
+                                            <select class="cu-input cu-select" formControlName="RebateCalType">
+                                              <option value="0">-Select-</option>
                                               @for (item of RebateCalculationTypeEnum; track item) {
-                                                <option [value]="item.Id" class="mt-0 pt-0">
+                                                <option [value]="item.Id">
                                                   {{item.Description}}
                                                 </option>
                                               }
                                             </select>
                                           </td>
-                                          <td>
+                                          <td class="hkp-pt__k">
                                             12. Upto Months
                                           </td>
                                           <td>
-                                            <select class="form-control  mt-0 pt-0" formControlName="UptoMthCal">
-                                              <option value="0" class="mt-0 pt-0">-Select-</option>
+                                            <select class="cu-input cu-select" formControlName="UptoMthCal">
+                                              <option value="0">-Select-</option>
                                               @for (item of UptoMonthEnum; track item) {
-                                                <option [value]="item.Id" class="mt-0 pt-0">
+                                                <option [value]="item.Id">
                                                   {{item.Description}}
                                                 </option>
                                               }
                                             </select>
                                           </td>
                                           <td>
-                                            <div class="d-flex mt-2">
-                                              <p class="pr-2 mt-1">13. Rest Months</p>
-                                              <select class="form-control col-md-7  mt-0 pt-0" formControlName="RestMthCalType">
-                                                <option value="0" class="mt-0 pt-0">-Select-</option>
+                                            <div class="hkp-inl">
+                                              <p>13. Rest Months</p>
+                                              <select class="cu-input cu-select" formControlName="RestMthCalType">
+                                                <option value="0">-Select-</option>
                                                 @for (item of RestMonthsEnum; track item) {
-                                                  <option [value]="item.Id" class="mt-0 pt-0">
+                                                  <option [value]="item.Id">
                                                     {{item.Description}}
                                                   </option>
                                                 }
@@ -248,14 +271,16 @@
 
                                       </table>
 
-                                      <div class="buttons mx-auto d-flex  mt-3 mb-3">
+                                      </div>
+                                      <div class="hkp-bar">
                                         @if (ShowSubmit) {
-                                          <button type="button" (click)="submitData()" class="btn btn-success">Submit</button>
+                                          <button type="button" (click)="submitData()" class="cu-btn cu-btn--primary">Submit</button>
                                         }
                                         @if (!ShowSubmit) {
-                                          <button type="button" (click)="updateData()" class="btn btn-success">Update</button>
+                                          <button type="button" (click)="updateData()" class="cu-btn cu-btn--primary">Update</button>
                                         }
                                       </div>
                                     </div>
                                   </form>
-                                </app-house-keeping-wrapper>
+  </div>
+</app-house-keeping-wrapper>
