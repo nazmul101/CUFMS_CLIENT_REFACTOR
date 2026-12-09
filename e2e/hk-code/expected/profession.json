@@ -1,0 +1,72 @@
+{
+  "landed": "/housekeeping/profession-code-maintenance",
+  "fields": [
+    "label: Profession Code:",
+    "label: Description:",
+    "--",
+    "input[text]: ProfessionCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: ProfessionDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=submit",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: ProfessionCode#professionCode",
+    "ProfessionCode#professionCode",
+    "ProfessionCode#professionCode",
+    "ProfessionCode#professionCode",
+    "ProfessionCode#professionCode",
+    "ProfessionCode#professionCode",
+    "ProfessionCode#professionCode",
+    "ProfessionCode#professionCode",
+    "ProfessionCode#professionCode",
+    "ProfessionCode#professionCode",
+    "ProfessionCode#professionCode",
+    "ProfessionCode#professionCode",
+    "ProfessionCode#professionCode"
+  ],
+  "viewed": [
+    "label: Profession Code:",
+    "label: Description:",
+    "--",
+    "input[text]: ProfessionCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: ProfessionDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=submit",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 28"
+  ],
+  "picked": [
+    "label: Profession Code:",
+    "label: Description:",
+    "--",
+    "input[text]: ProfessionCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: ProfessionDescription readonly=false disabled=false",
+    "--",
+    "button: Update type=button",
+    "button: View type=submit",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 28"
+  ],
+  "values": [
+    "ProfessionCode = 1",
+    "selectedOptionCode = 1 (Service)",
+    "ProfessionDescription = Service"
+  ],
+  "requests": [
+    "GET /HouseKeeping/ProfessionCode/getall"
+  ]
+}

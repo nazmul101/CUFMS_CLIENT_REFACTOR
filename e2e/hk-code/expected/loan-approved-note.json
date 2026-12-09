@@ -1,0 +1,72 @@
+{
+  "landed": "/housekeeping/loan-approved-note-maintenance",
+  "fields": [
+    "label: Loan Approve Code:",
+    "label: Note Description:",
+    "--",
+    "input[text]: LApproveCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "textarea[textarea]: LApproveDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: LApproveCode",
+    "LApproveCode",
+    "LApproveCode",
+    "LApproveCode",
+    "LApproveCode",
+    "LApproveCode",
+    "LApproveCode",
+    "LApproveCode",
+    "LApproveCode",
+    "LApproveCode",
+    "LApproveCode",
+    "LApproveCode",
+    "LApproveCode"
+  ],
+  "viewed": [
+    "label: Loan Approve Code:",
+    "label: Note Description:",
+    "--",
+    "input[text]: LApproveCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "textarea[textarea]: LApproveDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 1"
+  ],
+  "picked": [
+    "label: Loan Approve Code:",
+    "label: Note Description:",
+    "--",
+    "input[text]: LApproveCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "textarea[textarea]: LApproveDescription readonly=false disabled=false",
+    "--",
+    "button: Update type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 1"
+  ],
+  "values": [
+    "LApproveCode = 1",
+    "selectedOptionCode = 1 (Approved)",
+    "LApproveDescription = Approved"
+  ],
+  "requests": [
+    "GET /HouseKeeping/LoanApprovedCode/getall"
+  ]
+}

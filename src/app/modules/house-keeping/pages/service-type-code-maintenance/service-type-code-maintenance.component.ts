@@ -8,7 +8,7 @@ import { HouseKeepingService } from '../../house-keeping.service';
 @Component({
     selector: 'app-service-type-code-maintenance',
     templateUrl: './service-type-code-maintenance.component.html',
-    styleUrls: ['./service-type-code-maintenance.component.css'],
+    styleUrls: ['../_hk-code.css', './service-type-code-maintenance.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

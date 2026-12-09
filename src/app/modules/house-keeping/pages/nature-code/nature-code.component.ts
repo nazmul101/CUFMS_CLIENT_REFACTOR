@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-nature-code',
     templateUrl: './nature-code.component.html',
-    styleUrls: ['./nature-code.component.css'],
+    styleUrls: ['../_hk-code.css', './nature-code.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

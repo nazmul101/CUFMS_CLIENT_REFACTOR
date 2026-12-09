@@ -10,7 +10,7 @@ import { first } from 'rxjs/operators';
 @Component({
     selector: 'app-transaction-pay-type',
     templateUrl: './transaction-pay-type.component.html',
-    styleUrls: ['./transaction-pay-type.component.css'],
+    styleUrls: ['../_hk-code.css', './transaction-pay-type.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,0 +1,82 @@
+{
+  "landed": "/housekeeping/transaction-code-maintenance",
+  "fields": [
+    "label: Transaction Code:*",
+    "label: Description:*",
+    "label: Account Type:",
+    "--",
+    "input[text]: TrnCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: TrnDescription readonly=false disabled=false",
+    "input[text]: AccType readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: TrnCode",
+    "TrnCode",
+    "TrnCode",
+    "TrnCode",
+    "TrnCode",
+    "TrnCode",
+    "TrnCode",
+    "TrnCode",
+    "TrnCode",
+    "TrnCode",
+    "TrnCode",
+    "TrnCode",
+    "TrnCode"
+  ],
+  "viewed": [
+    "label: Transaction Code:*",
+    "label: Description:*",
+    "label: Account Type:",
+    "--",
+    "input[text]: TrnCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: TrnDescription readonly=false disabled=false",
+    "input[text]: AccType readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "th: A/C Type",
+    "rows: 5"
+  ],
+  "picked": [
+    "label: Transaction Code:*",
+    "label: Description:*",
+    "label: Account Type:",
+    "--",
+    "input[text]: TrnCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: TrnDescription readonly=false disabled=false",
+    "input[text]: AccType readonly=false disabled=false",
+    "--",
+    "button: Update type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "th: A/C Type",
+    "rows: 5"
+  ],
+  "values": [
+    "TrnCode = 20201001",
+    "selectedOptionCode = 20201001 (Share Account)",
+    "TrnDescription = Share Account",
+    "AccType = 111"
+  ],
+  "requests": [
+    "GET /HouseKeeping/TransactionCode/GetAllAcc",
+    "GET /HouseKeeping/TransactionCode/getall"
+  ]
+}

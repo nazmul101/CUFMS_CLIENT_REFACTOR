@@ -1,0 +1,72 @@
+{
+  "landed": "/housekeeping/member-verify-note-maintenance",
+  "fields": [
+    "label: Member Verify Code:",
+    "label: Note Description:",
+    "--",
+    "input[text]: MVerifyCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "textarea[textarea]: MVerifyDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: MVerifyCode",
+    "MVerifyCode",
+    "MVerifyCode",
+    "MVerifyCode",
+    "MVerifyCode",
+    "MVerifyCode",
+    "MVerifyCode",
+    "MVerifyCode",
+    "MVerifyCode",
+    "MVerifyCode",
+    "MVerifyCode",
+    "MVerifyCode",
+    "MVerifyCode"
+  ],
+  "viewed": [
+    "label: Member Verify Code:",
+    "label: Note Description:",
+    "--",
+    "input[text]: MVerifyCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "textarea[textarea]: MVerifyDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 2"
+  ],
+  "picked": [
+    "label: Member Verify Code:",
+    "label: Note Description:",
+    "--",
+    "input[text]: MVerifyCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "textarea[textarea]: MVerifyDescription readonly=false disabled=false",
+    "--",
+    "button: Update type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 2"
+  ],
+  "values": [
+    "MVerifyCode = 1",
+    "selectedOptionCode = 1 (Verifyed)",
+    "MVerifyDescription = Verifyed"
+  ],
+  "requests": [
+    "GET /HouseKeeping/MemberVerifyCode/getall"
+  ]
+}

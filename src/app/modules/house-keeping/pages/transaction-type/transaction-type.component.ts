@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-transaction-type',
     templateUrl: './transaction-type.component.html',
-    styleUrls: ['./transaction-type.component.css'],
+    styleUrls: ['../_hk-code.css', './transaction-type.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

@@ -1,0 +1,72 @@
+{
+  "landed": "/housekeeping/loan-purpose-code-maintenance",
+  "fields": [
+    "label: Loan Purpose Code:",
+    "label: Description:",
+    "--",
+    "input[text]: LPurposeCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: LPurposeDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "rows: 0"
+  ],
+  "enter": [
+    "start: LPurposeCode",
+    "LPurposeCode",
+    "LPurposeCode",
+    "LPurposeCode",
+    "LPurposeCode",
+    "LPurposeCode",
+    "LPurposeCode",
+    "LPurposeCode",
+    "LPurposeCode",
+    "LPurposeCode",
+    "LPurposeCode",
+    "LPurposeCode",
+    "LPurposeCode"
+  ],
+  "viewed": [
+    "label: Loan Purpose Code:",
+    "label: Description:",
+    "--",
+    "input[text]: LPurposeCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: LPurposeDescription readonly=false disabled=false",
+    "--",
+    "button: Submit type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 22"
+  ],
+  "picked": [
+    "label: Loan Purpose Code:",
+    "label: Description:",
+    "--",
+    "input[text]: LPurposeCode readonly=false disabled=false",
+    "select: selectedOptionCode ro=false opts=true first=-Select-",
+    "input[text]: LPurposeDescription readonly=false disabled=false",
+    "--",
+    "button: Update type=button",
+    "button: View type=button",
+    "button: About type=submit",
+    "--",
+    "th: Code",
+    "th: Description",
+    "rows: 22"
+  ],
+  "values": [
+    "LPurposeCode = 1",
+    "selectedOptionCode = 1 (TO MAKE A FISHERY)",
+    "LPurposeDescription = TO MAKE A FISHERY                                 "
+  ],
+  "requests": [
+    "GET /HouseKeeping/LoanPurpose/getall"
+  ]
+}

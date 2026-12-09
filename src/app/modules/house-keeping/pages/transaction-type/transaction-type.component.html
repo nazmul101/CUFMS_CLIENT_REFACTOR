@@ -1,101 +1,110 @@
 <app-house-keeping-wrapper>
-  <form
-    [formGroup]="TransactionTypeForm"
-    novalidate
-    class="mx-auto mt-3 border col-md-6 main-container pb-3"
-    >
-    <p class="mt-1 bg-dark title">Transaction Type Code Maintenance</p>
-    <div class="form-row">
-      <label>Transaction Type:</label>
-      <div class="form-group col-md-3">
-        <input
-          type="text"
-          (change)="changeSelectValue($event)"
-          class="form-control"
-          id="TrnTypeCode"
-          formControlName="TrnTypeCode"
-          name="TrnTypeCode"
-          />
-        </div>
-        <div class="form-group col-md-4">
-          <select
-            formControlName="selectedOptionCode"
-            (change)="selectChangeHandler($event)"
-            class="form-control pt-0"
-            >
-            <option value="0">-Select-</option>
-            @for (item of dataList; track item) {
-              <option [value]="item.TrnTypeCode">
-                {{ item.TrnTypeDescription }}
-              </option>
-            }
-          </select>
-        </div>
+  <!--
+    New look (House Keeping Code Setup family, shared ../_hk-code.css). Same controls, ids, labels, handlers
+    and element order as before.
+  -->
+  <div class="cu-page cu-ui hkc">
+    <div class="hkc-top">
+      <div>
+        <div class="cu-crumb">House Keeping &rsaquo; Code Setup &rsaquo; Code Maintenance - CS - General</div>
+        <h1 class="cu-page-title">Transaction Type Code Maintenance</h1>
       </div>
-      <div class="form-row">
-        <label for="inputDesc">Description:</label
-          ><span class="text-danger">*</span>
-          <div class="form-group col-md-7">
+    </div>
+
+    <div class="hkc-cols">
+      <form
+        [formGroup]="TransactionTypeForm"
+        novalidate
+        class="hkc-card hkc-form"
+        >
+        <div class="hkc-card__head">
+          <b><span class="hkc-ico" aria-hidden="true">TT</span>Transaction Type</b>
+          <span class="hkc-card__sub">Type a code or pick one to edit it</span>
+        </div>
+        <div class="hkc-grid">
+          <div class="cu-field hkc-s12">
+            <label>Transaction Type:</label>
+            <div class="cu-codelist">
+              <input
+                type="text"
+                (change)="changeSelectValue($event)"
+                class="cu-input cu-mono"
+                id="TrnTypeCode"
+                formControlName="TrnTypeCode"
+                name="TrnTypeCode"
+                />
+              <select
+                formControlName="selectedOptionCode"
+                (change)="selectChangeHandler($event)"
+                class="cu-input cu-select"
+                >
+                <option value="0">-Select-</option>
+                @for (item of dataList; track item) {
+                  <option [value]="item.TrnTypeCode">
+                    {{ item.TrnTypeDescription }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cu-field hkc-s12">
+            <div class="hkc-lab"><label for="inputDesc">Description:</label><span class="cu-req text-danger">*</span></div>
             <input
               type="text"
               formControlName="TrnTypeDescription"
-              class="form-control desc-input"
+              class="cu-input"
               id="TrnTypeDescription"
               required
               />
-              @if (
-                TransactionTypeForm.controls['TrnTypeDescription'].invalid &&
-                TransactionTypeForm.controls['TrnTypeDescription'].touched
-                ) {
-                <div
-                  class="text-danger ml-4"
-                  >
-                  Required*
-                </div>
-              }
-            </div>
-          </div>
-          <div class="buttons">
-            @if (submitOk) {
-              <button
-                type="button"
-                (click)="insertData()"
-                class="btn btn-success ml-1"
-                >
-                Submit
-              </button>
+            @if (
+              TransactionTypeForm.controls['TrnTypeDescription'].invalid &&
+              TransactionTypeForm.controls['TrnTypeDescription'].touched
+              ) {
+              <div class="hkc-err">Required*</div>
             }
-            @if (updateOk) {
-              <button
-                type="button"
-                (click)="updateData()"
-                class="btn btn-success"
-                >
-                Update
-              </button>
-            }
-            <button (click)="getTableReportData()" class="ml-5 btn btn_1">
-              View
-            </button>
           </div>
-        </form>
+        </div>
+        <div class="hkc-bar">
+          @if (submitOk) {
+            <button type="button" (click)="insertData()" class="cu-btn cu-btn--primary">Submit</button>
+          }
+          @if (updateOk) {
+            <button type="button" (click)="updateData()" class="cu-btn cu-btn--primary">Update</button>
+          }
+          <button (click)="getTableReportData()" class="cu-btn">View</button>
+        </div>
+      </form>
 
-        @if (dataList.length != 0 && displayTabularData) {
-          <div
-            class="mx-auto set-height col-md-6"
-            >
-            <table id="Data">
+      @if (dataList.length != 0 && displayTabularData) {
+        <section class="hkc-card hkc-list">
+          <div class="hkc-card__head">
+            <b>Transaction Types</b>
+            <span class="hkc-count">{{ dataList.length }}</span>
+          </div>
+          <div class="hkc-scroll">
+            <table id="Data" class="hkc-table">
               <tr>
                 <th>Code</th>
                 <th>Description</th>
               </tr>
               @for (item of dataList; track item) {
                 <tr>
-                  <td class="text-center">{{ item.TrnTypeCode }}</td>
+                  <td class="m">{{ item.TrnTypeCode }}</td>
                   <td>{{ item.TrnTypeDescription }}</td>
                 </tr>
               }
             </table>
           </div>
-        }
-      </app-house-keeping-wrapper>
+        </section>
+      } @else {
+        <section class="hkc-card hkc-empty" aria-hidden="true">
+          <div>
+            <div class="hkc-empty__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+            <b>Transaction type list</b>
+            Press View to show the saved codes here.
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</app-house-keeping-wrapper>
