@@ -4,7 +4,7 @@
   <div class="lnx-card__body lnx-grid">
     <div class="cu-field lnx-s3">
       <label>Member No:<span class="cu-req">*</span></label>
-      <input type="text" class="cu-input cu-mono" formControlName="MemberNo" (change)="onMemberNoChange()">
+      <input type="text" class="cu-input cu-mono" formControlName="MemberNo" (keydown)="onEnter($event)" (change)="onMemberNoChange()">
     </div>
     <div class="lnx-s6 elx-who">
       <label>{{MemberNoData.MemName}}</label>
@@ -13,9 +13,9 @@
     <div class="cu-field lnx-s6 lnx-row">
       <label>Account Type:<span class="cu-req">*</span></label>
       <div class="cu-codelist">
-        <input type="text" class="cu-input cu-mono" formControlName="AccountType"
+        <input type="text" class="cu-input cu-mono" formControlName="AccountType" (keydown)="onEnter($event)"
           (change)="onAccountTypeChange()">
-        <select class="cu-input cu-select" formControlName="AccountType"
+        <select class="cu-input cu-select" formControlName="AccountType" (keydown)="onEnter($event)"
           (change)="onAccountTypeChange()">
           <option value="0">-Select-</option>
           @for (item of AccTypeDataDropDown; track item) {
@@ -34,7 +34,7 @@
     @if (AccTypeData.WeeklyDayVisible) {
       <div class="cu-field lnx-s3">
         <label>Weekly Day:</label>
-        <select class="cu-input cu-select" formControlName="WeeklyDay">
+        <select class="cu-input cu-select" formControlName="WeeklyDay" (keydown)="onEnter($event)">
           <option value="0">-Select-</option>
           @for (item of AccTypeDataDropDown; track item) {
             <option [value]="item.AccType">{{item.AccTypeDescription}}
@@ -46,7 +46,7 @@
 
     <div class="cu-field lnx-s3 lnx-row">
       <label>Account No.:</label>
-      <select class="cu-input cu-select cu-mono" formControlName="AccountNo"
+      <select class="cu-input cu-select cu-mono" formControlName="AccountNo" (keydown)="onEnter($event)"
         (change)="onAccountNoChange()">
         <option value="0">-Select-</option>
         @for (item of AccNoDropdown; track item) {
@@ -67,7 +67,7 @@
         placeholder="DD/MM/YYYY"
         class="cu-input cu-mono"
         bsDatepicker
-        formControlName="OpenDate"
+        formControlName="OpenDate" (keydown)="onEnter($event)"
         (ngModelChange)="openDateChange()"
         [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
         autocomplete="off"
@@ -86,7 +86,7 @@
         placeholder="DD/MM/YYYY"
         class="cu-input cu-mono"
         bsDatepicker
-        formControlName="SanctionDate"
+        formControlName="SanctionDate" (keydown)="onEnter($event)"
         (ngModelChange)="sanctionDateChange()"
         [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
         autocomplete="off"
@@ -95,7 +95,7 @@
     @if (AccTypeData.LoanGraceVisible) {
       <div class="cu-field lnx-s3">
         <label>Loan Grace Month:</label>
-        <input type="text" class="cu-input elx-money" formControlName="LoanGraceMonth">
+        <input type="text" class="cu-input elx-money" formControlName="LoanGraceMonth" (keydown)="onEnter($event)">
       </div>
     }
 
@@ -106,7 +106,7 @@
           placeholder="DD/MM/YYYY"
           class="cu-input cu-mono"
           bsDatepicker
-          formControlName="DisbursementDate"
+          formControlName="DisbursementDate" (keydown)="onEnter($event)"
           (ngModelChange)="disbursementDateChange()"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
@@ -114,14 +114,14 @@
       </div>
       <div class="cu-field lnx-s3">
         <label>Sanction Amount:</label>
-        <input type="text" class="cu-input elx-money" formControlName="SanctionAmount">
+        <input type="text" class="cu-input elx-money" formControlName="SanctionAmount" (keydown)="onEnter($event)">
       </div>
     }
 
     @if (!AccNoData.DisbAmtVisible) {
       <div class="cu-field lnx-s3">
         <label>Sanction Amount:</label>
-        <input type="text" class="cu-input elx-money"   formControlName="SanctionAmount">
+        <input type="text" class="cu-input elx-money"   formControlName="SanctionAmount" (keydown)="onEnter($event)">
       </div>
     }
 
@@ -131,7 +131,7 @@
         placeholder="DD/MM/YYYY"
         class="cu-input cu-mono"
         bsDatepicker
-        formControlName="LoanExpiryDate"
+        formControlName="LoanExpiryDate" (keydown)="onEnter($event)"
         (ngModelChange)="loanExpiryDateChange()"
         [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
         autocomplete="off"
@@ -140,7 +140,7 @@
     @if (AccNoData.DisbAmtVisible) {
       <div class="cu-field lnx-s3">
         <label>Disbursement Amount:</label>
-        <input type="text" class="cu-input elx-money"  formControlName="DisburesementAmount">
+        <input type="text" class="cu-input elx-money"  formControlName="DisburesementAmount" (keydown)="onEnter($event)">
       </div>
     }
 
@@ -150,7 +150,7 @@
         placeholder="DD/MM/YYYY"
         class="cu-input cu-mono"
         bsDatepicker
-        formControlName="LastTransactionDate"
+        formControlName="LastTransactionDate" (keydown)="onEnter($event)"
         (ngModelChange)="lastTransactionDateChange()"
         [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
         autocomplete="off"
@@ -159,7 +159,7 @@
     @if (AccNoData.NoInstlVisible) {
       <div class="cu-field lnx-s3">
         <label>No. Of Installment:</label>
-        <input type="text" class="cu-input elx-money" formControlName="NoOfInstallment" (change)="noOfInstallmentChange()">
+        <input type="text" class="cu-input elx-money" formControlName="NoOfInstallment" (keydown)="onEnter($event)" (change)="noOfInstallmentChange()">
       </div>
     }
 
@@ -167,19 +167,19 @@
 
     <div class="cu-field lnx-s3">
       <label>Interest Rate:</label>
-      <input type="text" class="cu-input elx-money" formControlName="InterestRate">
+      <input type="text" class="cu-input elx-money" formControlName="InterestRate" (keydown)="onEnter($event)">
     </div>
     @if (AccNoData.InstlAmountVisible) {
       <div class="cu-field lnx-s3">
         <label>Installment Amount:</label>
-        <input type="text" class="cu-input elx-money"  formControlName="InstallmentAmount" (change)="installmentAmountChange()">
+        <input type="text" class="cu-input elx-money"  formControlName="InstallmentAmount" (keydown)="onEnter($event)" (change)="installmentAmountChange()">
       </div>
     }
 
     <div class="cu-field lnx-s3">
       <label>Loan Cal. Method:</label>
       <select class="cu-input cu-select"
-        formControlName="LoanCalMethod">
+        formControlName="LoanCalMethod" (keydown)="onEnter($event)">
         <option value="0">-Select-</option>
         @for (item of LoanCalculationEnum; track item) {
           <option [value]="item.Id">{{item.Description}}
@@ -190,7 +190,7 @@
     @if (AccNoData.LastInstlAmtVisible) {
       <div class="cu-field lnx-s3">
         <label>Last Installment Amt.:</label>
-        <input type="text" class="cu-input elx-money" (change)="onLoanNoEvent()" formControlName="LastInstallmentAmount">
+        <input type="text" class="cu-input elx-money" (change)="onLoanNoEvent()" formControlName="LastInstallmentAmount" (keydown)="onEnter($event)">
       </div>
     }
 
@@ -201,7 +201,7 @@
           placeholder="DD/MM/YYYY"
           class="cu-input cu-mono"
           bsDatepicker
-          formControlName="FirstInstallmentDate"
+          formControlName="FirstInstallmentDate" (keydown)="onEnter($event)"
           (ngModelChange)="firstInstallmentDateChange()"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
@@ -215,7 +215,7 @@
           placeholder="DD/MM/YYYY"
           class="cu-input cu-mono"
           bsDatepicker
-          formControlName="SecondInstallmentDate"
+          formControlName="SecondInstallmentDate" (keydown)="onEnter($event)"
           (ngModelChange)="secondInstallmentDateChange()"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
@@ -229,7 +229,7 @@
         placeholder="DD/MM/YYYY"
         class="cu-input cu-mono"
         bsDatepicker
-        formControlName="CurrentEffectingDate"
+        formControlName="CurrentEffectingDate" (keydown)="onEnter($event)"
         (ngModelChange)="currentEffectingDateChange()"
         [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
         autocomplete="off"
@@ -241,7 +241,7 @@
         placeholder="DD/MM/YYYY"
         class="cu-input cu-mono"
         bsDatepicker
-        formControlName="NextEffectingDate"
+        formControlName="NextEffectingDate" (keydown)="onEnter($event)"
         (ngModelChange)="nextEffectingDateChange()"
         [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
         autocomplete="off"
@@ -255,7 +255,7 @@
           placeholder="DD/MM/YYYY"
           class="cu-input cu-mono"
           bsDatepicker
-          formControlName="ODIntPostDate"
+          formControlName="ODIntPostDate" (keydown)="onEnter($event)"
           (ngModelChange)="oDIntPostDateChange()"
           [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
           autocomplete="off"
@@ -266,14 +266,14 @@
     @if (AccNoData.ODIDueIntAmtVisible) {
       <div class="cu-field lnx-s3">
         <label>Due OD Interest Amt.:</label>
-        <input type="text" class="cu-input elx-money" formControlName="DueODInterestAmt">
+        <input type="text" class="cu-input elx-money" formControlName="DueODInterestAmt" (keydown)="onEnter($event)">
       </div>
     }
 
     @if (AccNoData.PeriodVisible) {
       <div class="cu-field lnx-s3">
         <label>OD Period:</label>
-        <input type="text" class="cu-input elx-money" formControlName="ODPeriod">
+        <input type="text" class="cu-input elx-money" formControlName="ODPeriod" (keydown)="onEnter($event)">
       </div>
     }
 
@@ -281,7 +281,7 @@
 
     <div class="cu-field lnx-s3">
       <label>Loan Surety Member No:</label>
-      <input type="text" class="cu-input cu-mono" formControlName="LoanSuretyMemberNo" (change)="loanSuretyMemberNoChange()">
+      <input type="text" class="cu-input cu-mono" formControlName="LoanSuretyMemberNo" (keydown)="onEnter($event)" (change)="loanSuretyMemberNoChange()">
     </div>
     @if (editLoanAccountForm.value.LoanSuretyMemberNo!=0) {
       <div class="lnx-s5 elx-who">
@@ -292,21 +292,21 @@
     @if (AccNoData.DuePrincVisible) {
       <div class="cu-field lnx-s3 lnx-row">
         <label>Curr. Principal Due:</label>
-        <input type="text" class="cu-input elx-money" formControlName="CurrPrincipalDue">
+        <input type="text" class="cu-input elx-money" formControlName="CurrPrincipalDue" (keydown)="onEnter($event)">
       </div>
     }
 
     @if (AccNoData.DueIntVisible) {
       <div class="cu-field lnx-s3">
         <label>Curr. Interest Due:</label>
-        <input type="text" class="cu-input elx-money" formControlName="CurrInterestDue">
+        <input type="text" class="cu-input elx-money" formControlName="CurrInterestDue" (keydown)="onEnter($event)">
       </div>
     }
 
     @if (AccTypeData.CorrAccNoVisible) {
       <div class="cu-field lnx-s3 lnx-row">
         <label>Corr. Account No:</label>
-        <input type="text" class="cu-input cu-mono" formControlName="CorrAccountNo" (change)="corrAccountNoChange()">
+        <input type="text" class="cu-input cu-mono" formControlName="CorrAccountNo" (keydown)="onEnter($event)" (change)="corrAccountNoChange()">
       </div>
       <div class="lnx-s5 elx-who">
         <label>{{AccTypeData.CorrAccTitle}}</label>
@@ -315,17 +315,17 @@
 
     <div class="lnx-check lnx-s3">
       <label>Auto Trf. Corr. A/c:</label>
-      <input type="checkbox" formControlName="AutoTrfCorrAC">
+      <input type="checkbox" formControlName="AutoTrfCorrAC" (keydown)="onEnter($event)">
     </div>
 
     <div class="cu-field lnx-s3">
       <label>Old Account No:</label>
-      <input type="text" class="cu-input cu-mono" formControlName="OldAccountNo">
+      <input type="text" class="cu-input cu-mono" formControlName="OldAccountNo" (keydown)="onEnter($event)">
     </div>
 
     <div class="cu-field lnx-s3">
       <label>SMS Service:</label>
-      <select class="cu-input cu-select"  formControlName="SMSService">
+      <select class="cu-input cu-select"  formControlName="SMSService" (keydown)="onEnter($event)">
         <!-- (change)="onLoanCalMethodChange(editLoanAccountForm.value.LoanInterestCalMethod)" -->
         @for (item of YesNoEnum; track item) {
           <option [value]="item.Id">{{item.Description}}
@@ -336,7 +336,7 @@
 
     <div class="cu-field lnx-s3">
       <label>Rebate Paid:</label>
-      <select class="cu-input cu-select"  formControlName="RebatePaid">
+      <select class="cu-input cu-select"  formControlName="RebatePaid" (keydown)="onEnter($event)">
         <!-- (change)="onLoanCalMethodChange(editLoanAccountForm.value.LoanInterestCalMethod)" -->
         @for (item of YesNoEnum; track item) {
           <option [value]="item.Id">{{item.Description}}

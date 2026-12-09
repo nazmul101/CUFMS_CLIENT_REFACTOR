@@ -29,17 +29,17 @@
     </div>
     <div class="elx-irow">
       <div>
-        <input appOnlyNumber  type="text" class="cu-input cu-mono" (change)="onMemberNoChange()" formControlName="MemberNo">
+        <input appOnlyNumber  type="text" class="cu-input cu-mono" (change)="onMemberNoChange()" formControlName="MemberNo" (keydown)="onEnter($event)">
       </div>
       <div>
-        <input appOnlyNumber type="text" class="cu-input cu-mono" (change)="onAccountTypeChange()" formControlName="AccountType">
+        <input appOnlyNumber type="text" class="cu-input cu-mono" (change)="onAccountTypeChange()" formControlName="AccountType" (keydown)="onEnter($event)">
       </div>
       <div>
         @if (depositData.length<=1) {
-          <input type="text" class="cu-input cu-mono" formControlName="AccountNo">
+          <input type="text" class="cu-input cu-mono" formControlName="AccountNo" (keydown)="onEnter($event)">
         }
         @if (depositData.length>1) {
-          <select appOnlyNumber class="cu-input cu-select cu-mono" formControlName="AccountNo"
+          <select appOnlyNumber class="cu-input cu-select cu-mono" formControlName="AccountNo" (keydown)="onEnter($event)"
             (change)="onAccountNoChange(depositGuarantorInfoForm.value.AccountNo)">
             <option value="0">-Select-</option>
             @for (item of depositData; track item) {
@@ -50,13 +50,13 @@
         }
       </div>
       <div>
-        <input appOnlyNumber type="text" class="cu-input elx-money" (change)="onLienAmountChange()" formControlName="LienAmount">
+        <input appOnlyNumber type="text" class="cu-input elx-money" (change)="onLienAmountChange()" formControlName="LienAmount" (keydown)="onEnter($event)">
       </div>
       <div>
-        <input appOnlyNumber type="text" class="cu-input elx-money" formControlName="TotalLienAmount">
+        <input appOnlyNumber type="text" class="cu-input elx-money" formControlName="TotalLienAmount" (keydown)="onEnter($event)">
       </div>
       <div>
-        <input appOnlyNumber type="text" class="cu-input elx-money" formControlName="LedgerBalance">
+        <input appOnlyNumber type="text" class="cu-input elx-money" formControlName="LedgerBalance" (keydown)="onEnter($event)">
       </div>
     </div>
   </div>

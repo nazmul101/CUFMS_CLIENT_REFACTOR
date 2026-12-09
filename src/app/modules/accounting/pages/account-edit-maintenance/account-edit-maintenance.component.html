@@ -22,7 +22,7 @@
         <div class="lnx-card__body lnx-grid">
           <div class="cu-field lnx-s3">
             <label>Member No:<span class="cu-req">*</span></label>
-            <input type="number" class="cu-input cu-mono" formControlName="MemberNo"
+            <input type="number" class="cu-input cu-mono" formControlName="MemberNo" (keydown)="onEnter($event)"
               (change)="onMemberChange(accountEditForm.value.MemberNo)" />
           </div>
           <div class="cu-field lnx-s6">
@@ -33,7 +33,7 @@
           <div class="cu-field lnx-s6 lnx-row">
             <label>A/C Type:<span class="cu-req">*</span></label>
             <div class="cu-codelist">
-              <input type="number" class="cu-input cu-mono" id="AccountTypeCode" formControlName="AccountTypeCode" (change)="
+              <input type="number" class="cu-input cu-mono" id="AccountTypeCode" formControlName="AccountTypeCode" (keydown)="onEnter($event)" (change)="
                       onAccountTypeChange(accountEditForm.value.AccountTypeCode)
                     " />
               <select class="cu-input cu-select" formControlName="AccountTypeId" (change)="
@@ -52,11 +52,11 @@
           <div class="cu-field lnx-s4">
             <label>Account No:</label>
             @if (!accountViewModel.ShowAccountList) {
-              <input type="number" class="cu-input cu-mono" formControlName="AccountNo" />
+              <input type="number" class="cu-input cu-mono" formControlName="AccountNo" (keydown)="onEnter($event)" />
             }
             @if (accountViewModel.ShowAccountList) {
               @if (accountViewModel.ShowAccountList) {
-                <select class="cu-input cu-select cu-mono" formControlName="AccountNo"
+                <select class="cu-input cu-select cu-mono" formControlName="AccountNo" (keydown)="onEnter($event)"
             (change)="
                   onAccountNumberChange($event)
                 ">
@@ -84,7 +84,7 @@
               <label>Open Date:</label>
               <!-- <input type="text" class="form-control" disabled formControlName="OpenDate" /> -->
               <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="cu-input cu-mono" bsDatepicker
-                formControlName="OpenDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" [bsValue]="bsValue"
+                formControlName="OpenDate" (keydown)="onEnter($event)" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" [bsValue]="bsValue"
                 [maxDate]="maxDate"  (ngModelChange)="dateChecker()">
             </div>
             <div class="cu-field lnx-s3">
@@ -96,7 +96,7 @@
           @if (accountViewModel.ShowDepositAmount) {
             <div class="cu-field lnx-s3">
               <label>Deposit Amount:</label>
-              <input type="text" appOnlyNumber class="cu-input aex-money" formControlName="DepositAmount"
+              <input type="text" appOnlyNumber class="cu-input aex-money" formControlName="DepositAmount" (keydown)="onEnter($event)"
                 (focusout)="changeDepositAmountHandler($event)" />
             </div>
           }
@@ -104,7 +104,7 @@
           @if (accountViewModel.ShowFixedDepositAmount) {
             <div class="cu-field lnx-s3">
               <label>Fixed Deposit:</label>
-              <input type="text" class="cu-input aex-money" formControlName="FixedDeposit"
+              <input type="text" class="cu-input aex-money" formControlName="FixedDeposit" (keydown)="onEnter($event)"
                 (focusout)="changeFixedDepositAmountHandler($event)" />
             </div>
           }
@@ -112,7 +112,7 @@
           @if (accountViewModel.ShowPeriod) {
             <div class="cu-field lnx-s3">
               <label>Period(Month):</label>
-              <input type="number" class="cu-input aex-money" formControlName="Period"
+              <input type="number" class="cu-input aex-money" formControlName="Period" (keydown)="onEnter($event)"
                 (focusout)="changePeriodHandler($event)" />
             </div>
           }
@@ -120,7 +120,7 @@
           @if (accountViewModel.ShowInterestRate) {
             <div class="cu-field lnx-s3">
               <label>Interest Rate:</label>
-              <input type="number" class="cu-input aex-money" formControlName="InterestRate" />
+              <input type="number" class="cu-input aex-money" formControlName="InterestRate" (keydown)="onEnter($event)" />
             </div>
           }
 
@@ -133,19 +133,19 @@
           @if (accountViewModel.ShowMatrutiyAmount) {
             <div class="cu-field lnx-s3">
               <label>Maturity Amount:</label>
-              <input type="number" class="cu-input aex-money" formControlName="MaturityAmount" />
+              <input type="number" class="cu-input aex-money" formControlName="MaturityAmount" (keydown)="onEnter($event)" />
             </div>
           }
           @if (accountViewModel.ShowFixedMthInt) {
             <div class="cu-field lnx-s3">
               <label>Interest Benefits:</label>
-              <input type="number" class="cu-input aex-money" formControlName="InterestBenefits" />
+              <input type="number" class="cu-input aex-money" formControlName="InterestBenefits" (keydown)="onEnter($event)" />
             </div>
             @if (accountViewModel.ShowBenefitDate) {
               <div class="cu-field lnx-s3">
                 <label>Benefits Date:</label>
                 <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="cu-input cu-mono" bsDatepicker
-                  formControlName="BenefitsDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" [bsValue]="bsValue"
+                  formControlName="BenefitsDate" (keydown)="onEnter($event)" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off" [bsValue]="bsValue"
                   [maxDate]="maxDate"
                   >
               </div>
@@ -159,7 +159,7 @@
           @if (accountViewModel.ShowWithdrawalAC) {
             <div class="cu-field lnx-s4">
               <label>WithdrawalA/C:</label>
-              <select class="cu-input cu-select" formControlName="WithdrawalAccountTypeId">
+              <select class="cu-input cu-select" formControlName="WithdrawalAccountTypeId" (keydown)="onEnter($event)">
                 <option value="0">-Select-</option>
                 @for (item of inputHelpData.WithdrawalAccountTypeList; track item) {
                   <option [value]="item.Id">
@@ -173,7 +173,7 @@
           @if (accountViewModel.ShowInterestCalculation) {
             <div class="cu-field lnx-s4">
               <label>Interest Calculation:</label>
-              <select class="cu-input cu-select" formControlName="InterestCalculationId">
+              <select class="cu-input cu-select" formControlName="InterestCalculationId" (keydown)="onEnter($event)">
                 <option value="0">-Select-</option>
                 @for (item of inputHelpData.InterestCalculationTypeList; track item) {
                   <option [value]="item.Id">
@@ -187,7 +187,7 @@
           @if (accountViewModel.ShowAutoRenewal) {
             <div class="cu-field lnx-s4">
               <label>Auto Renewal:</label>
-              <select class="cu-input cu-select" formControlName="AutoRenewalId">
+              <select class="cu-input cu-select" formControlName="AutoRenewalId" (keydown)="onEnter($event)">
                 <option value="0">-Select-</option>
                 @for (item of inputHelpData.AutoRenewalTypeList; track item) {
                   <option [value]="item.Id">
@@ -202,14 +202,14 @@
           @if (accountViewModel.ShowSpInstruction) {
             <div class="cu-field lnx-s4">
               <label>Special Instruction:</label>
-              <input type="text" class="cu-input" formControlName="SpecialInstruction" />
+              <input type="text" class="cu-input" formControlName="SpecialInstruction" (keydown)="onEnter($event)" />
             </div>
           }
 
           @if (accountViewModel.ShowContraInt) {
             <div class="lnx-check lnx-s4">
               <label>Contract Int:</label>
-              <input type="checkbox" formControlName="IsContractInt" />
+              <input type="checkbox" formControlName="IsContractInt" (keydown)="onEnter($event)" />
             </div>
           }
 
@@ -217,7 +217,7 @@
           @if (accountViewModel.ShowCorrAccount) {
             <div class="cu-field lnx-s4 lnx-row">
               <label>Corr. Account No.:</label>
-              <input type="number" class="cu-input cu-mono" formControlName="CorrAccountNo" (focusout)="CorrAccChangeHandler($event)"/>
+              <input type="number" class="cu-input cu-mono" formControlName="CorrAccountNo" (keydown)="onEnter($event)" (focusout)="CorrAccChangeHandler($event)"/>
             </div>
             <div class="cu-field lnx-s5">
               <span class="cu-label" aria-hidden="true">&nbsp;</span>
@@ -228,21 +228,21 @@
           @if (accountViewModel.ShowAutoTrfCorrAcc) {
             <div class="lnx-check lnx-s3">
               <label>Auto Trf. Corr. A/c:</label>
-              <input type="checkbox" formControlName="IsAutoTransCorrAccount" />
+              <input type="checkbox" formControlName="IsAutoTransCorrAccount" (keydown)="onEnter($event)" />
             </div>
           }
 
           @if (accountViewModel.ShowOldAccNo) {
             <div class="cu-field lnx-s4 lnx-row">
               <label>Old Account No:</label>
-              <input type="text" class="cu-input cu-mono" formControlName="OldAccountNo" />
+              <input type="text" class="cu-input cu-mono" formControlName="OldAccountNo" (keydown)="onEnter($event)" />
             </div>
           }
 
           @if (accountViewModel.ShowSMSService) {
             <div class="cu-field lnx-s4">
               <label>SMS Service:</label>
-              <select class="cu-input cu-select" formControlName="SmsService">
+              <select class="cu-input cu-select" formControlName="SmsService" (keydown)="onEnter($event)">
                 @for (item of inputHelpData.SmsServiceList; track item) {
                   <option [value]="item.Id">
                     {{ item.Description }}
@@ -255,7 +255,7 @@
           @if (accountViewModel.ShowShareStatus) {
             <div class="cu-field lnx-s4">
               <label>Share Status</label>
-              <select class="cu-input cu-select" formControlName="ShareStatusId">
+              <select class="cu-input cu-select" formControlName="ShareStatusId" (keydown)="onEnter($event)">
                 @for (item of inputHelpData.ShareStatusList; track item) {
                   <option [value]="item.Id">
                     {{ item.Description }}
@@ -272,14 +272,14 @@
           @if (accountViewModel.ShowOriginalAmount) {
             <div class="cu-field lnx-s3">
               <label>Orginal Amount:</label>
-              <input type="text" class="cu-input aex-money" formControlName="OriginalAmount" />
+              <input type="text" class="cu-input aex-money" formControlName="OriginalAmount" (keydown)="onEnter($event)" />
             </div>
           }
 
           @if (accountViewModel.ShowPrincipalAmount) {
             <div class="cu-field lnx-s3">
               <label>Principal Amount:</label>
-              <input type="text" class="cu-input aex-money" formControlName="PrincipalAmount" />
+              <input type="text" class="cu-input aex-money" formControlName="PrincipalAmount" (keydown)="onEnter($event)" />
             </div>
           }
 
@@ -287,7 +287,7 @@
             <div class="cu-field lnx-s3">
               <label for="CurrentStatus">Anniversary Date:</label>
               <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="cu-input cu-mono" bsDatepicker
-                formControlName="AnniversaryDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off">
+                formControlName="AnniversaryDate" (keydown)="onEnter($event)" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off">
             </div>
           }
 
@@ -295,21 +295,21 @@
             <div class="cu-field lnx-s3">
               <label for="CurrentStatus">Last Renewal Date:</label>
               <input id="dateFormat" type="text" placeholder="DD/MM/YYYY" class="cu-input cu-mono" bsDatepicker
-                formControlName="LastRenewalDate" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off">
+                formControlName="LastRenewalDate" (keydown)="onEnter($event)" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" autocomplete="off">
             </div>
           }
 
           @if (accountViewModel.ShowRenewalAmount) {
             <div class="cu-field lnx-s3">
               <label>Renewal Amount:</label>
-              <input type="text" class="cu-input aex-money" formControlName="RenewalAmount" />
+              <input type="text" class="cu-input aex-money" formControlName="RenewalAmount" (keydown)="onEnter($event)" />
             </div>
           }
 
           @if (accountViewModel.ShowBenefitDate) {
             <div class="cu-field lnx-s3">
               <label>No. of Benefit Paid:</label>
-              <input type="text" class="cu-input aex-money" formControlName="NoOfBenefit" />
+              <input type="text" class="cu-input aex-money" formControlName="NoOfBenefit" (keydown)="onEnter($event)" />
             </div>
           }
         </div>

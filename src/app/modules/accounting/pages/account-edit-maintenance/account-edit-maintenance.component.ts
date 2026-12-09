@@ -15,6 +15,7 @@ import {
   IAccountOpenViewModel,
 } from '../../models/account-open.model';
 import { AddNomineeComponent } from '../approve-member-application/auto-new-account-openning/add-nominee/add-nominee.component';
+import { focusNextOnEnter } from '../enter-next';
 
 @Component({
     selector: 'app-account-edit-maintenance',
@@ -34,6 +35,18 @@ export class AccountEditMaintenanceComponent implements OnInit {
   MemType: any = '';
   public slabDetails: IAccountOpenPeriodSlab;
   showNomiBtn: boolean = false;
+  /** Enter order of the fields (next shown field gets the cursor; see enter-next.ts). */
+  private readonly enterOrder = [
+    'MemberNo', 'AccountTypeCode', 'AccountNo', 'OpenDate', 'DepositAmount', 'FixedDeposit', 'Period',
+    'InterestRate', 'MaturityAmount', 'InterestBenefits', 'BenefitsDate', 'WithdrawalAccountTypeId',
+    'InterestCalculationId', 'AutoRenewalId', 'SpecialInstruction', 'IsContractInt', 'CorrAccountNo',
+    'IsAutoTransCorrAccount', 'OldAccountNo', 'SmsService', 'ShareStatusId', 'OriginalAmount',
+    'PrincipalAmount', 'AnniversaryDate', 'LastRenewalDate', 'RenewalAmount', 'NoOfBenefit'
+  ];
+  onEnter(e: KeyboardEvent): void {
+    focusNextOnEnter(e, this.enterOrder);
+  }
+
   constructor(
     public datepipe: DatePipe,
     private fb: UntypedFormBuilder,
@@ -278,6 +291,10 @@ export class AccountEditMaintenanceComponent implements OnInit {
 
         if (this.accountViewModel.ShowAccountList) {
           this.accountEditForm.controls['Status'].setValue('');
+          // the Account No. input (where Enter on A/C Type put the cursor) is now the account list
+          setTimeout(() => {
+            (document.querySelector('form.aex select[formcontrolname="AccountNo"]') as HTMLElement)?.focus();
+          }, 100);
           return;
         }
         this.SetEditDetails(data);

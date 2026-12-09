@@ -23,7 +23,7 @@
           type="text"
           class="cu-input cu-mono"
           (change)="onMemberNoChange()"
-          formControlName="MemberNo"
+          formControlName="MemberNo" (keydown)="onEnter($event)"
           />
       </div>
       <div>
@@ -39,7 +39,7 @@
           appOnlyNumber
           type="text"
           class="cu-input elx-money"
-          formControlName="ShareAmount"
+          formControlName="ShareAmount" (keydown)="onEnter($event)"
           />
       </div>
       <div class="elx-last">

@@ -12,6 +12,7 @@ import { EditLoanAccountService } from 'src/app/services/edit-loan-account.servi
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { AccNoDataModel, AccTypeDataDropDown, AccTypeDataModel, EditLoanAccLoadModel, MemberNoDataModel } from '../../../models/edit-loan-account.model';
 import { DatePipe } from '@angular/common';
+import { focusNextOnEnter } from '../../enter-next';
 
 
 @Component({
@@ -47,6 +48,20 @@ export class EditLoanAccountInfoComponent implements OnInit {
   AccNoDropdown:number[]=[];
   AccNoData: AccNoDataModel = new AccNoDataModel();
   AccTypeData: AccTypeDataModel = new AccTypeDataModel();
+
+  /** Enter order of the fields (next shown field gets the cursor; see enter-next.ts). */
+  private readonly enterOrder = [
+    'MemberNo', 'AccountType', 'WeeklyDay', 'AccountNo', 'OpenDate', 'SanctionDate', 'LoanGraceMonth',
+    'DisbursementDate', 'SanctionAmount', 'LoanExpiryDate', 'DisburesementAmount',
+    'LastTransactionDate', 'NoOfInstallment', 'InterestRate', 'InstallmentAmount', 'LoanCalMethod',
+    'LastInstallmentAmount', 'FirstInstallmentDate', 'SecondInstallmentDate', 'CurrentEffectingDate',
+    'NextEffectingDate', 'ODIntPostDate', 'DueODInterestAmt', 'ODPeriod', 'LoanSuretyMemberNo',
+    'CurrPrincipalDue', 'CurrInterestDue', 'CorrAccountNo', 'AutoTrfCorrAC', 'OldAccountNo',
+    'SMSService', 'RebatePaid'
+  ];
+  onEnter(e: KeyboardEvent): void {
+    focusNextOnEnter(e, this.enterOrder);
+  }
 
   constructor(
     private rootFormGroup: FormGroupDirective,

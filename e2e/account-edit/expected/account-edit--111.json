@@ -19,11 +19,11 @@
   "enter": [
     "start: MemberNo",
     "(7) AccountTypeCode",
-    "(111) AccountTypeCode",
-    "AccountTypeCode",
-    "AccountTypeCode",
-    "AccountTypeCode",
-    "AccountTypeCode"
+    "(111) AccountNo",
+    "OpenDate#dateFormat",
+    "DepositAmount",
+    "WithdrawalAccountTypeId",
+    "InterestCalculationId"
   ],
   "filled": [
     "label: Member No:*",

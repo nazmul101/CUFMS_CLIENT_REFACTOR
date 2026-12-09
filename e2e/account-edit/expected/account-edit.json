@@ -18,11 +18,11 @@
   ],
   "enter": [
     "start: MemberNo",
-    "MemberNo",
-    "MemberNo",
-    "MemberNo",
-    "MemberNo",
-    "MemberNo",
-    "MemberNo"
+    "AccountTypeCode",
+    "AccountNo",
+    "AccountNo",
+    "AccountNo",
+    "AccountNo",
+    "AccountNo"
   ]
 }
