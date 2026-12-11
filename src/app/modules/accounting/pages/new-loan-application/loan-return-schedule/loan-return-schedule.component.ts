@@ -1,4 +1,5 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, Input, inject } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {
   LoanApplicationCreateModel,
   ReturnScheduleHelpDataModel,
@@ -51,6 +52,9 @@ export class LoanReturnScheduleComponent implements OnInit {
   iFrameUrl: SafeResourceUrl;
   displayIFrame = false;
   // LoanReturnScheduleForm: FormGroup;
+  /** True when opened with openReturnScheduleModal() over the loan form instead of in a new tab. */
+  @Input() inModal = false;
+  readonly activeModal = inject(NgbActiveModal, { optional: true });
 
   constructor(
     private loanApplicationService: LoanApplicationService,
@@ -115,7 +119,11 @@ export class LoanReturnScheduleComponent implements OnInit {
       });
   }
   closeThisPage() {
-    window.close();
+    if (this.inModal && this.activeModal) {
+      this.activeModal.close();
+    } else {
+      window.close();
+    }
   }
 
   private setParameter(): void {

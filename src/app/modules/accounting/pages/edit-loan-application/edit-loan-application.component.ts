@@ -1,3 +1,5 @@
+import { openReturnScheduleModal } from '../new-loan-application/loan-return-schedule/open-return-schedule';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder, UntypedFormControl, Validators } from '@angular/forms';
@@ -27,6 +29,7 @@ export class EditLoanApplicationComponent implements OnInit {
   newLoanApplication: LoanApplicationCreateModel;
   private destroy$: Subject<void> = new Subject<void>();
   constructor(
+    private modalService: NgbModal,
     private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
@@ -211,8 +214,7 @@ export class EditLoanApplicationComponent implements OnInit {
         }
         else{
           localStorage.setItem('returnScheduleData',JSON.stringify(this.loanApplicationForm.value.loanInfo));
-          const url: string = String(this.router.createUrlTree(['accounting/loan-return-schedule']));
-          window.open(url,'_blank');
+          openReturnScheduleModal(this.modalService);
         }
       }
     }

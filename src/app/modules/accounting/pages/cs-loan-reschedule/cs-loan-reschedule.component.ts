@@ -1,3 +1,4 @@
+import { openReturnScheduleModal } from '../new-loan-application/loan-return-schedule/open-return-schedule';
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
@@ -406,10 +407,7 @@ export class CsLoanRescheduleComponent implements OnInit {
         JSON.stringify(selectedCode.AccTypeDescription)
       );
       localStorage.setItem('returnScheduleData', JSON.stringify(checkData));
-      const url: string = String(
-        this.router.createUrlTree(['accounting/loan-return-schedule'])
-      );
-      window.open(url, '_blank');
+      openReturnScheduleModal(this.modalService);
     }
   }
 }

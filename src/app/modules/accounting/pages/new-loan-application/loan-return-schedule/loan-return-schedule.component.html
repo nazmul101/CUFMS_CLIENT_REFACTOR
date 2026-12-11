@@ -1,13 +1,29 @@
 <!-- [formGroup]='propertyGuarantorInfoForm'
 [formGroup]="LoanReturnScheduleForm"-->
-<app-accounting-wrapper>
-  <form class="cu-page lnx lnx-ret cu-ui">
-    <div class="lnx-top">
-      <div>
-        <div class="cu-crumb">New Loan Application &rsaquo; Return Schedule</div>
-        <h1 class="cu-page-title">Loan Payment Schedule</h1>
+@if (inModal) {
+  <div class="modal-header lnx-ret-modal__head">
+    <h2 class="cu-page-title">Loan Payment Schedule</h2>
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeThisPage()"></button>
+  </div>
+  <div class="modal-body lnx-ret-modal__body">
+    <ng-container *ngTemplateOutlet="schedule"></ng-container>
+  </div>
+} @else {
+  <app-accounting-wrapper>
+    <ng-container *ngTemplateOutlet="schedule"></ng-container>
+  </app-accounting-wrapper>
+}
+
+<ng-template #schedule>
+  <form class="cu-page lnx lnx-ret cu-ui" [class.lnx-ret--modal]="inModal">
+    @if (!inModal) {
+      <div class="lnx-top">
+        <div>
+          <div class="cu-crumb">New Loan Application &rsaquo; Return Schedule</div>
+          <h1 class="cu-page-title">Loan Payment Schedule</h1>
+        </div>
       </div>
-    </div>
+    }
     <section class="lnx-card">
       <div class="lnx-card__body lnx-grid">
         <div class="cu-field lnx-s3">
@@ -59,12 +75,18 @@
         </table>
       </div>
       <div class="lnx-bar">
+        @if (dataList.length) {
+          <span class="lnx-ret__total">Total Interest: <b class="cu-mono">{{ dataList[0].TotalIntAmount }}</b></span>
+          <span class="lnx-ret__total">Net Payable: <b class="cu-mono">{{ dataList[0].NetPayable }}</b></span>
+        }
         <span class="lnx-sp"></span>
-        <!-- <button type="button" class="btn" (click)="closeThisPage()">Exit</button> -->
+        @if (inModal) {
+          <button type="button" class="cu-btn" (click)="closeThisPage()">Close</button>
+        }
         <button type="button" class="cu-btn cu-btn--primary" (click)="getReportToken()">
           Print
         </button>
       </div>
     </section>
   </form>
-</app-accounting-wrapper>
+</ng-template>
