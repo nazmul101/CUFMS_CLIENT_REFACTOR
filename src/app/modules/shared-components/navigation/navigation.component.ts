@@ -15,6 +15,8 @@ import { AuthenticationService } from 'src/app/services/authentication.service';
 import { ShellStateService } from 'src/app/services/shell-state.service';
 import { RecentScreensService } from 'src/app/services/recent-screens.service';
 import { MENU_MODULES, menuRouteName, overviewRoute } from './menu-route';
+import { ModuleSwitchService } from 'src/app/services/module-switch.service';
+import { UserModule } from 'src/app/Models/Common.model';
 
 /** One entry of the header search (Ctrl K): a menu item that opens a screen. */
 interface MenuSearchHit {
@@ -54,6 +56,9 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
   /** MenuNo of the current page's item and its parents. */
   activeMenus = new Set<any>();
   userMenuOpen = false;
+  /** Header module switcher: the user's modules (same API as the home page cards). */
+  modules: UserModule[] = [];
+  moduleMenuOpen = false;
   searchText = '';
   searchOpen = false;
   searchIndex = 0;
@@ -70,7 +75,8 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
     private store: Store,
     public shell: ShellStateService,
     private recentScreens: RecentScreensService,
-    private elementRef: ElementRef<HTMLElement>
+    private elementRef: ElementRef<HTMLElement>,
+    private moduleSwitch: ModuleSwitchService
   ) {}
 
   ngOnInit(): void {
@@ -109,6 +115,34 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd), takeUntil(this.destroy$))
       .subscribe(() => this.openActiveBranch());
+
+    this.moduleSwitch
+      .userModules()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (list) => (this.modules = list ?? []),
+        () => (this.modules = [])
+      );
+  }
+
+  /** Name of the module on screen, from the user's module list (falls back to the fixed names). */
+  get currentModuleName(): string {
+    const m = this.modules.find((x) => x.ModuleNo == (this.module as any));
+    if (m) return String(m.ModuleName);
+    return this.module == '2' ? 'House Keeping' : this.module == '3' ? 'Booth' : 'Accounts Service';
+  }
+
+  toggleModuleMenu(): void {
+    this.moduleMenuOpen = !this.moduleMenuOpen;
+    if (this.moduleMenuOpen) this.userMenuOpen = false;
+  }
+
+  /** Same steps as a module card on the home page (day-start check, menu, module home). */
+  switchModule(m: UserModule): void {
+    this.moduleMenuOpen = false;
+    if (m.ModuleNo == (this.module as any)) return;
+    this.shell.carriedOpenMenus = null;
+    this.moduleSwitch.open(m);
   }
 
   ngAfterViewChecked(): void {
@@ -331,6 +365,10 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
     const userBox = host.querySelector('.cu-user');
     if (this.userMenuOpen && userBox && !userBox.contains(target)) {
       this.userMenuOpen = false;
+    }
+    const moduleBox = host.querySelector('.cu-modsw');
+    if (this.moduleMenuOpen && moduleBox && !moduleBox.contains(target)) {
+      this.moduleMenuOpen = false;
     }
     const searchBox = host.querySelector('.cu-search');
     if (this.searchOpen && searchBox && !searchBox.contains(target)) {

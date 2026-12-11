@@ -257,6 +257,51 @@
   text-decoration: none;
 }
 
+/* ---------- Module switcher (header, next to the logo) ---------- */
+.cu-modsw {
+  position: relative;
+  flex: none;
+}
+.cu-modsw__btn {
+  display: flex;
+  align-items: center;
+  gap: calc(7px * var(--cu-scale));
+  height: calc(36px * var(--cu-scale));
+  border: 1px solid var(--cu-border);
+  background: var(--cu-surface);
+  border-radius: var(--cu-radius-card);
+  padding: 0 calc(10px * var(--cu-scale));
+  font: 600 calc(13px * var(--cu-scale)) var(--cu-font-sans);
+  color: var(--cu-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cu-modsw__btn:hover {
+  background: var(--cu-readonly);
+}
+.cu-modsw__btn > svg:first-child {
+  color: var(--cu-primary);
+}
+.cu-modsw__menu {
+  position: absolute;
+  left: 0;
+  top: calc(42px * var(--cu-scale));
+  min-width: calc(200px * var(--cu-scale));
+  z-index: 1002;
+  background: var(--cu-surface);
+  border: 1px solid var(--cu-border);
+  border-radius: var(--cu-radius-card);
+  box-shadow: var(--cu-shadow-pop);
+  padding: calc(4px * var(--cu-scale));
+}
+.cu-modsw__item {
+  justify-content: space-between;
+}
+.cu-modsw__item.is-current {
+  color: var(--cu-primary);
+  font-weight: 600;
+}
+
 /* ---------- Left menu ---------- */
 .cu-sidebar {
   position: fixed;
