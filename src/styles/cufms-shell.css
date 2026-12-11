@@ -432,6 +432,62 @@
   color: var(--cu-nav-active-text);
   font-weight: 600;
 }
+/* Favourites: section at the top of the menu and the star on each screen */
+.cu-fav {
+  margin-bottom: calc(8px * var(--cu-scale));
+  padding-bottom: calc(6px * var(--cu-scale));
+  border-bottom: 1px solid var(--cu-nav-line);
+}
+.cu-fav__head {
+  display: flex;
+  align-items: center;
+  gap: calc(10px * var(--cu-scale));
+  padding: calc(8px * var(--cu-scale)) calc(10px * var(--cu-scale));
+  font-weight: 600;
+  color: var(--cu-nav-active-text);
+}
+.cu-fav__head .cu-nav-icon {
+  color: #e0a100;
+}
+.cu-nav-3 {
+  display: flex;
+  align-items: center;
+}
+.cu-fav-star {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: calc(20px * var(--cu-scale));
+  height: calc(20px * var(--cu-scale));
+  margin-left: auto;
+  border-radius: 4px;
+  color: var(--cu-nav-icon);
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.cu-nav-2:hover .cu-fav-star,
+.cu-nav-3:hover .cu-fav-star,
+.cu-nav-2:focus-visible .cu-fav-star,
+.cu-nav-3:focus-visible .cu-fav-star,
+.cu-fav-star.is-on {
+  opacity: 1;
+}
+.cu-fav-star.is-on {
+  color: #e0a100;
+  fill: #e0a100;
+}
+.cu-fav-star:hover {
+  background: var(--cu-nav-hover);
+  color: #e0a100;
+}
+.cu-sidebar.is-collapsed .cu-fav__head {
+  justify-content: center;
+}
+.cu-sidebar.is-collapsed .cu-fav__list {
+  display: none;
+}
+
 /* Collapsed: a 60 px rail with the level-1 icons only */
 .cu-sidebar.is-collapsed .cu-nav-label,
 .cu-sidebar.is-collapsed .cu-nav-chevron,
