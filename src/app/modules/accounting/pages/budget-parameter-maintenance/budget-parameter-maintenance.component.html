@@ -22,7 +22,7 @@
               <input appOnlyNumberWithoutDecimal type="text" formControlName="GlCode" (change)="selectChangeHandler($event)" (keydown)="onEnterGlCodeHandler($event)" class="cu-input cu-mono">
               <select class="cu-input cu-select" formControlName="GlCodeDesc" (change)="selectChangeHandler($event)" >
                 <option value="0">-Select-</option>
-                @for (item of loadData.AccTypeList; track item) {
+                @for (item of loadData.AccTypeList ?? []; track item) {
                   <option [value]="item.AccTypeCode"> {{item.AccTypeDescription}}
                   </option>
                 }
@@ -123,9 +123,9 @@
         </section>
       </div>
     </form>
-    @if (loadData.DataList.length != 0) {
+    @if (loadData.DataList?.length) {
       <section class="ctx-card">
-        <p class="ctx-card__head">Budget entries <span class="glx-count">{{ loadData.DataList.length }} lines</span></p>
+        <p class="ctx-card__head">Budget entries <span class="glx-count">{{ loadData.DataList?.length }} lines</span></p>
         <div class="glx-scroll">
           <table id="Data" class="ctx-table">
             <tr>
@@ -134,7 +134,7 @@
               <th class="r">Amount</th>
               <th>For</th>
             </tr>
-            @for (item of loadData.DataList; track item) {
+            @for (item of loadData.DataList ?? []; track item) {
               <tr>
                 <td class="m">{{item.BudgetYear}}</td>
                 <td class="m">{{item.GLCode}}</td>
