@@ -1,4 +1,4 @@
-/* Return Schedule (opened in a new tab from New Loan Application). Shared rules: ../../_loan-maintenance.css */
+/* Return Schedule (a modal over New/Edit Loan Application and Loan Re-Schedule; still routable). Shared rules: ../../_loan-maintenance.css */
 .lnx-ret__name {
   align-self: end;
 }
@@ -18,4 +18,25 @@
 .lnx-table th:first-child,
 .lnx-table td:first-child {
   padding-left: calc(14px * var(--cu-scale));
+}
+
+/* In a modal over the loan form (openReturnScheduleModal) */
+.lnx-ret-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lnx-ret-modal__head .cu-page-title {
+  margin: 0;
+  font-size: calc(18px * var(--cu-scale));
+}
+.lnx-ret--modal {
+  padding: 0;
+}
+.lnx-ret__total {
+  margin-right: calc(18px * var(--cu-scale));
+  color: var(--cu-text-muted, inherit);
+}
+.lnx-ret__total b {
+  color: var(--cu-text);
 }

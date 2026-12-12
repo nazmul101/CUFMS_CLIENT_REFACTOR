@@ -1,3 +1,5 @@
+import { openReturnScheduleModal } from './loan-return-schedule/open-return-schedule';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
   Component,
   OnInit,
@@ -47,6 +49,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
   imageUrl: string = '';
   private destroy$: Subject<void> = new Subject<void>();
   constructor(
+    private modalService: NgbModal,
     private fb: UntypedFormBuilder,
     private toaster: ToastrService,
     private spinner: NgxSpinnerService,
@@ -296,10 +299,7 @@ export class NewLoanApplicationComponent implements OnInit, AfterViewChecked {
             'returnScheduleData',
             JSON.stringify(this.loanApplicationForm.value.loanInfo)
           );
-          const url: string = String(
-            this.router.createUrlTree(['accounting/loan-return-schedule'])
-          );
-          window.open(url, '_blank');
+          openReturnScheduleModal(this.modalService);
         }
       }
     } else {
