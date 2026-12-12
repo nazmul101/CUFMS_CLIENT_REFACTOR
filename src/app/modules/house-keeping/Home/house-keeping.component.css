@@ -136,6 +136,15 @@ ul {
 .animate span:nth-of-type(38) {
   animation-delay: 2s;
 }
+.animate span:nth-of-type(39) {
+  animation-delay: 1.90s;
+}
+.animate span:nth-of-type(40) {
+  animation-delay: 1.95s;
+}
+.animate span:nth-of-type(41) {
+  animation-delay: 2.00s;
+}
 
 
 .one span {
