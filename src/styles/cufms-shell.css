@@ -24,9 +24,10 @@
   display: flex;
   align-items: center;
   gap: calc(8px * var(--cu-scale));
-  width: calc(var(--cu-sidebar-w) - 12px);
-  flex: none;
-  min-width: 0;
+  /* At least the menu width; grows so the cooperative's full name fits (the search box gives way) */
+  width: auto;
+  min-width: calc(var(--cu-sidebar-w) - 12px);
+  flex: 0 1 auto;
 }
 .cu-header--plain .cu-header__brand {
   width: auto;
@@ -86,14 +87,20 @@
 .cu-brand__name {
   font-weight: 700;
   font-size: calc(14px * var(--cu-scale));
+  white-space: nowrap;
 }
 .cu-brand__sub {
   font-size: calc(11px * var(--cu-scale));
   color: var(--cu-muted);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: calc(180px * var(--cu-scale));
+}
+/* Narrow screens only: cut the name with "..." (full name on hover) so the header buttons stay visible */
+@media (max-width: 900px) {
+  .cu-brand__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 45vw;
+  }
 }
 
 /* Search (Ctrl K) */
