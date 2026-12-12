@@ -117,11 +117,11 @@ export class BudgetParameterMaintenanceComponent implements OnInit {
   selectChangeHandler(data: any) {
     let selectedCode;
     if (data.target.value.length == 6) {
-      selectedCode = this.loadData.AccTypeList.find(
+      selectedCode = this.loadData.AccTypeList?.find(
         (x) => x.AccTypeCode.toString().slice(2, 8) == data.target.value
       );
     } else if (data.target.value.length == 8) {
-      selectedCode = this.loadData.AccTypeList.find(
+      selectedCode = this.loadData.AccTypeList?.find(
         (x) => x.AccTypeCode == data.target.value
       );
     }
