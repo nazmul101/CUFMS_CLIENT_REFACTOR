@@ -19,6 +19,7 @@ import { DayStartProcessService } from 'src/app/services/day-start-process.servi
 import { IApplicationCommonModel } from '../../../Models/Common.model';
 import { RecentScreen, RecentScreensService } from '../../../services/recent-screens.service';
 import { menuRouteName } from '../../../modules/shared-components/navigation/menu-route';
+import { ModuleSwitchService } from '../../../services/module-switch.service';
 
 /** A quick action: opens an existing screen of the Accounts Service module (routes from the menu). */
 export interface QuickAction {
@@ -81,7 +82,8 @@ export class HomePageComponent implements OnInit,OnDestroy {
     private dayStartService: DayStartProcessService,
     private modalService: NgbModal,
     private store: Store,
-    private recentScreens: RecentScreensService) {
+    private recentScreens: RecentScreensService,
+    private moduleSwitch: ModuleSwitchService) {
 
      }
   ngOnInit(): void {
@@ -128,64 +130,10 @@ export class HomePageComponent implements OnInit,OnDestroy {
   
   }
 
-  /** Same day-start check and navigation as a module card; 'target' (optional) is the screen to open instead of the module home. */
+  /** Same day-start check and navigation as a module card; 'target' (optional) is the screen to open instead of the module home.
+   *  The steps live in ModuleSwitchService, shared with the header module switcher. */
   checkProcessStartDate(module, target?: string){
-    this.spinner.show();
-    this.dayStartService.CheckProcessStartDate(module.ModuleNo).pipe(takeUntil(this.destroy$)).subscribe((data) => {
-      if(data.Success){
-        this.getMenuListModule(module, target);
-      }
-      else if(!data.Success && !data.OpenPopup){
-        this.toaster.error(data.Message);
-        this.spinner.hide();
-      }
-      else if(!data.Success && data.OpenPopup){
-        //open process start popup
-        this.spinner.hide();
-        this.openProcessStartPopup(data,module,target);
-      }
-      else{
-        this.getMenuListModule(module, target);
-      }
-
-     
-    });
-  }
-
-openProcessStartPopup(data:IProcessStartDateModel,module:any,target?: string){
-  const modalRef = this.modalService.open(DayStartProcessComponent,
-    { size: 'lg', backdrop: 'static', keyboard: false });
-    (<DayStartProcessComponent>modalRef.componentInstance).itemOb = data;
-    modalRef.result.then((result) =>{
-      if(result){
-        this.getMenuListModule(module, target);
-      }
-    }).catch((result) =>{
-      console.log(result);
-    });
-}
-
-  getMenuListModule=(module, target?: string)=>{
-    this.houseKeepingService.getMenuList(module.ModuleNo).pipe(first()).subscribe((menu: UserMenu[]) => {
-      this.spinner.hide();
-      // a quick action / checklist / recent screen opens only when it is in this user's menu, else the module home
-      if(target && !menu?.some((m) => menuRouteName(module.ModuleNo, m.MenuName) === target)){
-        target = undefined;
-      }
-      if(target){
-        this.router.navigate([target]);
-      }else if(module.ModuleNo==1){
-        this.router.navigate(['/accounting']);
-      }else if(module.ModuleNo==3){
-        this.router.navigate(['/booth']);
-      }else if(module.ModuleNo==2){
-        this.router.navigate(['/housekeeping']);
-      }
-      this.store.dispatch(new UserActions.LoadMenuListsSuccess({data : menu}))
-      this.store.dispatch(new UserActions.LoadModuleNo({data : module.ModuleNo}))
-    }, err => {
-      this.spinner.hide();
-    })
+    this.moduleSwitch.open(module, target);
   }
 
   /** Opens a screen through the module's normal entry (day-start check, menu load) and then goes straight to the screen. */
