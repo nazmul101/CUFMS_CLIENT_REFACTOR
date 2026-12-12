@@ -159,6 +159,31 @@
   aria-label="Main menu"
   (scroll)="onSidebarScroll($event)"
 >
+  <!-- Favourites (owner request 2026-12-12): up to 7 screens per module, saved in the database -->
+  @if (favouriteItems.length) {
+    <div class="cu-nav-group cu-fav">
+      <div class="cu-fav__head" [title]="'Favourites'">
+        <svg class="cu-nav-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 9.8 6l4.7.3-3.6 3 1.2 4.6L8 11.3l-4.1 2.6L5.1 9.3l-3.6-3L6.2 6Z" fill="currentColor" /></svg>
+        <span class="cu-nav-label">Favourites</span>
+      </div>
+      <div class="cu-nav-sub cu-fav__list">
+        @for (fav of favouriteItems; track fav.MenuNo) {
+          <a class="cu-nav-2" [routerLink]="[createRouteName(fav.MenuName)]" routerLinkActive="is-current" [title]="fav.MenuName">
+            <span class="cu-nav-label">{{ fav.MenuName }}</span>
+            <span
+                class="cu-fav-star"
+                [class.is-on]="isFavourite(fav)"
+                role="button"
+                tabindex="-1"
+                [attr.aria-label]="isFavourite(fav) ? 'Remove from favourites' : 'Add to favourites'"
+                [title]="isFavourite(fav) ? 'Remove from favourites' : 'Add to favourites'"
+                (click)="toggleFavourite(fav, $event)"
+              ><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 9.8 6l4.7.3-3.6 3 1.2 4.6L8 11.3l-4.1 2.6L5.1 9.3l-3.6-3L6.2 6Z" stroke="currentColor" stroke-width="1.3" /></svg></span>
+          </a>
+        }
+      </div>
+    </div>
+  }
   @for (menu of getMenuListParentById(0); track menu) {
     <div class="cu-nav-group">
       <ng-template #icon>
@@ -229,15 +254,33 @@
               @if (isOpen(subMenu)) {
                 <div class="cu-nav-leaves">
                   @for (sub2Menu of getMenuListParentById(subMenu.MenuNo); track sub2Menu) {
-                    <a class="cu-nav-3" [routerLink]="[createRouteName(sub2Menu.MenuName)]" routerLinkActive="is-current">{{
-                      sub2Menu.MenuName
-                    }}</a>
+                    <a class="cu-nav-3" [routerLink]="[createRouteName(sub2Menu.MenuName)]" routerLinkActive="is-current">
+                      <span class="cu-nav-label">{{ sub2Menu.MenuName }}</span>
+                      <span
+                class="cu-fav-star"
+                [class.is-on]="isFavourite(sub2Menu)"
+                role="button"
+                tabindex="-1"
+                [attr.aria-label]="isFavourite(sub2Menu) ? 'Remove from favourites' : 'Add to favourites'"
+                [title]="isFavourite(sub2Menu) ? 'Remove from favourites' : 'Add to favourites'"
+                (click)="toggleFavourite(sub2Menu, $event)"
+              ><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 9.8 6l4.7.3-3.6 3 1.2 4.6L8 11.3l-4.1 2.6L5.1 9.3l-3.6-3L6.2 6Z" stroke="currentColor" stroke-width="1.3" /></svg></span>
+                    </a>
                   }
                 </div>
               }
             } @else {
               <a class="cu-nav-2" [routerLink]="[createRouteName(subMenu.MenuName)]" routerLinkActive="is-current">
                 <span class="cu-nav-label">{{ subMenu.MenuName }}</span>
+                <span
+                class="cu-fav-star"
+                [class.is-on]="isFavourite(subMenu)"
+                role="button"
+                tabindex="-1"
+                [attr.aria-label]="isFavourite(subMenu) ? 'Remove from favourites' : 'Add to favourites'"
+                [title]="isFavourite(subMenu) ? 'Remove from favourites' : 'Add to favourites'"
+                (click)="toggleFavourite(subMenu, $event)"
+              ><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 9.8 6l4.7.3-3.6 3 1.2 4.6L8 11.3l-4.1 2.6L5.1 9.3l-3.6-3L6.2 6Z" stroke="currentColor" stroke-width="1.3" /></svg></span>
               </a>
             }
           }

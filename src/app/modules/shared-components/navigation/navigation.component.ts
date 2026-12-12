@@ -17,6 +17,8 @@ import { RecentScreensService } from 'src/app/services/recent-screens.service';
 import { MENU_MODULES, menuRouteName, overviewRoute } from './menu-route';
 import { ModuleSwitchService } from 'src/app/services/module-switch.service';
 import { UserModule } from 'src/app/Models/Common.model';
+import { FavouritesService } from 'src/app/services/favourites.service';
+import { ToastrService } from 'ngx-toastr';
 
 /** One entry of the header search (Ctrl K): a menu item that opens a screen. */
 interface MenuSearchHit {
@@ -59,6 +61,9 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
   /** Header module switcher: the user's modules (same API as the home page cards). */
   modules: UserModule[] = [];
   moduleMenuOpen = false;
+  /** Favourite screens of this module (menu numbers, in order) and the menu items they point to. */
+  favouriteNos: number[] = [];
+  favouriteItems: UserMenu[] = [];
   searchText = '';
   searchOpen = false;
   searchIndex = 0;
@@ -76,7 +81,9 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
     public shell: ShellStateService,
     private recentScreens: RecentScreensService,
     private elementRef: ElementRef<HTMLElement>,
-    private moduleSwitch: ModuleSwitchService
+    private moduleSwitch: ModuleSwitchService,
+    private favouritesService: FavouritesService,
+    private toastr: ToastrService
   ) {}
 
   ngOnInit(): void {
@@ -106,6 +113,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
           console.log("MenueList===>",menuList);
           this.menuList = menuList;
           this.openActiveBranch();
+          this.refreshFavouriteItems();
         } else {
           this.setMenuList();
         }
@@ -123,6 +131,46 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
         (list) => (this.modules = list ?? []),
         () => (this.modules = [])
       );
+
+    if (this.module) {
+      this.favouritesService
+        .favourites(this.module)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((nos) => {
+          this.favouriteNos = nos;
+          this.refreshFavouriteItems();
+        });
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Favourites (up to 7 screens per module, saved in the database)
+  // ------------------------------------------------------------------
+
+  isFavourite(menu: UserMenu): boolean {
+    return this.favouriteNos.includes(Number(menu.MenuNo));
+  }
+
+  toggleFavourite(menu: UserMenu, event: Event): void {
+    event.preventDefault();
+    event.stopPropagation();
+    const save = this.favouritesService.toggle(this.module, Number(menu.MenuNo));
+    if (!save) {
+      this.toastr.warning(`You can keep up to ${FavouritesService.MAX} favourites in a module. Remove one first.`);
+      return;
+    }
+    save.pipe(first()).subscribe({
+      error: () => this.toastr.error('The favourite could not be saved.'),
+    });
+  }
+
+  /** Favourites that are screens of the current menu (a screen taken away from the user drops out). */
+  private refreshFavouriteItems(): void {
+    const byNo = new Map<number, UserMenu>();
+    for (const m of this.menuList) byNo.set(Number(m.MenuNo), m);
+    this.favouriteItems = this.favouriteNos
+      .map((no) => byNo.get(no))
+      .filter((m): m is UserMenu => !!m && this.getMenuListParentByIdGetLength(m.MenuNo) === 0);
   }
 
   /** Name of the module on screen, from the user's module list (falls back to the fixed names). */
@@ -160,6 +208,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
 
   removeBackendToken(): void {
     this.shell.clearMenuCache();
+    this.favouritesService.clear();
     const url = localStorage.getItem("pageUrl");
 
     const addingUrl = url.substring(url.indexOf("?") + 1);
@@ -186,6 +235,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
           this.menuList = menu;
           this.shell.cacheMenu(this.module, menu);
           this.openActiveBranch();
+          this.refreshFavouriteItems();
           //console.log('from menu',this.menuList);
 
         },
@@ -196,6 +246,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
     // Show the last menu of this module (same login) until the request above answers.
     this.menuList = this.shell.cachedMenu<UserMenu>(this.module);
     this.openActiveBranch();
+    this.refreshFavouriteItems();
   };
 
   getMenuListParentById = (id) => {
