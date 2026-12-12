@@ -8,15 +8,17 @@
     <a href="/" class="cu-brand">
       <span class="cu-brand__mark">CU</span>
       <span class="cu-brand__text">
-        <!-- Owner request 2026-12-13: the cooperative's full name is the title, never cut; CUFMS goes underneath -->
-        @if (UserData && commonData?.BranchName) {
-          <span class="cu-brand__name" [title]="commonData.BranchName">{{ commonData.BranchName }}</span>
-          <span class="cu-brand__sub">CUFMS</span>
-        } @else {
-          <span class="cu-brand__name">CUFMS</span>
-        }
+        <span class="cu-brand__name" title="Cooperative Union Financial Management System">CUFMS</span>
       </span>
     </a>
+  </div>
+
+
+  <!-- Owner request 2026-12-13: the cooperative's full name in the middle of the header -->
+  <div class="cu-header__title">
+    @if (UserData && commonData?.BranchName) {
+      <span class="cu-coop" [title]="commonData.BranchName">{{ commonData.BranchName }}</span>
+    }
   </div>
 
   <div class="cu-header__right" [hidden]="!UserData">
