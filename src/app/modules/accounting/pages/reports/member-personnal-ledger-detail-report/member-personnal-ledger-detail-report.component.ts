@@ -5,6 +5,7 @@ import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
 import { Subject } from 'rxjs';
 import { ReportCommonService } from 'src/app/services/report-common.service';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import {
   ReportCommonModel,
   ReportKeyValue,
@@ -604,7 +605,9 @@ export class MemberPersonnalLedgerDetailReportComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);

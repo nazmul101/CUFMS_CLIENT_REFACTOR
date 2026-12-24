@@ -19,6 +19,7 @@ import {
 import { GeneralLedgerReportService } from 'src/app/services/general-ledger-report.service';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { environment } from 'src/environments/environment';
 import { GeneralLedgerReportPageLoadModel } from '../../../models/general-ledger-report.model';
 
@@ -233,7 +234,9 @@ export class PersonnalLedgerComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
