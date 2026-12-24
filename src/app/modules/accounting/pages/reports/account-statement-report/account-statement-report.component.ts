@@ -10,6 +10,7 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportEnum } from 'src/app/enums/report-enum';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import {
@@ -737,6 +738,12 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(new ReportKeyValue('AcStatus', fValue.Status));
   }
 
+  /** "HTML (নতুন)" only for the reports already converted: Account Statement 01..08, not the penalty / interest versions. */
+  public htmlReady(): boolean {
+    const accClass = String(this.MemberDetailsListByOldAcNo.AccAtyClass);
+    return !(this.AccountStatementForm.value.ShowPenalty && ['1', '2', '5', '6', '7'].includes(accClass));
+  }
+
   public getReportToken = (type: any) => {
     if (this.AccountStatementForm.invalid) {
       alert('Please fill all the required field!');
@@ -753,7 +760,9 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
