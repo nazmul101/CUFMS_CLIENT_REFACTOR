@@ -24,6 +24,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-cs-daily-transaction-report',
@@ -1003,6 +1004,11 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     // end Normal Transaction
   }
 
+  /** "HTML (নতুন)" only for the reports already converted: every option except Voucher Wise (rptMCSTransactionDetailListByVch). */
+  public htmlReady(): boolean {
+    return this.LoanDisbursementForm.value.rbReportName !== '1';
+  }
+
   public getReportToken = (type: any) => {
     if (
       !this.chbIsAllAccTypeStatus &&
@@ -1077,7 +1083,9 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
