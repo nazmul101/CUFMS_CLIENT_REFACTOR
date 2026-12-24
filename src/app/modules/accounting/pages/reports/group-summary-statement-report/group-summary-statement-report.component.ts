@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { environment } from 'src/environments/environment';
 import { Subject } from 'rxjs';
 import { ReportCommonService } from 'src/app/services/report-common.service';
@@ -310,7 +311,9 @@ export class GroupSummaryStatementReportComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            if (type === 'CRV') {
+            if (type === 'HTML') {
+              openHtmlReport(x);
+            } else if (type === 'CRV') {
               this.setIframeCRV(x);
             } else {
               this.setIframe(x);

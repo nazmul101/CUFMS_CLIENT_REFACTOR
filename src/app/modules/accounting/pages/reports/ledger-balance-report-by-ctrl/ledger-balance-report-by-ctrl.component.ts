@@ -19,6 +19,7 @@ import {
 import { LedgerBalanceReportReportService } from 'src/app/services/ledger-balance-report.service';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { environment } from 'src/environments/environment';
 import { LedgerBalanceReportPageLoadModel } from '../../../models/ledger-balance-report.model';
 
@@ -141,7 +142,9 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
