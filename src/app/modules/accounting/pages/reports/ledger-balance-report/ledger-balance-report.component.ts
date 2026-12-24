@@ -22,6 +22,7 @@ import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { UserModule, UserInfo } from 'src/app/Models/Common.model';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-ledger-balance-report',
@@ -721,6 +722,11 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
     }
   };
 
+  /** The HTML viewer has the fourteen reports the screen picks for account classes 1..7. */
+  public htmlReady(): boolean {
+    return [1, 2, 3, 4, 5, 6, 7].includes(Number(this.accTypeClassData?.AccTypeClass));
+  }
+
   public getReportToken = (type: any) => {
     if (this.LedgerBalanceReportForm.invalid) {
       alert('Please Input Account Type!');
@@ -766,7 +772,9 @@ export class LedgerBalanceReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
