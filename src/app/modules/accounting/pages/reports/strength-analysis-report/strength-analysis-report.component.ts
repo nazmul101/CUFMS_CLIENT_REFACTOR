@@ -27,6 +27,7 @@ import { Router } from '@angular/router';
 import { environment } from 'src/environments/environment';
 import { StrengthAnalysisReportService } from 'src/app/services/strength-analysis-report.service';
 import { StrengthAnalysisReportPageLoadModel } from '../../../models/strength-analysis-report.model';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-strength-analysis-report',
@@ -129,7 +130,9 @@ export class StrengthAnalysisReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);

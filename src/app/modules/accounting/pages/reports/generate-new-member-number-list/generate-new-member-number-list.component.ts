@@ -16,6 +16,7 @@ import { GMemNoReportService } from 'src/app/services/gmemno-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
 import { MemberNumberGenerateReportInputHelp } from 'src/app/Models/generate-new-memberno-report.model';
 import { ToastrService } from 'ngx-toastr';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-generate-new-member-number-list',
@@ -110,7 +111,9 @@ export class GenerateNewMemberNumberListComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);

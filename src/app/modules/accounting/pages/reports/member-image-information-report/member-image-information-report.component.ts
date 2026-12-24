@@ -39,6 +39,7 @@ import { ReceivedAndPaymentReportService } from 'src/app/services/receive-and-pa
 import { Router } from '@angular/router';
 import { MemberImageInfoReportService } from 'src/app/services/member-image-info-report.service';
 import { MemberImageInfoReportPageLoadModel } from '../../../models/member-image-info-report.model';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-member-image-information-report',
@@ -187,7 +188,9 @@ export class MemberImageInformationReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);

@@ -18,6 +18,7 @@ import { DatePipe } from '@angular/common';
 import { IdDescription } from 'src/app/interfaces/id-description';
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { MemberDetailsCode } from 'src/app/interfaces/loan-info-report';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-member-relation-information-report',
@@ -170,7 +171,9 @@ export class MemberRelationInformationReportComponent
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            if (type === 'CRV') {
+            if (type === 'HTML') {
+              openHtmlReport(x);
+            } else if (type === 'CRV') {
               this.setIframeCRV(x);
             } else {
               this.setIframe(x);

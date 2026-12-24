@@ -30,6 +30,7 @@ import {
 import { Router } from '@angular/router';
 import { MemberAdmissionInfoReportService } from 'src/app/services/member-admission-form.service';
 import { MemberAdmissionFormReportPageLoadModel } from '../../../models/member-admission-info-report.model';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-member-admission-form',
@@ -124,7 +125,9 @@ export class MemberAdmissionFormComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
