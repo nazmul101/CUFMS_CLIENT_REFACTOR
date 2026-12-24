@@ -20,6 +20,7 @@ import {
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { MutualAidServiceReportService } from 'src/app/services/mutual-aid-service-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { environment } from 'src/environments/environment';
 import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-service-report.model';
 
@@ -157,7 +158,9 @@ export class DetailListReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
