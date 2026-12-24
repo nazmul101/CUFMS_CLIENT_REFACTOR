@@ -375,7 +375,9 @@ else{
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            if (type === 'CRV') {
+            if (type === 'HTML') {
+              this.openHtmlReport(x);
+            } else if (type === 'CRV') {
               this.setIframeCRV(x);
             } else {
               this.setIframe(x);
@@ -394,6 +396,17 @@ else{
     var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
 
     window.open(iFramePath,"_blank");
+  };
+
+  // Pilot: HTML version of this report, served by the API (ReportView/Html) with the same id + ticket.
+  private openHtmlReport = (x: any) => {
+    const url =
+      environment.baseUrl +
+      'ReportView/Html?id=' +
+      encodeURIComponent(x.id) +
+      '&token=' +
+      encodeURIComponent(x.token);
+    window.open(url, '_blank');
   };
 
   private setIframeCRV = (x: any) => {
