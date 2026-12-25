@@ -456,10 +456,10 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
     }
   }
   //okk
-  /** "HTML (নতুন)" only for the report already converted: By Voucher wise Consolidated (rptMGLAccountStatementByVchWiseConsolidated). */
+  /** "HTML (নতুন)" for the three converted reports: Details, Voucher wise and Day wise Consolidated. */
   public htmlReady(): boolean {
     const f = this.GLAccountStatementReportForm.value;
-    return f.rbReportName == '2';
+    return f.rbReportName == '1' || f.rbReportName == '2' || f.rbReportName == '3';
   }
 
   public getReportToken = (type:any) => {
