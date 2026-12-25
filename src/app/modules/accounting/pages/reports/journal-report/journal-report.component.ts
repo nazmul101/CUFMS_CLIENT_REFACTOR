@@ -659,12 +659,6 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     );
   }
 
-  /** "HTML (নতুন)" only for the report already converted: Transaction List By Voucher (cufmsrptMGLTransactionDetailListByVch). */
-  public htmlReady(): boolean {
-    const f = this.LoanDisbursementForm.value;
-    return !['1', '2', '3'].includes(f.rbReportName);
-  }
-
   public getReportToken = (type: any) => {
     if (
       !this.chbIsAllAccTypeStatus &&

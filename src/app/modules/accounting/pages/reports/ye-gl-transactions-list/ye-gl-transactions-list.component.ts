@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -78,7 +79,7 @@ export class YeGlTransactionsListComponent implements OnInit {
         this.spinner.hide();
       });
   }
-  public getReportToken = () => {
+  public getReportToken = (type?: any) => {
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -88,7 +89,11 @@ export class YeGlTransactionsListComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
