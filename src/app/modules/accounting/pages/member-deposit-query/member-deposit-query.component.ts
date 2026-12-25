@@ -23,6 +23,7 @@ import { getUserInfo } from 'src/app/selector/user.selectors';
 import { DepositQueryService } from 'src/app/services/deposit-query.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import {
   DepositQueryCreateModel,
   DepositQueryDataModel,
@@ -437,7 +438,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     location.reload();
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type = '') => {
     this.spinner.show();
     this.displayIFrame = true;
     console.log(this.reportModel);
@@ -446,7 +447,11 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
           //location.reload();
         },
@@ -477,7 +482,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
     this.getReportToken();
   }
 
-  public setParameter1(): void {
+  public setParameter1(type = ''): void {
     var fValue = this.depositQueryForm.value;
     this.reportModel.Values = [];
     this.reportModel.ReportName = 'rptCSDepositQueryTransaction';
@@ -497,7 +502,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       );
     }
 
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
   public onEnterUpdateHandler(e: KeyboardEvent): void {

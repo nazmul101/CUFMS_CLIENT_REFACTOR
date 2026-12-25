@@ -3,6 +3,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Subject } from 'rxjs';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import {
@@ -104,7 +105,9 @@ export class DailyTransactionSummaryReportComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+              openHtmlReport(x);
+            } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
