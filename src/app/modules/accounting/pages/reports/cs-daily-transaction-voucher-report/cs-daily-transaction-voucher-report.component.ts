@@ -405,7 +405,10 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
 
   /** Vouchers that already have an HTML version (ReportView/Html). */
   private htmlReady(reportName: string): boolean {
-    return ['CUFMS_rptCSTransactionVch', 'CUFMS_rptCSEcashmentTransactionVch'].includes(reportName);
+    return [
+      'CUFMS_rptCSTransactionVch', 'CUFMS_rptCSEcashmentTransactionVch',
+      'CUFMS_rptCSContraTransactionVch', 'CUFMS_rptCSContraEncashmentTransactionVch',
+    ].includes(reportName);
   }
 
   private setIframe = (x: any) => {
