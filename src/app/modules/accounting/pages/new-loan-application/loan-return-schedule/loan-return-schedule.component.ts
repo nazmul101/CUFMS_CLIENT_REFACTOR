@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy, Input, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {
@@ -180,7 +181,7 @@ export class LoanReturnScheduleComponent implements OnInit {
 
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: any) => {
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -190,7 +191,11 @@ export class LoanReturnScheduleComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
