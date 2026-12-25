@@ -23,6 +23,7 @@ import { LoanInfoReportService } from 'src/app/services/loan-info-report.service
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import {
   DailyGLTransactionVchReportPageLoadModel,
   DailyGLTransactionVchReportVchInfoModel,
@@ -185,7 +186,9 @@ export class DailyTransactionVoucherReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);

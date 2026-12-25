@@ -408,6 +408,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     return [
       'CUFMS_rptCSTransactionVch', 'CUFMS_rptCSEcashmentTransactionVch',
       'CUFMS_rptCSContraTransactionVch', 'CUFMS_rptCSContraEncashmentTransactionVch',
+      'CUFMS_rptGLTransactionVch2',
     ].includes(reportName);
   }
 
