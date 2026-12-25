@@ -14,6 +14,7 @@ import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
 import { Subject } from 'rxjs';
 import { getCommonData } from 'src/app/selector/user.selectors';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-auto-instruction-deposit-process',
@@ -255,7 +256,7 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
     this.reportModel.ReportName = 'rptCSSumTransactionVch';
   }
 
-  setParameter2(): void {
+  setParameter2(type = ''): void {
     this.reportModel.Values = [];
 
     this.reportModel.Values.push(
@@ -283,10 +284,10 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
     } else {
       this.reportModel.ReportName = 'rptAutoDeposit2List';
     }
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type = '') => {
     this.spinner.show();
     this.displayIFrame = true;
     console.log(this.reportModel);
@@ -295,7 +296,11 @@ export class AutoInstructionDepositProcessComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
