@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -56,7 +57,7 @@ export class LoanApplicationReportComponent implements OnInit {
   }
 
 
-  async changeLoanAppNo() {
+  async changeLoanAppNo(type?: any) {
 
     if (
       this.LoanApplicationReportForm.value.loanAppNo != '' &&
@@ -101,7 +102,7 @@ export class LoanApplicationReportComponent implements OnInit {
           }
         }
       });
-      this.getReportToken();
+      this.getReportToken(type);
     } else {
       alert("Application No Not Found!")
     }
@@ -111,7 +112,7 @@ export class LoanApplicationReportComponent implements OnInit {
 
 
 
-  getReportToken () {
+  getReportToken (type?: any) {
     this.setParameter();
     this.displayIFrame = true;
     console.log(this.reportModel);
@@ -120,7 +121,11 @@ export class LoanApplicationReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
