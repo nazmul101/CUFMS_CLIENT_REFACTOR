@@ -23,6 +23,7 @@ import { getUserInfo } from 'src/app/selector/user.selectors';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { environment } from 'src/environments/environment';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import {
   CashDepositInputHelp,
   CashDepositViewModel,
@@ -984,7 +985,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
 
   viewTransaction() {}
 
-  public getReportToken = () => {
+  public getReportToken = (type = '') => {
     if (this.cashDepositForm.controls['MemberNo'].value == '') {
       alert('Please Input Member Number!');
       return;
@@ -1000,7 +1001,11 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         (x) => {
           //console.log('from token',x);
           
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
           //.location.reload();
         },

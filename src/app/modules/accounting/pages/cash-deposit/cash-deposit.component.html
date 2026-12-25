@@ -69,6 +69,9 @@
               <button class="cu-btn" type="button" (click)="getReportToken()">
                 View Transactions
               </button>
+              @if (inputHelpData?.PrintFlag && inputHelpData?.PrintFOptFlag == 1) {
+                <button class="cu-btn" type="button" (click)="getReportToken('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন)</button>
+              }
             </div>
 
             @if (!UserData?.AutoVchflag) {
