@@ -509,12 +509,6 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  /** "HTML (নতুন)" only for the report already converted: Cash Disbursement Detail By Voucher No. (rptMCsGenerateCashDisbursementListByVchNo). */
-  public htmlReady(): boolean {
-    const f = this.CashDisbursementListForm.value;
-    return f.rbDetails === '1' && f.rbByMemNo === '0';
-  }
-
   public getReportToken = (type: any) => {
     if (
       !this.chbIsAllAccTypeStatus &&
