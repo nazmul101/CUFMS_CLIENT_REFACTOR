@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -658,6 +659,12 @@ export class JournalReportComponent implements OnInit, OnDestroy {
     );
   }
 
+  /** "HTML (নতুন)" only for the report already converted: Transaction List By Voucher (cufmsrptMGLTransactionDetailListByVch). */
+  public htmlReady(): boolean {
+    const f = this.LoanDisbursementForm.value;
+    return !['1', '2', '3'].includes(f.rbReportName);
+  }
+
   public getReportToken = (type: any) => {
     if (
       !this.chbIsAllAccTypeStatus &&
@@ -725,7 +732,9 @@ export class JournalReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);

@@ -1004,11 +1004,6 @@ export class CsDailyTransactionReportComponent implements OnInit, OnDestroy {
     // end Normal Transaction
   }
 
-  /** "HTML (নতুন)" only for the reports already converted: every option except Voucher Wise (rptMCSTransactionDetailListByVch). */
-  public htmlReady(): boolean {
-    return this.LoanDisbursementForm.value.rbReportName !== '1';
-  }
-
   public getReportToken = (type: any) => {
     if (
       !this.chbIsAllAccTypeStatus &&

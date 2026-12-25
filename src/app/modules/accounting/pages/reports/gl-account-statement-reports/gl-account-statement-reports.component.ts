@@ -1,4 +1,5 @@
 import { DatePipe, Location } from '@angular/common';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -455,6 +456,12 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
     }
   }
   //okk
+  /** "HTML (নতুন)" only for the report already converted: By Voucher wise Consolidated (rptMGLAccountStatementByVchWiseConsolidated). */
+  public htmlReady(): boolean {
+    const f = this.GLAccountStatementReportForm.value;
+    return f.rbReportName == '2';
+  }
+
   public getReportToken = (type:any) => {
     let glAccNo =
       this.GLAccountStatementReportForm.controls['GLAccountCode'].value;
@@ -472,7 +479,9 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
         .subscribe(
           (x) => {
             console.log('Value Of X:', x);
-            if (type === 'CRV') {
+            if (type === 'HTML') {
+              openHtmlReport(x);
+            } else if (type === 'CRV') {
               this.setIframeCRV(x);
             } else {
               this.setIframe(x);

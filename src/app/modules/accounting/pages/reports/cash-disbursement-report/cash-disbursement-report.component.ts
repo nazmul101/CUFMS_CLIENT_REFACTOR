@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
@@ -508,6 +509,12 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  /** "HTML (নতুন)" only for the report already converted: Cash Disbursement Detail By Voucher No. (rptMCsGenerateCashDisbursementListByVchNo). */
+  public htmlReady(): boolean {
+    const f = this.CashDisbursementListForm.value;
+    return f.rbDetails === '1' && f.rbByMemNo === '0';
+  }
+
   public getReportToken = (type: any) => {
     if (
       !this.chbIsAllAccTypeStatus &&
@@ -554,7 +561,9 @@ export class CashDisbursementReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
