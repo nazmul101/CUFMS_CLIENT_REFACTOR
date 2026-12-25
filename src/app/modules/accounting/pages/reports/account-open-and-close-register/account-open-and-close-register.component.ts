@@ -30,6 +30,7 @@ import {
 import { Router } from '@angular/router';
 import { AccountOpenCloseReportService } from 'src/app/services/account-open-close-report.service';
 import { AccountOpenCloseReportPageLoadModel } from '../../../models/account-open-close-report.model';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-account-open-and-close-register',
@@ -223,7 +224,9 @@ export class AccountOpenAndCloseRegisterComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
