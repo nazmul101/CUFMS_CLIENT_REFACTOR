@@ -27,6 +27,7 @@ import { Router } from '@angular/router';
 import { CSBlankSheetReportService } from 'src/app/services/cs-blank-sheet-report.service';
 import { CSBlankSheetReportPageLoadModel } from '../../../models/cs-blank-sheet-report.model';
 import { FinalAccountsReportService } from 'src/app/services/final-accounts-report.service';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-blank-collection-sheet',
@@ -125,7 +126,9 @@ export class BlankCollectionSheetComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
