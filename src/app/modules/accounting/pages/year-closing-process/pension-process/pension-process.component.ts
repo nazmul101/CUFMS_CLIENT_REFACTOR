@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -195,7 +196,7 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
     }
   }
 
-  public setParameter1(): void {
+  public setParameter1(type?: string): void {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
 
@@ -229,10 +230,10 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsSBInterestReportPension';
     }
 
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
-  public setParameter2(): void {
+  public setParameter2(type?: string): void {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
 
@@ -266,10 +267,10 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsSBInterestDetailReportPension';
     }
 
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     this.spinner.show();
     this.displayIFrame = true;
     console.log(this.reportModel);
@@ -278,7 +279,11 @@ export class PensionProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {

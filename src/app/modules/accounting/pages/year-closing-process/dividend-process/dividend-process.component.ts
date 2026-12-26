@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -112,9 +113,9 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
   modalNo() {
     this.showModal = false;
   }
-  modalYes() {
+  modalYes(type?: string) {
     this.showModal = false;
-    this.setParameter3();
+    this.setParameter3(type);
   }
   onTypeChange(value: number): any {
     var item = new SelectListFilter().getItem(this.accountTypeList, value);
@@ -215,7 +216,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
     }
   }
 
-  public setParameter1(): void {
+  public setParameter1(type?: string): void {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
 
@@ -253,10 +254,11 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'CUFMS_rptCsShareInterestReport';
     }
 
-    this.getReportToken();
+    // with a branch chosen the report has no HTML version yet: Crystal
+    this.getReportToken(fValue.BranchCode == '' ? type : undefined);
   }
 
-  public setParameter2(): void {
+  public setParameter2(type?: string): void {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
 
@@ -293,10 +295,11 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsShareInterestDetailReport';
     }
 
-    this.getReportToken();
+    // with a branch chosen the report has no HTML version yet: Crystal
+    this.getReportToken(fValue.BranchCode == '' ? type : undefined);
   }
 
-  public setParameter3(): void {
+  public setParameter3(type?: string): void {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
 
@@ -342,10 +345,10 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
 
     this.reportModel.ReportName = 'rptCsShareSpecialInterestProofSheet';
 
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     this.spinner.show();
     this.displayIFrame = true;
     console.log(this.reportModel);
@@ -354,7 +357,11 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {

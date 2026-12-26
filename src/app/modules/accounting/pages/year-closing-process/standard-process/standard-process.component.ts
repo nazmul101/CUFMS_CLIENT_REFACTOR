@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -211,7 +212,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
     }
   }
 
-  public setParameter1(): void {
+  public setParameter1(type?: string): void {
     var fValue = this.setupForm.value;
 
     this.reportModel.Values = [];
@@ -246,14 +247,14 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsSBInterestReport';
     }
 
-    this.getReportToken();
+    this.getReportToken(type);
     setTimeout(() => {
       window.location.reload();
     }, 1000); // 1000 milliseconds = 1 second
     //window.location.reload();
   }
 
-  public setParameter2(): void {
+  public setParameter2(type?: string): void {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
 
@@ -287,14 +288,14 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsSBInterestDetailReport';
     }
 
-    this.getReportToken();
+    this.getReportToken(type);
     setTimeout(() => {
       window.location.reload();
     }, 1000); // 1000 milliseconds = 1 second
     //window.location.reload();
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     this.spinner.show();
     this.displayIFrame = true;
     console.log(this.reportModel);
@@ -303,7 +304,11 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
 
           this.spinner.hide();
         },

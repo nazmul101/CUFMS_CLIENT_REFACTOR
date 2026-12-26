@@ -95,7 +95,9 @@
       </div>
       <div class="sf-bar">
         <button type="button" (click)="onCalculation()" class="cu-btn">Calculation</button>
+        <button type="button" class="cu-btn" (click)="setParameter1('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন) - Summary</button>
         <button type="button" (click)="setParameter1()" class="cu-btn">View - Summary</button>
+        <button type="button" class="cu-btn" (click)="setParameter2('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন) - Detail</button>
         <button type="button" (click)="setParameter2()" class="cu-btn">View - Detail</button>
         <span class="sf-sp"></span>
         <button type="button" (click)="onPost()" class="cu-btn cu-btn--primary">Post</button>
@@ -119,6 +121,7 @@
           </div>
         </div>
         <div class="sf-bar">
+          <button class="cu-btn" (click)="modalYes('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন)</button>
           <button class="cu-btn cu-btn--primary" (click)="modalYes()">Print</button>
           <button class="cu-btn cu-btn--danger" (click)="modalNo()">Exit</button>
         </div>
