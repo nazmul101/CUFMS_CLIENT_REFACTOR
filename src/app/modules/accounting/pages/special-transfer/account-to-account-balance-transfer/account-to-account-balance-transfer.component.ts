@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -301,7 +302,7 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
     );
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     this.setParameter();
     this.spinner.show();
     this.displayIFrame = true;
@@ -311,7 +312,11 @@ export class AccountToAccountBalanceTransferComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
           location.reload();
         },

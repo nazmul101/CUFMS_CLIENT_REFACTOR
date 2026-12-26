@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormBuilder,
@@ -138,7 +139,7 @@ export class ParameterSlabReportComponent implements OnInit {
     );
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     let AccType = this.ParameterSlabReportForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
@@ -153,7 +154,11 @@ export class ParameterSlabReportComponent implements OnInit {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
+            if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
             this.setIframe(x);
+          }
             this.spinner.hide();
           },
           (err) => {
