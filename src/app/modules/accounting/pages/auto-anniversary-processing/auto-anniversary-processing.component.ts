@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -97,7 +98,7 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
     document.getElementById(`VoucherNo`).focus();
   };
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     if (
       this.AutoAnniversaryProcessForm.controls['SelectedAccountType'].value == 0
     ) {
@@ -113,7 +114,11 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {

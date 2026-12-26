@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -277,7 +278,7 @@ export class AutoRenewalProcessComponent implements OnInit {
       );
   };
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     if (this.AutoRenewalProcessForm.invalid) {
       alert('Please Input the value');
       return;
@@ -291,7 +292,11 @@ export class AutoRenewalProcessComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
