@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -219,7 +220,7 @@ export class MonthlyMonitoringReportComponent implements OnInit {
     })
   }
 
-  btnPrint1(){
+  btnPrint1(type?: string){
     var fValue = this.monthlyMonitoringReportForm.value;
     this.reportModel.Values = [];
 
@@ -261,10 +262,10 @@ export class MonthlyMonitoringReportComponent implements OnInit {
       );
     }
     this.reportModel.ReportName = 'rptCsMonitoringReport1';
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
-  btnPrint2(){
+  btnPrint2(type?: string){
     var fValue = this.monthlyMonitoringReportForm.value;
     this.reportModel.Values = [];
 
@@ -310,10 +311,10 @@ export class MonthlyMonitoringReportComponent implements OnInit {
       );
     }
     this.reportModel.ReportName = 'rptCsMonitoringReport2';
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
-  btnPrint3(){
+  btnPrint3(type?: string){
     var fValue = this.monthlyMonitoringReportForm.value;
     this.reportModel.Values = [];
 
@@ -394,11 +395,11 @@ export class MonthlyMonitoringReportComponent implements OnInit {
       );
       this.reportModel.ReportName = 'rptCsMonitoringReport4';
     }
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     this.spinner.show();
     console.log(this.reportModel);
     this.aService
@@ -406,7 +407,11 @@ export class MonthlyMonitoringReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
