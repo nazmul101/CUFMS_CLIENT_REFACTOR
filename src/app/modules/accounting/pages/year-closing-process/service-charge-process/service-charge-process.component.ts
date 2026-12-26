@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
@@ -205,7 +206,7 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
     console.log(this.storetDate);
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     if (this.setupForm.value.AccountTypeCode == '') {
       this.toaster.warning('Please Select a AccType!!!');
       return;
@@ -226,7 +227,11 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {

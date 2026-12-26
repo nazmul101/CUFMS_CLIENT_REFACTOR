@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormBuilder,
@@ -234,7 +235,7 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
     modalRef.result.then((result) => {}).catch((result) => {});
   }
 
-  public setParameter1() {
+  public setParameter1(type?: string) {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
 
@@ -273,7 +274,7 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsRebateReportAll';
     }
     console.log("gettingAA");
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
   public setParameter2() {
@@ -364,7 +365,7 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
     this.getReportToken();
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     this.spinner.show();
     this.displayIFrame = true;
     console.log(this.reportModel);
@@ -373,7 +374,11 @@ export class RebateProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {
