@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
@@ -624,6 +625,11 @@ export class ReceivedPaymentRegisterByidReportComponent
     // );
   }
 
+  /** "HTML (নতুন)" only for the Crystal register reports (IdsFlag 40 opens the older ReceivedPaymentRegister* reports). */
+  public htmlReady(): boolean {
+    return this.UserData?.IdsFlag != 40;
+  }
+
   public getReportToken = (type:any) => {
     // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
     // console.log(mNo);
@@ -640,7 +646,9 @@ export class ReceivedPaymentRegisterByidReportComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else if (type === 'CRV') {
             this.setIframeCRV(x);
           } else {
             this.setIframe(x);
