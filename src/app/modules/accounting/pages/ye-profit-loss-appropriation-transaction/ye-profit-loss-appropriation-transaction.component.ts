@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -122,14 +123,14 @@ export class YeProfitLossAppropriationTransactionComponent implements OnInit {
       });
   }
 
-  public setParameter1(): void {
+  public setParameter1(type?: string): void {
     this.reportModel.Values = [];
     this.reportModel.Values.push(new ReportKeyValue('fDate', this.yearEndDate));
     this.reportModel.ReportName = 'rptYEProfitLossAppropriationAccount';
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     this.spinner.show();
     console.log(this.reportModel);
     this.aService
@@ -137,7 +138,11 @@ export class YeProfitLossAppropriationTransactionComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          if (type === 'HTML') {
+            openHtmlReport(x);
+          } else {
+            this.setIframe(x);
+          }
           this.spinner.hide();
         },
         (err) => {

@@ -26,6 +26,7 @@
           <button type="button" (click)="processBtnClick()" class="cu-btn">Process</button>
         }
         @if (showVoucher) {
+          <button type="button" class="cu-btn" (click)="setParameter1('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন)</button>
           <button type="button" (click)="setParameter1()" class="cu-btn">Preview / Print</button>
         }
         @if (showVoucher) {

@@ -35,6 +35,7 @@
               <button type="button" (click)="processClick()" class="cu-btn cu-btn--primary ctx-btn-wide">Process</button>
             }
             @if (showPost) {
+              <button type="button" class="cu-btn" (click)="getReportToken('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন)</button>
               <button type="button" (click)="getReportToken()" class="cu-btn">Preview/Print</button>
             }
             @if (showPost) {
