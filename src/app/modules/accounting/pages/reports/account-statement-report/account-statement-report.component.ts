@@ -738,10 +738,9 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(new ReportKeyValue('AcStatus', fValue.Status));
   }
 
-  /** "HTML (নতুন)" only for the reports already converted: Account Statement 01..08, not the penalty / interest versions. */
+  /** "HTML (নতুন)": every report of this screen is converted (Account Statement 01..08 and the penalty versions). */
   public htmlReady(): boolean {
-    const accClass = String(this.MemberDetailsListByOldAcNo.AccAtyClass);
-    return !(this.AccountStatementForm.value.ShowPenalty && ['1', '2', '5', '6', '7'].includes(accClass));
+    return true;
   }
 
   public getReportToken = (type: any) => {
