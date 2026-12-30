@@ -12,7 +12,6 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import {
   CalculationStatusModel,
   InterestParamModel,
@@ -226,20 +225,12 @@ export class ShareProtectionProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
           this.spinner.hide();
         }
       );
-  };
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
   };
 }

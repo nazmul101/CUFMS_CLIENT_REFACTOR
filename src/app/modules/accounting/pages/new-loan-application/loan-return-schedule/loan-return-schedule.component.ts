@@ -18,7 +18,6 @@ import {
 } from 'src/app/Models/report-common.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 
-import { environment } from 'src/environments/environment';
 
 import { ReportEnum } from 'src/app/enums/report-enum';
 import { FormGroup, FormControl } from '@angular/forms';
@@ -191,11 +190,7 @@ export class LoanReturnScheduleComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -203,12 +198,5 @@ export class LoanReturnScheduleComponent implements OnInit {
         }
       );
     // }
-  };
-
-  private setIframe = (x: any) => {
-
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath,"_blank");
   };
 }

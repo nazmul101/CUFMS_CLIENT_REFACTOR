@@ -15,7 +15,6 @@ import { DatePipe } from '@angular/common';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { Subject } from 'rxjs';
-import { environment } from 'src/environments/environment';
 import { AutoAnniversaryService } from 'src/app/services/auto-anniversary.service';
 
 @Component({
@@ -114,11 +113,7 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -146,12 +141,6 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
 
     console.log(this.reportModel.Values);
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
 
   Calculate() {
     if (this.AutoAnniversaryProcessForm.invalid) {

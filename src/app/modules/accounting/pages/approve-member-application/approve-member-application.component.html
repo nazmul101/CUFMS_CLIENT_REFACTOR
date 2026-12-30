@@ -27,7 +27,7 @@
             <tr>
               <td><button value="{{item.MemApplicationNo}}" class="btn-verify" (click)="displayApproveOption(item)">Select</button></td>
               <td><button value="{{item.MemApplicationNo}}" class="btn-reject" (click)="displayRejectOption($event)">Reject</button></td>
-              <td><button class="btn-print" (click)="getReportToken(item)">Print</button> <button class="btn-print" (click)="getReportToken(item, 'HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন)</button></td>
+              <td><button class="btn-print" (click)="getReportToken(item, 'PRINT')">Print</button> <button class="btn-print" (click)="getReportToken(item, 'PREVIEW')">Preview</button></td>
               <td>{{item.MemApplicationNo}}</td>
               <td>{{item.MemApplicationDate}}</td>
               <td>{{item.MemName}}</td>

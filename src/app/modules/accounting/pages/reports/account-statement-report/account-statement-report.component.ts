@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
-import { environment } from 'src/environments/environment';
 import { Subject } from 'rxjs';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import {
@@ -738,11 +737,6 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     this.reportModel.Values.push(new ReportKeyValue('AcStatus', fValue.Status));
   }
 
-  /** "HTML (নতুন)": every report of this screen is converted (Account Statement 01..08 and the penalty versions). */
-  public htmlReady(): boolean {
-    return true;
-  }
-
   public getReportToken = (type: any) => {
     if (this.AccountStatementForm.invalid) {
       alert('Please fill all the required field!');
@@ -759,13 +753,7 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else if (type === 'CRV') {
-            this.setIframeCRV(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -871,23 +859,6 @@ export class AccountStatementReportComponent implements OnInit, OnDestroy {
     }
     this.getGetAccountInfoDetails();
   }
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
-
-  private setIframeCRV = (x: any) => {
-    var iFramePath =
-      environment.reportUrl +
-      'id=' +
-      x.id +
-      '&token=' +
-      x.token +
-      '&type=crViewer';
-
-    window.open(iFramePath, '_blank');
-  };
   // Date change event
   applicationDateChange() {
     var fv = this.AccountStatementForm.value;

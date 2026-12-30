@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
@@ -20,7 +21,6 @@ import {
 } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { YeGeneralJournalTransactionService } from 'src/app/services/ye-general-journal-transaction.service';
-import { environment } from 'src/environments/environment';
 import { CashDataModel } from '../../models/general-journal-transaction.model';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import {
@@ -712,7 +712,7 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
         },
         (err) => {
@@ -759,12 +759,6 @@ export class YeGeneralJournalTransactionComponent implements OnInit {
 
     console.log(this.reportModel.Values);
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
   changeBankCode(event: any) {
     let selectedCode = this.BankCodeList.find(
       (x) => x.Id == event.target.value

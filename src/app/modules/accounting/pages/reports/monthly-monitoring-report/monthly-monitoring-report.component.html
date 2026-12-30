@@ -80,20 +80,20 @@
                   <button type="button" class="rpt-btn rpt-btn--view" (click)="btnProcessClick()"> Process </button>
                 }
                 @if (previewDataList.length>0 && previewSubHeadList.length==0) {
-                  <button type="button" class="rpt-btn rpt-btn--primary" (click)="btnPrint1()"> Print </button>
-                  <button type="button" class="rpt-btn rpt-btn--view" (click)="btnPrint1('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন)</button>
+                  <button type="button" class="rpt-btn rpt-btn--primary" (click)="btnPrint1('PRINT')"> Print </button>
+                  <button type="button" class="rpt-btn rpt-btn--view" (click)="btnPrint1('PREVIEW')">Preview</button>
                 }
                 <!-- <button *ngIf="previewSubHeadList.length==0" class="ml-2 btn btn-success mb-2" > Exit </button> -->
                 @if (viewSortBtn==false && previewSubHeadList.length>0) {
-                  <button type="button" class="rpt-btn rpt-btn--primary" (click)="btnPrint2()"> Print </button>
-                  <button type="button" class="rpt-btn rpt-btn--view" (click)="btnPrint2('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন)</button>
+                  <button type="button" class="rpt-btn rpt-btn--primary" (click)="btnPrint2('PRINT')"> Print </button>
+                  <button type="button" class="rpt-btn rpt-btn--view" (click)="btnPrint2('PREVIEW')">Preview</button>
                 }
                 @if (viewSortBtn==false && previewSubHeadList.length>0) {
                   <button type="button" class="rpt-btn" (click)="backBtn1()"> Back </button>
                 }
                 @if (viewSortBtn) {
-                  <button type="button" class="rpt-btn rpt-btn--primary" (click)="btnPrint3()"> Print </button>
-                  <button type="button" class="rpt-btn rpt-btn--view" (click)="btnPrint3('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন)</button>
+                  <button type="button" class="rpt-btn rpt-btn--primary" (click)="btnPrint3('PRINT')"> Print </button>
+                  <button type="button" class="rpt-btn rpt-btn--view" (click)="btnPrint3('PREVIEW')">Preview</button>
                 }
                 @if (viewSortBtn) {
                   <button type="button" class="rpt-btn" (click)="backBtn2()"> Back </button>

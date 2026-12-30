@@ -21,7 +21,6 @@ import {
 } from 'src/app/Models/report-common.model';
 import { GLAccountStatementService } from 'src/app/services/gl-account-statement-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import { GLAccountStatementPageLoadModel } from '../../../models/gl-account-statement-report.model';
 @Component({
     selector: 'app-gl-account-statement-reports',
@@ -456,12 +455,6 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
     }
   }
   //okk
-  /** "HTML (নতুন)" for the three converted reports: Details, Voucher wise and Day wise Consolidated. */
-  public htmlReady(): boolean {
-    const f = this.GLAccountStatementReportForm.value;
-    return f.rbReportName == '1' || f.rbReportName == '2' || f.rbReportName == '3';
-  }
-
   public getReportToken = (type:any) => {
     let glAccNo =
       this.GLAccountStatementReportForm.controls['GLAccountCode'].value;
@@ -479,13 +472,7 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
         .subscribe(
           (x) => {
             console.log('Value Of X:', x);
-            if (type === 'HTML') {
-              openHtmlReport(x);
-            } else if (type === 'CRV') {
-              this.setIframeCRV(x);
-            } else {
-              this.setIframe(x);
-            }
+            openHtmlReport(x, type !== 'PREVIEW');
             this.spinner.hide();
           },
           (err) => {
@@ -493,23 +480,6 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
           }
         );
     }
-  };
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
-  private setIframeCRV = (x: any) => {
-    var iFramePath =
-      environment.reportUrl +
-      'id=' +
-      x.id +
-      '&token=' +
-      x.token +
-      '&type=crViewer';
-
-    window.open(iFramePath, '_blank');
   };
 
   // Back button function

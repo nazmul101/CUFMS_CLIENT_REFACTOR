@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormBuilder,
@@ -23,7 +24,6 @@ import {
   ReportCommonModel,
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
-import { environment } from 'src/environments/environment';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 
 @Component({
@@ -410,7 +410,7 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
           location.reload();
         },
@@ -435,9 +435,4 @@ export class AccountBalanceTransferComponent implements OnInit, OnDestroy {
     );
     this.reportModel.Values.push(new ReportKeyValue('VchNo', fValue.VoucherNo));
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
-  };
 }

@@ -8,7 +8,6 @@ import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import { __await } from 'tslib';
 import { AccTypeModel } from '../../../models/member-application.model';
 import { EditLoanApplicationService } from '../../../services/edit-loan-application.service';
@@ -121,11 +120,7 @@ export class LoanApplicationReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -164,11 +159,6 @@ export class LoanApplicationReportComponent implements OnInit {
     );
     this.reportModel.Values.push(new ReportKeyValue('MemNo', this.MemNo));
     this.reportModel.Values.push(new ReportKeyValue('MemType', this.MemType));
-  }
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath,"_blank");
   }
 
   getAcctype(){

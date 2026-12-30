@@ -10,7 +10,6 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { Subject } from 'rxjs';
-import { environment } from 'src/environments/environment';
 import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
@@ -209,11 +208,7 @@ export class VerifyMemberApplicationComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -232,11 +227,5 @@ export class VerifyMemberApplicationComponent implements OnInit {
     );
 
   }
-
-    private setIframe=(x:any)=>{
-
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-      window.open(iFramePath,"_blank");
-    }
 
 }

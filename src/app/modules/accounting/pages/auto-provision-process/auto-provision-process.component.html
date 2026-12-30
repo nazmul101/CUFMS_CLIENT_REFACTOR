@@ -62,8 +62,8 @@
         @if (accInfoList.ShowReverseButton) {
           <button type="button" class="cu-btn cu-btn--danger" (click)="ReverseProvision()">Reverse</button>
         }
-        <button type="button" class="cu-btn" (click)="getReportToken('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন)</button>
-        <button type="button" class="cu-btn" (click)="getReportToken()">Print</button>
+        <button type="button" class="cu-btn" (click)="getReportToken('PREVIEW')">Preview</button>
+        <button type="button" class="cu-btn" (click)="getReportToken('PRINT')">Print</button>
       </div>
     </section>
 

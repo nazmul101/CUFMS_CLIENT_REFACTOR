@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
@@ -22,7 +23,6 @@ import {
   GvDepositTrnInfoModel,
   TransactionGridViewInfoModel,
 } from '../../models/general-journal-transaction.model';
-import { environment } from 'src/environments/environment';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import {
   ReportCommonModel,
@@ -940,7 +940,7 @@ export class GeneralJournalTransactionComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
         },
         (err) => {
@@ -958,9 +958,4 @@ export class GeneralJournalTransactionComponent implements OnInit {
 
     this.reportModel.Values.push(new ReportKeyValue('VchNo', this.Voucher));
   }
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
 }

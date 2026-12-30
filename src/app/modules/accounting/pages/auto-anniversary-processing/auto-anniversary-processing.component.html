@@ -39,8 +39,8 @@
           <button type="button" class="cu-btn cu-btn--danger" id="btn1" (click)="Reverse()">Reverse</button>
         }
         @if (accInfoList.ShowPrintBtn) {
-          <button type="button" class="cu-btn" (click)="getReportToken('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন)</button>
-          <button type="button" class="cu-btn" id="btn2" (click)="getReportToken()">Print</button>
+          <button type="button" class="cu-btn" (click)="getReportToken('PREVIEW')">Preview</button>
+          <button type="button" class="cu-btn" id="btn2" (click)="getReportToken('PRINT')">Print</button>
         }
       </div>
     </section>

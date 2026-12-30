@@ -15,7 +15,6 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import {
   CalculationStatusModel,
   InterestParamModel,
@@ -254,8 +253,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'CUFMS_rptCsShareInterestReport';
     }
 
-    // with a branch chosen the report has no HTML version yet: Crystal
-    this.getReportToken(fValue.BranchCode == '' ? type : undefined);
+    this.getReportToken(type);
   }
 
   public setParameter2(type?: string): void {
@@ -295,8 +293,7 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsShareInterestDetailReport';
     }
 
-    // with a branch chosen the report has no HTML version yet: Crystal
-    this.getReportToken(fValue.BranchCode == '' ? type : undefined);
+    this.getReportToken(type);
   }
 
   public setParameter3(type?: string): void {
@@ -357,21 +354,12 @@ export class DividendProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
           this.spinner.hide();
         }
       );
-  };
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
   };
 }

@@ -22,7 +22,6 @@ import {
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { DepositQueryService } from 'src/app/services/deposit-query.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import { openHtmlReport } from 'src/app/helpers/html-report';
 import {
   DepositQueryCreateModel,
@@ -447,11 +446,7 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
           //location.reload();
         },
@@ -508,11 +503,6 @@ export class MemberDepositQueryComponent implements OnInit, OnDestroy {
   public onEnterUpdateHandler(e: KeyboardEvent): void {
     if (e.keyCode != 13) return;
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
-  };
 
   exitPage() {
     this.router.navigate(['accounting/']);

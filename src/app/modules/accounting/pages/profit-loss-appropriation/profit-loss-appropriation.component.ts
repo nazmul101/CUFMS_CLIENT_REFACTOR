@@ -16,7 +16,6 @@ import { ProfitLossGridModel } from '../../models/accounting-input-budget.model'
 import { ProfitLoassAppropriationReportPageLoadModel } from '../../models/profit-loss-appropriation.model';
 import { BudgetParameterService } from '../../services/accounting module/budget-parameter.service';
 import { Subject } from 'rxjs';
-import { environment } from 'src/environments/environment';
 
 @Component({
     selector: 'app-profit-loss-appropriation',
@@ -91,11 +90,7 @@ private destroy$: Subject<void> = new Subject<void>();
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -114,11 +109,6 @@ private destroy$: Subject<void> = new Subject<void>();
     console.log(this.reportModel.Values);
   }
   
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
   inputLoadData() {
     this.spinner.show();
     this.budgetParameterService

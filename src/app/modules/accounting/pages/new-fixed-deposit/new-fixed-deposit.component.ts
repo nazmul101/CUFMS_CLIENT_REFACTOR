@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
@@ -23,7 +24,6 @@ import { FixedDepositService } from 'src/app/services/fixed-deposit.service';
 import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import * as UserSelectors from 'src/app/selector/user.selectors';
-import { environment } from 'src/environments/environment';
 import {
   ReportCommonModel,
   ReportKeyValue,
@@ -552,7 +552,7 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
           location.reload();
         },
@@ -591,11 +591,6 @@ export class NewFixedDepositComponent implements OnInit, OnDestroy {
 
     console.log(this.reportModel.Values);
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
-  };
 
   refresh() {
     location.reload();

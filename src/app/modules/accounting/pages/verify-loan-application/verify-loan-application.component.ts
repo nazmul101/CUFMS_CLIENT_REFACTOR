@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -15,7 +16,6 @@ import {
   MemberRejectedCode,
 } from 'src/app/modules/Models/HoseKeepingModel';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import { SelectedLoanGetModel } from '../../models/verify-loan-application.model';
 import { VerifyMemberApplicationService } from '../../services/verify-member-application.service';
 import { VerifyNewLoanApplicationService } from '../../services/verify-new-loan-application.service';
@@ -383,7 +383,7 @@ export class VerifyLoanApplicationComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
         },
         (err) => {
@@ -391,10 +391,5 @@ export class VerifyLoanApplicationComponent implements OnInit {
         }
       );
     // }
-  };
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
   };
 }

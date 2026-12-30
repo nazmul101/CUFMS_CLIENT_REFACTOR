@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
@@ -23,7 +24,6 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 
-import { environment } from 'src/environments/environment';
 
 import { ReportEnum } from 'src/app/enums/report-enum';
 
@@ -443,7 +443,7 @@ export class ApproveLoanApplicationComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
         },
         (err) => {
@@ -451,11 +451,5 @@ export class ApproveLoanApplicationComponent implements OnInit {
         }
       );
     // }
-  };
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
   };
 }

@@ -5,13 +5,8 @@
 export const environment = {
   production: false,
   // baseUrl : "https://cculbdevapi.azurewebsites.net/",
-  // reportUrl: 'https://cculbreport.azurewebsites.net/?'
   baseUrl: '/api/',
   //baseUrl: 'https://cculbdevapi.azurewebsites.net/',
-  // reportUrl: 'http://localhost:59108/?',
-  reportUrl: '/report/ExecuteReport.aspx?',
-  //reportUrl: 'http://localhost:62132//ExecuteReport.aspx?',
-  // reportUrl: 'https://cculbreport.azurewebsites.net/?',
 };
 
 /*

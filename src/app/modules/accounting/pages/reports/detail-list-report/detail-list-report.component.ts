@@ -21,7 +21,6 @@ import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.
 import { MutualAidServiceReportService } from 'src/app/services/mutual-aid-service-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { openHtmlReport } from 'src/app/helpers/html-report';
-import { environment } from 'src/environments/environment';
 import { MutualAidServiceReportPageLoadModel } from '../../../models/mutual-aid-service-report.model';
 
 @Component({
@@ -158,13 +157,7 @@ export class DetailListReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else if (type === 'CRV') {
-            this.setIframeCRV(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -303,23 +296,6 @@ export class DetailListReportComponent implements OnInit {
     let selected = collection.find((x) => x.Id == value);
     return selected.Description;
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
-  private setIframeCRV = (x: any) => {
-    var iFramePath =
-      environment.reportUrl +
-      'id=' +
-      x.id +
-      '&token=' +
-      x.token +
-      '&type=crViewer';
-
-    window.open(iFramePath, '_blank');
-  };
 
   exitPage() {
     this.router.navigate(['accounting/']);

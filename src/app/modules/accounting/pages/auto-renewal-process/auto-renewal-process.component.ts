@@ -11,7 +11,6 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { Subject } from 'rxjs';
-import { environment } from 'src/environments/environment';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 
 @Component({
@@ -292,11 +291,7 @@ export class AutoRenewalProcessComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -325,10 +320,4 @@ export class AutoRenewalProcessComponent implements OnInit {
 
     console.log(this.reportModel.Values);
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
 }

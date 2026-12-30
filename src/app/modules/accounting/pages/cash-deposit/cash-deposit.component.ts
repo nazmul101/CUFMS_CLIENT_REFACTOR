@@ -22,7 +22,6 @@ import {
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { CashDepositService } from 'src/app/services/cash-deposit.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import { openHtmlReport } from 'src/app/helpers/html-report';
 import {
   CashDepositInputHelp,
@@ -1001,11 +1000,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         (x) => {
           //console.log('from token',x);
           
-          if (type === 'HTML') {
-            openHtmlReport(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
           //.location.reload();
         },
@@ -1031,7 +1026,7 @@ export class CashDepositComponent implements OnInit, OnDestroy {
         (x) => {
          // console.log('if check button for report on', x);
           
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
           location.reload();
         },
@@ -1063,11 +1058,6 @@ export class CashDepositComponent implements OnInit, OnDestroy {
       );
     }
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
-  };
 
   // show all member info
   // showAllMember() {

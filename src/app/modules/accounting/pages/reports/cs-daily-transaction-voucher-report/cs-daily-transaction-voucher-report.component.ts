@@ -22,7 +22,6 @@ import { EditLoanAccountService } from 'src/app/services/edit-loan-account.servi
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import { openHtmlReport } from 'src/app/helpers/html-report';
 import {
   DailyCsTransactionVchPageLoadModel,
@@ -375,11 +374,6 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
       console.log('Voucher validation returned false');
       this.spinner.show();
       this.setParameter();
-      if (type === 'HTML' && !this.htmlReady(this.reportModel.ReportName)) {
-        this.spinner.hide();
-        this.toastr.warning('এই voucher-এর HTML এখনো তৈরি হয়নি, Preview / Print ব্যবহার করুন');
-        return;
-      }
       this.displayIFrame = true;
       console.log(this.reportModel);
       this.aService
@@ -387,13 +381,7 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            if (type === 'HTML') {
-              openHtmlReport(x);
-            } else if (type === 'CRV') {
-              this.setIframeCRV(x);
-            } else {
-              this.setIframe(x);
-            }
+            openHtmlReport(x, type !== 'PREVIEW');
             this.spinner.hide();
           },
           (err) => {
@@ -403,29 +391,4 @@ export class CsDailyTransactionVoucherReportComponent implements OnInit {
     }
   };
 
-  /** Vouchers that already have an HTML version (ReportView/Html). */
-  private htmlReady(reportName: string): boolean {
-    return [
-      'CUFMS_rptCSTransactionVch', 'CUFMS_rptCSEcashmentTransactionVch',
-      'CUFMS_rptCSContraTransactionVch', 'CUFMS_rptCSContraEncashmentTransactionVch',
-      'CUFMS_rptGLTransactionVch2', 'CUFMS_rptCSTrfTransactionVch', 'CUFMS_rptCSSumTransactionVch',
-    ].includes(reportName);
-  }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
-  private setIframeCRV = (x: any) => {
-    var iFramePath =
-      environment.reportUrl +
-      'id=' +
-      x.id +
-      '&token=' +
-      x.token +
-      '&type=crViewer';
-
-    window.open(iFramePath, '_blank');
-  };
 }

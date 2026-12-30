@@ -70,14 +70,12 @@
             <span class="rpt-sp"></span>
             <div class="rpt-btns">
               <div class="rpt-bgp">
-                <button type="button" class="rpt-btn" (click)="getReportToken2('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন) - Summary</button>
-                <button type="button" class="rpt-btn" id="btn1" (click)="getReportToken2('CRV')">View - Summary</button>
-                <button type="button" class="rpt-btn rpt-btn--primary" id="btn1" (click)="getReportToken2('PDF')">Print - Summary</button>
+                <button type="button" class="rpt-btn" id="btn1" (click)="getReportToken2('PREVIEW')">View - Summary</button>
+                <button type="button" class="rpt-btn rpt-btn--primary" id="btn1" (click)="getReportToken2('PRINT')">Print - Summary</button>
               </div>
               <div class="rpt-bgp">
-                <button type="button" class="rpt-btn" (click)="getReportToken('HTML')" title="HTML report in a new tab, printed by the browser">HTML (নতুন) - Detail</button>
-                <button type="button" class="rpt-btn" id="btn2" (click)="getReportToken('CRV')">View - Detail</button>
-                <button type="button" class="rpt-btn rpt-btn--primary" id="btn2" (click)="getReportToken('PDF')">Print - Detail</button>
+                <button type="button" class="rpt-btn" id="btn2" (click)="getReportToken('PREVIEW')">View - Detail</button>
+                <button type="button" class="rpt-btn rpt-btn--primary" id="btn2" (click)="getReportToken('PRINT')">Print - Detail</button>
               </div>
             </div>
           </div>
