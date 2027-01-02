@@ -13,6 +13,11 @@ export interface HrHome {
   StructureSaved: boolean;
   EmployeesWithBasic: number;
   CanOpenSalaryStructure: boolean;
+  CanOpenMonthlySalary: boolean;
+  /** Newest salary sheet, yyyy-MM; null = none, or the user may not see salaries. */
+  SheetMonth: string | null;
+  SheetStatus: number;
+  SheetNet: number;
 }
 
 export interface HrAccount {
@@ -255,4 +260,69 @@ export function basicAt(s: HrPayScale, step: number): number {
   const first = Number(s.Steps) || 0;
   const v = (Number(s.StartBasic) || 0) + (Number(s.Increment) || 0) * Math.min(step, first) + (Number(s.Increment2) || 0) * Math.max(0, step - first);
   return Math.round(v * 100) / 100;
+}
+
+/** HumanResource/Payroll (docs/api/hr-payroll.md). Status: 0 no sheet, 1 calculated, 2 waiting for approval, 3 approved. */
+export interface HrPayrollRow {
+  EmpCode: number;
+  Name: string;
+  DesignationName: string | null;
+  FullBasic: number;
+  Basic: number;
+  PaidDays: number;
+  AbsentDays: number | null;
+  /** In the order of Columns. */
+  Amounts: (number | null)[];
+  Gross: number;
+  Net: number;
+}
+
+export interface HrPayrollStamp {
+  Name: string | null;
+  At: string;
+}
+
+export interface HrPayroll {
+  Month: string;
+  Months: { Month: string; Status: number }[];
+  Status: number;
+  Version: number;
+  Note: string | null;
+  Columns: { ItemNo: number; Kind: 'A' | 'D'; Name: string }[];
+  Rows: HrPayrollRow[];
+  Total: {
+    Employees: number;
+    Basic: number;
+    AbsentDays: number;
+    Amounts: number[];
+    Gross: number;
+    Net: number;
+    OfficePf: number;
+    BankEmployees: number;
+    Bank: number;
+    CashEmployees: number;
+    Cash: number;
+  };
+  Checks: { State: 'ok' | 'look' | 'stop'; Text: string }[];
+  Calculated: HrPayrollStamp | null;
+  Sent: HrPayrollStamp | null;
+  Approved: HrPayrollStamp | null;
+  MonthDays: number;
+  CanPrepare: boolean;
+  CanApprove: boolean;
+}
+
+export interface HrPayrollAction {
+  Month: string;
+  Version: number;
+  Absent?: { EmpCode: number; Days: number }[];
+  Note?: string;
+}
+
+export const SHEET_STATUS = ['Not calculated', 'Calculated', 'Waiting for approval', 'Approved'];
+
+/** 2027-06 -> June 2027 */
+export function monthName(month: string): string {
+  const [y, m] = month.split('-').map(Number);
+  return new Date(y, m - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 }

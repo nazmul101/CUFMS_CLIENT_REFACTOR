@@ -359,3 +359,112 @@
 .hr-basic .hr-name {
   margin-left: auto;
 }
+/* ---------- Monthly salary ---------- */
+.hr-month {
+  width: calc(270px * var(--cu-scale));
+}
+.hr-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px calc(36px * var(--cu-scale));
+  margin: 0;
+  padding: calc(14px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  list-style: none;
+}
+.hr-flow li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cu-muted);
+}
+.hr-flow i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(28px * var(--cu-scale));
+  height: calc(28px * var(--cu-scale));
+  border-radius: 50%;
+  background: #eef1f5;
+  font-style: normal;
+  font-weight: 600;
+}
+.hr-flow b {
+  font-weight: 600;
+}
+.hr-flow small {
+  display: block;
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-small);
+}
+.hr-flow .hr-flow--done {
+  color: #1d6b43;
+}
+.hr-flow .hr-flow--done i {
+  background: #e0f2e8;
+}
+.hr-flow .hr-flow--now {
+  color: var(--cu-primary-dark);
+}
+.hr-flow .hr-flow--now i {
+  background: var(--cu-primary);
+  color: #fff;
+}
+.hr-sentback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: calc(14px * var(--cu-scale)) calc(20px * var(--cu-scale));
+  background: #fff8e6;
+}
+.hr-start {
+  margin-top: 14px;
+}
+.hr-sheet {
+  min-width: max-content;
+}
+.hr-sheet th,
+.hr-sheet td {
+  padding-right: 9px;
+  padding-left: 9px;
+  text-align: right;
+}
+.hr-sheet td {
+  font-family: var(--cu-font-num);
+  white-space: nowrap;
+}
+.hr-sheet th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding-left: 18px;
+  background: #fff;
+  color: inherit;
+  text-align: left;
+}
+.hr-sheet thead th:first-child {
+  background: #f7f9fc;
+}
+.hr-sheet tbody th,
+.hr-sheet tfoot th {
+  font-size: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hr-sheet tbody th {
+  font-weight: 500;
+}
+.hr-sheet tbody th small {
+  display: block;
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-small);
+}
+.hr-sheet td input {
+  display: inline-block;
+  width: calc(64px * var(--cu-scale));
+  text-align: right;
+}
+.hr-sheet tfoot th,
+.hr-sheet tfoot td {
+  border-top: 2px solid var(--cu-primary-dark);
+  font-weight: 700;
+}

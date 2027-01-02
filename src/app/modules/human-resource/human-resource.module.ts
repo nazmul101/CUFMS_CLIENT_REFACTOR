@@ -11,6 +11,7 @@ import { HrEmployeeProfileComponent } from './pages/hr-employee-profile/hr-emplo
 import { HrEmployeeSalaryComponent } from './pages/hr-employee-salary/hr-employee-salary.component';
 import { HrEmployeesComponent } from './pages/hr-employees/hr-employees.component';
 import { HrHomeComponent } from './pages/hr-home/hr-home.component';
+import { HrMonthlySalaryComponent } from './pages/hr-monthly-salary/hr-monthly-salary.component';
 import { HrSalaryResultComponent } from './pages/hr-salary-structure/hr-salary-result.component';
 import { HrSalaryStructureComponent } from './pages/hr-salary-structure/hr-salary-structure.component';
 import { HrSetupComponent } from './pages/hr-setup/hr-setup.component';
@@ -28,6 +29,7 @@ const routes: Routes = [
       { path: 'hr-home', component: HrHomeComponent },
       { path: 'employees', component: HrEmployeesComponent },
       { path: 'salary-structure', component: HrSalaryStructureComponent },
+      { path: 'monthly-salary', component: HrMonthlySalaryComponent },
       { path: 'hr-setup', component: HrSetupComponent },
       { path: 'menu/:group', component: MenuOverviewComponent, data: { module: '4' } },
     ],
@@ -40,6 +42,7 @@ const routes: Routes = [
     HrEmployeeSalaryComponent,
     HrEmployeesComponent,
     HrHomeComponent,
+    HrMonthlySalaryComponent,
     HrSalaryResultComponent,
     HrSalaryStructureComponent,
     HrSetupComponent,

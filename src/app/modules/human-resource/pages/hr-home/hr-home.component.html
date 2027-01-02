@@ -30,6 +30,13 @@
           <b class="hr-tile__no">{{ home.Users }}</b>
           <span class="hr-tile__sub">{{ home.UsersWithRole }} with a role</span>
         </section>
+        @if (home.SheetMonth) {
+          <section class="hks-card hr-tile" id="hrSheetTile">
+            <span class="hr-tile__label">{{ monthName(home.SheetMonth) }}, net salary</span>
+            <b class="hr-tile__no">{{ taka(home.SheetNet) }}</b>
+            <span class="hr-tile__sub">{{ sheetStatus[home.SheetStatus] }}</span>
+          </section>
+        }
       </div>
 
       <section class="hks-card">
@@ -51,6 +58,9 @@
           }
           @if (home.CanOpenSalaryStructure) {
             <a class="cu-btn" routerLink="/hr/salary-structure">Open salary structure</a>
+          }
+          @if (home.CanOpenMonthlySalary) {
+            <a class="cu-btn" routerLink="/hr/monthly-salary">Open monthly salary</a>
           }
           @if (home.CanOpenSetup) {
             <a class="cu-btn cu-btn--primary" routerLink="/hr/hr-setup">Open HR setup</a>

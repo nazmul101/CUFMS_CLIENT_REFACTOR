@@ -1,0 +1,157 @@
+<app-main-wrapper module="4">
+  <div class="cu-page cu-ui hks">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">Human Resource &rsaquo; Payroll</div>
+        <h1 class="cu-page-title">Monthly salary</h1>
+        <div class="hr-bn cu-bn" lang="bn">মাসিক বেতন শিট</div>
+      </div>
+      @if (p) {
+        <div class="hr-actions hr-actions--mid">
+          <select id="pMonth" class="cu-input cu-select hr-month" aria-label="Month" [(ngModel)]="month" (ngModelChange)="monthChanged()">
+            @for (m of p.Months; track m.Month) { <option [ngValue]="m.Month">{{ monthName(m.Month) }}{{ m.Status ? ', ' + status[m.Status].toLowerCase() : '' }}</option> }
+          </select>
+          @if (canEdit) {
+            <button type="button" class="cu-btn" id="pRemove" [disabled]="busy" (click)="remove()">Remove</button>
+            <button type="button" class="cu-btn" [class.cu-btn--primary]="changed" id="pCalculate" [disabled]="busy" (click)="calculate()">Calculate again</button>
+            <button type="button" class="cu-btn" [class.cu-btn--primary]="!changed" id="pSend" [disabled]="busy || changed || stopped" (click)="send()">Send for approval</button>
+          }
+          @if (p.CanApprove && p.Status >= 2) {
+            <button type="button" class="cu-btn" id="pBack" [disabled]="busy || sendingBack" (click)="sendingBack = true">Send back</button>
+          }
+          @if (p.CanApprove && p.Status === 2) {
+            <button type="button" class="cu-btn cu-btn--primary" id="pApprove" [disabled]="busy || stopped" (click)="approve()">Approve sheet</button>
+          }
+        </div>
+      }
+    </div>
+
+    @if (failed) {
+      <section class="hks-card hr-refused" role="alert">
+        <b>Monthly salary cannot be opened</b>
+        <span>Your role in HR setup may not allow you to see salaries, or the screen is not given to you. Ask your administrator.</span>
+      </section>
+    }
+
+    @if (p) {
+      <ol class="hks-card hr-flow" aria-label="Steps">
+        <li [class.hr-flow--done]="p.Status >= 1" [class.hr-flow--now]="p.Status === 0"><i>1</i><span><b>Calculated</b>@if (p.Calculated) { <small>{{ stamp(p.Calculated) }}</small> }</span></li>
+        <li [class.hr-flow--done]="p.Status >= 2" [class.hr-flow--now]="p.Status === 1"><i>2</i><span><b>Sent for approval</b>@if (p.Sent) { <small>{{ stamp(p.Sent) }}</small> }</span></li>
+        <li [class.hr-flow--done]="p.Status >= 3" [class.hr-flow--now]="p.Status === 2"><i>3</i><span><b>Approved and locked</b>@if (p.Approved) { <small>{{ stamp(p.Approved) }}</small> }</span></li>
+      </ol>
+
+      @if (p.Note && p.Status === 1) {
+        <section class="hks-card hr-sentback" role="status"><b>Sent back by the Manager</b><span>{{ p.Note }}</span></section>
+      }
+      @if (sendingBack) {
+        <section class="hks-card">
+          <div class="hks-card__body cu-field">
+            <label for="pReason">Why does the sheet go back?</label>
+            <input id="pReason" class="cu-input" maxlength="200" [(ngModel)]="reason" (keydown.enter)="sendBack()" />
+          </div>
+          <div class="hks-bar">
+            <button type="button" class="cu-btn" (click)="sendingBack = false">Cancel</button>
+            <button type="button" class="cu-btn cu-btn--primary" id="pBackOk" [disabled]="busy" (click)="sendBack()">Send back</button>
+          </div>
+        </section>
+      }
+
+      <section class="hks-card">
+        <div class="hks-card__head">
+          <b>{{ monthName(p.Month) }}</b>
+          <span class="hks-card__sub">@if (p.Status) { {{ p.Total.Employees }} employees, all amounts in Taka } @else { Not calculated yet }</span>
+        </div>
+        @if (p.Status === 0) {
+          <div class="hks-empty hks-empty--inline">
+            <div>
+              <b>No salary sheet for {{ monthName(p.Month) }}</b>
+              @if (p.CanPrepare) {
+                Calculate first. Then write the absent days in the sheet and calculate again.
+                <div class="hr-start"><button type="button" class="cu-btn cu-btn--primary" id="pStart" [disabled]="busy" (click)="calculate()">Calculate {{ monthName(p.Month) }}</button></div>
+              } @else {
+                The HR Officer makes the sheet.
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="hks-scroll hr-full">
+            <table class="hks-table hr-sheet" id="pSheet">
+              <thead>
+                <tr>
+                  <th scope="col">Employee</th>
+                  <th scope="col">Basic</th>
+                  @for (i of allowances; track i) { <th scope="col">{{ p.Columns[i].Name }}</th> }
+                  <th scope="col">Gross</th>
+                  <th scope="col">Absent days</th>
+                  @for (i of deductions; track i) { <th scope="col">{{ p.Columns[i].ItemNo === -1 ? 'Absent' : p.Columns[i].Name }}</th> }
+                  <th scope="col">Net pay</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (r of p.Rows; track r.EmpCode) {
+                  <tr>
+                    <th scope="row">
+                      {{ r.Name }}
+                      <small>{{ r.EmpCode }}@if (r.PaidDays < p.MonthDays) {, {{ r.PaidDays }} of {{ p.MonthDays }} days } @else if (r.Basic !== r.FullBasic) {, new basic {{ taka(r.FullBasic) }} }</small>
+                    </th>
+                    <td>{{ taka(r.Basic) }}</td>
+                    @for (i of allowances; track i) { <td>{{ taka(r.Amounts[i]) || '–' }}</td> }
+                    <td><b>{{ taka(r.Gross) }}</b></td>
+                    <td class="hr-w-y">
+                      @if (canEdit) {
+                        <input type="number" min="0" [max]="r.PaidDays" step="0.5" class="cu-input cu-mono" [attr.aria-label]="r.Name + ': absent days'" [(ngModel)]="r.AbsentDays" />
+                      } @else { {{ r.AbsentDays || '–' }} }
+                    </td>
+                    @for (i of deductions; track i) { <td>{{ taka(r.Amounts[i]) || '–' }}</td> }
+                    <td><b [class.hr-bad]="r.Net < 0">{{ taka(r.Net) }}</b></td>
+                  </tr>
+                }
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td>{{ taka(p.Total.Basic) }}</td>
+                  @for (i of allowances; track i) { <td>{{ taka(p.Total.Amounts[i]) }}</td> }
+                  <td>{{ taka(p.Total.Gross) }}</td>
+                  <td>{{ p.Total.AbsentDays || '–' }}</td>
+                  @for (i of deductions; track i) { <td>{{ taka(p.Total.Amounts[i]) }}</td> }
+                  <td id="pNet">{{ taka(p.Total.Net) }}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          @if (changed) { <div class="hks-bar hks-bar--start"><span class="cu-badge cu-badge--warn">Absent days changed</span><span class="hr-note">Press Calculate again to see the new amounts.</span></div> }
+        }
+      </section>
+
+      @if (p.Checks.length) {
+        <div class="hr-profile">
+          <section class="hks-card">
+            <div class="hks-card__head"><b>{{ p.Status === 3 ? 'Notes' : 'Checks before approval' }}</b></div>
+            <ul class="hr-steps" id="pChecks">
+              @for (c of p.Checks; track c.Text) {
+                <li class="hr-step">
+                  <span>{{ c.Text }}</span>
+                  <span class="cu-badge" [class.cu-badge--ok]="c.State === 'ok'" [class.cu-badge--warn]="c.State === 'look'" [class.cu-badge--bad]="c.State === 'stop'">{{ checkText[c.State] }}</span>
+                </li>
+              }
+            </ul>
+          </section>
+          @if (p.Status) {
+            <section class="hks-card">
+              <div class="hks-card__head"><b>How it will be paid</b></div>
+              <div class="hks-card__body">
+                <dl class="hr-pay" id="pPaid">
+                  <div><dt>Bank transfer, {{ p.Total.BankEmployees }} employees</dt><dd>{{ taka(p.Total.Bank) }}</dd></div>
+                  <div><dt>Cash, {{ p.Total.CashEmployees }} employees</dt><dd>{{ taka(p.Total.Cash) }}</dd></div>
+                  <div class="hr-pay__sum"><dt>Net pay</dt><dd>{{ taka(p.Total.Net) }}</dd></div>
+                  @if (p.Total.OfficePf) { <div class="hr-pay__more"><dt>Office part of the provident fund, on top</dt><dd>{{ taka(p.Total.OfficePf) }}</dd></div> }
+                </dl>
+              </div>
+            </section>
+          }
+        </div>
+      }
+    }
+  </div>
+</app-main-wrapper>

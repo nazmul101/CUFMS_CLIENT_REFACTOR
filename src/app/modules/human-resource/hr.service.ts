@@ -13,6 +13,8 @@ import {
   HrHome,
   HrImportResult,
   HrMember,
+  HrPayroll,
+  HrPayrollAction,
   HrSalaryAnswer,
   HrSalaryException,
   HrSalaryItem,
@@ -103,6 +105,14 @@ export class HrService {
 
   deleteBasic(code: number, fromDate: string): Observable<HrAnswer> {
     return this.httpClient.delete<HrAnswer>(createUrl(`HumanResource/Employees/${code}/Salary/${fromDate}`));
+  }
+
+  payroll(month: string | null): Observable<HrPayroll> {
+    return this.httpClient.get<HrPayroll>(createUrl('HumanResource/Payroll' + (month ? `?month=${month}` : '')));
+  }
+
+  payrollAction(action: 'Calculate' | 'Send' | 'Approve' | 'SendBack' | 'Remove', values: HrPayrollAction): Observable<HrAnswer> {
+    return this.httpClient.post<HrAnswer>(createUrl(`HumanResource/Payroll/${action}`), values);
   }
 
   private form(file: File): FormData {

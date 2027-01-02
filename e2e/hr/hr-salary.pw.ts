@@ -33,7 +33,7 @@ test.describe('Human Resource salary', () => {
 
   test.beforeEach(() => {
     sql(`call hkcufms.sp_set_module_enabled(4, true);
-         delete from hrcufms.hr_employee_salary; delete from hrcufms.hr_employee_item; delete from hrcufms.hr_pay_scale; delete from hrcufms.hr_salary_item;
+         delete from hrcufms.hr_salary_sheet; delete from hrcufms.hr_employee_salary; delete from hrcufms.hr_employee_item; delete from hrcufms.hr_pay_scale; delete from hrcufms.hr_salary_item;
          insert into hrcufms.hr_salary_item (item_no, kind, name, calc, rate) values (1, 'A', 'House rent', 'P', 50), (2, 'A', 'Medical', 'P', 10), (3, 'A', 'Conveyance', 'F', 1500);
          delete from hrcufms.hr_setting; insert into hrcufms.hr_setting (id) values (1);
          delete from imagecufms.hr_employee_photo; delete from hrcufms.hr_employee_event; delete from hrcufms.hr_employee_education;

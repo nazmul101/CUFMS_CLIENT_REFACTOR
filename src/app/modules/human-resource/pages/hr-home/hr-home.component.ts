@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { HrHome } from '../../hr.models';
+import { HrHome, monthName, SHEET_STATUS, taka } from '../../hr.models';
 import { HrService } from '../../hr.service';
 
 interface SetupStep {
@@ -11,7 +11,7 @@ interface SetupStep {
 }
 
 /**
- * HR home (design board Main). Shows only what exists: the cards for attendance, leave and salary come with the
+ * HR home (design board Main). Shows only what exists: the cards for attendance and leave come with the
  * sessions that build those screens.
  */
 @Component({
@@ -25,6 +25,9 @@ export class HrHomeComponent implements OnInit, OnDestroy {
   home: HrHome | null = null;
   failed = false;
   steps: SetupStep[] = [];
+  readonly taka = taka;
+  readonly monthName = monthName;
+  readonly sheetStatus = SHEET_STATUS;
   private destroy$ = new Subject<void>();
 
   constructor(private hr: HrService) {}

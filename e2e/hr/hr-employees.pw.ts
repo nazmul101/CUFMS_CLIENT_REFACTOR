@@ -51,7 +51,7 @@ test.describe('Human Resource employees', () => {
 
   test.beforeEach(() => {
     sql(`call hkcufms.sp_set_module_enabled(4, true);
-         delete from hrcufms.hr_employee_salary; delete from hrcufms.hr_employee_item;
+         delete from hrcufms.hr_salary_sheet; delete from hrcufms.hr_employee_salary; delete from hrcufms.hr_employee_item;
          delete from imagecufms.hr_employee_photo; delete from hrcufms.hr_employee_event; delete from hrcufms.hr_employee_education;
          delete from hrcufms.hr_employee_nominee; delete from hrcufms.hr_employee;
          delete from hkcufms.sysmodulectrl where idsno = ${USER} and moduleno = 4;
