@@ -19,6 +19,6 @@ export class FooterComponent implements OnInit {
   }
 
     openModal() {
-      this.modalService.open(AboutComponent, { size: 'lg', backdrop: 'static' });
+      this.modalService.open(AboutComponent, { size: 'lg', backdrop: 'static', centered: true, ariaLabelledBy: 'about-title' });
     }
 }

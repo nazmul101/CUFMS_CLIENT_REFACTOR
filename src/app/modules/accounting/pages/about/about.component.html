@@ -1,33 +1,69 @@
-<div class="modal-body">
-  <button type="button" class="close mb-2" aria-label="Close" (click)="close()">
-    <span aria-hidden="true">&times;</span>
-  </button>
-  <div class="containers">
-    <div class="left-section">
-      <h1>Cooperative Union<br />Banking<br />Information<br />System</h1>
-      <p class="info-title"><strong>Version</strong></p>
-      <p class="version-number">{{ currentVersion }}</p>
-      <hr />
-      <p class="copyright"><strong>Copyright</strong></p>
-      <p class="organization">
-        <strong
-          >&copy; {{ currentYear }} Techconics &middot; Management
-          &amp; IT Consulting</strong
-        >
-      </p>
+<!-- About dialog, same look as the sign-in page: dark brand panel on the left, details on the right. -->
+<div class="ab cu-ui">
+  <section class="ab-hero">
+    <svg class="ab-pat" viewBox="0 0 400 480" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+        <pattern id="ab-pat-diamond" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M24 3 45 24 24 45 3 24Z" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="400" height="480" fill="url(#ab-pat-diamond)" />
+      <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.2">
+        <circle cx="340" cy="400" r="80" /><circle cx="340" cy="400" r="120" /><circle cx="340" cy="400" r="160" />
+      </g>
+      <g transform="translate(262 350)" fill="none" stroke="#cfe0f0" stroke-opacity=".4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 100V50l45-32 45 32v50" /><path d="M0 100h110" /><path d="M32 100V64M55 100V64M78 100V64" /><circle cx="55" cy="40" r="6" />
+      </g>
+    </svg>
+
+    <span class="ab-logo" aria-hidden="true">CU</span>
+    <h2 class="ab-name" id="about-title">CUFMS</h2>
+    <p class="ab-full">Cooperative Union Financial Management System</p>
+    <p class="ab-tag cu-bn" lang="bn">সমিতির দৈনন্দিন লেনদেন, হিসাব ও রিপোর্ট — এক জায়গায়।</p>
+    @if (currentVersion) {
+      <span class="ab-version">Version <b>{{ currentVersion }}</b></span>
+    }
+  </section>
+
+  <section class="ab-side">
+    <button type="button" class="ab-x" aria-label="Close" (click)="close()">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    @if (cooperativeName) {
+      <div class="ab-block">
+        <div class="ab-label">Cooperative</div>
+        <div class="ab-coop">{{ cooperativeName }}</div>
+      </div>
+    }
+
+    <div class="ab-block">
+      <div class="ab-label">What it does</div>
+      <ul class="ab-list">
+        <li><i class="ab-dot ab-dot--green"></i>Member savings and deposits</li>
+        <li><i class="ab-dot ab-dot--blue"></i>Loans and recovery</li>
+        <li><i class="ab-dot ab-dot--amber"></i>General ledger and accounts</li>
+        <li><i class="ab-dot ab-dot--violet"></i>Vouchers and reports</li>
+      </ul>
     </div>
 
-    <div class="right-section">
-      <img
-        src="../../../../../assets/images/techconics_logo.svg"
-        alt="Techconics Logo"
-        class="logo"
-      />
-      <div class="right-info">
-        <p class="developed-by"><strong>Developed By</strong></p>
-        <span class="company-name">Techconics</span>
-        <!-- Address, phone and email: waiting for Techconics' details from the owner. -->
+    <div class="ab-block">
+      <div class="ab-label">Developed by</div>
+      <div class="ab-dev">
+        <img src="assets/images/techconics_icon.svg" alt="" width="40" height="40" />
+        <div>
+          <b>Techconics</b>
+          <small>Management &amp; IT Consulting</small>
+        </div>
       </div>
+      <!-- Address, phone and email: waiting for Techconics' details from the owner. -->
     </div>
-  </div>
+
+    <div class="ab-foot">
+      <span>&copy; {{ currentYear }} Techconics</span>
+      <button type="button" class="cu-btn cu-btn--primary" (click)="close()">Close</button>
+    </div>
+  </section>
 </div>

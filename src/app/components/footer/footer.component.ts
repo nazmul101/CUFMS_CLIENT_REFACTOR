@@ -38,6 +38,6 @@ export class FooterComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
   openModal() {
-    this.modalService.open(AboutComponent, { size: 'lg', backdrop: 'static' });
+    this.modalService.open(AboutComponent, { size: 'lg', backdrop: 'static', centered: true, ariaLabelledBy: 'about-title' });
   }
 }
