@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -7,7 +8,6 @@ import { DebateVerifyAccounts, RebateParameter, RebateProcessPostModel } from 's
 import { YearClosingProcessService } from 'src/app/modules/accounting/services/year-closing-process.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
-import { environment } from 'src/environments/environment';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ReportCommonService } from 'src/app/services/report-common.service';
@@ -128,19 +128,13 @@ export class RebateVerifyListComponent implements OnInit,OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
         },
         (err) => {
           this.spinner.hide();
         }
       );
-  };
-  private setIframe = (x: any) => {
-
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath,"_blank");
   };
 
 

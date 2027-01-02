@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -14,7 +15,6 @@ import { DatePipe } from '@angular/common';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { Subject } from 'rxjs';
-import { environment } from 'src/environments/environment';
 import { AutoAnniversaryService } from 'src/app/services/auto-anniversary.service';
 
 @Component({
@@ -97,7 +97,7 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
     document.getElementById(`VoucherNo`).focus();
   };
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     if (
       this.AutoAnniversaryProcessForm.controls['SelectedAccountType'].value == 0
     ) {
@@ -113,7 +113,7 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -141,12 +141,6 @@ export class AutoAnniversaryProcessingComponent implements OnInit {
 
     console.log(this.reportModel.Values);
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
 
   Calculate() {
     if (this.AutoAnniversaryProcessForm.invalid) {

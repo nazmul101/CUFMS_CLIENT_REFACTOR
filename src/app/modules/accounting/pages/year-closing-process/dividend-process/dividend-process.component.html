@@ -95,8 +95,10 @@
       </div>
       <div class="sf-bar">
         <button type="button" (click)="onCalculation()" class="cu-btn">Calculation</button>
-        <button type="button" (click)="setParameter1()" class="cu-btn">View - Summary</button>
-        <button type="button" (click)="setParameter2()" class="cu-btn">View - Detail</button>
+        <button type="button" class="cu-btn" (click)="setParameter1('PRINT')">Print - Summary</button>
+        <button type="button" (click)="setParameter1('PREVIEW')" class="cu-btn">View - Summary</button>
+        <button type="button" class="cu-btn" (click)="setParameter2('PRINT')">Print - Detail</button>
+        <button type="button" (click)="setParameter2('PREVIEW')" class="cu-btn">View - Detail</button>
         <span class="sf-sp"></span>
         <button type="button" (click)="onPost()" class="cu-btn cu-btn--primary">Post</button>
         @if (showProofSheet) {
@@ -119,7 +121,8 @@
           </div>
         </div>
         <div class="sf-bar">
-          <button class="cu-btn cu-btn--primary" (click)="modalYes()">Print</button>
+          <button class="cu-btn" (click)="modalYes('PREVIEW')">Preview</button>
+          <button class="cu-btn cu-btn--primary" (click)="modalYes('PRINT')">Print</button>
           <button class="cu-btn cu-btn--danger" (click)="modalNo()">Exit</button>
         </div>
       </div>

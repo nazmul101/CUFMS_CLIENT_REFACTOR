@@ -19,7 +19,7 @@ import {
 import { LoanInfoReportService } from 'src/app/services/loan-info-report.service';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-member-nominee-statement-report',
@@ -249,11 +249,7 @@ export class MemberNomineeStatementReportComponent
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            if (type === 'CRV') {
-              this.setIframeCRV(x);
-            } else {
-              this.setIframe(x);
-            }
+            openHtmlReport(x, type !== 'PREVIEW');
             this.spinner.hide();
           },
           (err) => {
@@ -261,23 +257,5 @@ export class MemberNomineeStatementReportComponent
           }
         );
     }
-  };
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
-
-  private setIframeCRV = (x: any) => {
-    var iFramePath =
-      environment.reportUrl +
-      'id=' +
-      x.id +
-      '&token=' +
-      x.token +
-      '&type=crViewer';
-
-    window.open(iFramePath, '_blank');
   };
 }

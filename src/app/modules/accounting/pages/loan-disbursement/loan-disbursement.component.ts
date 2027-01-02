@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
@@ -30,7 +31,6 @@ import {
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
 import { ActivatedRoute } from '@angular/router';
-import { environment } from 'src/environments/environment';
 @Component({
     selector: 'app-loan-disbursement',
     templateUrl: './loan-disbursement.component.html',
@@ -504,7 +504,7 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
           location.reload();
         },
@@ -536,9 +536,4 @@ export class LoanDisbursementComponent implements OnInit, OnDestroy {
       new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode)
     );
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
-  };
 }

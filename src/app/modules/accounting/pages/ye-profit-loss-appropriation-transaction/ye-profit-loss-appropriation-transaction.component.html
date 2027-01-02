@@ -26,7 +26,8 @@
           <button type="button" (click)="processBtnClick()" class="cu-btn">Process</button>
         }
         @if (showVoucher) {
-          <button type="button" (click)="setParameter1()" class="cu-btn">Preview / Print</button>
+          <button type="button" class="cu-btn" (click)="setParameter1('PRINT')">Print</button>
+          <button type="button" (click)="setParameter1('PREVIEW')" class="cu-btn">Preview</button>
         }
         @if (showVoucher) {
           <button type="button" (click)="postBtnClick()" class="cu-btn cu-btn--primary">Post</button>

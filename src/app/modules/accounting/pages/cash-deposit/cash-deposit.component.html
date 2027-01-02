@@ -66,9 +66,10 @@
               }
             </div>
             <div class="cd-vt">
-              <button class="cu-btn" type="button" (click)="getReportToken()">
+              <button class="cu-btn" type="button" (click)="getReportToken('PREVIEW')">
                 View Transactions
               </button>
+              <button class="cu-btn" type="button" (click)="getReportToken('PRINT')">Print</button>
             </div>
 
             @if (!UserData?.AutoVchflag) {

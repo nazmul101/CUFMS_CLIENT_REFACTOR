@@ -1,8 +1,8 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
-import { environment } from 'src/environments/environment';
 import { Subject } from 'rxjs';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import {
@@ -234,11 +234,7 @@ export class PreviousTransactionTransferReportComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
-            this.setIframeCRV(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -246,24 +242,6 @@ export class PreviousTransactionTransferReportComponent
         }
       );
     // }
-  };
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
-
-  private setIframeCRV = (x: any) => {
-    var iFramePath =
-      environment.reportUrl +
-      'id=' +
-      x.id +
-      '&token=' +
-      x.token +
-      '&type=crViewer';
-
-    window.open(iFramePath, '_blank');
   };
 
   applicationDateChange() {

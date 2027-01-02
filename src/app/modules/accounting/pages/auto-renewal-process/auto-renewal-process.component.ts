@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
@@ -10,7 +11,6 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { Subject } from 'rxjs';
-import { environment } from 'src/environments/environment';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 
 @Component({
@@ -277,7 +277,7 @@ export class AutoRenewalProcessComponent implements OnInit {
       );
   };
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     if (this.AutoRenewalProcessForm.invalid) {
       alert('Please Input the value');
       return;
@@ -291,7 +291,7 @@ export class AutoRenewalProcessComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -320,10 +320,4 @@ export class AutoRenewalProcessComponent implements OnInit {
 
     console.log(this.reportModel.Values);
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
 }

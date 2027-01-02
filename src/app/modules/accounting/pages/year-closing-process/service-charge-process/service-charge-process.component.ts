@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
@@ -18,7 +19,6 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import {
   CalculationStatusModel,
   InterestParamModel,
@@ -205,7 +205,7 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
     console.log(this.storetDate);
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     if (this.setupForm.value.AccountTypeCode == '') {
       this.toaster.warning('Please Select a AccType!!!');
       return;
@@ -226,7 +226,7 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -261,12 +261,6 @@ export class ServiceChargeProcessComponent implements OnInit, OnDestroy {
       new ReportKeyValue('AccNo', '112')
     );
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
 
   exitPage() {
     this.router.navigate(['accounting/']);

@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
@@ -21,7 +22,6 @@ import { getUserInfo } from 'src/app/selector/user.selectors';
 import { EncashmentService } from 'src/app/services/encashment.service';
 import { ImageProcessingService } from 'src/app/services/image-processing.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import {
   EncashmentAccountViewModel,
   EncashmentCreateModel,
@@ -546,7 +546,7 @@ export class EncashmentComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
           location.reload();
         },
@@ -579,11 +579,6 @@ export class EncashmentComponent implements OnInit {
       new ReportKeyValue('TransactionTypeCode', fValue.TransactionTypeCode)
     );
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
-  };
 
   refresh() {
     location.reload();

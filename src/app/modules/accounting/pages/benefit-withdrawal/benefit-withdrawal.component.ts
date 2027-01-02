@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   UntypedFormArray,
@@ -21,7 +22,6 @@ import {
 } from 'src/app/Models/report-common.model';
 import { InterestWithdrawalService } from 'src/app/services/interest-withdrawal.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import {
   IInterestAccountDetails,
   IInterestTransactionModel,
@@ -604,7 +604,7 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
           location.reload();
         },
@@ -634,12 +634,6 @@ export class BenefitWithdrawalComponent implements OnInit, OnDestroy {
       );
     }
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
 
   exitPage() {
     this.router.navigate(['accounting/']);

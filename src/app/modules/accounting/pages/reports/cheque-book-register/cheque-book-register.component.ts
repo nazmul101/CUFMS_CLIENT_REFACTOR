@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
@@ -18,7 +19,6 @@ import {
 } from 'src/app/Models/report-common.model';
 import { ChequeBookReportService } from 'src/app/services/chequebook-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 
 @Component({
     selector: 'app-cheque-book-register',
@@ -269,11 +269,7 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         async (x) => {
-          if (type === 'CRV') {
-            await this.setIframeCRV(x);
-          } else {
-            await this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
           setTimeout(() => {
             location.reload();
@@ -324,20 +320,4 @@ export class ChequeBookRegisterComponent implements OnInit, OnDestroy {
 
     this.reportModel.Values.push(new ReportKeyValue('AccNo', fValue.AccNumber));
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
-  };
-  private setIframeCRV = (x: any) => {
-    var iFramePath =
-      environment.reportUrl +
-      'id=' +
-      x.id +
-      '&token=' +
-      x.token +
-      '&type=crViewer';
-
-    window.open(iFramePath, '_blank');
-  };
 }

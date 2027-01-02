@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
@@ -13,7 +14,6 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import { BudgetInputLoadModel } from '../../models/accounting-input-budget.model';
 import { LoanPaymentScheduleService } from '../../services/loan-payment-schedule.service';
 
@@ -293,7 +293,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
     );
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: any) => {
     // let mNo = this.PrevTransTransferListForm.controls['MemNo'].value;
     // console.log(mNo);
     // if (mNo === '') {
@@ -309,7 +309,7 @@ export class LoanPaymentScheduleComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -317,11 +317,5 @@ export class LoanPaymentScheduleComponent implements OnInit {
         }
       );
     // }
-  };
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
   };
 }

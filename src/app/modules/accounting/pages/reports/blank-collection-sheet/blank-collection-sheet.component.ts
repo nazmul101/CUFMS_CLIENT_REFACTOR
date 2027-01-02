@@ -7,7 +7,6 @@ import {
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
-import { environment } from 'src/environments/environment';
 import { Subject } from 'rxjs';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import {
@@ -27,6 +26,7 @@ import { Router } from '@angular/router';
 import { CSBlankSheetReportService } from 'src/app/services/cs-blank-sheet-report.service';
 import { CSBlankSheetReportPageLoadModel } from '../../../models/cs-blank-sheet-report.model';
 import { FinalAccountsReportService } from 'src/app/services/final-accounts-report.service';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-blank-collection-sheet',
@@ -125,11 +125,7 @@ export class BlankCollectionSheetComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
-            this.setIframeCRV(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -173,24 +169,6 @@ export class BlankCollectionSheetComponent implements OnInit {
 
     console.log(this.reportModel.Values);
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
-
-  private setIframeCRV = (x: any) => {
-    var iFramePath =
-      environment.reportUrl +
-      'id=' +
-      x.id +
-      '&token=' +
-      x.token +
-      '&type=crViewer';
-
-    window.open(iFramePath, '_blank');
-  };
 
   exitPage() {
     this.router.navigate(['accounting/']);

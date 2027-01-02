@@ -138,7 +138,10 @@
             <button id="update" type="button" class="cu-btn cu-btn--primary ctx-btn-wide" (click)="onCreate()">
               Update
             </button>
-            <button type="button" (click)="setParameter1()" class="cu-btn">
+            <button type="button" (click)="setParameter1('PREVIEW')" class="cu-btn">
+              Preview
+            </button>
+            <button type="button" (click)="setParameter1('PRINT')" class="cu-btn">
               Print
             </button>
             <button type="button" (click)="onCancel()" class="cu-btn">

@@ -3,5 +3,4 @@
 export const environment = {
   production: false,
   baseUrl: 'http://localhost:5600/',
-  reportUrl: 'http://localhost:5690/ExecuteReport.aspx?',
 };

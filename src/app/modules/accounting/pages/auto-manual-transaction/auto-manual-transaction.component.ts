@@ -26,7 +26,7 @@ import {
 } from 'src/app/Models/report-common.model';
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { AccountingService } from './../../services/accounting.service';
 
 @Component({
@@ -336,8 +336,8 @@ export class AutoManualTransactionComponent implements OnInit {
       });
   }
 
-  Preview() {
-    this.setParameter1();
+  Preview(type = '') {
+    this.setParameter1(type);
     this.spinner.show();
     this.pService
       .Preview(+this.AutoManualTransferForm.get('AccountTypeId').value)
@@ -402,7 +402,7 @@ export class AutoManualTransactionComponent implements OnInit {
       });
   }
 
-  public setParameter1(): void {
+  public setParameter1(type = ''): void {
     this.reportModel.Values = [];
     let selectedCode = this.inputHelpData.AccountTypeList.find(
       (x) => x.Id == this.AutoManualTransferForm.value.AccountTypeId
@@ -450,10 +450,10 @@ export class AutoManualTransactionComponent implements OnInit {
       this.reportModel.Values.push(new ReportKeyValue('CommonNo4', '0'));
     }
     this.reportModel.ReportName = 'rptCsManualAutoTransaction';
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type = '') => {
     this.spinner.show();
 
     console.log(this.reportModel);
@@ -462,17 +462,12 @@ export class AutoManualTransactionComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
           this.spinner.hide();
         }
       );
-  };
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
   };
 }

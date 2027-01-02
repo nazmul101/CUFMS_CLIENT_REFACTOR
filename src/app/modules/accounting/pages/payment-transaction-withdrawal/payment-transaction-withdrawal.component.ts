@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { IWithdrawCreate } from './../../models/payment-withdrawal.model';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
@@ -30,7 +31,6 @@ import { UserInfo } from 'src/app/Models/Common.model';
 import { Store, select } from '@ngrx/store';
 import { getUserInfo } from 'src/app/selector/user.selectors';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
-import { environment } from 'src/environments/environment';
 import {
   ReportCommonModel,
   ReportKeyValue,
@@ -775,7 +775,7 @@ export class PaymentTransactionWithdrawalComponent
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, true);
           this.spinner.hide();
           location.reload();
         },
@@ -808,9 +808,4 @@ export class PaymentTransactionWithdrawalComponent
       new ReportKeyValue('transactionTypeCode', fValue.TransactionTypeCode)
     );
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
-  };
 }

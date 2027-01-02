@@ -19,7 +19,7 @@ import {
 import { LedgerBalanceReportReportService } from 'src/app/services/ledger-balance-report.service';
 import { LoanReceivedReportService } from 'src/app/services/loanreceived-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { LedgerBalanceReportPageLoadModel } from '../../../models/ledger-balance-report.model';
 
 @Component({
@@ -141,11 +141,7 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          if (type === 'CRV') {
-            this.setIframeCRV(x);
-          } else {
-            this.setIframe(x);
-          }
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -174,23 +170,6 @@ export class LedgerBalanceReportByCtrlComponent implements OnInit {
 
     console.log(this.reportModel.Values);
   }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
-  private setIframeCRV = (x: any) => {
-    var iFramePath =
-      environment.reportUrl +
-      'id=' +
-      x.id +
-      '&token=' +
-      x.token +
-      '&type=crViewer';
-
-    window.open(iFramePath, '_blank');
-  };
 
   exitPage() {
     this.router.navigate(['accounting/']);

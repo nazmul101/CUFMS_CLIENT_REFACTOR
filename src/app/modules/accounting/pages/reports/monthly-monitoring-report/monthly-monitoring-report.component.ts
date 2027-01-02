@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -7,7 +8,6 @@ import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import { MonthlyMonitoringFinalHeadDataModel } from '../../../models/monthly-monitoring-report.model';
 import { AccountingService } from '../../../services/accounting.service';
 import { MobileSmsService } from '../../../services/mobile-sms.service';
@@ -219,7 +219,7 @@ export class MonthlyMonitoringReportComponent implements OnInit {
     })
   }
 
-  btnPrint1(){
+  btnPrint1(type?: string){
     var fValue = this.monthlyMonitoringReportForm.value;
     this.reportModel.Values = [];
 
@@ -261,10 +261,10 @@ export class MonthlyMonitoringReportComponent implements OnInit {
       );
     }
     this.reportModel.ReportName = 'rptCsMonitoringReport1';
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
-  btnPrint2(){
+  btnPrint2(type?: string){
     var fValue = this.monthlyMonitoringReportForm.value;
     this.reportModel.Values = [];
 
@@ -310,10 +310,10 @@ export class MonthlyMonitoringReportComponent implements OnInit {
       );
     }
     this.reportModel.ReportName = 'rptCsMonitoringReport2';
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
-  btnPrint3(){
+  btnPrint3(type?: string){
     var fValue = this.monthlyMonitoringReportForm.value;
     this.reportModel.Values = [];
 
@@ -394,11 +394,11 @@ export class MonthlyMonitoringReportComponent implements OnInit {
       );
       this.reportModel.ReportName = 'rptCsMonitoringReport4';
     }
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     this.spinner.show();
     console.log(this.reportModel);
     this.aService
@@ -406,19 +406,13 @@ export class MonthlyMonitoringReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
           this.spinner.hide();
         }
       );
-  }
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
   }
 
 }

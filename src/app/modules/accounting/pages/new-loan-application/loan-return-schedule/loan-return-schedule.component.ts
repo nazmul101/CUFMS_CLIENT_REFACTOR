@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy, Input, inject } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {
@@ -17,7 +18,6 @@ import {
 } from 'src/app/Models/report-common.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 
-import { environment } from 'src/environments/environment';
 
 import { ReportEnum } from 'src/app/enums/report-enum';
 import { FormGroup, FormControl } from '@angular/forms';
@@ -180,7 +180,7 @@ export class LoanReturnScheduleComponent implements OnInit {
 
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: any) => {
     this.spinner.show();
     this.setParameter();
     this.displayIFrame = true;
@@ -190,7 +190,7 @@ export class LoanReturnScheduleComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -198,12 +198,5 @@ export class LoanReturnScheduleComponent implements OnInit {
         }
       );
     // }
-  };
-
-  private setIframe = (x: any) => {
-
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath,"_blank");
   };
 }

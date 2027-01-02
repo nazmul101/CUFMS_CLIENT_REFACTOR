@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -15,7 +16,6 @@ import {
 } from 'src/app/Models/report-common.model';
 import { getCommonData } from 'src/app/selector/user.selectors';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import {
   CalculationStatusModel,
   InterestParamModel,
@@ -211,7 +211,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
     }
   }
 
-  public setParameter1(): void {
+  public setParameter1(type?: string): void {
     var fValue = this.setupForm.value;
 
     this.reportModel.Values = [];
@@ -246,14 +246,14 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsSBInterestReport';
     }
 
-    this.getReportToken();
+    this.getReportToken(type);
     setTimeout(() => {
       window.location.reload();
     }, 1000); // 1000 milliseconds = 1 second
     //window.location.reload();
   }
 
-  public setParameter2(): void {
+  public setParameter2(type?: string): void {
     var fValue = this.setupForm.value;
     this.reportModel.Values = [];
 
@@ -287,14 +287,14 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
       this.reportModel.ReportName = 'rptCsSBInterestDetailReport';
     }
 
-    this.getReportToken();
+    this.getReportToken(type);
     setTimeout(() => {
       window.location.reload();
     }, 1000); // 1000 milliseconds = 1 second
     //window.location.reload();
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     this.spinner.show();
     this.displayIFrame = true;
     console.log(this.reportModel);
@@ -303,7 +303,7 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, type !== 'PREVIEW');
 
           this.spinner.hide();
         },
@@ -311,10 +311,5 @@ export class StandardProcessComponent implements OnInit, OnDestroy {
           this.spinner.hide();
         }
       );
-  };
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
   };
 }

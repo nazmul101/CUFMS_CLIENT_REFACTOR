@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -11,7 +12,6 @@ import {
   ReportKeyValue,
 } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import { YearEndService } from '../../services/year-end.service';
 
 @Component({
@@ -122,14 +122,14 @@ export class YeProfitLossAppropriationTransactionComponent implements OnInit {
       });
   }
 
-  public setParameter1(): void {
+  public setParameter1(type?: string): void {
     this.reportModel.Values = [];
     this.reportModel.Values.push(new ReportKeyValue('fDate', this.yearEndDate));
     this.reportModel.ReportName = 'rptYEProfitLossAppropriationAccount';
-    this.getReportToken();
+    this.getReportToken(type);
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     this.spinner.show();
     console.log(this.reportModel);
     this.aService
@@ -137,16 +137,12 @@ export class YeProfitLossAppropriationTransactionComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
           this.spinner.hide();
         }
       );
-  };
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-    window.open(iFramePath, '_blank');
   };
 }

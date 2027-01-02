@@ -12,7 +12,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import { Subject } from 'rxjs';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
-import { environment } from 'src/environments/environment';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 
 @Component({
     selector: 'app-approve-member-application',
@@ -217,7 +217,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
 
 
 
-  public getReportToken = (item:any) => {
+  public getReportToken = (item:any, type?: string) => {
     console.log("Item",item)
     this.spinner.show();
     this.setParameter(item);
@@ -228,7 +228,7 @@ export class ApproveMemberApplicationComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -247,11 +247,5 @@ export class ApproveMemberApplicationComponent implements OnInit {
     );
 
   }
-
-    private setIframe=(x:any)=>{
-
-      var iFramePath =environment.reportUrl + 'id=' + x.id +'&token=' + x.token;
-      window.open(iFramePath,"_blank");
-    }
 
 }

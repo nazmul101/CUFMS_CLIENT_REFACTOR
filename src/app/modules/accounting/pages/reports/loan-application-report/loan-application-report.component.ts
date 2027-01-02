@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -7,7 +8,6 @@ import { Subject } from 'rxjs';
 import { first, takeUntil } from 'rxjs/operators';
 import { ReportCommonModel, ReportKeyValue } from 'src/app/Models/report-common.model';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import { __await } from 'tslib';
 import { AccTypeModel } from '../../../models/member-application.model';
 import { EditLoanApplicationService } from '../../../services/edit-loan-application.service';
@@ -56,7 +56,7 @@ export class LoanApplicationReportComponent implements OnInit {
   }
 
 
-  async changeLoanAppNo() {
+  async changeLoanAppNo(type?: any) {
 
     if (
       this.LoanApplicationReportForm.value.loanAppNo != '' &&
@@ -101,7 +101,7 @@ export class LoanApplicationReportComponent implements OnInit {
           }
         }
       });
-      this.getReportToken();
+      this.getReportToken(type);
     } else {
       alert("Application No Not Found!")
     }
@@ -111,7 +111,7 @@ export class LoanApplicationReportComponent implements OnInit {
 
 
 
-  getReportToken () {
+  getReportToken (type?: any) {
     this.setParameter();
     this.displayIFrame = true;
     console.log(this.reportModel);
@@ -120,7 +120,7 @@ export class LoanApplicationReportComponent implements OnInit {
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (x) => {
-          this.setIframe(x);
+          openHtmlReport(x, type !== 'PREVIEW');
           this.spinner.hide();
         },
         (err) => {
@@ -159,11 +159,6 @@ export class LoanApplicationReportComponent implements OnInit {
     );
     this.reportModel.Values.push(new ReportKeyValue('MemNo', this.MemNo));
     this.reportModel.Values.push(new ReportKeyValue('MemType', this.MemType));
-  }
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath,"_blank");
   }
 
   getAcctype(){

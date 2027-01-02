@@ -99,7 +99,8 @@
       </div>
       <div class="sf-bar">
         <button type="button" (click)="onCalculation()" class="cu-btn">Calculation</button>
-        <button type="button" (click)="setParameter1()" class="cu-btn">View</button>
+        <button type="button" class="cu-btn" (click)="setParameter1('PRINT')">Print</button>
+        <button type="button" (click)="setParameter1('PREVIEW')" class="cu-btn">View</button>
         <button type="button" (click)="onPost()" class="cu-btn cu-btn--primary">Post</button>
         <button type="button" (click)="onReversePost()" class="cu-btn cu-btn--danger">Post - Reverse</button>
         <button type="button" (click)="onVerifyList()" class="cu-btn">Verify Calculation</button>

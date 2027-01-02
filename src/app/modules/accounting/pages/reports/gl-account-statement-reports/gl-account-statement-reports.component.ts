@@ -1,4 +1,5 @@
 import { DatePipe, Location } from '@angular/common';
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -20,7 +21,6 @@ import {
 } from 'src/app/Models/report-common.model';
 import { GLAccountStatementService } from 'src/app/services/gl-account-statement-report.service';
 import { ReportCommonService } from 'src/app/services/report-common.service';
-import { environment } from 'src/environments/environment';
 import { GLAccountStatementPageLoadModel } from '../../../models/gl-account-statement-report.model';
 @Component({
     selector: 'app-gl-account-statement-reports',
@@ -472,11 +472,7 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
         .subscribe(
           (x) => {
             console.log('Value Of X:', x);
-            if (type === 'CRV') {
-              this.setIframeCRV(x);
-            } else {
-              this.setIframe(x);
-            }
+            openHtmlReport(x, type !== 'PREVIEW');
             this.spinner.hide();
           },
           (err) => {
@@ -484,23 +480,6 @@ export class GlAccountStatementReportsComponent implements OnInit, OnDestroy {
           }
         );
     }
-  };
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
-  };
-  private setIframeCRV = (x: any) => {
-    var iFramePath =
-      environment.reportUrl +
-      'id=' +
-      x.id +
-      '&token=' +
-      x.token +
-      '&type=crViewer';
-
-    window.open(iFramePath, '_blank');
   };
 
   // Back button function

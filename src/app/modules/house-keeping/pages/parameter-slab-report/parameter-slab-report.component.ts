@@ -1,3 +1,4 @@
+import { openHtmlReport } from 'src/app/helpers/html-report';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormBuilder,
@@ -10,7 +11,6 @@ import { HouseKeepingService } from '../../house-keeping.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { first, takeUntil } from 'rxjs/operators';
 import { SafeResourceUrl, DomSanitizer } from '@angular/platform-browser';
-import { environment } from 'src/environments/environment';
 import { Subject } from 'rxjs';
 import { ReportCommonService } from 'src/app/services/report-common.service';
 import {
@@ -138,7 +138,7 @@ export class ParameterSlabReportComponent implements OnInit {
     );
   }
 
-  public getReportToken = () => {
+  public getReportToken = (type?: string) => {
     let AccType = this.ParameterSlabReportForm.controls['AccType'].value;
     console.log(AccType);
     if (AccType == 0) {
@@ -153,7 +153,7 @@ export class ParameterSlabReportComponent implements OnInit {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (x) => {
-            this.setIframe(x);
+            openHtmlReport(x, type !== 'PREVIEW');
             this.spinner.hide();
           },
           (err) => {
@@ -161,11 +161,5 @@ export class ParameterSlabReportComponent implements OnInit {
           }
         );
     }
-  };
-
-  private setIframe = (x: any) => {
-    var iFramePath = environment.reportUrl + 'id=' + x.id + '&token=' + x.token;
-
-    window.open(iFramePath, '_blank');
   };
 }
