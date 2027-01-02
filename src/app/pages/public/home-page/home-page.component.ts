@@ -32,7 +32,7 @@ export interface QuickAction {
 }
 
 /** Module numbers used by the existing module pages (same mapping as getMenuListModule). */
-const MODULE_BY_PREFIX: { [prefix: string]: number } = { accounting: 1, housekeeping: 2, booth: 3 };
+const MODULE_BY_PREFIX: { [prefix: string]: number } = { accounting: 1, housekeeping: 2, booth: 3, hr: 4 };
 
 @Component({
     selector: 'app-home-page',
@@ -167,6 +167,6 @@ export class HomePageComponent implements OnInit,OnDestroy {
   }
 
   initialModuleIcon(no: any): string {
-    return no == 1 ? 'ledger' : no == 3 ? 'person' : no == 2 ? 'gear' : 'star';
+    return no == 1 ? 'ledger' : no == 3 || no == 4 ? 'person' : no == 2 ? 'gear' : 'star';
   }
 }

@@ -1,0 +1,205 @@
+<app-main-wrapper module="4">
+  <div class="cu-page cu-ui hks">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">Human Resource &rsaquo; Reports and Setup</div>
+        <h1 class="cu-page-title">HR setup</h1>
+        <div class="hr-bn cu-bn" lang="bn">এইচআর সেটিংস</div>
+      </div>
+      @if (setup && !setup.SavedAt) {
+        <span class="hks-chip hks-chip--warn">Standard values, not saved yet</span>
+      }
+    </div>
+
+    @if (failed) {
+      <section class="hks-card hr-refused" role="alert">
+        <b>HR setup cannot be opened</b>
+        <span>It may not be given to you, or Human Resource is switched off for this cooperative. Ask your administrator.</span>
+      </section>
+    }
+
+    @if (setup) {
+      <section class="hks-card">
+        <div class="hks-card__head">
+          <b>Accounts used by the salary voucher</b>
+          <span class="hks-card__sub">Type a GL code or pick an account</span>
+        </div>
+        <div class="hks-scroll hks-scroll--tall">
+          <table class="hks-table hr-acc" id="hrAccounts">
+            <thead>
+              <tr>
+                <th scope="col">Salary head</th>
+                <th scope="col">Side</th>
+                <th scope="col">Account</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (a of setup.Accounts; track a.HeadCode) {
+                <tr>
+                  <td>{{ a.HeadName }}</td>
+                  <td>{{ a.Side === 'D' ? 'Debit' : 'Credit' }}</td>
+                  <td>
+                    <div class="hr-gl">
+                      <input
+                        #code
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="9"
+                        class="cu-input cu-mono"
+                        [attr.aria-label]="a.HeadName + ': GL code'"
+                        [attr.aria-invalid]="accountErrors.has(a.HeadCode)"
+                        [value]="a.GlCode ?? ''"
+                        (change)="typeCode(a, code)"
+                      />
+                      <select
+                        class="cu-input cu-select"
+                        [attr.aria-label]="a.HeadName + ': account'"
+                        [ngModel]="a.GlCode"
+                        (ngModelChange)="setCode(a, $event); code.value = $event ?? ''"
+                      >
+                        <option [ngValue]="null">No account chosen</option>
+                        @for (g of glAccounts; track g.GlCode) {
+                          <option [ngValue]="g.GlCode">{{ g.GlCode }} - {{ g.GlName }}</option>
+                        }
+                      </select>
+                    </div>
+                    @if (accountErrors.get(a.HeadCode); as e) {
+                      <div class="hks-err" role="alert">{{ e }}</div>
+                    }
+                  </td>
+                  <td>
+                    @switch (statusOf(a)) {
+                      @case ('ok') { <span class="cu-badge cu-badge--ok">Set</span> }
+                      @case ('bad') { <span class="cu-badge cu-badge--bad">Check</span> }
+                      @default { <span class="cu-badge cu-badge--warn">Not set</span> }
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="hks-cols hks-cols--even">
+        <section class="hks-card">
+          <div class="hks-card__head"><b>Salary rules</b></div>
+          <div class="hks-card__body hks-grid">
+            <div class="cu-field hks-s6">
+              <label for="hrDays">Days in a salary month</label>
+              <input id="hrDays" type="number" min="1" max="31" class="cu-input cu-mono" [(ngModel)]="setup.Rules.SalaryMonthDays" />
+            </div>
+            <div class="cu-field hks-s6">
+              <label for="hrAbsent">Absent deduction on</label>
+              <select id="hrAbsent" class="cu-input cu-select" [(ngModel)]="setup.Rules.AbsentOn">
+                <option value="G">Gross salary</option>
+                <option value="B">Basic salary</option>
+              </select>
+            </div>
+            <div class="cu-field hks-s6">
+              <label for="hrPf">Provident fund percent</label>
+              <input id="hrPf" type="number" min="0" max="100" step="0.01" class="cu-input cu-mono" [(ngModel)]="setup.Rules.PfPercent" />
+            </div>
+            <div class="cu-field hks-s6">
+              <label for="hrRound">Round amounts to</label>
+              <select id="hrRound" class="cu-input cu-select" [(ngModel)]="setup.Rules.RoundTo">
+                <option [ngValue]="1">1 Taka</option>
+                <option [ngValue]="0">No rounding</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="hks-card">
+          <div class="hks-card__head"><b>Yearly leave</b></div>
+          <div class="hks-card__body hks-grid">
+            <div class="cu-field hks-s6">
+              <label for="hrCasual">Casual leave, days</label>
+              <input id="hrCasual" type="number" min="0" max="366" class="cu-input cu-mono" [(ngModel)]="setup.Rules.CasualLeaveDays" />
+            </div>
+            <div class="cu-field hks-s6">
+              <label for="hrSick">Sick leave, days</label>
+              <input id="hrSick" type="number" min="0" max="366" class="cu-input cu-mono" [(ngModel)]="setup.Rules.SickLeaveDays" />
+            </div>
+            <div class="cu-field hks-s6">
+              <label for="hrEarned">Earned leave, days</label>
+              <input id="hrEarned" type="number" min="0" max="366" class="cu-input cu-mono" [(ngModel)]="setup.Rules.EarnedLeaveDays" />
+            </div>
+            <div class="cu-field hks-s6">
+              <label for="hrCarry">Carry unused earned leave</label>
+              <select id="hrCarry" class="cu-input cu-select" [(ngModel)]="setup.Rules.CarryEarnedLeave">
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+              </select>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="hks-cols hks-cols--even">
+        <section class="hks-card">
+          <div class="hks-card__head"><b>Who can do what</b></div>
+          <div class="hks-scroll">
+            <table class="hks-table">
+              <thead>
+                <tr>
+                  <th scope="col">Role</th>
+                  <th scope="col">See salary</th>
+                  <th scope="col">Prepare</th>
+                  <th scope="col">Approve</th>
+                  <th scope="col">Post voucher</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (r of setup.Roles; track r.RoleNo) {
+                  <tr>
+                    <td><b>{{ r.Name }}</b></td>
+                    <td>{{ r.SeeSalary ? 'Yes' : 'Own payslip only' }}</td>
+                    <td>{{ r.PrepareSalary ? 'Yes' : 'No' }}</td>
+                    <td>{{ r.Approve ? 'Yes' : 'No' }}</td>
+                    <td>{{ r.PostVoucher ? 'Yes' : 'No' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="hks-card">
+          <div class="hks-card__head">
+            <b>Role of each HR user</b>
+            <span class="hks-count">{{ setup.Users.length }}</span>
+          </div>
+          <div class="hks-scroll">
+            <table class="hks-table" id="hrUsers">
+              <thead>
+                <tr><th scope="col">ID</th><th scope="col">User</th><th scope="col">Role</th></tr>
+              </thead>
+              <tbody>
+                @for (u of setup.Users; track u.IdsNo) {
+                  <tr>
+                    <td class="m">{{ u.IdsNo }}</td>
+                    <td>{{ u.IdsName }}</td>
+                    <td>
+                      <select class="cu-input cu-select hr-role" [attr.aria-label]="'Role of ' + u.IdsName" [(ngModel)]="u.RoleNo">
+                        @for (r of setup.Roles; track r.RoleNo) {
+                          <option [ngValue]="r.RoleNo">{{ r.Name }}</option>
+                        }
+                      </select>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="hks-bar hr-save">
+        <span class="hr-note hks-sp">{{ changed ? 'You have changes that are not saved.' : '' }}</span>
+        <button type="button" class="cu-btn cu-btn--primary" id="hrSave" [disabled]="saving || (!changed && !!setup.SavedAt)" (click)="save()">Save</button>
+      </div>
+    }
+  </div>
+</app-main-wrapper>

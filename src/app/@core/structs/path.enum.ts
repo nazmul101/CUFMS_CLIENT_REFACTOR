@@ -22,6 +22,7 @@ export enum Path {
   HouseKeeping = 'housekeeping',
   Accounting = 'accounting',
   Booth = 'booth',
+  HumanResource = 'hr',
 
 
 

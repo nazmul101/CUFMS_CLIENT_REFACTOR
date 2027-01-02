@@ -94,6 +94,8 @@ export class ModuleSwitchService {
           this.router.navigate(['/booth']);
         } else if (module.ModuleNo == 2) {
           this.router.navigate(['/housekeeping']);
+        } else if (module.ModuleNo == 4) {
+          this.router.navigate(['/hr']);
         }
         this.store.dispatch(new UserActions.LoadMenuListsSuccess({ data: menu }));
         this.store.dispatch(new UserActions.LoadModuleNo({ data: module.ModuleNo }));

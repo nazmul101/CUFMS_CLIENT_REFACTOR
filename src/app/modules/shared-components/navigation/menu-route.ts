@@ -3,6 +3,7 @@ export const MENU_MODULES: { id: string; name: string }[] = [
   { id: '1', name: 'accounting' },
   { id: '3', name: 'booth' },
   { id: '2', name: 'housekeeping' },
+  { id: '4', name: 'hr' },
 ];
 
 /**

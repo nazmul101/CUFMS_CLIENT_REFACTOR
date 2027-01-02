@@ -16,6 +16,10 @@ export const PRIVATE_ROUTES: Routes = [
     {
       path: Path.Booth ,
       loadChildren: () => import('../modules/booth/booth.module').then(m => m.BoothModule)
+    },
+    {
+      path: Path.HumanResource,
+      loadChildren: () => import('../modules/human-resource/human-resource.module').then(m => m.HumanResourceModule)
     }
 
  ]

@@ -1,0 +1,79 @@
+/* Human Resource pages: what the shared House Keeping look (_hk-system.css, hks-) does not have. */
+.hr-bn {
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-label);
+}
+.hr-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(220px * var(--cu-scale)), 1fr));
+  gap: calc(18px * var(--cu-scale));
+}
+.hr-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: calc(16px * var(--cu-scale)) calc(20px * var(--cu-scale));
+}
+.hr-tile__label {
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-label);
+  font-weight: 500;
+}
+.hr-tile__no {
+  font-family: var(--cu-font-num);
+  font-size: calc(28px * var(--cu-scale));
+  line-height: 1.2;
+}
+.hr-tile__sub,
+.hr-note {
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-label);
+}
+.hr-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hr-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: calc(12px * var(--cu-scale)) calc(22px * var(--cu-scale));
+  border-bottom: 1px solid #eef1f5;
+}
+.hr-step:last-child {
+  border-bottom: 0;
+}
+.hr-step__text {
+  display: flex;
+  flex-direction: column;
+}
+.hr-step__text > span {
+  color: var(--cu-muted);
+  font-size: var(--cu-fs-label);
+}
+.hr-refused {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: calc(20px * var(--cu-scale)) calc(22px * var(--cu-scale));
+}
+.hr-acc {
+  min-width: calc(820px * var(--cu-scale));
+}
+.hr-acc .hr-gl {
+  display: grid;
+  grid-template-columns: calc(120px * var(--cu-scale)) minmax(0, 1fr);
+  gap: 8px;
+}
+.hr-save {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  border: 1px solid var(--cu-border);
+  border-radius: calc(12px * var(--cu-scale));
+}
+.hr-role {
+  max-width: calc(260px * var(--cu-scale));
+}

@@ -177,7 +177,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
   get currentModuleName(): string {
     const m = this.modules.find((x) => x.ModuleNo == (this.module as any));
     if (m) return String(m.ModuleName);
-    return this.module == '2' ? 'House Keeping' : this.module == '3' ? 'Booth' : 'Accounts Service';
+    return this.module == '2' ? 'House Keeping' : this.module == '3' ? 'Booth' : this.module == '4' ? 'Human Resource' : 'Accounts Service';
   }
 
   toggleModuleMenu(): void {
@@ -345,6 +345,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
   /** Icon for a level-1 group (design: Sidebar.dc.html); unknown names get a generic icon. */
   iconFor(name: any): string {
     const key = String(name ?? '').trim().toLowerCase();
+    if (key === 'hr home') return 'person';
     if (key.includes('report')) return 'reports';
     if (key.includes('maintenance')) return 'person';
     if (key.includes('transaction')) return 'cash';

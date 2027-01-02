@@ -1,0 +1,58 @@
+<app-main-wrapper module="4">
+  <div class="cu-page cu-ui hks">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">Human Resource</div>
+        <h1 class="cu-page-title">HR home</h1>
+        <div class="hr-bn cu-bn" lang="bn">মানবসম্পদ</div>
+      </div>
+      @if (home) {
+        <span class="hks-chip">Your role: {{ home.RoleName }}</span>
+      }
+    </div>
+
+    @if (failed) {
+      <section class="hks-card hr-refused" role="alert">
+        <b>Human Resource cannot be opened</b>
+        <span>It may be switched off for this cooperative, or not given to you. Ask your administrator.</span>
+      </section>
+    }
+
+    @if (home) {
+      <div class="hr-tiles">
+        <section class="hks-card hr-tile">
+          <span class="hr-tile__label">Employees</span>
+          <b class="hr-tile__no">{{ home.Employees }}</b>
+          <span class="hr-tile__sub">{{ home.Employees ? 'in the staff list' : 'No employee added yet' }}</span>
+        </section>
+        <section class="hks-card hr-tile">
+          <span class="hr-tile__label">HR users</span>
+          <b class="hr-tile__no">{{ home.Users }}</b>
+          <span class="hr-tile__sub">{{ home.UsersWithRole }} with a role</span>
+        </section>
+      </div>
+
+      <section class="hks-card">
+        <div class="hks-card__head">
+          <b>Getting started</b>
+          <span class="hks-count">{{ stepsLeft ? stepsLeft + ' left' : 'All done' }}</span>
+        </div>
+        <ul class="hr-steps">
+          @for (s of steps; track s.title) {
+            <li class="hr-step">
+              <span class="hr-step__text"><b>{{ s.title }}</b><span>{{ s.text }}</span></span>
+              <span class="cu-badge" [class.cu-badge--ok]="s.done" [class.cu-badge--warn]="!s.done">{{ s.done ? 'Done' : 'To do' }}</span>
+            </li>
+          }
+        </ul>
+        <div class="hks-bar">
+          @if (home.CanOpenSetup) {
+            <a class="cu-btn cu-btn--primary" routerLink="/hr/hr-setup">Open HR setup</a>
+          } @else {
+            <span class="hr-note">HR setup is done by a user who has that screen.</span>
+          }
+        </div>
+      </section>
+    }
+  </div>
+</app-main-wrapper>
