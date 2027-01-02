@@ -11,6 +11,7 @@ import { AuthenticationService } from 'src/app/services/authentication.service';
 })
 export class AboutComponent {
   currentVersion: any;
+  cooperativeName = '';
   currentYear: number = new Date().getFullYear();
   constructor(
     public activeModal: NgbActiveModal,
@@ -19,9 +20,11 @@ export class AboutComponent {
 
   ngOnInit(): void {
     this.authenticationService.GetVersion().subscribe((data) => {
-      console.log('This is currentVersion', data);
       this.currentVersion = data.versionString;
-      console.log('current Version', this.currentVersion);
+    });
+    this.authenticationService.GetCooperativeName().subscribe({
+      next: (data) => (this.cooperativeName = data?.CooperativeName ?? ''),
+      error: () => {}, // the dialog simply leaves the name out
     });
   }
   close() {
