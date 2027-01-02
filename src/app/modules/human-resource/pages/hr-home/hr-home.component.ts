@@ -35,6 +35,11 @@ export class HrHomeComponent implements OnInit, OnDestroy {
         this.home = h;
         this.steps = [
           {
+            title: 'Employees',
+            text: h.Employees ? `${h.Employees} working` : 'Add them one by one or import them from Excel.',
+            done: h.Employees > 0,
+          },
+          {
             title: 'Salary rules and yearly leave',
             text: h.RulesSaved ? 'Saved' : 'Standard values are in use. Check them and save once.',
             done: h.RulesSaved,

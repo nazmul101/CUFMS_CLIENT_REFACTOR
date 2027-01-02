@@ -1,0 +1,152 @@
+<app-main-wrapper module="4">
+  @if (code) {
+    <app-hr-employee-profile [code]="code" />
+  } @else {
+    <div class="cu-page cu-ui hks">
+      <div class="hks-top">
+        <div>
+          <div class="cu-crumb">Human Resource &rsaquo; Staff</div>
+          <h1 class="cu-page-title">Employees</h1>
+          <div class="hr-bn cu-bn" lang="bn">কর্মচারী তালিকা</div>
+        </div>
+        @if (loaded) {
+          <div class="hr-actions">
+            <button type="button" class="cu-btn" id="hrImport" (click)="openImport()">Import from Excel</button>
+            <button type="button" class="cu-btn cu-btn--primary" id="hrNew" (click)="open('new')">New employee</button>
+          </div>
+        }
+      </div>
+
+      @if (failed) {
+        <section class="hks-card hr-refused" role="alert">
+          <b>Employees cannot be opened</b>
+          <span>The screen may not be given to you, or Human Resource is switched off for this cooperative. Ask your administrator.</span>
+        </section>
+      }
+
+      @if (importing) {
+        <section class="hks-card" id="hrImportBox">
+          <div class="hks-card__head">
+            <b>Import from Excel</b>
+            <button type="button" class="cu-btn" (click)="importing = false">Close</button>
+          </div>
+          <div class="hks-card__body hr-stack">
+            <div class="hr-import-step">
+              <span>1. Download the form, fill one row for each employee and save it.</span>
+              <button type="button" class="cu-btn" (click)="downloadForm()">Download the form</button>
+            </div>
+            <label class="hr-import-step" for="hrFile">2. Choose the filled file. It is checked first, nothing is added yet.</label>
+            <div class="hks-file"><input #f id="hrFile" type="file" accept=".xlsx" (click)="f.value = ''" (change)="pick(f)" /></div>
+            @if (result) {
+              <div class="hr-import-step" role="status">
+                <b [class.hr-bad]="!result.Success">{{ result.Message }}</b>
+                @if (result.Success) {
+                  <button type="button" class="cu-btn cu-btn--primary" id="hrAddAll" [disabled]="busy" (click)="send(false)">Add {{ result.Rows.length }} employees</button>
+                }
+              </div>
+              @if (result.Rows.length) {
+                <div class="hks-scroll hks-scroll--tall">
+                  <table class="hks-table">
+                    <thead>
+                      <tr><th scope="col">Excel row</th><th scope="col">Code</th><th scope="col">Name</th><th scope="col">Check</th></tr>
+                    </thead>
+                    <tbody>
+                      @for (r of result.Rows; track r.Line) {
+                        <tr>
+                          <td class="m">{{ r.Line }}</td>
+                          <td class="m">{{ r.EmpCode || '' }}</td>
+                          <td>{{ r.Name }}</td>
+                          <td>
+                            @if (r.Problem) { <span class="hr-bad">{{ r.Problem }}</span> } @else { <span class="cu-badge cu-badge--ok">OK</span> }
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+            }
+          </div>
+        </section>
+      }
+
+      @if (loaded) {
+        <section class="hks-card">
+          <div class="hks-card__body hks-grid">
+            <div class="cu-field hks-s3">
+              <label for="hrSearch">Search by name or code</label>
+              <input id="hrSearch" type="search" class="cu-input" autocomplete="off" [(ngModel)]="search" />
+            </div>
+            <div class="cu-field hks-s3">
+              <label for="hrDept">Department</label>
+              <select id="hrDept" class="cu-input cu-select" [(ngModel)]="department">
+                <option [ngValue]="0">All departments</option>
+                @for (d of departments; track d.Code) { <option [ngValue]="d.Code">{{ d.Name }}</option> }
+              </select>
+            </div>
+            <div class="cu-field hks-s3">
+              <label for="hrService">Service type</label>
+              <select id="hrService" class="cu-input cu-select" [(ngModel)]="serviceType">
+                <option [ngValue]="0">All types</option>
+                @for (d of serviceTypes; track d.Code) { <option [ngValue]="d.Code">{{ d.Name }}</option> }
+              </select>
+            </div>
+            <div class="cu-field hks-s3">
+              <label for="hrStatus">Status</label>
+              <select id="hrStatus" class="cu-input cu-select" [(ngModel)]="status">
+                <option [ngValue]="1">Working</option>
+                <option [ngValue]="2">Left</option>
+                <option [ngValue]="0">All</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        @let list = shown;
+        <section class="hks-card">
+          <div class="hks-card__head"><b>{{ list.length }} {{ list.length === 1 ? 'employee' : 'employees' }}</b></div>
+          @if (list.length) {
+            <div class="hks-scroll hr-full">
+              <table class="hks-table hr-list" id="hrList">
+                <thead>
+                  <tr>
+                    <th scope="col">Code</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Designation</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Joined</th>
+                    <th scope="col">Service type</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (r of list; track r.EmpCode) {
+                    <tr>
+                      <td class="m">{{ r.EmpCode }}</td>
+                      <td>
+                        <button type="button" class="hr-name" (click)="open(r.EmpCode)"><i aria-hidden="true">{{ initials(r.Name) }}</i>{{ r.Name }}</button>
+                      </td>
+                      <td>{{ r.DesignationName }}</td>
+                      <td>{{ r.DepartmentName }}</td>
+                      <td class="m">{{ showDate(r.JoinDate) }}</td>
+                      <td>
+                        <span class="cu-badge" [class.cu-badge--ok]="r.ServiceType === 1" [class.cu-badge--warn]="r.ServiceType === 2" [class.cu-badge--info]="r.ServiceType === 3">{{ serviceName(r.ServiceType) }}</span>
+                        @if (r.Status === 2) { <span class="cu-badge cu-badge--bad">Left</span> }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <div class="hks-empty hks-empty--inline">
+              <div>
+                <b>{{ rows.length ? 'No employee found' : 'No employee added yet' }}</b>
+                {{ rows.length ? 'Change the search or the filters above.' : 'Use New employee, or Import from Excel for the whole staff at once.' }}
+              </div>
+            </div>
+          }
+        </section>
+      }
+    </div>
+  }
+</app-main-wrapper>

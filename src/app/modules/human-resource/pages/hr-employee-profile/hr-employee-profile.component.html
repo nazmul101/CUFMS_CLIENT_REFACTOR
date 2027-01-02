@@ -1,0 +1,252 @@
+<div class="cu-page cu-ui hks">
+  <div class="hks-top">
+    <div>
+      <div class="cu-crumb">Human Resource &rsaquo; Staff &rsaquo; Employees</div>
+      <h1 class="cu-page-title">{{ title || 'Employee' }}</h1>
+      <div class="hr-bn cu-bn" lang="bn">কর্মচারীর পূর্ণ তথ্য</div>
+    </div>
+    <div class="hr-actions">
+      <button type="button" class="cu-btn" id="hrBack" (click)="back()">Back to list</button>
+      @if (e) {
+        <button type="button" class="cu-btn cu-btn--primary" id="hrSave" [disabled]="saving || !changed" (click)="save()">Save</button>
+      }
+    </div>
+  </div>
+
+  @if (failed) {
+    <section class="hks-card hr-refused" role="alert">
+      <b>This employee cannot be opened</b>
+      <span>The code may be wrong, or the screen may not be given to you.</span>
+    </section>
+  }
+
+  @if (e) {
+    <section class="hks-card">
+      <div class="hr-head">
+        <div class="hr-photo">
+          @if (photoUrl) { <img [src]="photoUrl" [alt]="'Photo of ' + title" /> } @else { <span>No photo</span> }
+        </div>
+        <div class="hr-head__text">
+          @if (isNew) {
+            <b class="hr-head__job">New employee</b>
+            <span class="hr-note">Save first, then you can add the photo.</span>
+          } @else {
+            <b class="hr-head__job">{{ e.DesignationName }}, {{ e.DepartmentName }}</b>
+            <span class="hr-note">Employee <b class="cu-mono">{{ e.EmpCode }}</b>, joined {{ showDate(e.JoinDate) }}</span>
+            <span class="hr-chips">
+              <span class="cu-badge" [class.cu-badge--ok]="e.ServiceType === 1" [class.cu-badge--warn]="e.ServiceType === 2" [class.cu-badge--info]="e.ServiceType === 3">{{ nameOf(lookups.ServiceTypes, e.ServiceType) }}</span>
+              @if (e.LeftDate) { <span class="cu-badge cu-badge--bad">Left on {{ showDate(e.LeftDate) }}</span> }
+              @if (e.MemberName) { <span class="cu-badge cu-badge--info">Member {{ e.MemType }}-{{ e.MemNo }}</span> }
+            </span>
+            <span class="hr-chips">
+              <label class="cu-btn hr-upload">{{ photoUrl ? 'Change photo' : 'Add photo' }}<input #p type="file" id="hrPhoto" accept="image/jpeg,image/png" (change)="uploadPhoto(p)" /></label>
+              @if (photoUrl) { <button type="button" class="cu-btn" (click)="removePhoto()">Remove photo</button> }
+            </span>
+          }
+        </div>
+      </div>
+      <div class="hr-tabs" role="tablist">
+        <button type="button" role="tab" [attr.aria-selected]="tab === 'job'" (click)="tab = 'job'">Personal and job</button>
+        <button type="button" role="tab" [attr.aria-selected]="tab === 'education'" (click)="tab = 'education'">Education</button>
+        <button type="button" role="tab" [attr.aria-selected]="tab === 'nominee'" (click)="tab = 'nominee'">Nominee</button>
+      </div>
+    </section>
+
+    @if (tab === 'job') {
+      <div class="hr-profile">
+        <div class="hks-stack">
+          <section class="hks-card">
+            <div class="hks-card__head"><b>Personal information</b></div>
+            <div class="hks-card__body hks-grid">
+              <div class="cu-field hks-s4"><label for="eName">Name <span class="cu-req">*</span></label><input id="eName" class="cu-input" maxlength="100" [(ngModel)]="e.Name" /></div>
+              <div class="cu-field hks-s4"><label for="eNameB">Name in Bangla</label><input id="eNameB" class="cu-input cu-bn" lang="bn" maxlength="100" [(ngModel)]="e.NameBangla" /></div>
+              <div class="cu-field hks-s4">
+                <label for="eGender">Gender</label>
+                <select id="eGender" class="cu-input cu-select" [(ngModel)]="e.Gender">
+                  <option [ngValue]="null">Not given</option><option value="M">Male</option><option value="F">Female</option><option value="O">Other</option>
+                </select>
+              </div>
+              <div class="cu-field hks-s4"><label for="eFather">Father's name</label><input id="eFather" class="cu-input" maxlength="100" [(ngModel)]="e.FatherName" /></div>
+              <div class="cu-field hks-s4"><label for="eMother">Mother's name</label><input id="eMother" class="cu-input" maxlength="100" [(ngModel)]="e.MotherName" /></div>
+              <div class="cu-field hks-s4"><label for="eBirth">Date of birth</label><input id="eBirth" class="cu-input cu-mono" placeholder="DD/MM/YYYY" autocomplete="off" bsDatepicker [bsConfig]="dateConfig" [(ngModel)]="dates.BirthDate" /></div>
+              <div class="cu-field hks-s4"><label for="eNid">National ID</label><input id="eNid" class="cu-input cu-mono" inputmode="numeric" maxlength="22" [(ngModel)]="e.NationalId" /></div>
+              <div class="cu-field hks-s4"><label for="eMobile">Mobile</label><input id="eMobile" class="cu-input cu-mono" inputmode="tel" maxlength="20" [(ngModel)]="e.Mobile" /></div>
+              <div class="cu-field hks-s4">
+                <label for="eBlood">Blood group</label>
+                <select id="eBlood" class="cu-input cu-select" [(ngModel)]="e.BloodGroup">
+                  <option [ngValue]="null">Not given</option>
+                  @for (b of lookups.BloodGroups; track b) { <option [value]="b">{{ b }}</option> }
+                </select>
+              </div>
+              <div class="cu-field hks-s6"><label for="ePresent">Present address</label><input id="ePresent" class="cu-input" maxlength="200" [(ngModel)]="e.PresentAddress" /></div>
+              <div class="cu-field hks-s6"><label for="ePermanent">Permanent address</label><input id="ePermanent" class="cu-input" maxlength="200" [(ngModel)]="e.PermanentAddress" /></div>
+            </div>
+          </section>
+
+          <section class="hks-card">
+            <div class="hks-card__head"><b>Job information</b></div>
+            <div class="hks-card__body hks-grid">
+              <div class="cu-field hks-s4"><label for="eCode">Employee code <span class="cu-req">*</span></label><input id="eCode" type="number" min="1" max="999999" class="cu-input cu-mono" [readonly]="!isNew" [(ngModel)]="e.EmpCode" /></div>
+              <div class="cu-field hks-s4">
+                <label for="eDept">Department <span class="cu-req">*</span></label>
+                <select id="eDept" class="cu-input cu-select" [(ngModel)]="e.DepartmentCode">
+                  <option [ngValue]="0">-Select-</option>
+                  @if (!hasCode(lookups.Departments, e.DepartmentCode)) { <option [ngValue]="e.DepartmentCode">{{ e.DepartmentCode }} (deleted)</option> }
+                  @for (d of lookups.Departments; track d.Code) { <option [ngValue]="d.Code">{{ d.Name }}</option> }
+                </select>
+              </div>
+              <div class="cu-field hks-s4">
+                <label for="eDesig">Designation <span class="cu-req">*</span></label>
+                <select id="eDesig" class="cu-input cu-select" [(ngModel)]="e.DesignationCode">
+                  <option [ngValue]="0">-Select-</option>
+                  @if (!hasCode(lookups.Designations, e.DesignationCode)) { <option [ngValue]="e.DesignationCode">{{ e.DesignationCode }} (deleted)</option> }
+                  @for (d of lookups.Designations; track d.Code) { <option [ngValue]="d.Code">{{ d.Name }}</option> }
+                </select>
+              </div>
+              @if (!lookups.Departments.length || !lookups.Designations.length) {
+                <div class="hks-s12 hr-note">Departments and designations are added in House Keeping, Code Setup.</div>
+              }
+              <div class="cu-field hks-s4">
+                <label for="eService">Service type <span class="cu-req">*</span></label>
+                <select id="eService" class="cu-input cu-select" [(ngModel)]="e.ServiceType">
+                  @for (d of lookups.ServiceTypes; track d.Code) { <option [ngValue]="d.Code">{{ d.Name }}</option> }
+                </select>
+              </div>
+              <div class="cu-field hks-s4"><label for="eJoin">Joining date <span class="cu-req">*</span></label><input id="eJoin" class="cu-input cu-mono" placeholder="DD/MM/YYYY" autocomplete="off" bsDatepicker [bsConfig]="dateConfig" [(ngModel)]="dates.JoinDate" /></div>
+              <div class="cu-field hks-s4"><label for="eConfirm">Confirmation date</label><input id="eConfirm" class="cu-input cu-mono" placeholder="DD/MM/YYYY" autocomplete="off" bsDatepicker [bsConfig]="dateConfig" [(ngModel)]="dates.ConfirmDate" /></div>
+              <div class="cu-field hks-s4">
+                <label for="eBoss">Reports to</label>
+                <select id="eBoss" class="cu-input cu-select" [(ngModel)]="e.ReportsTo">
+                  <option [ngValue]="null">Nobody</option>
+                  @for (o of others; track o.EmpCode) { <option [ngValue]="o.EmpCode">{{ o.Name }} ({{ o.EmpCode }})</option> }
+                </select>
+              </div>
+              @if (!isNew) {
+                <div class="cu-field hks-s4">
+                  <label for="eStatus">Status</label>
+                  <select id="eStatus" class="cu-input cu-select" [(ngModel)]="e.Status">
+                    <option [ngValue]="1">Working</option><option [ngValue]="2">Left</option>
+                  </select>
+                </div>
+              }
+              <div class="cu-field hks-s4">
+                <label for="ePay">Salary paid by</label>
+                <select id="ePay" class="cu-input cu-select" [(ngModel)]="e.PayBy">
+                  <option [ngValue]="1">Cash</option><option [ngValue]="2">Bank transfer</option>
+                </select>
+              </div>
+              @if (e.PayBy === 2) {
+                <div class="cu-field hks-s6"><label for="eBank">Bank and branch</label><input id="eBank" class="cu-input" maxlength="100" [(ngModel)]="e.BankName" /></div>
+                <div class="cu-field hks-s6"><label for="eBankAcc">Bank account number</label><input id="eBankAcc" class="cu-input cu-mono" maxlength="30" [(ngModel)]="e.BankAccount" /></div>
+              }
+              @if (jobChanged || statusChanged) {
+                <div class="hks-s12 hr-change" id="hrChange">
+                  <div class="cu-field"><label for="eFrom">The change counts from</label><input id="eFrom" class="cu-input cu-mono" placeholder="DD/MM/YYYY" autocomplete="off" bsDatepicker [bsConfig]="dateConfig" [(ngModel)]="dates.EffectiveDate" /></div>
+                  @if (jobChanged) {
+                    <label class="hr-check"><input type="checkbox" id="eCorrect" [(ngModel)]="e.Correction" /> Only correcting a mistake, do not write it in the service history</label>
+                  }
+                </div>
+              }
+            </div>
+          </section>
+        </div>
+
+        <div class="hks-stack">
+          <section class="hks-card">
+            <div class="hks-card__head"><b>Link with this cooperative</b></div>
+            <div class="hks-card__body hks-grid">
+              <div class="cu-field hks-s5">
+                <label for="eMemType">Member type</label>
+                <select id="eMemType" class="cu-input cu-select" [(ngModel)]="e.MemType" (ngModelChange)="memberChanged()">
+                  <option [ngValue]="null">-Select-</option>
+                  @for (t of lookups.MemberTypes; track t.Code) { <option [ngValue]="t.Code">{{ t.Name }}</option> }
+                </select>
+              </div>
+              <div class="cu-field hks-s7"><label for="eMemNo">Member number</label><input id="eMemNo" type="number" min="1" class="cu-input cu-mono" [(ngModel)]="e.MemNo" [ngModelOptions]="{ updateOn: 'blur' }" (ngModelChange)="memberChanged()" /></div>
+              @if (member) { <div class="hks-s12" id="hrMember"><b>{{ member.Name }}</b></div> }
+              @if (memberProblem) { <div class="hks-s12 hks-err" role="alert">{{ memberProblem }}</div> }
+              @if (member) {
+                <div class="cu-field hks-s12">
+                  <label for="eAcc">Savings account</label>
+                  <select id="eAcc" class="cu-input cu-select" [(ngModel)]="e.AccNo">
+                    <option [ngValue]="null">{{ member.Accounts.length ? 'Not given' : 'No open savings account' }}</option>
+                    @if (closedAccount; as c) { <option [ngValue]="c">{{ c }} (not open)</option> }
+                    @for (a of member.Accounts; track a.AccNo) { <option [ngValue]="a.AccNo">{{ a.AccNo }} {{ a.Name }}</option> }
+                  </select>
+                </div>
+              }
+              <div class="hks-s12 hr-note">Needed only if the employee is a member here. Salary will use it for the staff loan instalment.</div>
+            </div>
+          </section>
+
+          @if (!isNew) {
+            <section class="hks-card">
+              <div class="hks-card__head"><b>Service history</b></div>
+              <ul class="hr-history" id="hrHistory">
+                @for (h of e.History; track $index) {
+                  <li><span class="cu-mono">{{ showDate(h.Date) }}</span><div><b>{{ h.Title }}</b><span>{{ h.Detail }}</span></div></li>
+                }
+              </ul>
+            </section>
+          }
+        </div>
+      </div>
+    }
+
+    @if (tab === 'education') {
+      <section class="hks-card">
+        <div class="hks-card__head"><b>Education</b><button type="button" class="cu-btn" id="hrAddEdu" (click)="addEducation()">Add a row</button></div>
+        @if (e.Education.length) {
+          <div class="hks-scroll">
+            <table class="hks-table hr-lines">
+              <thead><tr><th scope="col">Degree</th><th scope="col">School, college or university</th><th scope="col">Passing year</th><th scope="col">Result</th><th scope="col"><span class="hr-sr">Remove</span></th></tr></thead>
+              <tbody>
+                @for (x of e.Education; track x; let i = $index) {
+                  <tr>
+                    <td><input class="cu-input" maxlength="100" [attr.aria-label]="'Degree, row ' + (i + 1)" [(ngModel)]="x.Degree" /></td>
+                    <td><input class="cu-input" maxlength="150" [attr.aria-label]="'School, row ' + (i + 1)" [(ngModel)]="x.Institute" /></td>
+                    <td class="hr-w-s"><input type="number" class="cu-input cu-mono" [attr.aria-label]="'Passing year, row ' + (i + 1)" [(ngModel)]="x.PassYear" /></td>
+                    <td class="hr-w-m"><input class="cu-input" maxlength="50" [attr.aria-label]="'Result, row ' + (i + 1)" [(ngModel)]="x.Result" /></td>
+                    <td class="hr-w-s"><button type="button" class="cu-btn" [attr.aria-label]="'Remove row ' + (i + 1)" (click)="e.Education.splice(i, 1)">Remove</button></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <div class="hks-empty hks-empty--inline"><div><b>No education added</b>Use Add a row, then Save.</div></div>
+        }
+      </section>
+    }
+
+    @if (tab === 'nominee') {
+      <section class="hks-card">
+        <div class="hks-card__head">
+          <b>Nominee</b>
+          @if (e.Nominees.length) { <span class="cu-badge" [class.cu-badge--ok]="shareTotal === 100" [class.cu-badge--warn]="shareTotal !== 100">Total share {{ shareTotal }}%</span> }
+          <button type="button" class="cu-btn" id="hrAddNom" (click)="addNominee()">Add a row</button>
+        </div>
+        @if (e.Nominees.length) {
+          <div class="hks-scroll">
+            <table class="hks-table hr-lines">
+              <thead><tr><th scope="col">Name</th><th scope="col">Relation</th><th scope="col">Mobile</th><th scope="col">Share %</th><th scope="col"><span class="hr-sr">Remove</span></th></tr></thead>
+              <tbody>
+                @for (x of e.Nominees; track x; let i = $index) {
+                  <tr>
+                    <td><input class="cu-input" maxlength="100" [attr.aria-label]="'Nominee name, row ' + (i + 1)" [(ngModel)]="x.Name" /></td>
+                    <td class="hr-w-m"><input class="cu-input" maxlength="50" [attr.aria-label]="'Relation, row ' + (i + 1)" [(ngModel)]="x.Relation" /></td>
+                    <td class="hr-w-m"><input class="cu-input cu-mono" maxlength="20" [attr.aria-label]="'Nominee mobile, row ' + (i + 1)" [(ngModel)]="x.Mobile" /></td>
+                    <td class="hr-w-s"><input type="number" min="0" max="100" step="0.01" class="cu-input cu-mono" [attr.aria-label]="'Share, row ' + (i + 1)" [(ngModel)]="x.Share" /></td>
+                    <td class="hr-w-s"><button type="button" class="cu-btn" [attr.aria-label]="'Remove row ' + (i + 1)" (click)="e.Nominees.splice(i, 1)">Remove</button></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <div class="hks-empty hks-empty--inline"><div><b>No nominee added</b>Use Add a row, then Save. The shares must add up to 100%.</div></div>
+        }
+      </section>
+    }
+  }
+</div>

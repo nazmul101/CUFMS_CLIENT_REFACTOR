@@ -23,7 +23,7 @@
         <section class="hks-card hr-tile">
           <span class="hr-tile__label">Employees</span>
           <b class="hr-tile__no">{{ home.Employees }}</b>
-          <span class="hr-tile__sub">{{ home.Employees ? 'in the staff list' : 'No employee added yet' }}</span>
+          <span class="hr-tile__sub">{{ home.Employees ? 'working now' : 'No employee added yet' }}</span>
         </section>
         <section class="hks-card hr-tile">
           <span class="hr-tile__label">HR users</span>
@@ -46,6 +46,9 @@
           }
         </ul>
         <div class="hks-bar">
+          @if (home.CanOpenEmployees) {
+            <a class="cu-btn" routerLink="/hr/employees">Open employees</a>
+          }
           @if (home.CanOpenSetup) {
             <a class="cu-btn cu-btn--primary" routerLink="/hr/hr-setup">Open HR setup</a>
           } @else {

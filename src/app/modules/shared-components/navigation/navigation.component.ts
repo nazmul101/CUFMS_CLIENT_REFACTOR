@@ -345,7 +345,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
   /** Icon for a level-1 group (design: Sidebar.dc.html); unknown names get a generic icon. */
   iconFor(name: any): string {
     const key = String(name ?? '').trim().toLowerCase();
-    if (key === 'hr home') return 'person';
+    if (key === 'hr home' || key === 'staff') return 'person';
     if (key.includes('report')) return 'reports';
     if (key.includes('maintenance')) return 'person';
     if (key.includes('transaction')) return 'cash';

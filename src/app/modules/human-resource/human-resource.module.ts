@@ -2,10 +2,13 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Routes } from '@angular/router';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 
 import { AuthGuard } from 'src/app/guard';
 import { MenuOverviewComponent } from '../shared-components/menu-overview/menu-overview.component';
 import { SharedComponentsModule } from '../shared-components/shared-components.module';
+import { HrEmployeeProfileComponent } from './pages/hr-employee-profile/hr-employee-profile.component';
+import { HrEmployeesComponent } from './pages/hr-employees/hr-employees.component';
 import { HrHomeComponent } from './pages/hr-home/hr-home.component';
 import { HrSetupComponent } from './pages/hr-setup/hr-setup.component';
 
@@ -20,6 +23,7 @@ const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'hr-home' },
       { path: 'hr-home', component: HrHomeComponent },
+      { path: 'employees', component: HrEmployeesComponent },
       { path: 'hr-setup', component: HrSetupComponent },
       { path: 'menu/:group', component: MenuOverviewComponent, data: { module: '4' } },
     ],
@@ -27,7 +31,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [HrHomeComponent, HrSetupComponent],
-  imports: [CommonModule, FormsModule, SharedComponentsModule, RouterModule.forChild(routes)],
+  declarations: [HrEmployeeProfileComponent, HrEmployeesComponent, HrHomeComponent, HrSetupComponent],
+  imports: [BsDatepickerModule, CommonModule, FormsModule, SharedComponentsModule, RouterModule.forChild(routes)],
 })
 export class HumanResourceModule {}

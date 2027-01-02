@@ -107,7 +107,7 @@ test.describe('Human Resource shell', () => {
       const saved = page.waitForResponse((r) => r.request().method() === 'POST' && /menu/i.test(r.url()));
       await page.getByRole('button', { name: /Update|Save|Submit/ }).first().click();
       expect((await saved).status()).toBe(200);
-      expect(sql(`select string_agg(menuno::text, ',' order by menuno) from hrcufms.erpmenu where userid = ${USER}`)).toBe('401,440,442');
+      expect(sql(`select string_agg(menuno::text, ',' order by menuno) from hrcufms.erpmenu where userid = ${USER}`)).toBe('401,410,411,440,442');
     });
 
     await test.step('the card opens HR home', async () => {
