@@ -11,6 +11,13 @@ export class AuthGuard  {
         if (this.authenticationService.IsAuthenticated()) {            
             return true; 
         }                
+        // Terminal shortcut (?ab=<terminal no>): the sign-in page reads ab from its own URL, so pass it on.
+        const ab = route.queryParams['ab'];
+        if (ab !== undefined) {
+            const path = state.url.split('?')[0];
+            this.router.navigate(['/sign-in'], { queryParams: path === '/' ? { ab } : { ab, returnUrl: path } });
+            return false;
+        }
         this.router.navigate(['/sign-in'], { queryParams: { returnUrl: state.url }});
         return false;
     }
