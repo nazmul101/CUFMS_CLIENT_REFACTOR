@@ -10,6 +10,9 @@ export interface HrHome {
   RoleName: string;
   CanOpenSetup: boolean;
   CanOpenEmployees: boolean;
+  StructureSaved: boolean;
+  EmployeesWithBasic: number;
+  CanOpenSalaryStructure: boolean;
 }
 
 export interface HrAccount {
@@ -25,6 +28,9 @@ export interface HrRules {
   SalaryMonthDays: number | null;
   AbsentOn: 'G' | 'B';
   PfPercent: number | null;
+  /** Service type that has the provident fund; 0 = all. */
+  PfService: number;
+  PfOfficePercent: number | null;
   RoundTo: number;
   CasualLeaveDays: number | null;
   SickLeaveDays: number | null;
@@ -76,6 +82,8 @@ export interface HrEmployeeRow {
   ServiceType: number;
   JoinDate: string;
   Status: number;
+  /** Null for a user whose role may not see salaries. */
+  Basic: number | null;
 }
 
 export interface HrEducation {
@@ -139,6 +147,7 @@ export interface HrEmployeeLookups {
   MemberTypes: CodeName[];
   NextCode: number;
   Today: string | null;
+  SeeSalary: boolean;
 }
 
 export interface HrMember {
@@ -157,4 +166,93 @@ export interface HrImportResult {
 export interface HrAnswer {
   Success: boolean;
   Message: string;
+}
+
+/** HumanResource/SalaryStructure and HumanResource/Employees/{code}/Salary (docs/api/hr-salary.md). */
+export interface HrSalaryItem {
+  ItemNo: number;
+  Kind: 'A' | 'D';
+  Name: string;
+  Calc: 'P' | 'F';
+  Rate: number | null;
+  AppliesTo: number;
+  AppliesCode: number | null;
+  IsActive: boolean;
+}
+
+export interface HrPayScale {
+  ScaleNo: number;
+  Name: string;
+  StartBasic: number | null;
+  Increment: number | null;
+  Steps: number | null;
+  Increment2: number | null;
+  Steps2: number | null;
+  IsActive: boolean;
+}
+
+export interface HrSalaryStructure {
+  Version: number;
+  Items: HrSalaryItem[];
+  Scales: HrPayScale[];
+  Rules: HrRules;
+  Designations: CodeName[];
+  ServiceTypes: CodeName[];
+  CanEdit: boolean;
+}
+
+export interface HrSalaryLine {
+  ItemNo: number;
+  Name: string;
+  Amount: number;
+}
+
+export interface HrSalaryResult {
+  Basic: number;
+  Allowances: HrSalaryLine[];
+  Gross: number;
+  Deductions: HrSalaryLine[];
+  Net: number;
+  OfficePf: number;
+}
+
+export interface HrSalaryAnswer extends HrAnswer {
+  Result: HrSalaryResult | null;
+}
+
+export interface HrBasic {
+  FromDate: string | null;
+  Basic: number | null;
+  ScaleNo: number | null;
+  Step: number | null;
+}
+
+/** ItemNo 0 = provident fund. Rate null = the employee does not get it. */
+export interface HrSalaryException {
+  ItemNo: number;
+  Rate: number | null;
+}
+
+export interface HrEmployeeSalary {
+  Version: number;
+  History: HrBasic[];
+  Current: HrBasic | null;
+  Exceptions: HrSalaryException[];
+  Items: HrSalaryItem[];
+  Scales: HrPayScale[];
+  Rules: HrRules;
+  Result: HrSalaryResult | null;
+  CanEdit: boolean;
+}
+
+/** 1,50,000 or 1,50,000.50 */
+export function taka(v: number | null | undefined): string {
+  return v === null || v === undefined ? '' : v.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 });
+}
+
+/** The same as HrPayScale.BasicAt in the API. */
+export function basicAt(s: HrPayScale, step: number): number {
+  const first = Number(s.Steps) || 0;
+  const v = (Number(s.StartBasic) || 0) + (Number(s.Increment) || 0) * Math.min(step, first) + (Number(s.Increment2) || 0) * Math.max(0, step - first);
+  return Math.round(v * 100) / 100;
 }

@@ -8,8 +8,11 @@ import { AuthGuard } from 'src/app/guard';
 import { MenuOverviewComponent } from '../shared-components/menu-overview/menu-overview.component';
 import { SharedComponentsModule } from '../shared-components/shared-components.module';
 import { HrEmployeeProfileComponent } from './pages/hr-employee-profile/hr-employee-profile.component';
+import { HrEmployeeSalaryComponent } from './pages/hr-employee-salary/hr-employee-salary.component';
 import { HrEmployeesComponent } from './pages/hr-employees/hr-employees.component';
 import { HrHomeComponent } from './pages/hr-home/hr-home.component';
+import { HrSalaryResultComponent } from './pages/hr-salary-structure/hr-salary-result.component';
+import { HrSalaryStructureComponent } from './pages/hr-salary-structure/hr-salary-structure.component';
 import { HrSetupComponent } from './pages/hr-setup/hr-setup.component';
 
 /**
@@ -24,6 +27,7 @@ const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'hr-home' },
       { path: 'hr-home', component: HrHomeComponent },
       { path: 'employees', component: HrEmployeesComponent },
+      { path: 'salary-structure', component: HrSalaryStructureComponent },
       { path: 'hr-setup', component: HrSetupComponent },
       { path: 'menu/:group', component: MenuOverviewComponent, data: { module: '4' } },
     ],
@@ -31,7 +35,15 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [HrEmployeeProfileComponent, HrEmployeesComponent, HrHomeComponent, HrSetupComponent],
+  declarations: [
+    HrEmployeeProfileComponent,
+    HrEmployeeSalaryComponent,
+    HrEmployeesComponent,
+    HrHomeComponent,
+    HrSalaryResultComponent,
+    HrSalaryStructureComponent,
+    HrSetupComponent,
+  ],
   imports: [BsDatepickerModule, CommonModule, FormsModule, SharedComponentsModule, RouterModule.forChild(routes)],
 })
 export class HumanResourceModule {}

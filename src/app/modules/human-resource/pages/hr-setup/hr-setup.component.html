@@ -98,8 +98,21 @@
               </select>
             </div>
             <div class="cu-field hks-s6">
-              <label for="hrPf">Provident fund percent</label>
+              <label for="hrPfWho">Provident fund for</label>
+              <select id="hrPfWho" class="cu-input cu-select" [(ngModel)]="setup.Rules.PfService">
+                <option [ngValue]="1">Permanent only</option>
+                <option [ngValue]="2">Probation only</option>
+                <option [ngValue]="3">Contract only</option>
+                <option [ngValue]="0">All employees</option>
+              </select>
+            </div>
+            <div class="cu-field hks-s6">
+              <label for="hrPf">Employee part of the fund, percent</label>
               <input id="hrPf" type="number" min="0" max="100" step="0.01" class="cu-input cu-mono" [(ngModel)]="setup.Rules.PfPercent" />
+            </div>
+            <div class="cu-field hks-s6">
+              <label for="hrPfOffice">Office part of the fund, percent</label>
+              <input id="hrPfOffice" type="number" min="0" max="100" step="0.01" class="cu-input cu-mono" [(ngModel)]="setup.Rules.PfOfficePercent" />
             </div>
             <div class="cu-field hks-s6">
               <label for="hrRound">Round amounts to</label>

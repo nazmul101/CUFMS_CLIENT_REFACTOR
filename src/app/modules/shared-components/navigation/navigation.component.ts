@@ -346,6 +346,7 @@ export class NavigationComponent implements OnInit, OnDestroy, AfterViewChecked 
   iconFor(name: any): string {
     const key = String(name ?? '').trim().toLowerCase();
     if (key === 'hr home' || key === 'staff') return 'person';
+    if (key === 'payroll') return 'cash';
     if (key.includes('report')) return 'reports';
     if (key.includes('maintenance')) return 'person';
     if (key.includes('transaction')) return 'cash';

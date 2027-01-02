@@ -4,13 +4,19 @@ import { Observable } from 'rxjs';
 import { createUrl } from 'src/app/utility/common';
 import {
   GlAccountItem,
+  HrBasic,
   HrAnswer,
   HrEmployee,
   HrEmployeeLookups,
   HrEmployeeRow,
+  HrEmployeeSalary,
   HrHome,
   HrImportResult,
   HrMember,
+  HrSalaryAnswer,
+  HrSalaryException,
+  HrSalaryItem,
+  HrSalaryStructure,
   HrSetup,
 } from './hr.models';
 
@@ -72,6 +78,31 @@ export class HrService {
 
   importEmployees(file: File, checkOnly: boolean): Observable<HrImportResult> {
     return this.httpClient.post<HrImportResult>(createUrl(`HumanResource/Employees/Import?checkOnly=${checkOnly}`), this.form(file));
+  }
+
+  salaryStructure(): Observable<HrSalaryStructure> {
+    return this.httpClient.get<HrSalaryStructure>(createUrl('HumanResource/SalaryStructure'));
+  }
+
+  saveSalaryStructure(s: HrSalaryStructure): Observable<HrAnswer> {
+    const { Version, Items, Scales } = s;
+    return this.httpClient.post<HrAnswer>(createUrl('HumanResource/SalaryStructure'), { Version, Items, Scales });
+  }
+
+  trySalary(values: { Items: HrSalaryItem[]; ServiceType: number; DesignationCode: number; Basic: number; AbsentDays: number }): Observable<HrSalaryAnswer> {
+    return this.httpClient.post<HrSalaryAnswer>(createUrl('HumanResource/SalaryStructure/Try'), values);
+  }
+
+  employeeSalary(code: number): Observable<HrEmployeeSalary> {
+    return this.httpClient.get<HrEmployeeSalary>(createUrl(`HumanResource/Employees/${code}/Salary`));
+  }
+
+  saveEmployeeSalary(code: number, values: { Version: number; Basic: HrBasic | null; Exceptions: HrSalaryException[] }, checkOnly: boolean): Observable<HrSalaryAnswer> {
+    return this.httpClient.post<HrSalaryAnswer>(createUrl(`HumanResource/Employees/${code}/Salary?checkOnly=${checkOnly}`), values);
+  }
+
+  deleteBasic(code: number, fromDate: string): Observable<HrAnswer> {
+    return this.httpClient.delete<HrAnswer>(createUrl(`HumanResource/Employees/${code}/Salary/${fromDate}`));
   }
 
   private form(file: File): FormData {

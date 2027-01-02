@@ -1,0 +1,153 @@
+<app-main-wrapper module="4">
+  <div class="cu-page cu-ui hks" (input)="touch()" (change)="touch()">
+    <div class="hks-top">
+      <div>
+        <div class="cu-crumb">Human Resource &rsaquo; Payroll</div>
+        <h1 class="cu-page-title">Salary structure</h1>
+        <div class="hr-bn cu-bn" lang="bn">ভাতা ও কর্তনের নিয়ম</div>
+      </div>
+      @if (s) {
+        <div class="hr-actions hr-actions--mid">
+          @if (!s.Version) { <span class="hks-chip hks-chip--warn">Standard values, not saved yet</span> }
+          @if (s.CanEdit) {
+            <button type="button" class="cu-btn cu-btn--primary" id="hrSave" [disabled]="saving || (!changed && s.Version > 0)" (click)="save()">Save</button>
+          } @else {
+            <span class="hr-note">Only an HR Officer can change this.</span>
+          }
+        </div>
+      }
+    </div>
+
+    @if (failed) {
+      <section class="hks-card hr-refused" role="alert">
+        <b>Salary structure cannot be opened</b>
+        <span>The screen may not be given to you, or Human Resource is switched off for this cooperative. Ask your administrator.</span>
+      </section>
+    }
+
+    @if (s) {
+      <div class="hr-profile">
+        <div class="hks-stack">
+          @for (k of kinds; track k.kind) {
+            <section class="hks-card">
+              <div class="hks-card__head">
+                <b>{{ k.title }}</b>
+                @if (s.CanEdit) { <button type="button" class="cu-btn" [id]="'hrAdd' + k.kind" (click)="addItem(k.kind)">{{ k.add }}</button> }
+              </div>
+              <div class="hks-scroll hr-full">
+                <table class="hks-table hr-items" [id]="'hrItems' + k.kind">
+                  <thead><tr><th scope="col">Name</th><th scope="col">Calculated as</th><th scope="col">Rate</th><th scope="col">Applies to</th><th scope="col">In use</th></tr></thead>
+                  <tbody>
+                    @if (k.kind === 'D') {
+                      <tr>
+                        <td><b>Provident fund</b></td><td>Percent of basic</td><td class="m">{{ s.Rules.PfPercent }}%</td><td>{{ pfFor() }}</td><td class="hr-note">Set in HR setup</td>
+                      </tr>
+                      <tr>
+                        <td><b>Absent days</b></td>
+                        <td class="hr-nowrap">{{ s.Rules.AbsentOn === 'B' ? 'Basic' : 'Gross' }} &divide; {{ s.Rules.SalaryMonthDays }} &times; days</td><td></td><td>All employees</td><td class="hr-note">Set in HR setup</td>
+                      </tr>
+                    }
+                    @for (i of itemsOf(k.kind); track i) {
+                      <tr>
+                        <td class="hr-w-name"><input class="cu-input" maxlength="60" aria-label="Name" [disabled]="!s.CanEdit" [(ngModel)]="i.Name" /></td>
+                        <td class="hr-nowrap">
+                          @if (i.ItemNo) {
+                            {{ i.Calc === 'P' ? 'Percent of basic' : 'Fixed amount' }}
+                          } @else {
+                            <select class="cu-input cu-select" [attr.aria-label]="i.Name + ': calculated as'" [(ngModel)]="i.Calc">
+                              <option value="P">Percent of basic</option><option value="F">Fixed amount</option>
+                            </select>
+                          }
+                        </td>
+                        <td class="hr-w-rate"><div class="hr-unit"><input type="number" min="0" step="0.01" class="cu-input cu-mono" [attr.aria-label]="i.Name + ': rate'" [disabled]="!s.CanEdit" [(ngModel)]="i.Rate" /><span>{{ i.Calc === 'P' ? '%' : 'Tk' }}</span></div></td>
+                        <td class="hr-w-applies">
+                          <select class="cu-input cu-select" [attr.aria-label]="i.Name + ': applies to'" [disabled]="!s.CanEdit" [ngModel]="applies(i)" (ngModelChange)="setApplies(i, $event)">
+                            <option value="0:">All employees</option>
+                            <option value="3:">Only chosen employees</option>
+                            <optgroup label="Service type">
+                              @for (t of s.ServiceTypes; track t.Code) { <option [value]="'1:' + t.Code">{{ t.Name }} only</option> }
+                            </optgroup>
+                            <optgroup label="Designation">
+                              @if (deletedDesignation(i)) { <option [value]="applies(i)">{{ i.AppliesCode }} (deleted)</option> }
+                              @for (t of s.Designations; track t.Code) { <option [value]="'2:' + t.Code">{{ t.Name }} only</option> }
+                            </optgroup>
+                          </select>
+                        </td>
+                        <td>
+                          @if (i.ItemNo) {
+                            <input type="checkbox" [attr.aria-label]="i.Name + ': in use'" [disabled]="!s.CanEdit" [(ngModel)]="i.IsActive" />
+                          } @else {
+                            <button type="button" class="cu-btn" (click)="removeItem(i)">Remove</button>
+                          }
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          }
+
+          <section class="hks-card">
+            <div class="hks-card__head">
+              <b>Pay scales</b>
+              @if (s.CanEdit) { <button type="button" class="cu-btn" id="hrAddScale" (click)="addScale()">Add pay scale</button> }
+            </div>
+            @if (s.Scales.length) {
+              <div class="hks-scroll hr-full">
+                <table class="hks-table hr-items" id="hrScales">
+                  <thead>
+                    <tr><th scope="col">Name</th><th scope="col">Start basic</th><th scope="col">Yearly rise</th><th scope="col">Years</th><th scope="col">Then rise</th><th scope="col">Years</th><th scope="col" class="hr-r">Last</th><th scope="col">In use</th></tr>
+                  </thead>
+                  <tbody>
+                    @for (x of s.Scales; track x) {
+                      <tr>
+                        <td class="hr-w-name"><input class="cu-input" maxlength="60" aria-label="Pay scale name" [disabled]="!s.CanEdit" [(ngModel)]="x.Name" /></td>
+                        <td><input type="number" min="0" step="0.01" class="cu-input cu-mono" [attr.aria-label]="x.Name + ': starting basic'" [disabled]="!s.CanEdit" [(ngModel)]="x.StartBasic" /></td>
+                        <td><input type="number" min="0" step="0.01" class="cu-input cu-mono" [attr.aria-label]="x.Name + ': yearly increment'" [disabled]="!s.CanEdit" [(ngModel)]="x.Increment" /></td>
+                        <td class="hr-w-y"><input type="number" min="0" max="60" class="cu-input cu-mono" [attr.aria-label]="x.Name + ': years'" [disabled]="!s.CanEdit" [(ngModel)]="x.Steps" /></td>
+                        <td><input type="number" min="0" step="0.01" class="cu-input cu-mono" [attr.aria-label]="x.Name + ': later increment'" [disabled]="!s.CanEdit" [(ngModel)]="x.Increment2" /></td>
+                        <td class="hr-w-y"><input type="number" min="0" max="60" class="cu-input cu-mono" [attr.aria-label]="x.Name + ': later years'" [disabled]="!s.CanEdit" [(ngModel)]="x.Steps2" /></td>
+                        <td class="m hr-r">{{ lastBasic(x) }}</td>
+                        <td>
+                          @if (x.ScaleNo) {
+                            <input type="checkbox" [attr.aria-label]="x.Name + ': in use'" [disabled]="!s.CanEdit" [(ngModel)]="x.IsActive" />
+                          } @else {
+                            <button type="button" class="cu-btn" (click)="removeScale(x)">Remove</button>
+                          }
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <div class="hks-bar hks-bar--start"><span class="hr-note">Changing a pay scale does not change a basic salary that is already given.</span></div>
+            } @else {
+              <div class="hks-empty hks-empty--inline"><div><b>No pay scale</b>Not required. Without one, the basic salary is typed for each employee.</div></div>
+            }
+          </section>
+        </div>
+
+        <section class="hks-card" id="hrTry">
+          <div class="hks-card__head"><b>Try the rules</b><span class="hks-card__sub">Nothing is saved here</span></div>
+          <div class="hks-card__body hr-stack">
+            <div class="hks-grid">
+              <div class="cu-field hks-s6"><label for="tBasic">Basic salary</label><input id="tBasic" type="number" min="0" class="cu-input cu-mono" [(ngModel)]="trial.Basic" /></div>
+              <div class="cu-field hks-s6"><label for="tDays">Absent days</label><input id="tDays" type="number" min="0" max="31" step="0.5" class="cu-input cu-mono" [(ngModel)]="trial.AbsentDays" /></div>
+              <div class="cu-field hks-s6">
+                <label for="tType">Service type</label>
+                <select id="tType" class="cu-input cu-select" [(ngModel)]="trial.ServiceType">@for (t of s.ServiceTypes; track t.Code) { <option [ngValue]="t.Code">{{ t.Name }}</option> }</select>
+              </div>
+              <div class="cu-field hks-s6">
+                <label for="tDesig">Designation</label>
+                <select id="tDesig" class="cu-input cu-select" [(ngModel)]="trial.DesignationCode"><option [ngValue]="0">Any other</option>@for (t of s.Designations; track t.Code) { <option [ngValue]="t.Code">{{ t.Name }}</option> }</select>
+              </div>
+            </div>
+            @if (trialProblem) { <div class="hks-err" role="alert">{{ trialProblem }}</div> }
+            @if (result) { <app-hr-salary-result [result]="result" /> }
+          </div>
+        </section>
+      </div>
+    }
+  </div>
+</app-main-wrapper>

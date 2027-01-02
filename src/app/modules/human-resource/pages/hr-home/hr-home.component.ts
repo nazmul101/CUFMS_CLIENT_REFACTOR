@@ -45,6 +45,16 @@ export class HrHomeComponent implements OnInit, OnDestroy {
             done: h.RulesSaved,
           },
           {
+            title: 'Salary structure',
+            text: h.StructureSaved ? 'Saved' : 'Standard allowances are in use. Check them and save once.',
+            done: h.StructureSaved,
+          },
+          {
+            title: 'Basic salary of each employee',
+            text: `${h.EmployeesWithBasic} of ${h.Employees} have a basic salary`,
+            done: h.Employees > 0 && h.EmployeesWithBasic === h.Employees,
+          },
+          {
             title: 'Accounts used by the salary voucher',
             text: `${h.AccountsSet} of ${h.AccountsTotal} chosen`,
             done: h.AccountsSet === h.AccountsTotal,

@@ -49,6 +49,9 @@
           @if (home.CanOpenEmployees) {
             <a class="cu-btn" routerLink="/hr/employees">Open employees</a>
           }
+          @if (home.CanOpenSalaryStructure) {
+            <a class="cu-btn" routerLink="/hr/salary-structure">Open salary structure</a>
+          }
           @if (home.CanOpenSetup) {
             <a class="cu-btn cu-btn--primary" routerLink="/hr/hr-setup">Open HR setup</a>
           } @else {

@@ -1,0 +1,95 @@
+@if (failed) {
+  <section class="hks-card hr-refused" role="alert"><b>The salary cannot be opened</b><span>Your role in HR Setup may not allow it.</span></section>
+}
+@if (s) {
+  <div class="hr-profile" (input)="touch()" (change)="touch()">
+    <div class="hks-stack">
+      <section class="hks-card">
+        <div class="hks-card__head">
+          <b>Basic salary</b>
+          @if (s.Current) { <span class="hks-card__sub">Now {{ taka(s.Current.Basic) }}, since {{ showDate(s.Current.FromDate) }}</span> } @else { <span class="cu-badge cu-badge--warn">Not set</span> }
+        </div>
+        @if (s.CanEdit) {
+          <div class="hks-card__body hks-grid">
+            @if (scales.length) {
+              <div class="cu-field hks-s4">
+                <label for="sScale">Pay scale</label>
+                <select id="sScale" class="cu-input cu-select" [(ngModel)]="basic.scale" (ngModelChange)="scaleChanged()">
+                  <option [ngValue]="null">No pay scale</option>
+                  @for (x of scales; track x.ScaleNo) { <option [ngValue]="x">{{ x.Name }}</option> }
+                </select>
+              </div>
+              <div class="cu-field hks-s4">
+                <label for="sStep">Step</label>
+                <select id="sStep" class="cu-input cu-select" [disabled]="!basic.scale" [(ngModel)]="basic.step" (ngModelChange)="stepChanged()">
+                  @for (n of steps; track n) { <option [ngValue]="n">{{ n === 0 ? 'Start' : 'After ' + n + (n === 1 ? ' year' : ' years') }}: {{ taka(basicAt(basic.scale!, n)) }}</option> }
+                </select>
+              </div>
+            }
+            <div class="cu-field hks-s4"><label for="sBasic">Basic salary</label><input id="sBasic" type="number" min="0" step="0.01" class="cu-input cu-mono" [readonly]="!!basic.scale" [(ngModel)]="basic.amount" /></div>
+            <div class="cu-field hks-s4"><label for="sFrom">Counts from</label><input id="sFrom" class="cu-input cu-mono" placeholder="DD/MM/YYYY" autocomplete="off" bsDatepicker [bsConfig]="dateConfig" [(ngModel)]="basic.from" (bsValueChange)="touch()" /></div>
+          </div>
+        }
+      </section>
+
+      <section class="hks-card">
+        <div class="hks-card__head"><b>Different for this employee</b><span class="hks-card__sub">Leave on Standard to follow the salary structure</span></div>
+        <div class="hks-scroll hr-full">
+          <table class="hks-table hr-items" id="hrOwn">
+            <thead><tr><th scope="col">Name</th><th scope="col">Salary structure</th><th scope="col">This employee</th><th scope="col">Rate</th></tr></thead>
+            <tbody>
+              @for (i of items; track i.ItemNo) {
+                <tr>
+                  <td>{{ i.Name }}</td>
+                  <td>{{ i.standard }}</td>
+                  <td>
+                    <select class="cu-input cu-select" [attr.aria-label]="i.Name + ': this employee'" [disabled]="!s.CanEdit" [(ngModel)]="i.mode">
+                      <option value="std">Standard</option><option value="own">Own rate</option><option value="no">Does not get it</option>
+                    </select>
+                  </td>
+                  <td class="hr-w-rate">
+                    @if (i.mode === 'own') {
+                      <div class="hr-unit"><input type="number" min="0" step="0.01" class="cu-input cu-mono" [attr.aria-label]="i.Name + ': own rate'" [disabled]="!s.CanEdit" [(ngModel)]="i.rate" /><span>{{ i.Calc === 'P' ? '%' : 'Tk' }}</span></div>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (s.CanEdit) {
+          <div class="hks-bar"><button type="button" class="cu-btn cu-btn--primary" id="hrSaveSalary" [disabled]="saving || !changed" (click)="save()">Save salary</button></div>
+        }
+      </section>
+    </div>
+
+    <div class="hks-stack">
+      <section class="hks-card" id="hrMonth">
+        <div class="hks-card__head"><b>A full month</b>@if (changed) { <span class="cu-badge cu-badge--warn">Not saved yet</span> }</div>
+        <div class="hks-card__body">
+          @if (problem) { <div class="hks-err" role="alert">{{ problem }}</div> }
+          @if (result) { <app-hr-salary-result [result]="result" /> } @else if (!problem) { <span class="hr-note">Give the basic salary to see the result.</span> }
+        </div>
+      </section>
+      <section class="hks-card">
+        <div class="hks-card__head"><b>Basic salary by date</b></div>
+        @if (s.History.length) {
+          <ul class="hr-history" id="hrBasics">
+            @for (h of s.History; track h.FromDate) {
+              <li>
+                <span class="cu-mono">{{ showDate(h.FromDate) }}</span>
+                <div class="hr-basic">
+                  <b>{{ taka(h.Basic) }}</b>
+                  @if (h.ScaleNo) { <span>{{ scaleName(h.ScaleNo) }}, step {{ h.Step }}</span> }
+                  @if (s.CanEdit) { <button type="button" class="hr-name" [attr.aria-label]="'Remove the basic salary from ' + showDate(h.FromDate)" (click)="remove(h)">Remove</button> }
+                </div>
+              </li>
+            }
+          </ul>
+        } @else {
+          <div class="hks-card__body hr-note">None yet.</div>
+        }
+      </section>
+    </div>
+  </div>
+}

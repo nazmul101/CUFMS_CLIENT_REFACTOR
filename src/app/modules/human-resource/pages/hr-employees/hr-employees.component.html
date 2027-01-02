@@ -116,6 +116,7 @@
                     <th scope="col">Department</th>
                     <th scope="col">Joined</th>
                     <th scope="col">Service type</th>
+                    @if (seeSalary) { <th scope="col" class="hr-r">Basic</th> }
                   </tr>
                 </thead>
                 <tbody>
@@ -132,6 +133,7 @@
                         <span class="cu-badge" [class.cu-badge--ok]="r.ServiceType === 1" [class.cu-badge--warn]="r.ServiceType === 2" [class.cu-badge--info]="r.ServiceType === 3">{{ serviceName(r.ServiceType) }}</span>
                         @if (r.Status === 2) { <span class="cu-badge cu-badge--bad">Left</span> }
                       </td>
+                      @if (seeSalary) { <td class="m hr-r">{{ r.Basic === null ? 'Not set' : taka(r.Basic) }}</td> }
                     </tr>
                   }
                 </tbody>

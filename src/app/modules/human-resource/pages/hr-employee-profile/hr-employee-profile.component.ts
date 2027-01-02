@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
@@ -7,6 +7,7 @@ import { takeUntil } from 'rxjs/operators';
 import { fromDate, showDate, toDate } from '../../hr-date';
 import { HrEmployee, HrEmployeeLookups, HrEmployeeRow, HrMember } from '../../hr.models';
 import { HrService } from '../../hr.service';
+import { HrEmployeeSalaryComponent } from '../hr-employee-salary/hr-employee-salary.component';
 
 type DateField = 'BirthDate' | 'JoinDate' | 'ConfirmDate' | 'EffectiveDate';
 const DATE_NAMES: Record<DateField, string> = {
@@ -16,7 +17,7 @@ const DATE_NAMES: Record<DateField, string> = {
   EffectiveDate: 'The date of the change',
 };
 
-/** One employee (design board EmployeeProfile). Salary and Leave come with the sessions that build them. */
+/** One employee (design board EmployeeProfile). Leave comes with the session that builds it. */
 @Component({
   selector: 'app-hr-employee-profile',
   templateUrl: './hr-employee-profile.component.html',
@@ -31,7 +32,10 @@ export class HrEmployeeProfileComponent implements OnChanges, OnDestroy {
   others: HrEmployeeRow[] = [];
   failed = false;
   saving = false;
-  tab: 'job' | 'education' | 'nominee' = 'job';
+  tab: 'job' | 'education' | 'nominee' | 'salary' = 'job';
+  /** Kept alive after the first visit, so unsaved salary input survives a look at another tab. */
+  salaryOpened = false;
+  @ViewChild(HrEmployeeSalaryComponent) salary?: HrEmployeeSalaryComponent;
   dates: Record<DateField, Date | null> = { BirthDate: null, JoinDate: null, ConfirmDate: null, EffectiveDate: null };
   member: HrMember | null = null;
   memberProblem = '';
@@ -51,6 +55,8 @@ export class HrEmployeeProfileComponent implements OnChanges, OnDestroy {
   ) {}
 
   ngOnChanges(): void {
+    this.tab = 'job';
+    this.salaryOpened = false;
     this.load();
   }
 
@@ -218,7 +224,7 @@ export class HrEmployeeProfileComponent implements OnChanges, OnDestroy {
   }
 
   back(): void {
-    if (this.changed && !confirm('You have changes that are not saved. Leave without saving?')) return;
+    if ((this.changed || this.salary?.changed) && !confirm('You have changes that are not saved. Leave without saving?')) return;
     this.router.navigate([], { relativeTo: this.route, queryParams: {} });
   }
 

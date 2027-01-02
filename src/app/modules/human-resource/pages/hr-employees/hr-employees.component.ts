@@ -5,7 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { forkJoin, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { showDate } from '../../hr-date';
-import { CodeName, HrEmployeeRow, HrImportResult } from '../../hr.models';
+import { CodeName, HrEmployeeRow, HrImportResult, taka } from '../../hr.models';
 import { HrService } from '../../hr.service';
 
 /**
@@ -23,6 +23,7 @@ export class HrEmployeesComponent implements OnInit, OnDestroy {
   rows: HrEmployeeRow[] = [];
   departments: CodeName[] = [];
   serviceTypes: CodeName[] = [];
+  seeSalary = false;
   loaded = false;
   failed = false;
   search = '';
@@ -37,6 +38,7 @@ export class HrEmployeesComponent implements OnInit, OnDestroy {
   result: HrImportResult | null = null;
   busy = false;
   readonly showDate = showDate;
+  readonly taka = taka;
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -70,6 +72,7 @@ export class HrEmployeesComponent implements OnInit, OnDestroy {
           this.rows = rows;
           this.departments = lookups.Departments;
           this.serviceTypes = lookups.ServiceTypes;
+          this.seeSalary = lookups.SeeSalary;
           this.loaded = true;
         },
         error: () => {

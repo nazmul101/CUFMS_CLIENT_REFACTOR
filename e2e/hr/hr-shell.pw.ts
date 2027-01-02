@@ -42,7 +42,7 @@ test.describe('Human Resource shell', () => {
          delete from hrcufms.erpmenu where userid = ${USER};
          delete from hrcufms.hr_user_role;
          update hrcufms.hr_gl_account set gl_code = null;
-         update hrcufms.hr_setting set updated_at = null, pf_percent = 10;
+         update hrcufms.hr_setting set updated_at = null, pf_percent = 10, pf_service = 1, pf_office_percent = 0;
          update btcufms.sysids set idsloginflag = 0 where idsno = ${USER};`);
   });
   test.afterEach(async ({ page }) => logoff(page));
@@ -107,7 +107,7 @@ test.describe('Human Resource shell', () => {
       const saved = page.waitForResponse((r) => r.request().method() === 'POST' && /menu/i.test(r.url()));
       await page.getByRole('button', { name: /Update|Save|Submit/ }).first().click();
       expect((await saved).status()).toBe(200);
-      expect(sql(`select string_agg(menuno::text, ',' order by menuno) from hrcufms.erpmenu where userid = ${USER}`)).toBe('401,410,411,440,442');
+      expect(sql(`select string_agg(menuno::text, ',' order by menuno) from hrcufms.erpmenu where userid = ${USER}`)).toBe('401,410,411,430,431,440,442');
     });
 
     await test.step('the card opens HR home', async () => {
@@ -136,6 +136,8 @@ test.describe('Human Resource shell', () => {
       await first.locator('input').press('Tab');
       await expect(first).toContainText('Set');
       await page.locator('#hrPf').fill('8.5');
+      await page.locator('#hrPfOffice').fill('7.25');
+      await page.locator('#hrPfWho').selectOption({ label: 'All employees' });
       await page.locator('#hrUsers tbody tr').filter({ has: page.locator(`td.m:text-is("${USER}")`) }).locator('select').selectOption({ label: 'HR Officer' });
       const saved = page.waitForResponse((r) => r.request().method() === 'POST' && /HumanResource\/Setup/i.test(r.url()));
       await page.locator('#hrSave').click();
@@ -145,6 +147,7 @@ test.describe('Human Resource shell', () => {
       await page.reload();
       await expect(first.locator('input')).toHaveValue(code);
       await expect(page.locator('#hrPf')).toHaveValue('8.5');
+      expect(sql('select pf_percent, pf_office_percent, pf_service from hrcufms.hr_setting')).toBe('8.50|7.25|0');
       await shot(page, '7-setup-saved');
       await page.goto('/hr/hr-home');
       await expect(page.getByText('Your role: HR Officer')).toBeVisible();

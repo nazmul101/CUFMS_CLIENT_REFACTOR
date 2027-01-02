@@ -95,8 +95,10 @@ export class HrSetupComponent implements OnInit, OnDestroy {
     const whole = (v: number | null, min: number, max: number) => v !== null && Number.isInteger(v) && v >= min && v <= max;
     if (this.accountErrors.size) return 'Correct the accounts marked in red first.';
     if (!whole(r.SalaryMonthDays, 1, 31)) return 'Days in a salary month must be 1 to 31.';
-    if (r.PfPercent === null || r.PfPercent < 0 || r.PfPercent > 100) return 'Provident fund percent must be 0 to 100.';
-    if (!/^\d+(\.\d{1,2})?$/.test(String(r.PfPercent))) return 'Provident fund percent can have two decimals at most.';
+    for (const pf of [r.PfPercent, r.PfOfficePercent]) {
+      if (pf === null || pf < 0 || pf > 100) return 'Provident fund percent must be 0 to 100.';
+      if (!/^\d+(\.\d{1,2})?$/.test(String(pf))) return 'Provident fund percent can have two decimals at most.';
+    }
     if (![r.CasualLeaveDays, r.SickLeaveDays, r.EarnedLeaveDays].every((d) => whole(d, 0, 366)))
       return 'Yearly leave must be 0 to 366 days.';
     return null;

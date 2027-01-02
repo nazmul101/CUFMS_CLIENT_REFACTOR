@@ -49,6 +49,9 @@
         <button type="button" role="tab" [attr.aria-selected]="tab === 'job'" (click)="tab = 'job'">Personal and job</button>
         <button type="button" role="tab" [attr.aria-selected]="tab === 'education'" (click)="tab = 'education'">Education</button>
         <button type="button" role="tab" [attr.aria-selected]="tab === 'nominee'" (click)="tab = 'nominee'">Nominee</button>
+        @if (!isNew && lookups.SeeSalary) {
+          <button type="button" role="tab" [attr.aria-selected]="tab === 'salary'" (click)="tab = 'salary'; salaryOpened = true">Salary</button>
+        }
       </div>
     </section>
 
@@ -191,6 +194,10 @@
           }
         </div>
       </div>
+    }
+
+    @if (salaryOpened) {
+      <app-hr-employee-salary [hidden]="tab !== 'salary'" [code]="e.EmpCode!" [version]="e.Version" [joinDate]="e.JoinDate!" [today]="lookups.Today" />
     }
 
     @if (tab === 'education') {

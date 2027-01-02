@@ -269,3 +269,93 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+/* ---------- Salary ---------- */
+.hr-r {
+  text-align: right !important;
+}
+.hr-actions--mid {
+  align-items: center;
+}
+.hr-items {
+  min-width: calc(680px * var(--cu-scale));
+}
+.hr-w-rate {
+  width: calc(150px * var(--cu-scale));
+}
+.hr-w-rate input {
+  min-width: calc(90px * var(--cu-scale));
+}
+.hr-w-name input {
+  min-width: calc(120px * var(--cu-scale));
+}
+.hr-items th,
+.hr-items td {
+  padding-right: 7px;
+  padding-left: 7px;
+}
+.hr-items th:first-child,
+.hr-items td:first-child {
+  padding-left: 18px;
+}
+.hr-items select {
+  min-width: calc(125px * var(--cu-scale));
+}
+.hr-items .hr-w-applies {
+  width: calc(190px * var(--cu-scale));
+}
+.hr-nowrap {
+  white-space: nowrap;
+}
+.hr-w-y {
+  width: calc(64px * var(--cu-scale));
+}
+.hr-w-y input {
+  min-width: calc(50px * var(--cu-scale));
+}
+.hr-unit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hr-unit span {
+  flex: none;
+  width: 1.5em;
+  color: var(--cu-muted);
+}
+.hr-pay {
+  margin: 0;
+}
+.hr-pay > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 0;
+}
+.hr-pay dt {
+  font-weight: 400;
+}
+.hr-pay dd {
+  margin: 0;
+  font-family: var(--cu-font-num);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hr-pay .hr-pay__sum {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 2px solid var(--cu-primary-dark);
+  font-size: calc(17px * var(--cu-scale));
+}
+.hr-pay .hr-pay__more {
+  margin-top: 6px;
+  color: var(--cu-muted);
+}
+.hr-history .hr-basic {
+  flex-flow: row wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.hr-basic .hr-name {
+  margin-left: auto;
+}
